@@ -1,0 +1,18 @@
+14 TOI rows among 6357 main-search Gaia rows; 9 with matching period
+    toi       tic       gaia_type    P_gaia  P_gaia_err      P_toi  multiple     e  nearest_conjunction  offset_d  other_offset_d  naive_err_d  sep_ratio_this_over_other tess_disp tfopwg    depth_ppm  search_found  accepted_id  in_paper  main_z
+1897.01 420645189             SB1 48.549921    0.049970  48.534039         1 0.244                    0     0.117          16.989        1.649                      0.934        EB     FP 62170.000000         False          NaN      True   474.1
+1897.02 420645189             SB1 48.549921    0.049970  48.533863         1 0.244                    1    -0.884         -17.756        1.499                      1.070        EB     FP  4730.000000         False          NaN      True   474.1
+2008.01  70887357             SB1 51.627842    0.039405 723.834501        14 0.241                    1     1.721         -22.971        0.827                      0.614        EB     FP  3119.298369         False          NaN     False    29.2
+2544.01 341419787             SB1 21.057140    0.006145  21.068993         1 0.058                    0     1.101         -10.210        0.535                      0.993        EB     FP  3392.770075         False          NaN     False     NaN
+5149.01 286094277             SB1 27.388301    0.019804  27.371495         1 0.333                    0    -1.495           6.701        1.743                      1.206        PC     PC 11052.846043         False          NaN      True    13.0
+5156.01 468889418             SB1 22.853120    0.017060  22.852413         1 0.282                    1     0.088           9.517        2.115                      0.602        PC     PC  1265.000000         False          NaN     False     NaN
+5746.01 318209162             SB1 24.568625    0.016224 711.764283        29 0.112                    0    -1.935           9.879        0.990                      1.242        PC     FP 20978.136787         False          NaN      True     NaN
+ 586.01 131979339             SB1 22.611984    0.018351  22.638464         1 0.349                    1     3.145          -8.734        2.110                      0.485        EB     FP  4982.000000         False          NaN     False    20.0
+ 706.01 219345200 AstroSpectroSB1 59.921323    0.008964 719.038133        12 0.261                   -1       NaN             NaN        0.161                        NaN        PC     PC  4851.409234         False          NaN      True    16.9
+
+TOI-5156.01 check: R1 1.03, companion ~0.20 Msun / 0.22 Rsun, a 36.0 Rsun
+  separation at the TOI's conjunction (occultation) 26.5 Rsun, at the other 44.1 Rsun (ratio 1.66)
+  companion's TESS light share ~3215 ppm; TOI depth 1265 ppm -> 39% of it occulted
+  central occultation would last ~4.6 h; the TOI lasts 2.0 h, so the chord is grazing
+  a 2.0 h chord needs b ~1.09 R1 at the occultation, so b ~1.81 R1 at the other conjunction: no transit there (would need b < 1.21); a transit would have been ~43627 ppm deep
+  at b 1.09 the deepest point hides 22% of the companion; the TOI depth needs 39% for a 3150 K companion, so the two agree to within the companion's temperature and size

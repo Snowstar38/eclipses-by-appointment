@@ -1,0 +1,75 @@
+194 rows with a printed date and coordinates; 189 give a time to the minute
+  printed - geocentric UTC (paper): median -0.45 min, within 1 min 164, 1-30 min 14, >30 min 11
+  printed - BJD read as UTC: median -1.19 min, within 1 min 21, 1-30 min 157, >30 min 11
+  printed - geocentric TDB read as UTC: median -1.60 min, within 1 min 6, 1-30 min 172, >30 min 11
+  printed - geocentric UTC against light-travel time: slope +0.007, LTT spans -8.1 to +8.1 min
+Rows off by more than 1 min (time given) or more than half a day (date only):
+  A1: printed 2026-10-14 10:17, recomputed 2026-10-15 01:13 (-896.9 min = -0.500 P; vs BJD -894.7; LTT -2.1)
+  A10: printed 2026-10-16 08:23, recomputed 2026-10-16 08:24 (-1.4 min = -0.000 P; vs BJD +3.8; LTT -5.2)
+  A16: printed 2026-10-14 02:57, recomputed 2026-10-14 02:58 (-1.3 min = -0.000 P; vs BJD -5.4; LTT +4.1)
+  A18: printed 2026-10-29 14:09, recomputed 2026-10-29 14:10 (-1.4 min = -0.000 P; vs BJD -8.8; LTT +7.3)
+  A23: printed 2026-10-28 10:37, recomputed 2026-10-28 10:38 (-1.2 min = -0.000 P; vs BJD -0.2; LTT -1.0)
+  A31: printed 2026-11-01 22:03, recomputed 2026-11-01 22:04 (-1.6 min = -0.000 P; vs BJD -6.1; LTT +4.5)
+  A33: printed 2026-11-10 15:42, recomputed 2026-11-10 15:43 (-1.4 min = -0.000 P; vs BJD +0.7; LTT -2.1)
+  A35: printed 2026-11-01 15:17, recomputed 2026-11-01 15:18 (-1.1 min = -0.000 P; vs BJD -6.7; LTT +5.7)
+  A40: printed 2026-10-16 04:44, recomputed 2026-10-16 04:46 (-2.8 min = -0.000 P; vs BJD +1.0; LTT -3.8)
+  A49: printed 2026-10-17 10:46, recomputed 2026-10-17 10:47 (-1.5 min = -0.000 P; vs BJD +1.5; LTT -3.0)
+  A56: printed 2026-10-22 00:02, recomputed 2026-10-22 00:03 (-1.1 min = -0.000 P; vs BJD -7.1; LTT +6.0)
+  A99: printed 2026-10-14 06:25, recomputed 2026-10-14 06:26 (-1.7 min = -0.000 P; vs BJD -2.9; LTT +1.2)
+  A112: printed 2026-11-06 02:40, recomputed 2026-11-06 02:41 (-1.1 min = -0.000 P; vs BJD +3.7; LTT -4.7)
+  A113: printed 2026-11-01 19:48, recomputed 2026-11-01 19:49 (-1.3 min = -0.000 P; vs BJD -3.6; LTT +2.3)
+  A116: printed 2026-11-22 14:01, recomputed 2026-11-22 14:02 (-1.4 min = -0.000 P; vs BJD -3.5; LTT +2.1)
+  A118: printed 2026-11-29 06:34, recomputed 2026-10-18 09:52 (+60281.9 min = +1.000 P; vs BJD +60281.9; LTT +0.0)
+  A121: printed 2026-10-26 23:28, recomputed 2026-10-19 04:07 (+11240.7 min = +1.000 P; vs BJD +11245.7; LTT -4.9)
+  A131: printed 2026-10-21 15:47, recomputed 2026-10-19 05:54 (+3472.3 min = +1.000 P; vs BJD +3467.1; LTT +5.1)
+  A142: printed 2026-10-25 05:17, recomputed 2026-10-19 06:22 (+8575.0 min = +1.000 P; vs BJD +8574.4; LTT +0.6)
+  A149: printed 2026-10-21 00:41, recomputed 2026-10-19 09:27 (+2353.7 min = +1.000 P; vs BJD +2347.4; LTT +6.3)
+  A163: printed 2026-10-25 20:46, recomputed 2026-10-21 14:20 (+6145.9 min = +1.000 P; vs BJD +6143.2; LTT +2.7)
+  A165: printed 2026-10-23 01:53, recomputed 2026-10-21 15:38 (+2054.1 min = +1.000 P; vs BJD +2052.1; LTT +2.1)
+  A167: printed 2026-10-25 13:16, recomputed 2026-10-21 09:07 (+6008.8 min = +1.000 P; vs BJD +6013.9; LTT -5.1)
+  A169: printed 2026-10-23 16:29, recomputed 2026-10-21 08:06 (+3382.3 min = +1.000 P; vs BJD +3377.5; LTT +4.8)
+  A174: printed 2026-10-25 18:03, recomputed 2026-10-21 15:59 (+5883.7 min = +1.000 P; vs BJD +5886.6; LTT -2.9)
+Predictions whose formal error (P error x cycles, plus T0 error, in quadrature) exceeds 5 min:
+  A2: 6 min (0.0042 d) over 706 cycles
+  A4: 8 min (0.0052 d) over 520 cycles  <-- not in the note
+  A19: 9 min (0.0061 d) over 9 cycles
+  A24: 5 min (0.0035 d) over 103 cycles  <-- not in the note
+  A25: 155 min (0.1075 d) over 43 cycles  <-- not in the note
+  A26: 70 min (0.0484 d) over 40 cycles  <-- not in the note
+  A27: 16 min (0.0111 d) over 34 cycles  <-- not in the note
+  A28: 16 min (0.0112 d) over 55 cycles  <-- not in the note
+  A31: 56 min (0.0389 d) over 69 cycles
+  A32: 36 min (0.0252 d) over 71 cycles
+  A33: 9 min (0.0064 d) over 61 cycles  <-- not in the note
+  A34: 12 min (0.0086 d) over 66 cycles  <-- not in the note
+  A35: 34 min (0.0236 d) over 146 cycles
+  A36: 13 min (0.0091 d) over 39 cycles
+  A37: 99 min (0.0684 d) over 24 cycles
+  A38: 33 min (0.0229 d) over 68 cycles
+  A40: 126 min (0.0875 d) over 35 cycles
+  A41: 34 min (0.0233 d) over 121 cycles
+  A45: 8 min (0.0059 d) over 63 cycles  <-- not in the note
+  A51: 87 min (0.0607 d) over 27 cycles  <-- not in the note
+  A53: 43 min (0.0300 d) over 5 cycles  <-- not in the note
+  A57: 9 min (0.0062 d) over 65 cycles  <-- not in the note
+  A63: 20 min (0.0138 d) over 43 cycles  <-- not in the note
+  A64: 6 min (0.0044 d) over 87 cycles  <-- not in the note
+  A68: 10 min (0.0070 d) over 83 cycles  <-- not in the note
+  A73: no period error printed (in the note)
+  A74: 7 min (0.0047 d) over 9 cycles  <-- not in the note
+  A80: 49 min (0.0342 d) over 107 cycles  <-- not in the note
+  A101: 11 min (0.0074 d) over 114 cycles  <-- not in the note
+  A110: 7 min (0.0049 d) over 60 cycles  <-- not in the note
+  A112: 7 min (0.0047 d) over 79 cycles  <-- not in the note
+  A113: 10 min (0.0071 d) over 111 cycles  <-- not in the note
+  A116: 202 min (0.1400 d) over 14 cycles  <-- not in the note
+  A118: 70 min (0.0483 d) over 50 cycles  <-- not in the note
+  A119: 14 min (0.0100 d) over 0 cycles  <-- not in the note
+  A123: 10 min (0.0071 d) over 241 cycles  <-- not in the note
+  A124: 6 min (0.0040 d) over 553 cycles  <-- not in the note
+  A128: 7 min (0.0052 d) over 74 cycles  <-- not in the note
+  A130: 20 min (0.0136 d) over 142 cycles  <-- not in the note
+  A144: 12 min (0.0083 d) over 160 cycles  <-- not in the note
+  A182: 6 min (0.0044 d) over 60 cycles  <-- not in the note
+  A192: 9 min (0.0064 d) over 29 cycles  <-- not in the note
+14 rows print a time 1-3 min before the tabled ephemeris gives; their formal errors: A10 0, A16 2, A18 1, A23 2, A31 56, A33 9, A35 34, A40 126, A49 1, A56 2, A99 1, A112 7, A113 10, A116 202 min

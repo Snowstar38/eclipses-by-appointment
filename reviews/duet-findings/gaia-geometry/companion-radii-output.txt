@@ -1,0 +1,37 @@
+176 fitted; 35 clean (non-grazing, k to 2%, dwarf host whose fitted and TIC radii agree to 0.75-1.3, TIC contamination ratio < 0.2)
+companion light in TESS: median 0.010, max 0.065
+    M2 bin   n median R2/M2       16-84%   sem
+0.08-0.20   2        1.194  1.189-1.199 0.009
+0.20-0.30   5        1.086  1.022-1.108 0.036
+0.30-0.40  14        0.947  0.901-1.035 0.026
+0.40-0.50   9        0.986  0.918-1.078 0.035
+0.50-0.60   5        0.994  0.980-1.022 0.015
+all clean: median R2/M2 = 0.994 (16-84% 0.916-1.093, sem 0.019)
+without the contamination-ratio correction: median R2/M2 = 0.963
+with the TIC host radius instead: median R2/M2 = 1.032
+Rows with TIC contamination ratio >= 0.2 (raw SAP dilution uncertain), median R2/M2 = 1.14 over 57
+Dilution test on well-fitted rows (b + k < 0.95, k to 3%, host radii within 0.7-1.4):
+  TIC contamination 0-0.05: n=36 R2/M2 with TIC correction 0.988, without 0.985
+  TIC contamination 0.05-0.2: n=13 R2/M2 with TIC correction 1.003, without 0.922
+  TIC contamination 0.2-0.5: n=12 R2/M2 with TIC correction 1.169, without 1.029
+  TIC contamination 0.5-1: n=6 R2/M2 with TIC correction 1.390, without 1.087
+  TIC contamination 1-20: n=2 R2/M2 with TIC correction 2.072, without 1.067
+outliers (R2/M2 > 1.6 or < 0.6) among all fitted with k to 2%:
+  R306 (confirmed) P=7.771 M2=0.299 R2=0.043 R2/M2=0.14 b=0.79 k=0.059 R1dyn=0.74 R1tic=1.36 contratio=0.00
+  R488 (probable) P=2.115 M2=0.350 R2=0.085 R2/M2=0.24 b=0.84 k=0.101 R1dyn=0.85 R1tic=1.29 contratio=0.29
+  R601 (confirmed) P=3.416 M2=0.582 R2=0.180 R2/M2=0.31 b=0.94 k=0.180 R1dyn=1.00 R1tic=1.04 contratio=0.00
+  R630 (confirmed) P=9.200 M2=0.529 R2=0.233 R2/M2=0.44 b=0.93 k=0.235 R1dyn=0.99 R1tic=1.01 contratio=0.01
+  R300 (confirmed) P=9.768 M2=0.390 R2=0.181 R2/M2=0.46 b=0.89 k=0.190 R1dyn=0.95 R1tic=0.92 contratio=0.03
+  R271 (confirmed) P=7.134 M2=0.510 R2=0.244 R2/M2=0.48 b=0.90 k=0.202 R1dyn=1.21 R1tic=1.31 contratio=0.00
+  R305 (confirmed) P=16.743 M2=0.521 R2=0.274 R2/M2=0.53 b=0.90 k=0.231 R1dyn=1.19 R1tic=1.44 contratio=0.04
+  R280 (confirmed) P=2.544 M2=0.200 R2=0.327 R2/M2=1.64 b=0.50 k=0.200 R1dyn=1.64 R1tic=1.36 contratio=0.93
+  R530 (confirmed) P=9.995 M2=0.176 R2=0.290 R2/M2=1.65 b=0.52 k=0.241 R1dyn=1.20 R1tic=1.25 contratio=0.69
+  R379 (confirmed) P=9.042 M2=0.101 R2=0.168 R2/M2=1.66 b=0.50 k=0.132 R1dyn=1.27 R1tic=1.53 contratio=0.41
+  R244 (confirmed) P=8.413 M2=0.142 R2=0.241 R2/M2=1.70 b=0.68 k=0.170 R1dyn=1.42 R1tic=1.16 contratio=0.02
+  R432 (probable) P=14.050 M2=0.329 R2=0.597 R2/M2=1.82 b=0.14 k=0.469 R1dyn=1.27 R1tic=nan contratio=2.04
+  R658 (confirmed) P=3.198 M2=0.490 R2=0.951 R2/M2=1.94 b=0.43 k=0.687 R1dyn=1.38 R1tic=1.53 contratio=1.92
+  R256 (probable) P=5.797 M2=0.479 R2=0.951 R2/M2=1.99 b=0.22 k=0.717 R1dyn=1.33 R1tic=1.39 contratio=2.90
+  R462 (confirmed) P=6.934 M2=0.196 R2=0.423 R2/M2=2.16 b=0.36 k=0.497 R1dyn=0.85 R1tic=0.97 contratio=2.66
+  R430 (confirmed) P=10.270 M2=0.252 R2=0.552 R2/M2=2.19 b=0.75 k=0.406 R1dyn=1.36 R1tic=1.36 contratio=2.55
+  R498 (confirmed) P=11.974 M2=0.598 R2=1.927 R2/M2=3.22 b=0.39 k=2.045 R1dyn=0.94 R1tic=0.91 contratio=5.96
+  R560 (probable) P=4.192 M2=0.543 R2=1.770 R2/M2=3.26 b=0.28 k=1.252 R1dyn=1.41 R1tic=1.41 contratio=9.16

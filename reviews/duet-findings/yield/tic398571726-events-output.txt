@@ -1,0 +1,32 @@
+three strongest boxes per sector (t, duration, depth, chi2 gain, background change in the box):
+  s3   t 1392.759  23.9 h  5.37 ppt  gain  1172  bkg      +7 dip
+  s3   t 1404.199  19.9 h  0.67 ppt  gain    33  bkg     -20 
+  s3   t 1388.899  39.8 h  0.61 ppt  gain    28  bkg     -12 
+  s30  t 2132.848  23.9 h  5.98 ppt  gain  1204  bkg      +2 dip
+  s30  t 2135.528  37.8 h  2.59 ppt  gain    99  bkg     -20 
+  s30  t 2117.988  39.8 h  1.11 ppt  gain    69  bkg      +7 
+  s42  t 2469.646  41.8 h  6.34 ppt  gain   271  bkg   +7084 
+  s42  t 2451.906  27.8 h  2.26 ppt  gain    90  bkg     +96 
+  s42  t 2449.166  41.8 h  1.09 ppt  gain    46  bkg     +12 
+  s43  t 2497.016  29.8 h  0.97 ppt  gain    46  bkg    +912 
+  s43  t 2490.116  33.8 h  0.93 ppt  gain    45  bkg     -35 
+  s43  t 2480.556  9.9 h  0.96 ppt  gain    30  bkg    +102 
+  s97  t 3983.062  23.9 h  4.10 ppt  gain   396  bkg     -11 dip
+  s97  t 3980.162  11.9 h  6.73 ppt  gain   305  bkg   -7156 
+  s97  t 3947.262  15.9 h  10.57 ppt  gain   273  bkg   -4388 
+clean dips at cycles [0, 22, 77] ; linear ephemeris T0 1392.760, P 33.6403 +- 0.0004 d (Gaia 33.6603 +- 0.0126: -1.6 sigma); residuals (h) [-0.0, 0.0, -0.0]
+dip depth 5.15 ppt (mean), duration 23.9 h (median box); Gaia conjunction A predicted at 1393.106, the dip at 1392.760
+  predicted transit at 2469.25 in s42: 48 bins within 12 h
+  predicted transit at 3949.42 in s97: 27 bins within 12 h
+occultation: half a period after the dip, shifted by -0.26 d (16-84%: -0.74 to 0.17)
+  shift -1.24 d: stacked depth -1.11 +- 0.15 ppt over [(42, np.float64(0.43)), (97, np.float64(-1.79))]
+  shift -0.74 d: stacked depth 0.82 +- 0.16 ppt over [(42, np.float64(1.8)), (97, np.float64(0.19))]
+  shift -0.26 d: stacked depth 1.41 +- 0.15 ppt over [(42, np.float64(1.22)), (97, np.float64(1.5))]
+  shift +0.17 d: stacked depth 0.65 +- 0.18 ppt over [(42, np.float64(-0.22)), (97, np.float64(1.19))]
+  shift +0.63 d: stacked depth 1.41 +- 0.26 ppt over [(97, np.float64(1.41))]
+null (827 random phases with two or more covered cycles): median 0.03, 16-84% -0.22 to 0.30, 2.5-97.5% -0.47 to 0.64 ppt; share >= 1.41: 0.000
+  occultation of a 3000 K companion whose disc makes the 5.1 ppt dip: 0.66 ppt
+  occultation of a 3400 K companion whose disc makes the 5.1 ppt dip: 1.33 ppt
+  occultation of a 3800 K companion whose disc makes the 5.1 ppt dip: 2.34 ppt
+  occultation of a 4200 K companion whose disc makes the 5.1 ppt dip: 3.69 ppt
+  a 0.56 Msun main-sequence star (about 3,800 K, 0.55 Rsun) makes a (0.55/6.8)^2 = 6.5 ppt transit

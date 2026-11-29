@@ -1,0 +1,42 @@
+96 GALAH double-lined host rows with a real secondary at P (control-circular 47, other 40, equal-dip-other 9)
+
+companion under 2% of the TESS light (secondary < 20 ppt): 20 rows; secondary median 10.4 ppt; T23/T14 median 0.23
+   dv median 28 km/s; dv/Krel median 0.27 (pair's own lines: 0.71); 12 of 20 below 0.3 (expected 3.9; binomial chance of 12 or more 7.4e-05); KS against random phase p = 4.0e-07
+
+companion 2% or more: 76 rows; secondary median 134.2 ppt; T23/T14 median 0.17
+   dv median 71 km/s; dv/Krel median 0.64 (pair's own lines: 0.71); 10 of 76 below 0.3 (expected 14.7; binomial chance of 10 or more 9.4e-01); KS against random phase p = 9.9e-03
+
+faint against bright, dv/Krel: Mann-Whitney p = 1.6e-05
+
+robustness (faint median, bright median, Mann-Whitney p):
+   cut 10 ppt: 10 faint rows, 0.33 against 0.54, p = 6.7e-02
+   cut 15 ppt: 16 faint rows, 0.31 against 0.60, p = 1.0e-03
+   cut 30 ppt: 23 faint rows, 0.29 against 0.63, p = 1.6e-04
+   cut 50 ppt: 31 faint rows, 0.33 against 0.62, p = 6.4e-03
+   P 0-5 d: 13 faint, 11 bright, 0.22 against 0.86, p = 4.5e-03
+   P 5-up d: 7 faint, 65 bright, 0.29 against 0.59, p = 1.5e-02
+   GALAH needs resolvable lines, so it misses small separations; that bias works against this result.
+
+faint rows:
+                  group    P_d  dv_max    Krel  dv_over_Krel  depth_fit_ppt  sec_depth_ppt  sec_phase  T23_over_T14
+row                                                                                                                
+R1639  control-circular   2.92    17.0  172.25          0.10           39.4            2.7       0.50          0.32
+R1736             other   8.62    25.8  112.39          0.23           58.0            3.8       0.54          0.48
+R976    equal-dip-other  31.09   115.2   88.24          1.31          116.5            4.9       0.35          0.19
+R1493  control-circular   2.33    28.8  176.89          0.16           55.4            5.8       0.50          0.34
+R1452  control-circular   1.44    65.4  196.77          0.33           12.4            6.1       0.50          0.22
+R1749             other   3.53   166.4  172.84          0.96           77.6            7.2       0.34          0.28
+R1513  control-circular   4.16    72.9  155.17          0.47           68.8            7.6       0.50          0.23
+R1494             other  30.33    27.4   70.82          0.39           48.4            7.8       0.17          0.23
+R1722   equal-dip-other  17.34    20.0  100.28          0.20           52.7            9.2       0.35          0.59
+R1630  control-circular   2.89    55.5  166.05          0.33           40.6            9.9       0.50          0.19
+R1485  control-circular   4.80    64.2  140.18          0.46           76.4           10.8       0.50          0.20
+R1041  control-circular   4.65    19.9  149.78          0.13           63.0           11.4       0.50          0.58
+R1478  control-circular   2.50    17.3  175.49          0.10           85.3           11.4       0.50          0.22
+R1750  control-circular   3.79    19.6  160.32          0.12           72.8           12.6       0.50          0.30
+R1023             other   4.32    69.7  158.81          0.44           90.2           13.1       0.53          0.23
+R1714  control-circular   9.88    33.0  111.18          0.30          112.8           14.9       0.50          0.31
+R1721  control-circular   1.34    50.6  232.13          0.22           30.4           15.2       0.50          0.17
+R1792             other  35.49    18.9   78.02          0.24          458.3           17.9       0.39          0.00
+R1709             other  25.01    22.5   78.01          0.29           29.2           19.5       0.32          0.24
+R1412  control-circular   2.52    21.6  174.75          0.12           54.4           19.5       0.50          0.20

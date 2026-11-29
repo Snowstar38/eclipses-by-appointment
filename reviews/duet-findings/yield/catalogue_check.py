@@ -11,6 +11,7 @@ in place of the period error alone, and the search's own window statistic z (TES
 none of the catalogue tests used. It then repeats the band fit of main_search_yield.py and the catalogued-channel
 significance fit of significance_channels.py with each definition of a catalogued eclipser at Gaia's period.
 
+It also reads tess-gaia-fold.csv (tess_gaia_fold.py: every target folded on Gaia's period in TESS; only the unresolvable ones count here).
 Run from the repository root: python3 reviews/duet-findings/yield/catalogue_check.py
 Needs numpy, pandas and SciPy. Writes catalogue-check-output.txt and catalogue-check.csv here.
 """
@@ -129,11 +130,20 @@ def main():
     v['strict'] = (v.verdict == 'same-orbit') | v.pixels.eq('same-orbit')
     v['tess'] = v.strict | (~v.robust_other & v.on_target & v.z_conj)
     v['not_contra'] = ~v.robust_other & v.on_target
+    fo = pd.read_csv(os.path.join(HERE, 'tess-gaia-fold.csv'), dtype={'tic': str})   # tess_gaia_fold.py
+    fo['at_conj'] = fo.gaia_period_eclipse.astype(bool) & (np.minimum((fo.off1_A / fo.err_A).abs(), (fo.off1_B / fo.err_B).abs()) <= 2.5)
+    v['fold'] = v.tic.isin(fo.tic[fo.at_conj]) & (v.verdict != 'same-orbit')   # Gaia's orbit eclipsing where the catalogue entry can't show it
+    v['strict_fold'] = v.strict | v.fold
+    v['tess_fold'] = v.tess | v.fold
+    for vd in ('same-orbit', 'unresolvable', 'no-period', 'other-signal'):
+        q = v[v.verdict == vd]; hit = q.tic.isin(fo.tic[fo.at_conj])
+        P_(f'TESS fold at Gaia\'s period (tess_gaia_fold.py), eclipse within 2.5 sigma of a conjunction: {int(hit.sum())} of {len(q)} {vd} targets'
+           + (f' ({", ".join(q.tic[hit])}; {int((hit & q.z.isna()).sum())} with no window z)' if vd != 'same-orbit' else ''))
     P_(f'catalogued eclipsers on the target: {int(v.on_target.sum())} of {len(v)}; at Gaia\'s period (same orbit): {int(v.strict.sum())}; '
        f'another signal on the target: {int(v.robust_other.sum())}; not robustly contradicted: {int(v.not_contra.sum())}')
     v.to_csv(os.path.join(HERE, 'catalogue-check.csv'), index=False,
              columns=['tic', 'band', 'verdict', 'solution', 'z', 'nsig_min', 'sig_full', 'drift', 'err_scale', 'nsig_scaled', 'phase_other', 'pixels',
-                      'on_target', 'robust_other', 'strict', 'tess', 'not_contra'])
+                      'on_target', 'robust_other', 'strict', 'tess', 'not_contra', 'fold'])
     rate = {k: (bg.z >= ZCUT).mean() for k in ['no-period', 'unresolvable', 'other-signal']}
     for k in ['no-period', 'unresolvable', 'other-signal']:
         s = v[(v.verdict == k) & ~v.phase_other]; nz = int(s.z.notna().sum()); obs = int(s.z_conj.sum())
@@ -153,6 +163,7 @@ def main():
     pfP = (f.periodfree & (np.abs(f.P_ecl/f.P - 1) < 0.02)).values   # period-free finds at Gaia's period
     for lab, col, pf in [('new finds only', None, False), ('+ same-orbit (errata)', 'strict', False),
                          (f'+ same-orbit or z >= {ZCUT}', 'tess', False),
+                         ('+ same-orbit or TESS fold', 'strict_fold', False), (f'+ same-orbit, TESS fold or z >= {ZCUT}', 'tess_fold', False),
                          ('+ all not robustly contradicted', 'not_contra', False), ('+ all 81 flagged', 'all', False),
                          ('+ all on the target', 'on_target', False),
                          ('new + period-free at Gaia P', None, True), (f'... + same-orbit or z >= {ZCUT}', 'tess', True)]:

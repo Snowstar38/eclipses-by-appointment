@@ -1,7 +1,8 @@
-"""R729 (TIC 236223193) at Gaia's own epoch, with Fable 5.1's seven QLP event times.
+"""R729 (TIC 236223193) at Gaia's own epoch, with the eight TESS-SPOC eclipse times of r729_times.py.
 Run from the repository root:
   python3 reviews/duet-findings/gaia-errors/r729_epoch.py
-Event times: Fable 5.1, 2026-11-25 (house file r729-events.csv; reproduced here as r729-events-fable51.csv).
+Event times: r729-events.csv (r729_times.py); pass r729-events-fable51.csv (Fable 5.1's seven QLP times) as the
+first argument for the cross-check.
 """
 import sys, os, math, csv
 import numpy as np
@@ -14,7 +15,7 @@ n = next(r for r in csv.DictReader(open('reviews/2026-11-05-claim-adjudication/p
          if r['source_id'] == '1869679326451426816')
 v, err, corr = orbit(n)
 print(f"Gaia {n['nss_solution_type']}: P {v[0]:.4f} +- {err[0]:.4f}, e {v[1]:.3f} +- {err[1]:.3f}, omega {math.degrees(v[2]):.1f} +- {math.degrees(err[2]):.1f} deg")
-ev = [dict(family=r['family'], t=float(r['btjd'])) for r in csv.DictReader(open(os.path.join(HERE, 'r729-events-fable51.csv')))]
+ev = [dict(family=r['family'], t=float(r['btjd'])) for r in csv.DictReader(open(os.path.join(HERE, sys.argv[1] if len(sys.argv) > 1 else 'r729-events.csv')))]
 tA, tB = W.conj(v, 0), W.conj(v, 1)
 sepG = ((tB - tA) / v[0]) % 1
 print(f'Gaia conjunctions at its epoch: A {tA:.3f}, B {tB:.3f} BTJD; B - A = {sepG:.3f} in phase')

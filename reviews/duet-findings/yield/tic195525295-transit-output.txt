@@ -1,0 +1,26 @@
+events used: [0, 42, 43, 63, 64, 71]
+best fit at Gaia e, omega and M1 = 1.4 Msun (M2 = 0.192 Msun, a = 43.15 Rsun, i = 88.07 deg), rms 0.694 ppt per 30 min:
+  t0 (BTJD)  1726.04343 +- 0.01274
+  P (d)      26.01623 +- 0.00022
+  R1 (Rsun)  4.87992 +- 0.80108
+  b          0.39097 +- 0.36291
+  k          0.04707 +- 0.00225
+  R2 = k R1 = 0.230 Rsun
+  chi2 gain over baselines alone: 2111
+  Gaia P = 26.01489 +- 0.00729; TESS - Gaia = 0.2 sigma
+  model depth 2.67 ppt, T14 30.7 h; Gaia conjunction A predicted at 1726.219, fitted 1726.043
+
+R1 needed at fixed b (Gaia e, omega, M1 = 1.4):
+  b = 0.0: R1 = 4.51 Rsun, k = 0.0460, chi2 - best = -0.0
+  b = 0.2: R1 = 4.60 Rsun, k = 0.0463, chi2 - best = -0.1
+  b = 0.4: R1 = 4.90 Rsun, k = 0.0471, chi2 - best = 0.0
+  b = 0.5: R1 = 5.19 Rsun, k = 0.0478, chi2 - best = 0.7
+  b = 0.6: R1 = 5.61 Rsun, k = 0.0489, chi2 - best = 2.5
+  b = 0.7: R1 = 6.24 Rsun, k = 0.0504, chi2 - best = 7.6
+  b = 0.8: R1 = 7.38 Rsun, k = 0.0528, chi2 - best = 20.9
+  b = 0.9: R1 = 9.90 Rsun, k = 0.0572, chi2 - best = 82.0
+
+over 60 draws of e, omega (Gaia errors) and M1 (1.0-1.8 Msun):
+  R1 at b = 0.0 (smallest the duration allows): median 4.54, 5-95%: 4.16-4.98 Rsun
+  R1 at b = 0.7 (largest within chi2 + 9): median 6.32, 5-95%: 5.77-6.77 Rsun
+  TIC radius 4.42 Rsun; from Gaia G, parallax and BP-RP (yield/fresh_band_yield.py) 4.80 Rsun

@@ -1,0 +1,27 @@
+evolved host rows (TIC radius > 2.5 Rsun): 116; with a real secondary: 71
+
+                 below the edge      edge to R_L        overfilling (nominal)
+cool < 6250 K     9 of 11 eccentric    1 of 22 eccentric    2 of  6 eccentric
+hot >= 6250 K     5 of  6 eccentric    9 of 24 eccentric    2 of  2 eccentric
+beyond the edge, hot against cool: one-sided Fisher p = 0.0075
+  (Gaia giants beyond the edge, cool by construction: 13% with e > 0.05 at 5 sigma; giant_edge.py)
+  cool eccentric beyond the edge: R1154 (fill 1.49, e cos w -0.15, 4628 K), R1246 (fill 1.69, e cos w -0.12, 4768 K), R1394 (fill 0.82, e cos w -0.50, 5073 K)
+
+rows whose TIC host overfills its Roche lobe at the eclipse period even with the generous lobe: 6
+  R1246  confirmed P  5.700 d  TIC R  12.8 Rsun   4768 K  a 17.2 Rsun  R/a 0.74  fill 1.69 (generous 1.03)  depth  12.3 ppt  T14 5.0 h  eccentric (|e cos w| 0.12): not even semi-detached
+  R1136  confirmed P  3.478 d  TIC R   9.2 Rsun  10224 K  a 12.4 Rsun  R/a 0.75  fill 1.70 (generous 1.04)  depth  76.8 ppt  T14 8.1 h  eccentric (|e cos w| 0.18): not even semi-detached
+  R1327  confirmed P  1.545 d  TIC R   8.6 Rsun   5557 K  a  7.2 Rsun  R/a 1.19  fill 2.71 (generous 1.65)  depth  31.8 ppt  T14 4.4 h  TIC star larger than the orbit
+  R1132  confirmed P  2.052 d  TIC R  23.2 Rsun   9866 K  a  8.7 Rsun  R/a 2.67  fill 6.06 (generous 3.70)  depth  10.1 ppt  T14 6.0 h  eccentric (|e cos w| 0.13): not even semi-detached
+  R1539  probable  P  6.374 d  TIC R  78.5 Rsun   4379 K  a 18.5 Rsun  R/a 4.24  fill 9.63 (generous 5.88)  depth   6.9 ppt  T14 6.7 h  TIC star larger than the orbit
+  R1574  probable  P  2.158 d  TIC R  63.5 Rsun   6414 K  a  9.0 Rsun  R/a 7.05  fill 16.03 (generous 9.78)  depth   3.4 ppt  T14 8.2 h  TIC star larger than the orbit
+  every one is attributed on_target in the host table; its limitation text allows companions within about 10 arcsec
+
+TIC against Gaia for these rows (Fable 5 temperature join) and the host-table attribution:
+  R1246  TIC  4768 K, GSP-Phot    -   , BP-RP 1.34, G 10.10 | on_target: diff images 3 sectors (s56:offset_unexplained, s82:on_target, s83:on_target); free-fit offsets [15.5, 1.3, 6.2] arcsec; capable Gaia neighb
+  R1136  TIC 10224 K, GSP-Phot  6198 K, BP-RP 0.58, G 9.31 | on_target: diff images 2 sectors (s54:on_target, s81:on_target); free-fit offsets [0.2, 0.5] arcsec; capable Gaia neighbours <=90as: 0
+  R1327  TIC  5557 K, GSP-Phot  5786 K, BP-RP 1.22, G 10.17 | on_target: diff images 3 sectors (s76:on_target, s75:on_target, s83:on_target); free-fit offsets [0.7, 0.6, 1.5] arcsec; capable Gaia neighbours <=90a
+  R1132  TIC  9866 K, GSP-Phot 20562 K, BP-RP 0.63, G 8.83 | on_target: diff images 3 sectors (s58:on_target, s85:on_target, s78:on_target); free-fit offsets [2.3, 3.0, 2.3] arcsec; capable Gaia neighbours <=90a
+  R1539  TIC  4379 K, GSP-Phot    -   , BP-RP 1.91, G 6.10 | on_target: diff images 3 sectors (s81:on_target, s54:on_target, s80:offset_unexplained); free-fit offsets [36.5, 44.1, 34.3] arcsec; capable Gaia neig
+  R1574  TIC  6414 K, GSP-Phot  7936 K, BP-RP 1.06, G 9.16 | on_target: diff images 3 sectors (s89:on_target, s90:on_target, s63:on_target); free-fit offsets [3.8, 3.1, 1.2] arcsec; capable Gaia neighbours <=90a
+  R1154  TIC  4628 K, GSP-Phot  4689 K, BP-RP 1.32, G 8.99 | on_target: diff images 3 sectors (s101:on_target, s104:on_target, s68:on_target); free-fit offsets [0.7, 0.6, 0.9] arcsec; capable Gaia neighbours <=9
+  R1394  TIC  5073 K, GSP-Phot  5379 K, BP-RP 1.14, G 10.97 | on_target: diff images 3 sectors (s56:on_target, s83:on_target, s84:on_target); free-fit offsets [8.2, 2.8, 0.7] arcsec; capable Gaia neighbours <=90a

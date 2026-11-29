@@ -1,0 +1,38 @@
+giants with a usable Gaia orbit: 1683 (M1 = 1.4 Msun)
+
+Roche filling R1/R_L (mean separation) against Gaia eccentricity
+                 n  median_e  e_90pct  frac_ecc_sig  median_omega_err  median_K1  median_gaia_sig  median_R1_over_a
+bin                                                                                                                
+(0.0, 0.1]      58     0.303    0.488         0.621             8.044     12.815           25.195             0.044
+(0.1, 0.15]    227     0.258    0.468         0.744             5.142     18.416           39.884             0.062
+(0.15, 0.2]    237     0.232    0.431         0.709             5.609     17.581           47.326             0.086
+(0.2, 0.25]    215     0.182    0.384         0.572             8.670     14.707           53.938             0.114
+(0.25, 0.3]    172     0.087    0.298         0.372            18.354     19.120           59.197             0.132
+(0.3, 0.4]     285     0.039    0.228         0.165            25.017     19.263           61.768             0.166
+(0.4, 0.6]     289     0.027    0.126         0.048            31.539     19.900           65.842             0.223
+(0.6, 1.0]     112     0.033    0.147         0.071            28.637     18.545           59.387             0.359
+(1.0, 1000.0]   88     0.257    0.526         0.182            23.319      1.269            8.716             1.513
+
+edge (step in the significantly eccentric fraction, fill <= 1): R1/R_L = 0.265 (68%: 0.265-0.295)
+  below: 792, 66% significantly eccentric; above (to 1): 803, 13%
+  fill 0.4-1: 401 orbits, 22 significantly eccentric: TIC 160650999 (e 0.55, fill 0.40), TIC 248407715 (e 0.24, fill 0.41), TIC 190877575 (e 0.81, fill 0.41), TIC 62374377 (e 0.12, fill 0.41), TIC 116600832 (e 0.54, fill 0.42), TIC 386051926 (e 0.11, fill 0.42), TIC 138451670 (e 0.17, fill 0.43), TIC 295450529 (e 0.38, fill 0.43), TIC 425082463 (e 0.21, fill 0.45), TIC 320792138 (e 0.22, fill 0.46), TIC 17273996 (e 0.72, fill 0.46), TIC 306539208 (e 0.05, fill 0.55), TIC 55873781 (e 0.10, fill 0.56), TIC 174997055 (e 0.57, fill 0.59), TIC 10382020 (e 0.06, fill 0.63), TIC 287627652 (e 0.51, fill 0.63), TIC 105735558 (e 0.60, fill 0.69), TIC 146595638 (e 0.61, fill 0.76), TIC 49085146 (e 0.65, fill 0.76), TIC 65920480 (e 0.08, fill 0.88), TIC 328996905 (e 0.66, fill 0.93), TIC 268120053 (e 0.06, fill 0.97)
+  edge with giants at 1.0 Msun: 0.330 (0.305-0.330)
+  edge with giants at 2.0 Msun: 0.230 (0.225-0.250)
+
+overfilling at mean separation: 88 giants, median Gaia significance 8.7, median K1 1.27 km/s (circularised giants above: 61.8, 19.5)
+
+main-search targets with omega error > 60 deg: 343; giants beyond the edge (fill 0.27-1) among them: 125
+  giants beyond the edge: 803, median e 0.034, omega error > 60 deg for 125 (16%); giants below it: 4%; dwarfs: 4%
+  below the edge               expected 63.9, appointment finds 23, period-free 4, catalogued 1
+  beyond the edge (to fill 1)  expected 79.5, appointment finds 9, period-free 15, catalogued 1
+  overfilling                  expected 0.4, appointment finds 0, period-free 1, catalogued 0
+
+fraction with e > 0.1 by R1/R_L: main search (n) against the fresh-band cohorts (n)
+  0.000-0.2     0.85 ( 522)   0.88 ( 294)
+  0.200-0.265   0.70 ( 270)   0.73 ( 110)
+  0.265-0.4     0.29 ( 402)   0.39 ( 173)
+  0.400-0.6     0.13 ( 289)   0.21 ( 105)
+  0.600-1       0.17 ( 112)   0.24 (  42)
+  1.000-1000    0.85 (  88)   0.85 (  13)
+  fresh band below the edge               expected 34.8, accepted at Gaia period 12
+  fresh band beyond the edge (to fill 1)  expected 33.0, accepted at Gaia period 4

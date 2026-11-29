@@ -1,0 +1,20 @@
+dropped (depth under 0.4 x median, partial at a gap edge): {'family': 'other', 'sector': 82, 'product': 'qlp', 'btjd': np.float64(3552.17052), 'err_d': np.float64(0.0058), 'depth_ppt': np.float64(4.16), 'duration_d': np.float64(0.1127), 'ingress_d': np.float64(0.0659), 'rms_ppt': np.float64(1.29), 'n': 424}
+{'family': 'deep', 'sector': 15, 'product': 'tess-spoc', 'btjd': np.float64(1726.47432), 'err_d': np.float64(0.00105), 'depth_ppt': np.float64(12.53), 'duration_d': np.float64(0.2118), 'ingress_d': np.float64(0.0934), 'rms_ppt': np.float64(0.41), 'n': 57}
+{'family': 'other', 'sector': 15, 'product': 'tess-spoc', 'btjd': np.float64(1719.84373), 'err_d': np.float64(0.00108), 'depth_ppt': np.float64(10.93), 'duration_d': np.float64(0.1859), 'ingress_d': np.float64(0.072), 'rms_ppt': np.float64(0.4), 'n': 55}
+{'family': 'deep', 'sector': 41, 'product': 'tess-spoc', 'btjd': np.float64(2431.2589), 'err_d': np.float64(0.00061), 'depth_ppt': np.float64(18.32), 'duration_d': np.float64(0.2167), 'ingress_d': np.float64(0.0817), 'rms_ppt': np.float64(0.61), 'n': 172}
+{'family': 'other', 'sector': 41, 'product': 'tess-spoc', 'btjd': np.float64(2424.61735), 'err_d': np.float64(0.00061), 'depth_ppt': np.float64(17.41), 'duration_d': np.float64(0.2127), 'ingress_d': np.float64(0.0811), 'rms_ppt': np.float64(0.62), 'n': 173}
+{'family': 'deep', 'sector': 55, 'product': 'tess-spoc', 'btjd': np.float64(2818.86232), 'err_d': np.float64(0.00085), 'depth_ppt': np.float64(18.26), 'duration_d': np.float64(0.2173), 'ingress_d': np.float64(0.0842), 'rms_ppt': np.float64(0.78), 'n': 173}
+{'family': 'other', 'sector': 55, 'product': 'tess-spoc', 'btjd': np.float64(2812.26055), 'err_d': np.float64(0.00064), 'depth_ppt': np.float64(17.89), 'duration_d': np.float64(0.212), 'ingress_d': np.float64(0.0779), 'rms_ppt': np.float64(0.64), 'n': 173}
+{'family': 'deep', 'sector': 75, 'product': 'tess-spoc', 'btjd': np.float64(3347.4451), 'err_d': np.float64(0.00051), 'depth_ppt': np.float64(24.43), 'duration_d': np.float64(0.2353), 'ingress_d': np.float64(0.0896), 'rms_ppt': np.float64(1.17), 'n': 518}
+{'family': 'other', 'sector': 75, 'product': 'tess-spoc', 'btjd': np.float64(3340.83963), 'err_d': np.float64(0.00063), 'depth_ppt': np.float64(24.0), 'duration_d': np.float64(0.2392), 'ingress_d': np.float64(0.0956), 'rms_ppt': np.float64(1.12), 'n': 519}
+
+joint fit of 8 eclipses: T0 2431.24583 +- 0.00626, P 35.238679 +- 0.000268 d, other - deep 28.62021 d = 0.812182 +- 0.000225 in phase; chi2/dof 1343.0/5; residuals (min) [3.0, -14.5, 18.8, -14.4, -12.9, 11.1, -9.2, 9.5]
+
+per sector: lead of the other eclipse (d), mean of the pair against the linear ephemeris (min)
+  s15: lead 6.6306 +- 0.0015 d; pair mean -5.7 min
+  s41: lead 6.6415 +- 0.0009 d; pair mean +2.2 min
+  s55: lead 6.6018 +- 0.0011 d; pair mean -0.9 min
+  s75: lead 6.6055 +- 0.0008 d; pair mean +0.2 min
+  lead constant: 6.6189 d, chi2 1283 for 3 dof; range 57 min
+deep: depth 18.4 ppt, duration 0.2203 d (n = 4)
+other: depth 17.6 ppt, duration 0.2124 d (n = 4)

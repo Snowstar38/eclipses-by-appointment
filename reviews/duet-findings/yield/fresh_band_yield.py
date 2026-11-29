@@ -69,25 +69,37 @@ def stars(pops, cover, m_giant=1.4, r2_scale=1.0):
                          P=P, e=e, omega=w, a=a, coverage=cover[tic]))
     return rows
 
-def chances(r, rng, n=4000, dmin=2.0, use_cov=True):
+MS_T = np.array([(0.10, 2800), (0.20, 3200), (0.39, 3410), (0.50, 3680), (0.63, 4050), (0.76, 4830), (0.90, 5490),
+                 (1.00, 5770), (1.18, 6100), (1.40, 6510), (1.70, 7220), (2.20, 9700), (3.0, 12000)])   # main sequence, mass -> Teff
+
+def planck_ratio(T2, T1, lam=0.8e-6):   # surface brightness ratio at 800 nm (TESS band centre)
+    return np.expm1(0.014388/(lam*T1))/np.expm1(0.014388/(lam*T2))
+
+def chances(r, rng, n=4000, dmin=2.0, use_cov=True, light=False):
+    """light=False: both conjunctions dip by the companion's disc on the primary, (R2/R1)^2 (the published model).
+    light=True: where the visible star is eclipsed (kind A, s = +1) the dip is that disc diluted by the companion's light;
+    where the companion is eclipsed (kind B) it is the companion's share of the light, from a main-sequence Teff at M2."""
     P, e, w, a, R1, R2 = r['P'], r['e'], np.radians(r['omega']), r['a'], r['R1'], r['R2']
     cosi = rng.uniform(0, 1, n); S = R1 + R2; cov = r['coverage'] if use_cov else 1.0
+    f21 = (R2/R1)**2*planck_ratio(np.interp(r['M2'], MS_T[:, 0], MS_T[:, 1]), r['teff'])
     miss = np.ones(n); tlong = np.zeros(n); anyecl = np.zeros(n, bool)
     for s in (+1, -1):
         rc = a*(1 - e*e)/(1 + s*e*np.sin(w)); b = rc*cosi/S; m = b < 1
         dur = P*24/np.pi*S/a*np.sqrt(1 - e*e)/(1 + s*e*np.sin(w))*np.sqrt(np.clip(1 - b*b, 0, 1))
         depth = 1e3*min(R2/R1, 1.0)**2   # ppt, companion's disc on the primary, central
+        if light:
+            depth = depth/(1 + f21) if s > 0 else 1e3*f21/(1 + f21)*min(1.0, (R1/R2)**2)
         ok = m & (depth >= dmin)
         miss *= np.where(ok, 1 - cov, 1.0); anyecl |= m
         tlong = np.where(ok & (dur > tlong), dur, tlong)
     return 1 - miss.mean(), anyecl.mean(), (np.median(tlong[tlong > 0]) if (tlong > 0).any() else np.nan)
 
 def run(pops, cover, acc, offp, label, out, **kw):
-    use_cov = kw.pop('use_cov', True); dmin = kw.pop('dmin', 2.0)
+    use_cov = kw.pop('use_cov', True); dmin = kw.pop('dmin', 2.0); light = kw.pop('light', False)
     rng = np.random.default_rng(20261126)
     rows = stars(pops, cover, **kw)
     for r in rows:
-        r['p_det'], r['p_ecl'], r['dur_h'] = chances(r, rng, dmin=dmin, use_cov=use_cov)
+        r['p_det'], r['p_ecl'], r['dur_h'] = chances(r, rng, dmin=dmin, use_cov=use_cov, light=light)
         r['depth_ppt'] = 1e3*min(r['R2']/r['R1'], 1.0)**2
         r['accepted'] = acc.get(r['tic'], '')
         r['off_gaia_period'] = r['tic'] in offp
@@ -162,7 +174,8 @@ def main():
     print('\ndwarfs and subgiants only (shallow = True):', file=out); print(tw.round(2).to_string(), file=out)
     for lab, kw in [('1 ppt floor', dict(dmin=1.0)), ('5 ppt floor', dict(dmin=5.0)),
                     ('giants 2.0 Msun', dict(m_giant=2.0)), ('companion radii x1.2', dict(r2_scale=1.2)),
-                    ('no window coverage', dict(use_cov=False))]:
+                    ('no window coverage', dict(use_cov=False)),
+                    ('dip at the companion\'s conjunction = its share of the light', dict(light=True))]:
         run(pops, cover, acc, offp, lab, out, **kw)
     cols = ['tic', 'significance', 'G', 'bp_rp', 'giant', 'teff', 'R1', 'M1', 'M2', 'R2', 'P', 'e', 'omega', 'coverage',
             'p_ecl', 'p_det', 'depth_ppt', 'dur_h', 'group', 'accepted', 'off_gaia_period']

@@ -36,6 +36,32 @@ def P(rid):
     return float(h.loc[rid, 'adopted_period_days'])
 
 
+# heartbeat stars and highly eccentric SB2 orbits
+for pid, col, prop, st, basis, ev in [
+    ('heartbeat-HD193389-sigma', 'Heartbeat stars and Table 3 (HD 193389 note)',
+     "give HD 193389's eccentricity difference as 3.5 sigma: the light curve's e = 0.371 against Gaia's 0.3555 +- 0.0044",
+     'proposed', 'Gaia SB1 e 0.3555 +- 0.0044 in the main-search Gaia rows; 0.016 / 0.0044 = 3.5',
+     'reviews/duet-findings/heartbeats/tide-scale-output.txt'),
+    ('heartbeat-438089101-rv', 'Heartbeat stars (TYC 8588-1489-1)',
+     "replace 'The Gaia robust RV amplitude discrepancy also remains' with: Gaia's robust RV amplitude (112.8 km/s) is what 23 epochs of its own orbit give with the 13-15 km/s per-epoch noise its radial_velocity_error and K1 error imply (5-9% of draws), and the epoch scatter caps K1 at 37.5 km/s",
+     'proposed', 'epoch scatter 25.7 km/s from radial_velocity_error; orbit alone 21.9 km/s; simulated robust amplitude 90.8 (78.9-103.9) km/s',
+     'reviews/duet-findings/heartbeats/tide-scale-output.txt'),
+    ('heartbeat-438089101-radius', 'Heartbeat stars (TYC 8588-1489-1)',
+     "say that the TIC radius rests on the DR2 parallax, and that with the DR3 parallax over the paper's 6,800-7,700 K the tidal scale is 1.0-2.5 times the equilibrium expectation, the same law that gives HD 193389's amplitude to within 0.8-1.75",
+     'favoured', 'DR3 parallax 0.699 mas against TIC 0.622; R1 3.0-4.3 Rsun for E(B-V) 0.10-0.20',
+     'reviews/duet-findings/heartbeats/tide-scale-output.txt'),
+    ('heartbeat-yield', 'Discussion (heartbeat stars) or Limits',
+     "say that Gaia's orbits predict about 12 heartbeat signals above 2 ppt (44 above 1 ppt) around dwarf hosts on eccentric orbits of significance 20 or more in the main search, against the three the search reports, so the heartbeat channel is far from complete; the eleven likeliest are listed",
+     'for decision', 'tidal model calibrated on HD 193389 and TIC 438089101; the three reported heartbeats rank in its top 4.4% (chance 8e-5)',
+     'reviews/duet-findings/heartbeats/heartbeat-yield-output.txt'),
+    ('sb2-high-e', 'Methods (Gaia DR3 orbits) or Limits',
+     "say that Gaia SB2 solutions with e >= 0.6 fail where eclipses test them (R729 and R1819, mass sums 0.60 and 0.71 Msun) and are over-represented and under-massive in the target list (e >= 0.7 in 5.6-12% of SB2s against 0.1-0.5% of SB1s; M sin^3 i a median 0.37 of the photometric mass), so the windows of the 66 main-search SB2 targets with e >= 0.6 rest on doubtful orbits",
+     'for decision', 'eclipsing SB2s: 2 of 2 with e >= 0.6 under 1 Msun, 0 of 37 below (p = 0.001); TIC 316880689 lacks the 20-56 ppt tide its e = 0.838 orbit needs',
+     'reviews/duet-findings/gaia-errors/sb2-high-e-output.txt'),
+]:
+    put(pid, 'paper', col, prop, st, basis, ev, target='paper.html')
+
+
 # 1. Rows that adopt 2P but leave the secondary columns blank
 c = pd.read_csv(D + 'nov23-column-flags.csv')
 for r in c[c.check == '2P adopted, secondary columns blank'].itertuples():
@@ -54,11 +80,10 @@ for r in f.itertuples():
     rid = r.review_id
     if rid in ('R1003', 'R1132'):
         continue                      # real eccentric secondaries; keep the columns
-    if rid == 'R1796':
-        put(rid, 'secondary', 'secondary_phase', 0.79, 'proposed', 'column holds 1 - phase', D + 'secondary-column-flags.csv')
-    elif rid in ('R1349', 'R1421', 'R1459'):
-        put(rid, 'secondary', 'secondary_phase', '1 - current phase, if the fold agrees', 'open',
-            'phase looks mirrored, as in R1796; check the fold', D + 'secondary-column-flags.csv')
+    if rid in ('R1349', 'R1421', 'R1459', 'R1796'):
+        put(rid, 'secondary', 'period_resolution', 'give the secondary phase as the column has it (1 - the phase in the text)', 'proposed',
+            'the column is right: the text predates the audit moving the epoch to the deeper eclipse; Earthshine finds the secondary at the column phase',
+            D + 'deeper-secondary-output.txt')
     else:
         put(rid, 'secondary', 'secondary_phase, secondary_depth_ppt', 'blank, or refit', 'proposed',
             str(r.flags), D + 'secondary-column-flags.csv')
@@ -83,6 +108,18 @@ for r in t.itertuples():
     elif str(r.P_excluded_default) == 'True':
         put(r.review_id, 'period', 'period_resolution', f'2P favoured ({2 * r.P_d:.7g} d)', 'favoured',
             f'P excluded under default assumptions only (ratio {r.excl_ratio:.1f})', D + 'equal-dips-2P-test.csv')
+
+# 5b. Equal-dip rows whose eclipse is too short for circular twins at 2P (these replace 5)
+TD = D + 'twin-duration-2p.csv'
+for r in pd.read_csv(TD).itertuples():
+    if r.reading.startswith('2P excluded'):
+        put(r.review_id, 'period', 'period_resolution', 'P: drop the 2P alternative (eclipse too short for twins at 2P; eccentric at P, secondary hidden)',
+            'proposed', f'T14 {r.T14_h} h is {r.ratio} of the shortest circular-twin eclipse at 2P ({r.T14_twin_2P_h} h; '
+            f'secondary-fixed calibration rows 0.86-1.99); twins at P need e >~ {r.e_min_at_P}', TD)
+    elif r.reading == '2P disfavoured' and str(r.P_excluded_strict) == 'True':
+        put(r.review_id, 'period', 'adopted_period_days', 'P or 2P', 'open',
+            f'no visible secondary argues 2P, but T14 {r.T14_h} h is {r.ratio} of the circular-twin eclipse at 2P '
+            f'({r.T14_twin_2P_h} h; calibration rows 0.86-1.99); P with e >~ {r.e_min_at_P} fits both', TD)
 
 # 6. Individual readings, which replace the general rules above
 TW = D + 'twins-premise-output.txt'
@@ -125,13 +162,38 @@ put('R1758', 'secondary', 'secondary_phase, secondary_depth_ppt', 'phase 0.308, 
 put('R1034', 'epoch', 'adopted_epoch_btjd, depth_ppt, secondary_phase',
     'move T0 by 0.544 P to the deeper (156 ppt) eclipse; record the shallower (~100 ppt) one as the secondary',
     'proposed', 'tabled 296.75 ppt matches neither eclipse; Earthshine fit', D + 'earthshine-duration-results.csv')
-put('R1505', 'period', 'limitation', 'eccentric (e sin w >~ 0.3) or a smaller host; an RV orbit decides', 'open',
-    'T14 2.56 h against a 4.71 h circular minimum, no secondary', D + 'earthshine-duration-results.csv')
+put('R1505', 'period', 'period_resolution', 'P = 14.347781 d; drop the twin 2P preference. APOGEE SB2 (q = 0.95, separation up to 148.7 km/s) with the 2.56 h grazing eclipse and no secondary needs e = 0.47-0.75, periastron 20-70 deg from primary eclipse; 2P is excluded', 'proposed',
+    '2P must be circular (equal dips): 5.6-6.0 h eclipse and 80 km/s largest separation; assumes the APOGEE pair is the eclipsing pair', D + 'r1505-orbit-output.txt')
 put('R1117', 'period', 'adopted_period_days', 2.636664, 'proposed', 'alternate eclipses differ: B 2.4% shallower in 25 of 27 sectors against local flanks',
     'reviews/duet-findings/triples/r1117-depths-output.txt')
 put('R1003', 'period', 'adopted_period_days, adopted_epoch_btjd, depth_ppt, secondary_depth_ppt',
     '2026 ephemeris: P 2.878843 d (s101 clock fault removed), T0 in s100, depths 144.4 / 76.5 ppt; note eclipses absent before 2026', 'proposed',
     'tabled epoch sits in an eclipse-free sector; tabled P is 21 sigma (scaled) off the 2026 one', 'reviews/duet-findings/timing/qlp-barycentre-output.txt')
+
+SC = D + 'spoc-secondary-check-output.txt'
+put('R1512', 'secondary', 'secondary_depth_ppt', 9.1, 'proposed',
+    'SPOC DV 10.96 ppt at 54 sigma and five second TCEs at phase 0.5 (11.4-12.7 ppt), scaled by the primaries (99.2/125.0); a main-sequence companion makes 11.4 ppt at the fitted primary', SC)
+put('R1115', 'secondary', 'secondary_depth_ppt', 13.6, 'proposed',
+    "SPOC DV 16.24 ppt at 118 sigma and a second TCE of 19.2 ppt, scaled by the primaries (122.5/146.3); Earthshine's QLP fit gives 17.9 ppt at phase 0.4996; a main-sequence companion makes 15.8 ppt", SC)
+put('secondary-depths', 'secondary', 'secondary_depth_ppt',
+    'remeasure R998, R1002, R1108, R1112, R1130, R1520, R1523, R1532, R1570: tabled secondaries 2-10x deeper than SPOC measures at the same phase', 'open',
+    'all are close binaries ((R1/a)^3 0.041 against 0.003, p 3e-5), so the tabled depth probably includes the ellipsoidal minimum at phase 0.5; SPOC sits nearer the main-sequence expectation for R998 (0.9 against 0.6 ppt; table 7.8), R1002, R1520, R1523 and R1532', SC)
+
+put('depth-dilution', 'text', 'depth_ppt', "say the host-table depths are diluted by TIC's contamination ratio (table/SPOC = 1.01 x 1/(1 + contratio) for 151 rows), so they can be corrected with it", 'for decision',
+    "the paper says depths are diluted by any neighbour the pipeline does not correct; QLP depths are already deblended (qlp-depths-deblended)", D + 'depth-dilution-output.txt', target='paper.html')
+
+TOI = 'reviews/duet-findings/novelty/toi-overlap-output.txt'
+put('R558', 'paper', 'R558 row', 'name TOI-7093.01 and call it an EBLM (M2 = 0.23 Msun from Gaia), as the paper does for TOI-5149', 'for decision',
+    'TOI-7093.01 is a QLP ambiguous planet candidate since 2024-10-24 at the same period; Gaia SB1 K1 21.0 km/s, significance 13.5', TOI, target='paper.html')
+# 6b. Rows whose tabled secondary is the deeper eclipse in per-event fits (epoch should mark the deeper one)
+for r in pd.read_csv(D + 'deeper-secondary.csv').itertuples():
+    if r.review_id == 'R1034':
+        continue   # its own entry above
+    put(r.review_id, 'epoch', 'adopted_epoch_btjd, secondary_phase, depth_ppt, secondary_depth_ppt',
+        f'T0 {r.new_epoch_btjd:.5f} (deeper eclipse, {r.sec_depth_ppt:.0f} ppt); secondary at phase {r.new_secondary_phase:.4f}, {r.depth_fit_ppt:.0f} ppt',
+        'proposed' if r.z > 10 and r.ratio > 1.08 else 'favoured',
+        f'trapezoid fits with per-event widths: secondary {r.ratio:.2f}x the primary ({r.z:.0f} sigma); table epoch marks the shallower eclipse',
+        D + 'deeper-secondary-output.txt')
 
 # 7. Paper, accepted-systems and methods text
 PAPER = [
@@ -139,6 +201,22 @@ PAPER = [
   'take 49 systems out of "no prior identification" (2,039 -> 1,990) or give them their own row', 'for decision',
   "49 accepted systems are in Chopard-Vilhem's public September list; 6 were never reconciled",
   'reviews/duet-findings/novelty/chopard-september-overlap.csv'),
+ ('TIC195525295', 'paper.html', 'faint-band conjunction search finds',
+  'add TIC 195525295 as a confirmed appointment find: a 4.5-6.3 Rsun giant transited by its 0.19 Msun Gaia SB1 companion at conjunction A every covered cycle (P 26.0162 d)', 'proposed',
+  'six clean 2.1-2.6 ppt, 27-31 h transits in 2019-2025, all deeper than every off-conjunction box; TESS period within 0.2 sigma of Gaia; visual triage had labelled it instrumental',
+  'reviews/duet-findings/yield/tic195525295-transit-output.txt'),
+ ('TIC398571726', 'paper.html', 'faint-band conjunction search finds',
+  'add TIC 398571726 as a probable appointment find: a 6.8 Rsun giant transited by its >= 0.56 Msun Gaia SB1 companion (P 33.6403 d), pending a pixel check', 'favoured',
+  'three clean 5.2 ppt, 24 h transits in 2018, 2020 and 2025 on one linear ephemeris (1.6 sigma from Gaia), an occultation of 1.4 ppt half a period later; visual triage had labelled it instrumental',
+  'reviews/duet-findings/yield/tic398571726-events-output.txt'),
+ ('TIC273812442', 'paper.html', 'faint-band conjunction search finds',
+  'add TIC 273812442 as a confirmed appointment find: its >= 0.59 Msun Gaia companion is occulted by the 4.7 Rsun giant at conjunction B (P 42.0457 d), the closer conjunction, with no transit at A', 'proposed',
+  'three 2.5-2.7 ppt, 11 h dips 0.12-0.16 d after Gaia conjunction B (sigma 0.36 d), on one ephemeris to 0.3 h; null max 1.24 ppt; the companion gives about 3 ppt of the light, a third of one main-sequence star of that mass',
+  'reviews/duet-findings/yield/tic273812442-events-output.txt'),
+ ('TIC409052032', 'paper.html', 'faint-band conjunction search finds',
+  'add TIC 409052032 as a confirmed appointment find: a 4.8 Rsun star transited by its >= 0.52 Msun Gaia SB1 companion at conjunction A (P 25.5405 d)', 'proposed',
+  'three 5.5-6.4 ppt, 15-19 h dips on one ephemeris to 11 min over 1,456 d, 0.5 sigma from Gaia P, seen in QLP and TESS-SPOC; clean null max 1.63 ppt',
+  'reviews/duet-findings/yield/tic409052032-events-output.txt'),
  ('A73-chopard', 'paper.html', 'Chopard paragraph',
   'say his pipeline flagged seven A73 dips, all on the 17.54 d ephemeris', 'proposed',
   'independent support for the ephemeris and the fade', 'reviews/duet-findings/novelty/a73-chopard-dips.csv'),
@@ -175,6 +253,36 @@ PAPER = [
  ('s101-barycentre', 'review evidence, host tables', 'sector 101-104 eclipse times',
   'correct QLP s102-104 times by the full barycentric correction and s100-101 times by BC(t) - BC(TBJD 4069.5), then refit the 82 ephemerides that use s101+ events (24 move > 3 sigma)', 'proposed',
   's102-104 residuals track the Roemer delay (k = 1.02-1.08); s100-101 carry one correction frozen at TBJD 4069.5 (no free parameter: chi2 11.2/8 and 7.1/7 against 30.4 and 199 as barycentric)', 'reviews/duet-findings/timing/qlp-barycentre-periods.csv'),
+ ('A1-caption', 'paper.html', 'Table A1 caption',
+  'give A118 the cut-off of A119-A159 (after 2026 October 19), not October 14', 'proposed',
+  "A118's printed next primary (2026-11-29) skips its 2026-10-18 primary; every other row matches its group's cut-off",
+  'reviews/duet-findings/paper-text/next-primary-check-output.txt'),
+ ('A1-loose', 'paper.html', 'Table A1 note, prediction precision',
+  'add A116 (0.14 d), A25 (0.11 d), A51 (0.06 d), A26 and A118 (0.05 d), A80 (0.03 d), A53 (0.03 d) and A63, A130 (0.014 d) to the rows good only to more than a few minutes', 'proposed',
+  "each row's own P and T0 errors carried to its printed date; 31 rows unlisted exceed 5 min",
+  'reviews/duet-findings/paper-text/next-primary-check-output.txt'),
+ ('A108-HP', 'paper.html', 'Table A1d, A108', 'add HP', 'proposed',
+  "the Discussion has A108's eclipse on 258 Harvard plates (z = 19)", 'reviews/duet-findings/paper-text/plate-window-output.txt'),
+ ('A37-period', 'paper.html', 'Table A1b, A37', 'adopt the plates P = 22.6131 +- 0.0002 d (next primary 54 min later, error 7 min instead of 1.6 h)', 'for decision',
+  'the plates detect A37 over about 1,400 cycles; the kept TESS period is 0.55 of its own error from it', 'reviews/duet-findings/paper-text/plate-window-output.txt'),
+ ('planet-null', 'paper.html', 'Discussion, null planet search',
+  'state the single-transit shortfall to match its expectation (about 3 expected and none found is p = 0.05, 1.6 sigma; 2.5 sigma needs about 5) and the 95% bound as 7.0% (exact) or say rule of three', 'open',
+  'Poisson and binomial arithmetic; the estimator is not in the release', 'reviews/duet-findings/paper-text/planet-null-stats-output.txt'),
+ ('R558-TOI', 'paper.html', 'reclassified TOIs (with TOI-1897, TOI-5149, TOI-5394)',
+  'add R558 = TOI-7093.01 (PC, TFOPWG APC): Gaia SB1 at the same period gives a companion of at least 0.23 Msun, so not a planet; note the prior TOI detection in its novelty entry', 'proposed',
+  'Gaia SB1 P 2.837254 +- 0.000232 d against TOI 2.837194 d; eclipse 0.08 d from the Gaia conjunction (error 0.21 d)', 'reviews/duet-findings/novelty/toi-overlap-output.txt'),
+ ('TOI-reviewed-13', 'paper.html', 'review table and reclassified TOIs',
+  'name the 13 reviewed systems that are open TOIs (TOI-162, 759, 2819, 3006, 3155, 3260, 3756, 3904, 4792, 5761, 6568, 7093, 7584) and state that their Gaia orbits at the TOI period rule out planets; decide whether TOI status counts as prior knowledge', 'proposed',
+  'minimum companion 0.069-0.83 Msun; periods agree to 0.2%', 'reviews/duet-findings/novelty/toi-reviewed-gaia-output.txt'),
+ ('TOI-5156', 'paper.html', 'reclassified TOIs (with TOI-1897, TOI-5149, TOI-5394)',
+  'add TOI-5156.01 (PC/PC) as a grazing occultation of an M-dwarf companion: Gaia SB1 at the same period, epoch at the conjunction with the companion behind', 'proposed',
+  'P 22.85241 d against Gaia 22.8531 +- 0.0171 d; epoch 0.09 d from conjunction; companion >= 0.20 Msun; depth and 2.0 h duration fit b ~ 1.09 R1', 'reviews/duet-findings/novelty/toi-gaia-match-output.txt'),
+ ('R725-period', 'paper.html', 'R725 unresolved 65-day period',
+  'resolve in favour of 59.92 d: TOI-706.01 period 719.04 d = 12 x 59.920 d, Gaia AstroSpectroSB1 59.9213 +- 0.0090 d; 65 d does not divide 719.04 d', 'proposed',
+  'TOI table and Gaia orbit in the repository', 'reviews/duet-findings/novelty/toi-gaia-match.csv'),
+ ('toi-eb-unfound', 'review evidence', 'main-search finds',
+  'explain why TOI-586.01, TOI-2008.01 and TOI-2544.01 (TFOPWG EB false positives at Gaia period, inside windows) are not finds', 'open',
+  'epochs 1.1-3.1 d from Gaia conjunction against 5-7 d half-widths; z 20 and 29 for two of them', 'reviews/duet-findings/novelty/toi-gaia-match.csv'),
  ('s14-15-clock', 'review evidence', 'sector 14 and 15 eclipse times',
   'replace QLP s14-15 eclipse times with TESS-SPOC re-times (45 of 73 done); keep 1.5x Roemer plus 1.6 min error for the rest', 'proposed',
   'the QLP early-sector columns carry a barycentric correction for the wrong position, per star: errors -7.3 to +16.7 min, 0.4-4.1x the delay; a single 1.5x leaves 96 s rms', 'reviews/duet-findings/timing/clock-model-check-output.txt'),
@@ -189,7 +297,7 @@ PAPER = [
  ('A167-etv', 'paper.html', 'A167 note', 'drop the s100-s101 swing as evidence of a short outer period (it is the frozen s100-101 clock correction); keep the slower +-2 min variation as the third-body hint', 'proposed',
   'the clock predicts a -2.3 min step, seen -2.6 / -2.9', 'reviews/duet-findings/timing/a-system-etvs-output.txt'),
  ('sb2-masses', 'paper.html', 'Section 3.4 or a new table',
-  'give dynamical masses for the 35 eclipsing Gaia SB2s whose orbits hold at the eclipse period (median 1.10 Msun per star, 3% errors)', 'for decision',
+  'give dynamical masses for the 34 eclipsing Gaia SB2s whose orbits hold at the eclipse period (median 1.10 Msun per star, 3% errors); leave out A28, whose eclipse cannot hold its giant on Gaia\'s orbit', 'for decision',
   "eclipses fix sin i; masses reproduce the paper's A179 and A204 values and agree with TIC masses (median 0.98)",
   'reviews/duet-findings/masses/sb2-masses.csv'),
  ('R729', 'paper.html', 'Table 4', 'add R729 (25 with R716, R752, R787, R789): Gaia SB2 gives 0.30 + 0.31 Msun for a 5,800 K, 4.2 Lsun pair, and its period misses the eclipses',
@@ -213,14 +321,14 @@ PAPER = [
  ('R1819', 'R reviews', 'R1819 note', "say Gaia's SB2 cannot be right (e = 0.61 at 3.63 d; 0.35 Msun each for a BP-RP 0.78, M_G 3.8 pair); the eclipse period is Gaia's but not its K or e",
   'proposed', 'masses about 3x too small for the photometry; no other binary under 3 d is eccentric',
   'reviews/duet-findings/masses/sb2-masses-output.txt'),
- ('A108', 'paper.html', 'A108 note', 'call A108 a probable semi-detached Algol (q = 0.28 companion 1.5-4x its main-sequence radius)', 'favoured',
-  'a 0.42 Msun main-sequence star makes at most 6-10% of the 21.4% eclipse; an ellipsoidal signal of about 1-3% at P/2 would settle it',
-  'reviews/duet-findings/masses/low-q-sb2-output.txt'),
+ ('A108', 'paper.html', 'A108 note', 'call A108 a semi-detached Algol with a double-mode delta Scuti gainer (12.138 and 15.691 c/d); i = 73 deg, masses 1.70 + 0.47 Msun', 'proposed',
+  'the pulsation dims in primary and not in secondary; the 47-49 ppt double wave is the companion\'s and needs a lobe-filling star; the Roche fit gives the gainer 2.1-2.4 Rsun, as its radial fundamental does',
+  'reviews/duet-findings/masses/a108-roche-output.txt'),
  ('A45', 'paper.html', 'A45 note', "say the 21.68-d Gaia SB2 is a real 1 Msun twin pair (masses fit, i about 67-83 deg, not eclipsing), so the 31.15-d eclipser is a second pair", 'favoured',
   'M sin3 i 0.98 + 0.93 Msun against a TIC mass of 1.12; unlike A54 the Gaia orbit is physical', 'reviews/duet-findings/masses/sb2-masses.csv'),
- ('A28', 'paper.html', 'A28 note', "note that Gaia's q = 0.50 needs a companion >= 3.6 Rsun (6x main-sequence) or wrong semi-amplitudes", 'open',
-  "a 20% eclipse of an 8 Rsun giant; A28's Gaia orbit already fails on period and e cos w",
-  'reviews/duet-findings/masses/low-q-sb2-output.txt'),
+ ('A28', 'paper.html', 'A28 note', "note that A28's eclipses and DR3 parallax need M_tot = 3.0-5.3 Msun, 1.8-3.0x Gaia's SB2 mass sum: Gaia's semi-amplitudes are too small by 17-31% or a third star gives about a third of the light", 'favoured',
+ "limb-darkened eclipse geometries that reproduce the fitted T14 and ingress fractions give a = 84-101 Rsun against Gaia's a sin i = 69.6; Gaia's goodness of fit is 14.9; a new RV orbit or a spectroscopic light ratio would settle it",
+ 'reviews/duet-findings/masses/a28-output.txt'),
  ('A119', 'paper.html', 'A119 note', "note that Gaia also fits a 601-d astrometric orbit, so A119 is a triple; its light-travel semi-amplitude must be >= 3.4 min and its systemic velocity must swing by >= 9.8 km/s, which TESS timing cannot test but Gaia DR4's epoch RVs can", 'favoured',
   "same calculation gives 3.25 min for A95 against the measured 3.4 +- 0.3; Earthshine's 44 TESS times give -122 +- 96 s (SAP) or +109 +- 105 s (PDCSAP) at Gaia's orbit, consistent with zero and with the bound",
   'reviews/duet-findings/triples/dr4-gamma-predictions-output.txt'),
@@ -269,8 +377,8 @@ PAPER = [
   'proposed', 'triage_fresh*.py plots only bulk_events.py dip windows; 61 of 61 Gaia-period finds are dip-flagged, 49 also pass the appointment test',
   'reviews/duet-findings/yield/fresh-band-channels-output.txt'),
   ('yield-bands', 'paper.html', 'Discussion (why the appointments method works, and its yield)',
-  "replace the reading of 1.0 (G < 10) against 2.1 (G 10-11) per hundred as a property of the method: the Gaia orbits predict the same 6.4-6.6 eclipsing systems per hundred in every band, and most of the bright band's shortfall is eclipsers already catalogued (24 Prsa/IJspeert eclipsing binaries among the main-search targets are shown to be the Gaia orbit, 21 more sit at Gaia's conjunctions in the TESS windows); counting these with the new finds, the three bands yield 0.35, 0.40 and 0.31 of the geometric expectation",
-  'for decision', 'new finds alone: band-free fit predicts 27.7 at G < 10 against 14 (p = 0.003); band terms p = 0.032 (24 verified catalogued), 0.18 (45 with TESS window support), 0.33 (76 not robustly contradicted), 0.30 (all 77 on the target); of the 9 catalogue entries robustly a different signal by phase (19 before scaling the Gaia errors by fit quality), TESS pixels, VSX and the event times put 4 off the target, 4 on the Gaia orbit and 1 on the target; the window statistic flags the same 48% of strong deep-eclipse stars in every band',
+  "replace the reading of 1.0 (G < 10) against 2.1 (G 10-11) per hundred as a property of the method: the Gaia orbits predict the same 6.4-6.6 eclipsing systems per hundred in every band, and most of the bright band's shortfall is eclipsers already catalogued (38 Prsa/IJspeert eclipsing binaries among the main-search targets are shown to be the Gaia orbit, 14 of them by a TESS fold on Gaia's period, and 13 more sit at Gaia's conjunctions in the TESS windows); counting these with the new finds, the three bands yield 0.36, 0.40 and 0.34 of the geometric expectation",
+  'for decision', 'new finds alone: band-free fit predicts 27.7 at G < 10 against 14 (p = 0.003); band terms p = 0.032 (24 verified catalogued), 0.095 (38 with the TESS fold), 0.18 (45 with TESS window support), 0.24 (51 with both), 0.33 (76 not robustly contradicted), 0.30 (all 77 on the target); of the 9 catalogue entries robustly a different signal by phase (19 before scaling the Gaia errors by fit quality), TESS pixels, VSX and the event times put 4 off the target, 4 on the Gaia orbit and 1 on the target; the window statistic flags the same 48% of strong deep-eclipse stars in every band',
   'reviews/duet-findings/yield/catalogue-check-output.txt'),
   ('sample-m-giants', 'paper.html', 'Methods (main appointment search sample)',
   "say that about 80 of the 6,357 targets are M giants (M_G < -1) whose Gaia SB1 solutions (median K1 1.2 km/s, companions of about 0.02 Msun) would put the star outside its own Roche lobe, so these solutions are not binary orbits and cannot give an eclipse at Gaia's period; or drop them from the per-hundred denominators",
@@ -297,16 +405,188 @@ PAPER = [
   'for decision', "errors scaled by sqrt(chi2/nu) (median 1.5, 2.7, 5.2 by fit-quality tercile) leave 92%, 71% and 43% of eclipses inside the windows, predicting 8.3-9.1 finds in the upper two terciles against 4 (P = 0.05-0.09); R750, R752 and TIC 236647148 have eclipses outside their windows",
   'reviews/duet-findings/yield/fit-quality-yield-output.txt'),
  ('appointment-omega-centring', 'paper.html', 'Methods (appointment windows) and Limits',
-  "say that where Gaia's omega is poorly constrained the windows are not centred on the conjunctions: appoint.py draws T_p and omega independently, so for omega errors near 90 degrees and above the drawn conjunctions spread over the whole orbit and both windows land near T_p + P/2 with a spread of P/sqrt(12); this affects 343 main-search targets with omega errors above 60 degrees (159 above 90), where the window misses Gaia's nominal conjunction in 15% and 51% of cases (fresh-band windows), and is how R763 was missed; or centre these windows on the conjunction time computed from the nominal elements, which Gaia's correlated errors fix to about 2 d (median sigma) against 10-11 d on the independent errors",
-  'proposed', "in 2,406 fresh-band targets run through the same appoint.py, the window centre's median distance from T_p is 0.49 P and sig/P 0.30 for omega errors of 120 degrees and above (uniform: 0.5 and 0.289), and A and B centres coincide within 0.05 P for 74-100%; R763's main-search window sits at T_p + 0.506 P, 11.6 d from nominal B, while its eclipses are within 0.4 d of nominal A, and R779's fresh-band eclipses, 0.8 d from nominal A, fell outside both of its windows; at omega errors of 90 degrees and above the search found 0 against 2.2 predicted (P = 0.11)",
-  'reviews/duet-findings/gaia-errors/window-centring-output.txt'),
+  "say that where Gaia's omega is poorly constrained the windows are not centred on the conjunctions: appoint.py draws T_p and omega independently, so for omega errors near 90 degrees and above the drawn conjunctions spread over the whole orbit and both windows land near T_p + P/2 with a spread of P/sqrt(12); the centre is the median of the drawn conjunctions, each placed in the cycle after its own drawn periastron; this affects 343 main-search targets with omega errors above 60 degrees (159 above 90), where the window misses Gaia's nominal conjunction for 13% of conjunctions at 60-90 degrees and about half above 90, putting 5.6 of their 19.6 expected detections outside the windows, and is how R763 was missed; or centre these windows on the conjunction time computed from the nominal elements, which Gaia's correlated errors fix to about 2 d (median sigma) against 10-11 d on the independent errors",
+  'proposed', "in 2,406 fresh-band targets run through the same appoint.py, the window centre's median distance from T_p is 0.49 P and sig/P 0.30 for omega errors of 120 degrees and above (uniform: 0.5 and 0.289), and A and B centres coincide within 0.05 P for 74-100%; R763's main-search window sits at T_p + 0.506 P, 11.6 d from nominal B, while its eclipses are within 0.4 d of nominal A, and R779's fresh-band eclipses, 0.8 d from nominal A, fell outside both of its windows; at omega errors of 90 degrees and above the search found 0 against 2.2 predicted (P = 0.11); the median rule matches all 4,761 saved fresh-band centres to within the 5,000-draw seed scatter and puts R763's main-search window at T_p - 0.498 P (observed -0.494 P)",
+  'reviews/duet-findings/gaia-errors/window-centring-output.txt; reviews/duet-findings/gaia-errors/window-rule-output.txt'),
  ('appointment-astrospectro-omega', 'paper.html', 'Methods (appointment windows) and Limits',
   "say how AstroSpectroSB1 orbits were windowed: Gaia gives their omega only through the Thiele-Innes constants, and appoint.py set omega = 0 with Gaia's eccentricity (median 0.31) for the 93 such main-search targets, so for most of them both windows missed both conjunctions (61% of orientations); or rebuild their windows with omega = atan2(C, H) and re-search them",
   'proposed', "all 145 fresh-band windows of the 16 flagged targets sit within 0.15 d of the omega = 0 conjunctions; R756's main-search window is on the omega = 0 conjunction A (half-width 1.4 d) and its eclipses lie 1.6-2.0 d before it, 0.09-0.47 d from the conjunction with omega = 39.6 deg from C and H; 6 of the 7 other targets with Thiele-Innes rows here have both windows 2.3-6.1 d from both true conjunctions",
   'reviews/duet-findings/gaia-errors/astrospectro-omega-output.txt'),
+ ('R493-attribution', 'reviewed-extension.csv', 'R493 next_check and attribution',
+  'attribution resolved on target: the stacked difference image of seven eclipses sits 0.25 +- 0.14 px from the target, and a point source at the 1.16-px G = 12.96 neighbour is worse by delta chi2 1905 (errata); odd/even agree to 7% (2 sigma); no secondary below 0.41-0.46 ppt (3 sigma)',
+  'proposed', 'errata pixel analysis, Nov 28 (Duet/2026-11-28-opus-r493-pixel); report still says unresolved',
+  'reviews/duet-findings/masses/r493-consistency-output.txt'),
+ ('R493-companion', 'paper.html', 'R493 / TOI-7584.01 description',
+  'describe the companion as most likely a star at the hydrogen-burning limit (about 0.084 Msun): the limb-darkened fit gives k = 0.1087 (+-0.002), so R2 = 1.00 +- 0.02 R_Jup on the parallax radius, about 20% large for an old brown dwarf of the 69 (56-83) M_Jup that Gaia K1 gives, while an old 0.084 Msun star fits with K1 1.7 sigma above Gaia; a third star sharing the light (which the transit density hints at) leaves R2 at k times the parallax radius',
+  'favoured', "errata's MCMC transit fit; the transit-density host (0.73-0.78 Rsun) needs third light, which dilutes the eclipse by the factor it shrinks the host; an RV orbit and a spectrum settle it",
+  'reviews/duet-findings/masses/r493-transit-output.txt'),
+ ('qlp-depths-deblended', 'paper.html', 'Methods (depth columns)',
+  'say which depths are diluted: the host table (R946-R1802) gives depth in the measured flux, diluted by blended light (methods), while depths measured on QLP light curves (bright follow-up reports) are deblended by construction, because QLP sets each star\'s baseline from its TIC magnitude (Huang et al. 2020), and fall short only by the PSF light outside the aperture (R493: 10.44 against 13.1 ppt on the target, x1.25, where 1 + contratio is 1.74)',
+  'proposed', 'QLP method paper; over 376 review reports QLP/TESScut-3x3 depth goes as (1 + contratio)^0.93; Gaia-companion radii from 264 tabled R-system depths are flat in contratio (gaia-geometry/depth-dilution-physics-output.txt); errata R493 absolute-flux depth',
+  'reviews/duet-findings/host-table/qlp-deblending-output.txt'),
+ ('appointment-circular-giants', 'paper.html', 'Methods (appointment box widths) and Limits',
+  "say that the 14-h maximum box cannot hold the eclipses of the giants whose Gaia orbits are tidally circularised: beyond R1/R_L of about 0.27 (803 of the 1,683 main-search giants) the orbits are circular and every modelled eclipse lasts more than 14 h (91% more than 30 h), and the search found 9 of 79.5 expected there against 23 of 63.9 below the edge, while the period-free screen found 15 there; or search orbits beyond the edge with boxes of up to (P / pi)(R1 / a), about 20-60 h at 20-60 d",
+  'proposed', "Gaia's own eccentricities mark the edge: e > 0.05 at 5 sigma in 66% of giant orbits below R1/R_L 0.265 and 13% above (5% at 0.4-0.6), median e 0.23 to 0.03; 9 of the 10 period-free finds at Gaia's period beyond the edge with saved cuts fail the maximum-box rule; omega errors exceed 60 degrees for 16% of the circularised giants, 125 of the 343 targets the window-centring entry concerns",
+  'reviews/duet-findings/circularisation/giant-edge-output.txt'),
 ]
 for pid, target, col, prop, st, basis, ev in PAPER:
     put(pid, 'paper', col, prop, st, basis, ev, target=target)
+
+
+# 8. Expanded-search and later hosts (R1820-R1867), in their own host tables
+XS = 'reviews/2026-11-24-expanded-search/host-stars.csv'
+XD = 'reviews/duet-findings/expanded-search/'
+xs = pd.read_csv(XS).set_index('review_id')
+for rid, field, col, prop, st, basis, ev in [
+    ('R1820', 'period', 'period_days', '8.4459289 (epoch 2871.975381)', 'proposed',
+     "the tabled 8.446010 d is the box period, 22 sigma off a fit to the record's own ten eclipses (+-0.0000036 d), which match Gaia's SB1 8.44591 d; the tabled ephemeris misses s16 by +14 min, s84 by -12 min and BTJD 5000 by 31 min",
+     XD + 'host-clock-output.txt'),
+    ('R1821', 'period', 'period_days', '5.906889 (epoch 3034.953155), with the s101 times corrected for the frozen clock', 'proposed',
+     'QLP s101 times carry the frozen correction (Timing); corrected, the period moves 1.7 sigma and the tabled ephemeris misses the corrected one by 5.1 min at BTJD 5000',
+     XD + 'host-clock-output.txt'),
+    ('R1842', 'text', 'interpretation',
+     "say that the eclipse timing shows Gaia's 281-d orbit as a light-travel delay of 252 s (outer period 248-287 d from the timing alone), so the system is a triple with a tertiary of at least about 1 Msun, and a linear ephemeris is good to about +-4 min",
+     'proposed', 'circular light-travel term at Gaia\'s period: chi2 175 against 539 linear, 331 per-sector offsets, 508 parabola; primaries and secondaries move together',
+     XD + 'r1842-ltte-output.txt'),
+    ('R1850', 'text', 'interpretation',
+     "say that the eclipse timing bends between the 2021 and 2023 visits as a light-travel delay at Gaia's 910-d orbit would make it",
+     'favoured', 'chi2 91 against 232 linear and 208 parabola; other hosts in s65 show no drift; two visits leave the outer period open',
+     XD + 'r1850-ltte-output.txt'),
+]:
+    rows[(rid, field)] = dict(id=rid, target=XS, column=col,
+                              current=xs.loc[rid, col] if col == 'period_days' else '', proposed=prop, status=st, basis=basis, evidence=ev)
+
+put('R969', 'text', 'interpretation',
+    "say that Gaia's edge-on 1389-d orbit (photocentre 8.4 mas, about 1.4 au) is too large for a faint third star, so the system is a triple in which Gaia most likely sees a brighter tertiary (or a dark companion of at least 1.3 Msun), and that the eclipse times should carry a light-travel delay of about +-12-14 min",
+    'proposed', "Thiele-Innes photocentre size against the total light of a main-sequence triple; a clean SB1 velocity orbit and the short eclipses favour the bright tertiary",
+    'reviews/duet-findings/triples/r969-tertiary-output.txt')
+
+# Double-lined rule rows whose own secondary at P excludes 2P (sb2_rule_scope.py); individual readings above stay
+SR = D + 'sb2-rule-scope.csv'
+for r in pd.read_csv(SR).itertuples():
+    if r.evidence == 'own secondary at P' and (r.review_id, 'period') not in rows:
+        put(r.review_id, 'period', 'period_resolution, limitation',
+            'P: drop the twin 2P preference; the light curve shows its own secondary at P', 'proposed' if r.sec_snr >= 50 else 'favoured',
+            f'Earthshine: real secondary, {r.sec_depth_ppt:g} ppt, SNR {r.sec_snr:g}; any eclipse off phase 0 of P would be a third and fourth eclipse per orbit at 2P', SR)
+put('R1692', 'period', 'period_resolution', 'P: drop the 2P alternative', 'proposed',
+    'Earthshine: 301.9 ppt secondary at phase 0.5045 (SNR 553) against a 391.9 ppt primary; at 2P that dip would fall at 0.25 or 0.75', SR)
+put('R1648', 'period', 'period_resolution, limitation',
+    'P = 11.896523 d; drop the factor-of-two alternative from the limitation. LAMOST SB2 orbit (Guo et al. 2025) at P, 2P 19 sigma off; eccentric (e about 0.37-0.43), secondary hidden',
+    'proposed', 'spectroscopic period 11.903 +- 0.624 d; the duration with K1+K2 = 125.71 km/s needs e sin w = +0.26 to +0.43 for 0.9-1.2 Msun dwarfs',
+    D + 'r1648-orbit-output.txt')
+put('R1683', 'period', 'period_resolution, limitation',
+    'P = 6.292617 d, circular: replace "no secondary found ... eccentric, secondary eclipse absent" and drop the factor-of-two alternative',
+    'proposed', 'Earthshine: 157.8 +- 1.5 ppt secondary at phase 0.5005 (SNR 175), e cos w 0.001; seen midway between primaries in sector 20 on the review sheet',
+    D + 'r1683-secondary-output.txt')
+put('R1683', 'secondary', 'secondary_phase, secondary_depth_ppt', 'phase 0.5005, 157.8 ppt (primary 237.5 ppt)', 'proposed',
+    'Earthshine fit', D + 'r1683-secondary-output.txt')
+
+put('R1754', 'period', 'adopted_period_days', 'P (eccentric, e >~ 0.15) favoured over the twin 2P', 'favoured',
+    'T14 6.33 h is 0.68 of the circular-twin eclipse at 2P (calibration rows 0.86-1.99), and one GALAH spectrum separates the components by 109.4 km/s, 1.16 times the generous circular ceiling at 2P (1 of 48 controls reaches that at its own P)',
+    D + 'survey-velocity-2p-output.txt')
+for rid, txt in [('R1775', '142.3 km/s in one GALAH spectrum: 1.59 times the circular-twin ceiling at 2P (no control above 1.38), 1.26 at P'),
+                 ('R1497', '146.1 km/s in one GALAH spectrum: 1.39 times the circular-twin ceiling at 2P (control maximum 1.38)')]:
+    put(rid, 'period', 'period_resolution', 'P favoured over the twin 2P (eccentric at P)', 'favoured',
+        txt + '; every photometrically tested equal-dip row above 1.1 has light curves against twins at 2P',
+        D + 'survey-velocity-2p-output.txt')
+
+# Equal-dip rows at 10 d and beyond: the double-eclipse rows' eccentricities predict as many single-eclipse
+# rows as the table holds, so the invisible-secondary 2P test, which assumes a circular orbit at P, does not apply there
+ES = D + 'eccentric-singles-output.txt'
+for rid in ['R1064', 'R1653']:
+    put(rid, 'period', 'period_resolution', 'P or 2P (replaces "2P favoured")', 'open',
+        'no visible secondary, but at 10-21 d the double-eclipse rows predict 38 (33-41) eccentric single-eclipse rows against 33 '
+        'no-secondary rows, and singles fill the "consistent with 2P" duration class too (4.8 expected, 4 seen; twins at most 3.2 of 20 at 90%)', ES)
+put('R1036', 'period', 'adopted_period_days', 'P or 2P (replaces 57.081)', 'open',
+    'P excluded only by the circular-orbit invisible-secondary test, which fails for all six strict rows at 10 d and beyond that '
+    'have a duration test (R1414, R1422, R1444, R1463 eccentric at P; R1127, R1754 disfavour 2P); a subgiant with no TIC mass; the twin duration ratio is 0.57-0.72 for 1-2 Msun with each twin at half its TIC radius, leaning to P', ES)
+put('R1127', 'period', 'adopted_period_days', 'P (eccentric, e >~ 0.18) favoured over the twin 2P', 'favoured',
+    'T14 4.96 h is 0.66 of the circular-twin eclipse at 2P; at 10-21 d the disfavoured duration class holds the eccentric singles the '
+    'double-eclipse rows predict (3.6 expected, 4 seen)', ES)
+for rid, ratio, e in [('R1429', 0.63, 0.23), ('R1688', 0.65, 0.20)]:
+    put(rid, 'period', 'period_resolution', f'P (eccentric, e >~ {e}) favoured; drop the twin 2P argument', 'favoured',
+        f'T14 is {ratio} of the circular-twin eclipse at 2P; at 10-21 d the disfavoured duration class holds the eccentric singles '
+        'the double-eclipse rows predict (3.6 expected, 4 seen)', ES)
+# 8. Appendix A predictions and the observing card
+for pid, target, col, prop, st, basis, ev in [
+ ('tableA1-A30-time', 'paper.html', 'Table A1b, A30 next primary',
+  '2026-10-28 12:50 UTC (not 12:43), and the Supplement\'s A times BTJD 4342.032 and 4369.979 (not 4342.028, 4369.975), or a T0(A) that gives those', 'proposed',
+  "A30's own T0(A) + 84P gives 12:50 (CHECKCARD.csv: 12:50:05; 1 sigma 3 min); the table's 12:43 is the Supplement's 4342.028, 6 min early on that ephemeris; every other timed row agrees within 3 min",
+  'reviews/duet-findings/paper-text/next-eclipses-output.txt'),
+ ('A37-plate-period', 'paper.html', 'Discussion (DASCH plates, A37)',
+  'say the plates detect A37 at 22.6131 +/- 0.0002 d, fourteen times tighter than the TESS value (22.6115 +/- 0.0029), not twenty; optionally give the next-eclipse time on the plate period as well, 54 min later than Table A1b\'s on 2026 Oct 22', 'proposed',
+  'ratio 0.00285/0.0002 = 14.3; the two periods differ by 0.55 sigma; 24 cycles from T0 2460793.300 times 0.00156 d',
+  'reviews/duet-findings/paper-text/next-eclipses-output.txt'),
+ ('tableA1-caption-dates', 'paper.html', 'Table A1 caption, prediction dates',
+  'after 2026 October 19 for A118-A159 (A118 is in that block, not the October 14 one)', 'proposed',
+  "A118's tabled 2026-11-29 06:34 is one cycle after its first eclipse past October 14 (October 18 09:52) and matches CHECKCARD.csv, generated October 19",
+  'reviews/duet-findings/paper-text/next-eclipses-output.txt'),
+ ('tableA1-precision-note', 'paper.html', 'Table A1 note and Discussion (prediction precision)',
+  'list the predictions uncertain by more than 0.02 d from their own P and T0 errors: A116 (0.14 d), A25 (0.11), A40 (0.09), A37 (0.07), A51 (0.06), A26, A118 (0.05), A31 (0.04), A80, A53 (0.03), A32, A35, A41, A38 (0.02); drop A36 (0.009 d) from that list; 27 rows exceed 10 min', 'proposed',
+  'the note names A31, A32, A35-A38, A40 and A41 and leaves out A116, A25, A51, A26, A118, A80 and A53; uncorrelated propagation of the tabled P and T0 errors over the cycles to the next eclipse',
+  'reviews/duet-findings/paper-text/next-eclipses-output.txt'),
+ ('checkcard-g-rows', 'CHECKCARD.csv', 'depth_primary_pct, duration_h (A18, A32, A33, A38, A47, A57, A60, A62, A67, A69)',
+  "give the deeper eclipse's depth (Table A1c primary: 3.75, 1.3-1.4, 9, 8.7, 36, 5.8, 0.8, 2.1, 3.8, 17%) and its duration (Supplement; A47 16 h), since T0 and next_primary_UTC are that eclipse's", 'proposed',
+  "the card's depth on these rows is Table A1c's secondary; Gaia's orbits put each T0 within 0.025 in phase of a conjunction, and for A47 (e 0.44) at the apoastron-side one, where the eclipse lasts 2.4x the other: the card's 6.9 h is the total eclipse, the 2026 November 2 event the 16-h annular transit",
+  'reviews/duet-findings/paper-text/a1-vs-checkcard-output.txt'),
+ ('checkcard-A1', 'CHECKCARD.csv', 'A1 depth_primary_pct',
+  "1.85 (the shallower eclipse, which T0 and next_primary_UTC are), not 2.28; or move T0 by P/2 to the deeper eclipse as Table A1b's footnote a does", 'proposed',
+  'Supplement: epoch BTJD 1629.45849 is the shallower eclipse (1.85%); the card note says so too but lists 2.28%',
+  'reviews/duet-findings/paper-text/next-eclipses-output.txt'),
+ ('A151-apsidal', 'Supplement', 'A151 entry (possible apsidal motion)',
+  'say that P_sec - P_prim = +0.46 s per cycle is the size and sign tidal and relativistic apsidal motion predict for this orbit (+0.28 to +1.55 s; 0.14-0.77 deg per year), so the drift is probably apsidal motion and its continued timing measures the primary\'s k2', 'favoured',
+  'P = 3.916 d, a = 12.8 Rsun, R1 2.2-2.6 Rsun, e 0.11, omega 333 deg; tides dominate GR by 3-25x',
+  'reviews/duet-findings/timing/apsidal-rates-output.txt'),
+ ('A48-plates', 'Supplement', 'A48 open issues (Harvard-plate shift)',
+  "drop 'or apsidal motion': apsidal motion moves one eclipse by about 10 min over the 830 cycles, not 3.8 h, so the shift is the period's error", 'proposed',
+  'GR 1.3e-6 rad per cycle at a = 66 Rsun, e 0.17; tides negligible', 'reviews/duet-findings/timing/apsidal-rates-output.txt'),
+ ('A49-PAPB', 'Supplement', 'A49 open issues (PA and PB)',
+  "drop 'possibly slow apsidal motion': apsidal motion gives P_B - P_A of +0.011 s per cycle, against the +9.5 +- 3.5 s seen", 'proposed',
+  'GR 1.4e-6 rad per cycle, e 0.086; the 2.7-sigma difference is 860 times the apsidal rate', 'reviews/duet-findings/timing/apsidal-rates-output.txt'),
+ ('A110-interval', 'paper.html', 'A110 entry (timing hint)',
+  'add that apsidal motion gives at most 0.006 min per year in the primary-to-secondary interval, so the -0.144 min per year hint is not apsidal if real', 'proposed',
+  'e 0.04 at P = 22.04 d; GR 2.1e-6 rad per cycle', 'reviews/duet-findings/timing/apsidal-rates-output.txt'),
+ ('A113-gr', 'Supplement', 'A113 timing note (GR plus tidal apsidal motion)',
+  "replace 'about 0.01 min over this baseline' with 'under 1 min for omega near 20 deg, under 9 min for any e sin omega up to 0.5'; the 14-min drift still needs a third body", 'for decision',
+  'only e cos omega = 0.28 is known; the interval change scales with e sin omega', 'reviews/duet-findings/timing/apsidal-rates-output.txt'),
+ ('followup-apsidal', 'paper.html', 'Discussion, Predicted eclipses and follow-up',
+  'add that timing both eclipses measures apsidal motion: by 2028 general relativity and tides should move the primary-to-secondary interval by more than 2 min in about 35 A systems, led by A154 (17-37 min; 7.7 from GR alone) and A151 (8-23 min, matching its measured drift), with A44, A61, A147 and A47 the cleanest relativistic cases (GR 3-5 min, tides under a quarter of it)', 'for decision',
+  '96 A systems with a same-period Gaia orbit, e >= 0.1 and e/sigma >= 5; GR + classical tidal term, k2 0.002-0.006 (evolved 0.0003-0.002)',
+  'reviews/duet-findings/timing/apsidal-forecast-output.txt'),
+]:
+    put(pid, 'paper', col, prop, st, basis, ev, target=target)
+# rows whose TIC host cannot be the eclipsed star (Roche lobe at the eclipse period)
+he = pd.read_csv('reviews/duet-findings/circularisation/host-edge.csv').set_index('review_id')
+for rid in he.index[he.fill_generous > 1]:
+    r = he.loc[rid]
+    why = ('eccentric (|e cos w| %.2f) with the TIC host overfilling its lobe' % abs(r.ecosw)) if r.ecc else (
+        'TIC host larger than the orbit (R/a %.2f)' % r.R1_over_a if r.R1_over_a > 1 else 'TIC host overfills its lobe')
+    put(rid, 'host', 'limitation', 'add: the eclipsed star is not the TIC host as characterised; TIC radius wrong, or the eclipse is on a denser star blended with it',
+        'proposed', '%s at P = %.3f d (TIC R %.1f Rsun, a %.1f Rsun; fill %.2f with the largest lobe any companion allows)' % (why, r.P_d, r.rad, r.a_Rsun, r.fill_generous),
+        'reviews/duet-findings/circularisation/host-edge-output.txt')
+HG = 'reviews/duet-findings/circularisation/host-gaia-output.txt'
+for rid, R, src, mfit, pf in (('R1154', 11.32, 'FLAME', 3.5, 1.05), ('R1394', 9.56, 'FLAME (GSP-Phot 9.50)', 3.1, 1.01)):
+    r = he.loc[rid]
+    put(rid, 'host', 'limitation', 'add: the eclipsed star is probably not the %.0f K, %.1f Rsun giant host: on an orbit this eccentric it would fill its Roche lobe at periastron, and tides would have circularised it; the eclipse is likely on a denser star blended with it' % (r.teff, R),
+        'favoured', 'Gaia DR3 %s radius %.2f Rsun (errata) agrees with TIC; |e cos w| %.2f (a lower bound on e) gives %.2f of the largest lobe at periastron, so it fits only for M1 >= %.1f Msun with a companion of 0.05 M1; beyond the edge 1 of 22 cool evolved hosts and 13%% of Gaia giant orbits are eccentric' % (src, R, abs(r.ecosw), pf, mfit),
+        HG)
+put('R1539', 'host', 'limitation', 'add: the eclipse is inside the target\'s saturated image but not on the 78 Rsun giant, which is larger than the 6.37-d orbit: an uncatalogued close binary blended with it; the 34-44 arcsec free-fit offsets are the saturation trail, not a source position',
+    'proposed', "Sol's TESScut pixel fits (s54, s80, s81): 7.1-7.6 ppt removed from the whole cutout, 95% of the deficit on the saturated footprint, fitted position moves 44-53 arcsec with the CCD; all TIC stars within 40 arcsec hold 4.2 ppt of the target's flux; Gaia DR3 parallax 74 sigma, RUWE 0.98 (errata)", HG)
+put('R1136', 'host', 'limitation', 'add: the host is uncharacterised: Gaia DR3 RUWE 7.22 breaks the astrometric solution (FLAME 7.90 against GSP-Phot 32.85 Rsun; TIC 10,224 K against GSP-Phot 6,199 K), the poor fit points to an unresolved companion, and the eclipsed star is not the host as characterised by any of the three',
+    'proposed', 'eccentric (|e cos w| 0.18); generous lobe at periastron filled 1.09-4.5 times with the FLAME or GSP-Phot radius (1.27 with TIC); the equal 77 ppt eclipses need a pair holding >= 15% of the light with its larger star <= 0.27 rho_sun (an A or late-B twin), which fits TIC\'s hot Teff beside GSP-Phot\'s cool one (circularisation/blend-budget-output.txt)', HG)
+
+# fold checks on every TESS sector (host-table/fold_checks.py); these replace the open readings above
+FC = D + 'fold-checks-output.txt'
+put('R1042', 'period', 'period_resolution', 'P = 14.083794 d; drop the twin 2P preference (eccentric, secondary at phase 0.335)', 'proposed',
+    'two clean 6-7 ppt secondaries at phase 0.335 in consecutive s6 QLP cycles (background quiet), against a 30 ppt primary there; the s98 secondaries fall in scattered-light gaps', FC)
+put('R1042', 'secondary', 'secondary_phase, secondary_depth_ppt', 'phase 0.335, 6.5 ppt (s6 QLP; dilution as that sector)', 'proposed', 'box depths of the two s6 events 5.7 and 4.7 ppt, peaks 6-7 ppt', FC)
+put('R1405', 'period', 'period_resolution', 'P = 2.347086 d; drop the twin 2P preference', 'proposed',
+    'secondary at phase 0.499 in all 18 TESS-SPOC events of s70-71 (19-24 ppt), with a 13 ppt reflection and 4 ppt ellipsoidal term out of eclipse', FC)
+put('R1405', 'secondary', 'secondary_phase, secondary_depth_ppt', 'phase 0.499, 21 ppt', 'proposed', 'box depth 21.3 +- 0.2 ppt, odd and even cycles alike', FC)
+put('R1724', 'period', 'adopted_period_days', 'keep 21.782 d: the cycle count holds through s86', 'proposed',
+    'the primary recurs at the predicted time in s86 (30% dip at BTJD 3656.1, in QLP cadences flagged for scattered light) after s19 and s73', FC)
+put('R1749', 'secondary', 'secondary_phase', 'keep the column (0.519); a fit at 0.338 is not supported', 'favoured',
+    'QLP fold: 6.6 +- 0.7 ppt at 0.519, nothing above 3 ppt near 0.338; box depths elsewhere swing by +-4 ppt', FC)
 
 # a period decision replaces the general rewording of the same row
 for rid, field in list(rows):
@@ -325,7 +605,7 @@ def applied(r):
 
 
 L.loc[L.apply(applied, axis=1), 'status'] = 'applied'
-L['in_accepted'] = [('yes' if i in acc else 'no') if t == 'host-stars.csv' else '' for i, t in zip(L.id, L.target)]
+L['in_accepted'] = [('yes' if i in acc else 'no') if t.endswith('host-stars.csv') else '' for i, t in zip(L.id, L.target)]
 key = L.id.map(lambda v: (0, int(v[1:])) if v[:1] == 'R' and v[1:].isdigit() else (1, 0))
 L = L.iloc[key.argsort(kind='stable')]
 L.to_csv(sys.argv[1] if len(sys.argv) > 1 else 'reviews/duet-findings/ledger.csv', index=False)

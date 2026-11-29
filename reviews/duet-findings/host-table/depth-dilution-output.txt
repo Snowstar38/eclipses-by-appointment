@@ -1,0 +1,18 @@
+194 rows at the same period; 151 with a TIC contamination ratio
+table / SPOC primary depth: 0.971 (16-84%: 0.820-1.139)
+spearman against contratio: SignificanceResult(statistic=np.float64(-0.4688985709306378), pvalue=np.float64(1.2603118623272187e-09))
+  contratio 0.00-0.02: n  64, ratio 0.999, expected 0.996, ratio/expected 1.004
+  contratio 0.02-0.05: n  31, ratio 0.980, expected 0.973, ratio/expected 1.003
+  contratio 0.05-0.10: n  23, ratio 0.946, expected 0.941, ratio/expected 1.014
+  contratio 0.10-0.20: n  12, ratio 0.905, expected 0.886, ratio/expected 1.024
+  contratio 0.20-0.50: n  12, ratio 0.854, expected 0.774, ratio/expected 1.072
+  contratio 0.50-9.00: n   9, ratio 0.711, expected 0.548, ratio/expected 1.196
+ratio / (1/(1+contratio)): 1.011 (16-84%: 0.908-1.224)
+least squares ratio = 0.162 + 0.887 x 1/(1+contratio)
+candidate-list stars at T 11.5-12.5 (proxy for the fresh band): n 306, contratio median 0.100, 75% 0.588, 90% 2.366; depth shortfall median 9.1%
+
+fresh-band yield model, diluting each predicted depth by the proxy contamination distribution:
+  expected deeper than 2 ppt: 155.4 undiluted, 143.9 diluted
+  predicted <20 ppt: found 9, expected 65.6 -> 54.5; found/expected 0.14 -> 0.17
+  predicted 20-60 ppt: found 12, expected 35.2 -> 34.8; found/expected 0.34 -> 0.34
+  predicted >=60 ppt: found 40, expected 54.6 -> 54.6; found/expected 0.73 -> 0.73

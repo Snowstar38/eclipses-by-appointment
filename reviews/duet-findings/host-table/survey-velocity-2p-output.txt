@@ -1,0 +1,30 @@
+controls (own secondary at phase 0.5, ratio at their own P): n = 48, median 0.39, max 1.38 (R980); above 1: 2
+
+equal-dip rows with one survey epoch, highest ratio to the 2P ceiling first:
+             P_d  dv_max  vcirc_2P  ratio_2P  controls_above            duration                         rule_scope
+row                                                                                                                
+R1775  18.141047   142.3      89.3     1.593               0                 NaN                           untested
+R1497   9.425934   146.1     105.4     1.386               0                 NaN                           untested
+R976   31.089720   115.2      83.6     1.377               1                 NaN                 own secondary at P
+R1743  16.551064   116.2      93.3     1.246               1                 NaN          own secondary at P (weak)
+R1034   7.446961   141.2     117.2     1.205               1                 NaN                 own secondary at P
+R1754  17.003678   109.4      94.4     1.159               1      2P disfavoured           duration: 2P disfavoured
+R1429  18.626586   105.6      91.3     1.157               1      2P disfavoured           duration: 2P disfavoured
+R1737  40.463836    81.7      72.1     1.132               1                 NaN  parity: alternate eclipses differ
+R1693   3.720917   159.3     149.8     1.063               1  consistent with 2P       duration: consistent with 2P
+R1024   3.264070   144.7     157.8     0.917               2  consistent with 2P       duration: consistent with 2P
+R1468   4.072088   139.4     155.1     0.899               4  consistent with 2P       duration: consistent with 2P
+R1738  11.093299    95.6     106.9     0.895               4                 NaN                 own secondary at P
+
+above every control: R1775, R1497
+R1775: 142.3 km/s in one GALAH spectrum against a 2P ceiling of 89.3 km/s (1.59) and 112.5 at P (1.26):
+  at P the separation needs only a mildly eccentric orbit; twins at 2P cannot reach it.
+
+the velocity ceiling against the photometric tests (equal-dip rows with a survey epoch):
+ratio_2P                     <0.5  0.5-1.0  1.0-1.1  >1.1
+photometry                                               
+against twins at 2P             7        8        0     6
+consistent with twins at 2P    10        9        1     0
+untested                        0        1        0     2
+
+all 6 tested rows above 1.1 have photometry against twins at 2P (21 of 41 tested rows do); chance by shuffling: 0.012

@@ -24,6 +24,10 @@ with Gaia's errors scaled by fit quality (SB2 nu = 40): of the 19 other-signal t
   with nu = 80: robust other-signal 11
 
 the 9 robust other-signal targets in the pixels and archives: same-orbit 90238281, 121945407, 236647148, 289044378; other-on-target 279645119; not-target 148624083, 168656470, 266769521, 379806358; not localized: none
+TESS fold at Gaia's period (tess_gaia_fold.py), eclipse within 2.5 sigma of a conjunction: 15 of 20 same-orbit targets
+TESS fold at Gaia's period (tess_gaia_fold.py), eclipse within 2.5 sigma of a conjunction: 9 of 28 unresolvable targets (43823321, 129094637, 183258587, 270298072, 292298054, 298009554, 406403918, 466658655, 467289467; 4 with no window z)
+TESS fold at Gaia's period (tess_gaia_fold.py), eclipse within 2.5 sigma of a conjunction: 4 of 14 no-period targets (17630420, 126700850, 152439036, 292474854; 1 with no window z)
+TESS fold at Gaia's period (tess_gaia_fold.py), eclipse within 2.5 sigma of a conjunction: 1 of 19 other-signal targets (236865152; 0 with no window z)
 catalogued eclipsers on the target: 77 of 81; at Gaia's period (same orbit): 24; another signal on the target: 1; not robustly contradicted: 76
 no-period: z >= 20 for 11 of 13 with z; chance at the no-eclipser rate 2.5, at the short-period other-signal rate 2.6
 unresolvable: z >= 20 for 6 of 16 with z; chance at the no-eclipser rate 3.1, at the short-period other-signal rate 3.2
@@ -34,6 +38,8 @@ band fit (count = p_det x exp(groups + log significance [+ bands])), numerator =
   new finds only                       101   0.16    0.29     0.24     13.2   0.001
   + same-orbit (errata)                125   0.26    0.34     0.28      6.9   0.032
   + same-orbit or z >= 20              146   0.35    0.40     0.31      3.4   0.179
+  + same-orbit or TESS fold            139   0.30    0.37     0.32      4.7   0.095
+  + same-orbit, TESS fold or z >= 20   152   0.36    0.40     0.34      2.8   0.242
   + all not robustly contradicted      177   0.44    0.47     0.38      2.2   0.334
   + all 81 flagged                     182   0.46    0.49     0.38      2.6   0.270
   + all on the target                  178   0.44    0.48     0.38      2.4   0.297

@@ -157,11 +157,12 @@ def main():
     # robustness of the band ratio to the model's assumptions
     print('\nrobustness, found/expected per band:', file=out)
     for lab, kw in [('default', {}), ('1 ppt floor', dict(dmin=1.0)), ('5 ppt floor', dict(dmin=5.0)),
-                    ('giants 2.0 Msun', dict(m_giant=2.0)), ('companion radii x1.2', dict(r2_scale=1.2)), ('no window coverage', dict(use_cov=False))]:
+                    ('giants 2.0 Msun', dict(m_giant=2.0)), ('companion radii x1.2', dict(r2_scale=1.2)), ('no window coverage', dict(use_cov=False)),
+                    ('companion-light dip at B', dict(light=True))]:
         rng2 = np.random.default_rng(20261126); rs = fby.stars(pops, cover, **{k: v for k, v in kw.items() if k in ('m_giant', 'r2_scale')})
         e_ = {}
         for r in rs:
-            e_[r['tic']] = fby.chances(r, rng2, dmin=kw.get('dmin', 2.0), use_cov=kw.get('use_cov', True))[0]
+            e_[r['tic']] = fby.chances(r, rng2, dmin=kw.get('dmin', 2.0), use_cov=kw.get('use_cov', True), light=kw.get('light', False))[0]
         z_ = d.assign(e=d.tic.map(e_)).groupby('band').agg(e=('e', 'sum'), f=('found', 'sum'))
         print(f'  {lab:22s} ' + ', '.join(f'{b}: {r.f}/{r.e:.1f} = {r.f/r.e:.2f}' for b, r in z_.iterrows()), file=out)
     # catalogued eclipsing binaries among the targets: real eclipsers the novelty rule removes

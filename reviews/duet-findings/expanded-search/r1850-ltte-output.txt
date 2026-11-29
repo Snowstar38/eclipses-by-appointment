@@ -1,0 +1,76 @@
+R1850 TIC 360951739: eclipse period 1.312597 d; Gaia DR3 Orbital solution at 910.1 d on the same source
+events 129 (74 primaries, 55 secondaries), kept 126; median per-event error 66 s; span BTJD 2334-3123 (0.87 of the 281-d orbit)
+linear ephemeris: P = 1.31259732 d, chi2 232 for 123 dof
+plus a Gaia-period light-travel term: amplitude 659 s, chi2 91 for 121 dof
+plus a free offset per sector instead (3 parameters): chi2 102 for 120 dof
+
+mean residual from the linear fit per sector (s):  primaries   secondaries   half-sum (common)   half-difference (opposite)
+  s38 (orbit phase 0.58):   +12.9 +-  3.3     -0.4 +- 31.6     +6.3 +- 15.9     +6.6 +- 15.9
+  s39 (orbit phase 0.61):   -31.4 +-  5.0    +74.5 +- 47.7    +21.6 +- 24.0    -53.0 +- 24.0
+  s65 (orbit phase 0.39):   +52.2 +- 10.6     +0.3 +- 59.6    +26.2 +- 30.3    +26.0 +- 30.3
+  s66 (orbit phase 0.42):   -90.7 +- 16.0   -150.3 +- 68.1   -120.5 +- 35.0    +29.8 +- 35.0
+
+within each sector, primary against secondary residuals of neighbouring events (same cycle):
+  s38: 12 pairs, correlation -0.53
+  s39: 11 pairs, correlation +0.32
+  s65: 14 pairs, correlation -0.11
+  s66: 11 pairs, correlation -0.30
+
+light-travel amplitude a tertiary would give at Gaia's period (edge-on, s):
+  binary 1.0 Msun: m3 0.1: 86, m3 0.3: 231, m3 0.6: 402, m3 1.0: 578
+  binary 1.5 Msun: m3 0.1: 67, m3 0.3: 186, m3 0.6: 336, m3 1.0: 498
+  binary 2.0 Msun: m3 0.1: 56, m3 0.3: 158, m3 0.6: 291, m3 1.0: 441
+
+residuals from the light-travel fit's own linear part, in 4-day bins (s): data, light-travel model, data - model
+  s38 BTJD  2336.2  n   7   -627.2 +-  6.8   -627.9     +0.7
+  s38 BTJD  2340.5  n   6   -644.6 +-  7.9   -633.5    -11.2
+  s38 BTJD  2344.2  n   5   -629.0 +-  7.9   -637.9     +9.0
+  s38 BTJD  2349.0  n   4   -632.7 +-  9.6   -643.0    +10.3
+  s38 BTJD  2356.0  n   5   -652.7 +-  7.9   -649.2     -3.5
+  s39 BTJD  2364.2  n   5   -662.5 +- 12.4   -654.4     -8.1
+  s39 BTJD  2368.9  n   5   -653.2 +- 12.4   -656.5     +3.3
+  s39 BTJD  2372.6  n   5   -667.1 +- 12.4   -657.7     -9.4
+  s39 BTJD  2380.2  n   5   -660.4 +- 12.4   -658.7     -1.6
+  s39 BTJD  2384.8  n   5   -647.4 +- 15.1   -658.5    +11.1
+  s39 BTJD  2387.9  n   4   -648.9 +- 12.4   -657.9     +9.0
+  s65 BTJD  3072.8  n   5    -42.1 +- 22.3    -43.2     +1.1
+  s65 BTJD  3076.9  n   6    -72.2 +- 25.4    -61.4    -10.8
+  s65 BTJD  3080.8  n   6    -78.6 +- 25.4    -79.2     +0.5
+  s65 BTJD  3085.1  n   4   -109.7 +- 31.1    -98.4    -11.3
+  s65 BTJD  3088.3  n   5   -100.5 +- 30.8   -113.1    +12.6
+  s65 BTJD  3092.6  n   6   -119.1 +- 25.4   -132.2    +13.0
+  s66 BTJD  3100.1  n   6   -167.9 +- 32.4   -165.6     -2.3
+  s66 BTJD  3104.4  n   6   -188.6 +- 36.7   -184.3     -4.3
+  s66 BTJD  3107.7  n   4   -207.8 +- 45.0   -198.6     -9.2
+  s66 BTJD  3116.1  n   4   -246.9 +- 37.6   -234.5    -12.4
+  s66 BTJD  3120.8  n   4   -255.7 +- 45.0   -254.6     -1.1
+
+scan of the outer period (circular light-travel term, chi2):
+     60.0 d: chi2    183, amplitude    27 s
+    100.0 d: chi2    188, amplitude    30 s
+    150.0 d: chi2    118, amplitude    69 s
+    200.0 d: chi2    117, amplitude   137 s
+    250.0 d: chi2    116, amplitude   152 s
+    910.1 d: chi2     91, amplitude   659 s
+    300.0 d: chi2    207, amplitude    43 s
+    400.0 d: chi2     95, amplitude   300 s
+    500.0 d: chi2    153, amplitude   871 s
+    700.0 d: chi2    116, amplitude   753 s
+   1000.0 d: chi2     91, amplitude   661 s
+   1500.0 d: chi2     91, amplitude  1330 s
+   2000.0 d: chi2     92, amplitude  2733 s
+
+parabola (steady period change) instead: chi2 208 for 122 dof
+fine scan: best outer period 919 d; with errors scaled by sqrt(0.75), periods within delta chi2 4: 402-2999 d in 2 ranges: 402-441, 790-2999
+  Gaia's period: delta chi2 0.0
+
+light-travel a sin i = 1.320 AU; tertiary mass function 0.371 Msun
+  binary 1.0 Msun: minimum tertiary mass 1.22 Msun
+  binary 1.5 Msun: minimum tertiary mass 1.49 Msun
+  binary 2.0 Msun: minimum tertiary mass 1.73 Msun
+
+leave one sector out (fine scan of the outer period, errors rescaled as above):
+  without s38: best 420 d, chi2 59 against 139 linear; within delta chi2 4: 125-126, 150-154, 170-171, 188-198, 219-228, 251-278, 310-341, 378-475, 535-680, 759-2999; Gaia's period at delta chi2 0.2
+  without s39: best 650 d, chi2 51 against 139 linear; within delta chi2 4: 144-144, 177-181, 196-201, 229-241, 262-282, 325-361, 393-480, 562-722, 788-2999; Gaia's period at delta chi2 0.5
+  without s65: best 884 d, chi2 79 against 136 linear; within delta chi2 4: 68-69, 74-76, 82-86, 92-97, 105-111, 123-131, 147-159, 184-204, 246-285, 371-488, 744-2999; Gaia's period at delta chi2 0.0
+  without s66: best 851 d, chi2 81 against 162 linear; within delta chi2 4: 81-81, 90-91, 103-105, 121-123, 186-188, 248-264, 372-454, 743-2999; Gaia's period at delta chi2 0.1

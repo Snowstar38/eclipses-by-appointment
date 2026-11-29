@@ -1,0 +1,34 @@
+Gaia DR3 5800475623873553024 (SB1): P 23.2464 +- 0.0117 d, e 0.157 +- 0.039, omega 155.3 +- 11.1 deg, corr(e, omega) +0.62, goodness of fit 2.06
+deep eclipses: 7, P 23.208185 +- 0.000009 d, rms 1.2 min
+shallow eclipses: 4, phase after deep [0.3443, 0.3444, 0.3443, 0.3443] -> 0.3443 +- 0.0000 (7.991 d)
+durations: deep 0.292 d, shallow 0.336 d, ratio 1.151
+
+each eclipse against Gaia's conjunctions at TESS (Gaia period carried forward):
+  S38   deep       2339.509   275 ppt  from A   -2.26 d  from B  +11.47 d
+  S39   deep       2362.717   290 ppt  from A   -2.30 d  from B  +11.43 d
+  S39   deep       2385.926   278 ppt  from A   -2.34 d  from B  +11.40 d
+  S65   deep       3082.172   286 ppt  from A   -3.48 d  from B  +10.25 d
+  S65   shallow    3090.162   173 ppt  from A   +4.51 d  from B   -5.01 d
+  S99   shallow    4064.908   164 ppt  from A   +2.90 d  from B   -6.61 d
+  S100  deep       4080.125   276 ppt  from A   -5.13 d  from B   +8.61 d
+  S101  deep       4103.331   264 ppt  from A   -5.17 d  from B   +8.57 d
+  S101  shallow    4111.321   167 ppt  from A   +2.82 d  from B   -6.69 d
+  S102  shallow    4134.530   156 ppt  from A   +2.78 d  from B   -6.73 d
+  S102  deep       4149.746   256 ppt  from A   -5.25 d  from B   +8.49 d
+
+deep-to-shallow phase, measured against Gaia:
+  deep at A, shallow at B: Gaia 0.4098 +- 0.0272 (9.53 d) vs 0.3443: 2.4 sigma; draws within 0.005 phase 0.0090
+      errors scaled by 1.32 (nu = 20): 1.8 sigma
+      errors scaled by 1.23 (nu = 40): 2.0 sigma
+      errors scaled by 1.16 (nu = 80): 2.1 sigma
+  deep at B, shallow at A: Gaia 0.5902 +- 0.0272 (13.72 d) vs 0.3443: 9.0 sigma; draws within 0.005 phase 0.0000
+      errors scaled by 1.32 (nu = 20): 6.8 sigma
+      errors scaled by 1.23 (nu = 40): 7.4 sigma
+      errors scaled by 1.16 (nu = 80): 7.8 sigma
+
+first-order e cos(omega), e sin(omega) from the eclipses (i = 90 deg):
+  deep at A: e cos w -0.245, e sin w +0.070 -> e 0.254, omega 164 deg
+  deep at B: e cos w +0.245, e sin w -0.070 -> e 0.254, omega 344 deg
+  Gaia: e cos w -0.143, e sin w +0.066
+  exact, deep eclipse at conjunction A: e 0.256 (+2.5 sigma from Gaia), omega 164 deg (+0.8 sigma)
+  exact, deep eclipse at conjunction B: e 0.256 (+2.5 sigma from Gaia), omega 344 deg (-15.4 sigma)

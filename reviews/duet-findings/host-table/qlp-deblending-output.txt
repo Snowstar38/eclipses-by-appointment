@@ -1,0 +1,12 @@
+reports with both depths: 418; with a TIC contamination ratio and a sane ratio: 376
+QLP apertures (radius 1.75 px and up) are about the size of the 3x3 box, so an undeblended QLP depth would match the 3x3 depth.
+contratio bin   n   QLP/3x3   QLP/1x1   1x1/5x5   1+contratio
+0.00-0.05   144    1.03      1.02      1.04      1.01
+0.05-0.15    70    1.09      1.05      1.14      1.09
+0.15-0.4     88    1.21      1.11      1.27      1.23
+0.40-1.0     51    1.42      1.14      1.67      1.62
+1.00-99      23    2.67      1.59      3.99      3.33
+Spearman rank correlation of QLP/3x3 with contratio: 0.69 (n = 376)
+log(QLP/3x3) = 0.93 (+- 0.03) log(1+contratio) + 0.009
+
+R493: QLP 10.44 ppt (light curve), raw aperture 5.9 ppt, 13.1 +- 0.6 ppt on the target from the absolute difference-image flux (errata): QLP/true = 0.80, against 1/(1 + 0.736) = 0.58 if QLP were undeblended.

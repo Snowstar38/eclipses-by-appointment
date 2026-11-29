@@ -1,0 +1,49 @@
+200 rows recomputed; 195 with a tabled clock time, 5 with a date only
+date mismatches: 11
+timed rows |diff| <= 2 min: 182  2-10 min: 2  >10 min: 11
+median diff (min): -0.4
+label       P_d       T0_bjd   ref_date           tabled   recomputed_utc diff_min  date_match  cycles_off  roemer_min  sigma_h  n_cycles
+   A1  1.244395 2.458629e+06 2026-10-14 2026-10-14 10:17 2026-10-15 01:13   -896.9       False      -0.501       -2.21    0.083      2169
+  A30 27.946760 2.458995e+06 2026-10-14 2026-10-28 12:43 2026-10-28 12:50     -7.1        True      -0.000       -4.84    0.048        84
+  A40 24.745800 2.460464e+06 2026-10-14 2026-10-16 04:44 2026-10-16 04:46     -2.8        True      -0.000       -3.88    2.100        35
+ A118 41.865240 2.459239e+06 2026-10-14 2026-11-29 06:34 2026-10-18 09:52  60282.0       False       1.000        0.08    1.159        50
+ A121  7.805870 2.460654e+06 2026-10-19 2026-10-26 23:28 2026-10-19 04:07  11240.7       False       1.000       -4.99    0.041        87
+ A131  2.411370 2.459633e+06 2026-10-19 2026-10-21 15:47 2026-10-19 05:54   3472.3       False       1.000        5.15    0.027       705
+ A142  5.955676 2.459445e+06 2026-10-19 2026-10-25 05:17 2026-10-19 06:21   8575.1       False       1.000        0.69    0.032       317
+ A149  1.635031 2.458869e+06 2026-10-19 2026-10-21 00:41 2026-10-19 09:27   2353.8       False       1.000        6.38    0.015      1507
+ A163  4.268746 2.459871e+06 2026-10-21 2026-10-25 20:46 2026-10-21 14:20   6146.0       False       1.000        2.75    0.009       343
+ A165  1.427118 2.459968e+06 2026-10-21 2026-10-23 01:53 2026-10-21 15:38   2054.1       False       1.000        2.07    0.002       958
+ A167  4.173152 2.460037e+06 2026-10-21 2026-10-25 13:16 2026-10-21 09:07   6008.7       False       1.000       -5.16    0.013       311
+ A169  2.349378 2.459996e+06 2026-10-21 2026-10-23 16:29 2026-10-21 08:06   3382.4       False       1.000        4.85    0.030       570
+ A174  4.086868 2.459978e+06 2026-10-21 2026-10-25 18:03 2026-10-21 15:59   5883.8       False       1.000       -2.81    0.004       332
+
+27 predictions have 1 sigma above 10 min (the note says most are good to a few minutes):
+  A116  P = 57.3498      14 cycles  sigma =  201.6 min = 0.140 d  
+  A25   P = 43.823       43 cycles  sigma =  154.8 min = 0.108 d  
+  A40   P = 24.7458      35 cycles  sigma =  126.0 min = 0.087 d  named in the note
+  A37   P = 22.6115      24 cycles  sigma =   98.5 min = 0.068 d  named in the note
+  A51   P = 29.3285      27 cycles  sigma =   87.4 min = 0.061 d  
+  A26   P = 42.1475      40 cycles  sigma =   69.7 min = 0.048 d  
+  A118  P = 41.8652      50 cycles  sigma =   69.5 min = 0.048 d  
+  A31   P = 37.4133      69 cycles  sigma =   56.0 min = 0.039 d  named in the note
+  A80   P = 17.0216     107 cycles  sigma =   49.3 min = 0.034 d  
+  A53   P = 36.7755       5 cycles  sigma =   43.2 min = 0.030 d  
+  A32   P = 40.5103      71 cycles  sigma =   36.4 min = 0.025 d  named in the note
+  A35   P = 20.2897     146 cycles  sigma =   34.0 min = 0.024 d  named in the note
+  A41   P = 23.5365     121 cycles  sigma =   33.6 min = 0.023 d  named in the note
+  A38   P = 37.1165      68 cycles  sigma =   33.0 min = 0.023 d  named in the note
+  A63   P = 57.24        43 cycles  sigma =   19.9 min = 0.014 d  
+  A130  P = 18.0477     142 cycles  sigma =   19.6 min = 0.014 d  
+  A28   P = 51.3733      55 cycles  sigma =   16.1 min = 0.011 d  
+  A27   P = 41.3038      34 cycles  sigma =   16.0 min = 0.011 d  
+  A119  P = 6.34879       0 cycles  sigma =   14.4 min = 0.010 d  
+  A36   P = 54.8519      39 cycles  sigma =   13.1 min = 0.009 d  named in the note
+  A46   P = 0.381845   4407 cycles  sigma =   12.7 min = 0.009 d  
+  A34   P = 45.1615      66 cycles  sigma =   12.4 min = 0.009 d  
+  A144  P = 7.30566     160 cycles  sigma =   11.9 min = 0.008 d  
+  A101  P = 4.47872     114 cycles  sigma =   10.7 min = 0.007 d  
+  A123  P = 11.8744     241 cycles  sigma =   10.3 min = 0.007 d  
+  A113  P = 23.6371     111 cycles  sigma =   10.2 min = 0.007 d  
+  A68   P = 34.1845      83 cycles  sigma =   10.1 min = 0.007 d  
+above 0.02 d: A116, A25, A40, A37, A51, A26, A118, A31, A80, A53, A32, A35, A41, A38 (14)
+named in the note but below 0.02 d: A36

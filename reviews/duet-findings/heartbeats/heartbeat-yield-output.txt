@@ -1,0 +1,31 @@
+6335 of 6357 main-search rows modelled (parallax > 0.2 mas, finite photometry)
+110 orbits overfill the host's Roche lobe at periastron for most inclinations and 63 more are SB2 solutions with e >= 0.6; both are left out of the sums (the SB2s would add 25.1 above 2 ppt)
+all       (6162 targets): expected with peak-to-peak > 1 ppt  938.7, > 2 ppt  631.2, > 5 ppt  307.1
+e >= 0.2  (3578 targets): expected with peak-to-peak > 1 ppt  261.0, > 2 ppt  116.2, > 5 ppt   30.0
+e < 0.2   (2568 targets): expected with peak-to-peak > 1 ppt  677.7, > 2 ppt  515.1, > 5 ppt  277.0
+  G10-11    e >= 0.2: > 1 ppt  93.6, > 2 ppt  40.2; e < 0.2 (mostly ellipsoidal): > 2 ppt 207.6
+  G11-11.5  e >= 0.2: > 1 ppt 111.9, > 2 ppt  50.7; e < 0.2 (mostly ellipsoidal): > 2 ppt 212.4
+  G<10      e >= 0.2: > 1 ppt  55.4, > 2 ppt  25.2; e < 0.2 (mostly ellipsoidal): > 2 ppt  95.1
+eccentric (e >= 0.2) targets by host and orbit significance (expected numbers with peak-to-peak above 1, 2, 5 ppt; and above 2 ppt with a periastron signal narrower than 1 d):
+  dwarfs, significance >= 20    1954:   44.2   11.9   3.3; narrow   0.0
+  dwarfs, significance < 20     1100:   21.8    6.3   2.0; narrow   0.0
+  giants, significance >= 20     382:  136.6   63.1  12.1; narrow   0.0
+  giants, significance < 20      142:   58.4   34.9  12.6; narrow   0.0
+known appointment-search heartbeats (Table 3):
+  HD 193389 (TIC 51223058): P 20.797 e 0.356 R1 11.40 M1 3.00; median peak-to-peak 20.52 ppt, P(>2 ppt) 0.96; rank 118 of 6162 by P(>2 ppt); width 4.21 d, periastron 0.33 d from a conjunction
+  TYC 8203-301-1 (TIC 147413927): P 22.039 e 0.680 R1 3.29 M1 2.04; median peak-to-peak 4.93 ppt, P(>2 ppt) 0.90; rank 271 of 6162 by P(>2 ppt); width 1.16 d, periastron 0.26 d from a conjunction
+  BD+59 2405 (TIC 405590521): P 25.899 e 0.587 R1 7.79 M1 1.40; median peak-to-peak 53.13 ppt, P(>2 ppt) 0.92; rank 221 of 6162 by P(>2 ppt); width 2.27 d, periastron 0.31 d from a conjunction
+all three lie in the top 4.4% by P(> 2 ppt); chance that three random targets do: 8.4e-05
+11 dwarf-host candidates (e >= 0.2, significance >= 20, P(> 2 ppt) > 0.5; 0 are accepted eclipsers) in heartbeat-candidates.csv:
+      tic     band   Tmag sol         P        e     R1    M1  width_d  peri_to_conj_d  amp_med_ppt  p_gt2  accepted_eclipser     known
+ 51223058     G<10  7.063 SB1 20.796627 0.355511 11.401 3.000    4.211           0.329      20.5225   0.96              False HD 193389
+245641254     G<10  6.959 SB1 37.647296 0.521171 12.079 3.000    4.235           3.336      10.4380   0.98              False          
+114244481     G<10  7.345 SB2 20.465077 0.343360  6.815 3.000    4.349           0.926       6.0640   1.00              False          
+252527211     G<10  9.426 SB2 21.350992 0.592012  4.314 2.551    1.761           0.492       4.5094   0.94              False          
+174303697   G10-11 10.343 SB2 20.682331 0.492846  4.971 2.292    2.637           0.853       4.3106   1.00              False          
+431589019 G11-11.5 11.143 SB1 20.867074 0.589562  3.518 2.218    1.826           0.376       3.6204   0.72              False          
+ 33599170   G10-11  9.683 SB2 20.551650 0.461180  4.708 2.417    2.929           0.476       2.9523   0.68              False          
+180670084     G<10  6.405 SB2 23.178073 0.572149  3.968 2.076    2.144           0.159       2.8039   0.64              False          
+245794845     G<10  7.526 SB2 21.264884 0.597256  3.522 2.481    1.754           1.210       2.5088   0.68              False          
+262607654     G<10  9.051 SB2 20.127386 0.455172  4.019 2.058    2.969           1.184       2.2325   0.58              False          
+134455438   G10-11 10.226 SB1 29.509579 0.473519  5.073 2.647    4.058           1.066       2.0794   0.54              False          

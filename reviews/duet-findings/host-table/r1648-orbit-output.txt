@@ -1,0 +1,37 @@
+P = 11.896523 d, depth 48.6 ppt, T14 2.46 h (T23/T14 0.22), K1+K2 = 125.71 km/s
+primary impact s = 1.595 R (grazing; the brighter star loses 93 ppt of its own light)
+secondary hidden if its impact exceeds 1.906 R (limit 3.9 ppt)
+
+1. Dynamical mass and size of the orbit against e
+  e = 0.00: M sin^3 i = 2.45 Msun (1.24 + 1.21), a sin i = 29.6 Rsun
+  e = 0.11: M sin^3 i = 2.40 Msun (1.22 + 1.18), a sin i = 29.4 Rsun
+  e = 0.25: M sin^3 i = 2.22 Msun (1.13 + 1.09), a sin i = 28.6 Rsun
+  e = 0.39: M sin^3 i = 1.91 Msun (0.97 + 0.94), a sin i = 27.2 Rsun
+  e = 0.50: M sin^3 i = 1.59 Msun (0.81 + 0.78), a sin i = 25.6 Rsun
+  e = 0.60: M sin^3 i = 1.25 Msun (0.64 + 0.62), a sin i = 23.6 Rsun
+
+2. Duration: R = 0.663 (1 + e sin w) Rsun per star at sin i = 1
+  R = 0.80 Rsun needs e sin w = +0.21
+  R = 0.90 Rsun needs e sin w = +0.36
+  R = 1.00 Rsun needs e sin w = +0.51
+  R = 1.03 Rsun needs e sin w = +0.55
+  R = 1.10 Rsun needs e sin w = +0.66
+
+3. Self-consistent orbits: main-sequence stars of mass M_tot(e)/2 and R = (M/Msun)^0.8 to ^0.95,
+   e sin w from the duration, the secondary hidden, e from LAMOST as a Gaussian prior
+  beta 0.8, duration within 5%: e 0.40-0.61, e sin w +0.09 to +0.45, M_tot 1.23-1.90; LAMOST-weighted e 0.45, e sin w +0.36
+  beta 0.8, duration within 10%: e 0.37-0.63, e sin w +0.09 to +0.47, M_tot 1.15-1.96; LAMOST-weighted e 0.44, e sin w +0.36
+  beta 0.95, duration within 5%: e 0.39-0.58, e sin w +0.09 to +0.44, M_tot 1.33-1.90; LAMOST-weighted e 0.44, e sin w +0.35
+  beta 0.95, duration within 10%: e 0.37-0.60, e sin w +0.09 to +0.46, M_tot 1.26-1.96; LAMOST-weighted e 0.44, e sin w +0.35
+
+  e sin w > 0: the observed eclipse is the near conjunction, as the missing secondary requires.
+
+   adding the temperature: the combined 5872 K needs two dwarfs of 0.9-1.2 Msun each (M_tot 1.8-2.4)
+  beta 0.8: e 0.37-0.43, e sin w +0.28 to +0.43, w 40-140 deg, M_tot 1.80-1.96, R 0.93-1.00 Rsun; LAMOST e 0.25 +- 0.14 is 0.9 sigma below the lowest
+  beta 0.95: e 0.37-0.43, e sin w +0.26 to +0.43, w 38-142 deg, M_tot 1.80-1.96, R 0.92-1.00 Rsun; LAMOST e 0.25 +- 0.14 is 0.9 sigma below the lowest
+
+4. The stars against the TIC: TIC combined-light radius 1.461 Rsun and Teff 5872 K imply two stars of
+   1.06 and 1.01 Rsun; that size needs e sin w = +0.59
+
+5. At 2P = 23.79 d the spectroscopic period is 19 sigma away, and twins at 2P would need a circular orbit:
+   circular sky speed 99.8 km/s for the same masses -> R = 0.53 Rsun from the duration

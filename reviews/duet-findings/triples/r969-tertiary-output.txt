@@ -1,0 +1,30 @@
+Gaia AstroSpectroSB1: P 1389.13 d, e 0.279, photocentre a0 8.37 mas, i 89.1 deg (file 89.1), omega 17.8 deg
+TIC R 1.46 Rsun, Teff 5965 K -> L_tot 2.43 Lsun, d ~ 170 pc, parallax ~ 5.9 mas
+photocentre semi-major axis ~ 1.42 au (x0.8..1.25 for a 25% distance error: 1.14..1.77)
+
+Main-sequence triple with total light fixed at L_tot (L ~ m^4), equal inner twins:
+ beta = third-light fraction; photocentre wobble a0 = a_rel |m3/M - beta|
+  beta 0.01: pair 2x1.05, third 0.39 Msun, a0 0.49 au, pair orbit 0.52 au, intrinsic primary depth 0.06
+  beta 0.05: pair 2x1.04, third 0.59 Msun, a0 0.58 au, pair orbit 0.75 au, intrinsic primary depth 0.06
+  beta 0.10: pair 2x1.02, third 0.70 Msun, a0 0.53 au, pair orbit 0.87 au, intrinsic primary depth 0.07
+  beta 0.20: pair 2x0.99, third 0.83 Msun, a0 0.33 au, pair orbit 1.02 au, intrinsic primary depth 0.07
+  beta 0.30: pair 2x0.96, third 0.92 Msun, a0 0.09 au, pair orbit 1.12 au, intrinsic primary depth 0.09
+  beta 0.50: pair 2x0.88, third 1.05 Msun, a0 0.44 au, pair orbit 1.28 au, intrinsic primary depth 0.12
+  beta 0.70: pair 2x0.78, third 1.14 Msun, a0 0.94 au, pair orbit 1.44 au, intrinsic primary depth 0.20
+  beta 0.80: pair 2x0.70, third 1.18 Msun, a0 1.15 au, pair orbit 1.53 au, intrinsic primary depth 0.30
+  beta 0.85: pair 2x0.65, third 1.20 Msun, a0 1.23 au, pair orbit 1.58 au, intrinsic primary depth 0.40
+  beta 0.90: pair 2x0.59, third 1.22 Msun, a0 1.28 au, pair orbit 1.65 au, intrinsic primary depth 0.60
+  beta 0.95: pair 2x0.50, third 1.23 Msun, a0 1.26 au, pair orbit 1.76 au, intrinsic primary depth 1.20
+Dark third (beta = 0) needs m3 with a_rel m3/M >= a0:
+  pair 2x0.9 -> m3 >= 1.22 Msun
+  pair 2x1.0 -> m3 >= 1.29 Msun
+  pair 2x1.1 -> m3 >= 1.36 Msun
+central-eclipse duration for twin ~1 Msun pair: 3.4 h (observed 1.54 h)
+central-eclipse duration for pair of ~0.6 Msun dwarfs: 2.7 h (observed 1.54 h)
+
+Predicted light-travel delay of the eclipsing pair (s); omega_pair = omega for a dark third,
+omega + 180 deg when the third star dominates the light and the spectrum:
+  dark third, pair orbit 1.42 au: s45-46 delay +292 s, local period shift -3.61 s/cycle; s72 delay -590 s, local period shift +3.49 s/cycle; s72 minus s45-46 local period +7.10 s/cycle; delay change -882 s
+  bright third, pair orbit 1.63 au: s45-46 delay -335 s, local period shift +4.15 s/cycle; s72 delay +678 s, local period shift -4.00 s/cycle; s72 minus s45-46 local period -8.15 s/cycle; delay change +1013 s
+
+TESS adopted period 1.612723 d; the ffi review lists no alternative.

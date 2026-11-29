@@ -1,0 +1,28 @@
+conjunction fits (free centre within 1.5 d, duration 4-32 h):
+  A s10 n 0  pred 1590.443  fit 1589.803 (-0.64 d)  26.0 h  0.75 +- 0.11 ppt  gain 45  bkg +35
+  A s38 n 18  pred 2347.295  fit 2347.955 (+0.66 d)  15.0 h  0.68 +- 0.14 ppt  gain 24  bkg -6
+  A s64 n 35  pred 3062.100  fit 3062.540 (+0.44 d)  6.0 h  1.29 +- 0.21 ppt  gain 37  bkg -38
+  B s11 n 0  pred 1601.511  fit 1601.671 (+0.16 d)  11.0 h  2.68 +- 0.16 ppt  gain 275  bkg +82
+  B s37 n 17  pred 2316.316  fit 2316.436 (+0.12 d)  11.0 h  2.73 +- 0.22 ppt  gain 157  bkg +22
+  B s38 n 18  pred 2358.363  fit 2358.503 (+0.14 d)  11.0 h  2.54 +- 0.16 ppt  gain 264  bkg -13
+B dips on a linear ephemeris: P 42.0457 d (Gaia 42.0473 +- 0.0083), residuals (h) [0.0, -0.3, 0.3]
+B dips sit 0.14 d after Gaia's conjunction B on average (sigma 0.36 d)
+null: 64 boxes, depth 50/90/99% 0.43 / 0.78 / 1.14 ppt, max 1.24
+
+model: M2 0.59 Msun (minimum, M1 1.4), R2 0.65 Rsun, T2 3932 K, companion light 10.1 ppt; a 64.0 Rsun, separation at A 65.2 and at B 44.1 Rsun
+  cos i window where B eclipses and A does not: 0.083 - 0.122
+  cos i 0.083 (b_B 0.68): occultation 10.07 ppt, total 15.1 h, above half depth 11.4 h
+  cos i 0.087 (b_B 0.72): occultation 10.07 ppt, total 14.3 h, above half depth 10.3 h
+  cos i 0.092 (b_B 0.76): occultation 10.07 ppt, total 13.4 h, above half depth 9.0 h
+  cos i 0.097 (b_B 0.80): occultation 8.89 ppt, total 12.4 h, above half depth 8.0 h
+  cos i 0.102 (b_B 0.84): occultation 6.99 ppt, total 11.2 h, above half depth 7.0 h
+  cos i 0.107 (b_B 0.88): occultation 4.88 ppt, total 9.8 h, above half depth 6.0 h
+  cos i 0.112 (b_B 0.92): occultation 2.81 ppt, total 8.1 h, above half depth 5.0 h
+  cos i 0.117 (b_B 0.96): occultation 1.04 ppt, total 5.8 h, above half depth 3.5 h
+  cos i 0.122 (b_B 1.00): occultation 0.00 ppt, total 0.0 h, above half depth 0.0 h
+
+occultation-model fit of the three B dips (M2 0.59, R2 0.65, T2 3932 K): offset +0.166 d, R1 7.42 Rsun, b_B 0.88; chi2 gain 645 against 687 for three free boxes
+  model depth 3.31 ppt, total duration 14.8 h; the implied inclination 80.75 deg
+  transit at A for that inclination: impact parameter 1.30 (no transit when > 1)
+  companion light free, R1 fixed at 4.73: offset +0.165 d, b_B 0.72, companion light 3.02 ppt; chi2 - occultation fit above -11.4; b_A 1.06
+  companion light free, R1 fixed at 6.00: offset +0.166 d, b_B 0.81, companion light 3.28 ppt; chi2 - occultation fit above -3.3; b_A 1.20
