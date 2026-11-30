@@ -167,8 +167,8 @@ put('R1505', 'period', 'period_resolution', 'P = 14.347781 d; drop the twin 2P p
 put('R1117', 'period', 'adopted_period_days', 2.636664, 'proposed', 'alternate eclipses differ: B 2.4% shallower in 25 of 27 sectors against local flanks',
     'reviews/duet-findings/triples/r1117-depths-output.txt')
 put('R1003', 'period', 'adopted_period_days, adopted_epoch_btjd, depth_ppt, secondary_depth_ppt',
-    '2026 ephemeris: P 2.878843 d (s101 clock fault removed), T0 in s100, depths 144.4 / 76.5 ppt; note eclipses absent before 2026', 'proposed',
-    'tabled epoch sits in an eclipse-free sector; tabled P is 21 sigma (scaled) off the 2026 one', 'reviews/duet-findings/timing/qlp-barycentre-output.txt')
+    '2026 ephemeris: P 2.878860 d (s101 clock fault removed, errors calibrated on intra-sector scatter), T0 in s100, depths 144.4 / 76.5 ppt; note eclipses absent before 2026', 'proposed',
+    'tabled epoch sits in an eclipse-free sector; tabled P is 29 sigma off the 2026 one', 'reviews/duet-findings/triples/r1003-scatter-errors-output.txt')
 
 SC = D + 'spoc-secondary-check-output.txt'
 put('R1512', 'secondary', 'secondary_depth_ppt', 9.1, 'proposed',
@@ -203,19 +203,19 @@ PAPER = [
   'reviews/duet-findings/novelty/chopard-september-overlap.csv'),
  ('TIC195525295', 'paper.html', 'faint-band conjunction search finds',
   'add TIC 195525295 as a confirmed appointment find: a 4.5-6.3 Rsun giant transited by its 0.19 Msun Gaia SB1 companion at conjunction A every covered cycle (P 26.0162 d)', 'proposed',
-  'six clean 2.1-2.6 ppt, 27-31 h transits in 2019-2025, all deeper than every off-conjunction box; TESS period within 0.2 sigma of Gaia; visual triage had labelled it instrumental',
+  'six clean 2.1-2.6 ppt, 27-31 h transits in 2019-2025, all deeper than every off-conjunction box; TESS period within 0.2 sigma of Gaia; the dips sit on the target pixels in full-frame images (yield/ffi-pixel-check-output.txt); visual triage had labelled it instrumental',
   'reviews/duet-findings/yield/tic195525295-transit-output.txt'),
  ('TIC398571726', 'paper.html', 'faint-band conjunction search finds',
-  'add TIC 398571726 as a probable appointment find: a 6.8 Rsun giant transited by its >= 0.56 Msun Gaia SB1 companion (P 33.6403 d), pending a pixel check', 'favoured',
-  'three clean 5.2 ppt, 24 h transits in 2018, 2020 and 2025 on one linear ephemeris (1.6 sigma from Gaia), an occultation of 1.4 ppt half a period later; visual triage had labelled it instrumental',
+  'add TIC 398571726 as a confirmed appointment find: a 6.8 Rsun giant transited by its >= 0.56 Msun Gaia SB1 companion (P 33.6403 d)', 'proposed',
+  'three clean 5.2 ppt, 24 h transits in 2018, 2020 and 2025 on one linear ephemeris (1.6 sigma from Gaia), an occultation of 1.4 ppt half a period later; on full-frame-image pixels the transits sit on the target (5-6 ppt in its aperture, depth-map centroid 7" from its image centroid, as for control eclipsing binaries) and in no resolved neighbour; visual triage had labelled it instrumental',
   'reviews/duet-findings/yield/tic398571726-events-output.txt'),
  ('TIC273812442', 'paper.html', 'faint-band conjunction search finds',
   'add TIC 273812442 as a confirmed appointment find: its >= 0.59 Msun Gaia companion is occulted by the 4.7 Rsun giant at conjunction B (P 42.0457 d), the closer conjunction, with no transit at A', 'proposed',
-  'three 2.5-2.7 ppt, 11 h dips 0.12-0.16 d after Gaia conjunction B (sigma 0.36 d), on one ephemeris to 0.3 h; null max 1.24 ppt; the companion gives about 3 ppt of the light, a third of one main-sequence star of that mass',
+  'three 2.5-2.7 ppt, 11 h dips 0.12-0.16 d after Gaia conjunction B (sigma 0.36 d), on one ephemeris to 0.3 h; null max 1.24 ppt; the companion gives about 3 ppt of the light, a third of one main-sequence star of that mass; the dips sit on the target pixels in full-frame images (yield/ffi-pixel-check-output.txt); both 2026 conjunctions B, forecast in advance, hold the dip within 0.06 d (2.4 and 2.1 ppt; yield/tic273812442-2026-output.txt)',
   'reviews/duet-findings/yield/tic273812442-events-output.txt'),
  ('TIC409052032', 'paper.html', 'faint-band conjunction search finds',
   'add TIC 409052032 as a confirmed appointment find: a 4.8 Rsun star transited by its >= 0.52 Msun Gaia SB1 companion at conjunction A (P 25.5405 d)', 'proposed',
-  'three 5.5-6.4 ppt, 15-19 h dips on one ephemeris to 11 min over 1,456 d, 0.5 sigma from Gaia P, seen in QLP and TESS-SPOC; clean null max 1.63 ppt',
+  'three 5.5-6.4 ppt, 15-19 h dips on one ephemeris to 11 min over 1,456 d, 0.5 sigma from Gaia P, seen in QLP and TESS-SPOC; clean null max 1.63 ppt; the dips sit on the target pixels in full-frame images (yield/ffi-pixel-check-output.txt)',
   'reviews/duet-findings/yield/tic409052032-events-output.txt'),
  ('A73-chopard', 'paper.html', 'Chopard paragraph',
   'say his pipeline flagged seven A73 dips, all on the 17.54 d ephemeris', 'proposed',
@@ -336,7 +336,7 @@ PAPER = [
   'periods and conjunction times also agree with the eclipses; rms pull 0.91 over 12 checks on four astrometric orbits', 'reviews/duet-findings/gaia-geometry/astrometric-eclipsers-output.txt'),
  ('A95', 'paper.html', 'A95 note', "add that the timing follows Gaia's 541-d astrometric orbit in phase as well as period (amplitude 3.48 +- 0.25 min with Gaia's phase fixed; free phase within 9 deg)", 'proposed',
   "Gaia's elements fixed cut chi2 261.5 -> 61.6 with one parameter; the photocentre lower bound is 3.25 min", 'reviews/duet-findings/triples/a95-ltte-output.txt'),
- ('R630-etv', 'R reviews', 'R630 note', 'note a probable tertiary: curved timing (+-400 s), light-travel P3 1,440-2,580 d, m3 >= 0.54 Msun; the next TESS sector separates it from a period change', 'open',
+ ('R630-etv', 'R reviews', 'R630 note', 'note a probable tertiary: curved timing (+-400 s), light-travel P3 1,440-2,580 d, m3 >= 0.54 Msun; TESS returns only in sectors 120-122 (2027), where it and a period change part by more than an hour', 'open',
   'linear chi2 373/18, quadratic 25.5/17, light-travel 14.8/15 on clock-clean times', 'reviews/duet-findings/timing/etv-orbits-output.txt'),
  ('R623-etv', 'R reviews', 'R623 note', "note a tertiary: an eccentric light-travel orbit (P3 >= 2,000 d, e about 0.5, semi-amplitude >= 350 s) fits all 160 TESS-SPOC eclipse times in 11 sectors; the short (2,000-2,500 d) and long (>= 3,500 d) branches part by about 33 min in sectors 121-123 and by 5-13 km/s in systemic velocity in 2018-19 (Gaia DR4)", 'favoured',
   "Earthshine's times: chi2 165/151 against 256,000 for linear ephemerides; Gaia DR3's conjunction and period do not separate the branches; the depths cap a main-sequence tertiary at about 0.4 Msun, so P3 beyond about 5,000 d needs a white dwarf",
@@ -347,11 +347,12 @@ PAPER = [
   "add that Gaia DR3 publishes SB1 orbits only below goodness of fit 3, so the SB1 input cannot hold an inner pair whose tertiary moves its systemic velocity by more than about one per-epoch RV error over 2014-17: it loses most pairs with a >= 0.5 Msun tertiary inside 2 yr and >= 1 Msun inside 4 yr, the triples with the largest light-travel signals; double-lined inputs have no such cut (A95 and A119 have goodness of fit 23)", 'proposed',
   'none of 1,312 Gaia SB1 rows in the repository reaches 3 (SB2s to 42); simulated DR3 RVs at the sample median N 22 and 3.7 km/s per epoch',
   'reviews/duet-findings/triples/sb1-triple-survival-output.txt'),
- ('R371-etv', 'R reviews', 'R371 note', 'note a possible tertiary: curved timing (+15 min in 2019, -9 min by 2021); if light travel, P3 >= 5.2 yr and m3 >~ 0.7 Msun, since the timing\'s 1.5-yr alternative would have kept Gaia from publishing the SB1', 'open',
-  'quadratic chi2 79/23, circular light-travel 19.7/21; the 550-585 d island gives an 11 km/s rms systemic drift over DR3 (published in 1% of simulations)',
-  'reviews/duet-findings/triples/sb1-gamma-drift-output.txt'),
- ('R423-etv', 'R reviews', 'R423 note', 'note a probable tertiary: periodic timing (+-150 s, P3 > 4 yr best), m3 >= 0.16 Msun', 'open',
-  'linear chi2 1,611/14, quadratic 650/13, circular light-travel 9.2/11', 'reviews/duet-findings/timing/etv-orbits-output.txt'),
+ ('R371-etv', 'R reviews', 'R371 note', 'note a probable tertiary on an eccentric orbit: light travel with e about 0.6, P3 2,700-5,200 d (7.5-14 yr), semi-amplitude 6-32 min, m3 >= 0.46 Msun; the 2026 eclipses rule out a steady period change and a circular orbit', 'favoured',
+  'sector 110 (2026) eclipses 13 min early against the quadratic forecast and 5-15 min late against every circular light-travel forecast; refit chi2: quadratic 269/27, circular 29.0/25 (needs m3 about 2 Msun), eccentric 21.1/23',
+  'reviews/duet-findings/timing/etv-2026-output.txt'),
+ ('R423-etv', 'R reviews', 'R423 note', 'note a tertiary: periodic light-travel timing (+-150 s, P3 >= 1,440 d, m3 >= 0.18 Msun), which predicted the 2026 eclipses where a steady period change did not', 'proposed',
+  'sectors 109-110 (2026): measured minus forecast -6 to -91 s for the circular light-travel orbits allowed by the pre-2026 times, -529 s for the quadratic, -275 s for linear; refit chi2 quadratic 387/20 against 2.5-3.0 for light travel',
+  'reviews/duet-findings/timing/etv-2026-output.txt'),
  ('abstract-methods', 'paper.html', 'Abstract, method totals',
   'Gaia-orbit period folds contribute 803 (not 804) and the mixed-method period-free follow-up 45 (not 46)', 'proposed',
   "current-accounting.json gives 803 and 45, summing with the other methods to 2,039; the Abstract's own mixed-method sentence says 45",
@@ -449,9 +450,9 @@ for rid, field, col, prop, st, basis, ev in [
      'proposed', 'circular light-travel term at Gaia\'s period: chi2 175 against 539 linear, 331 per-sector offsets, 508 parabola; primaries and secondaries move together',
      XD + 'r1842-ltte-output.txt'),
     ('R1850', 'text', 'interpretation',
-     "say that the eclipse timing bends between the 2021 and 2023 visits as a light-travel delay at Gaia's 910-d orbit would make it",
-     'favoured', 'chi2 91 against 232 linear and 208 parabola; other hosts in s65 show no drift; two visits leave the outer period open',
-     XD + 'r1850-ltte-output.txt'),
+     "say that the eclipse timing follows a light-travel orbit at Gaia's 910-d astrometric period (timing alone 912.9 d, 909-915 d; semi-amplitude 549 s), so the system is a triple with a tertiary of about the pair's mass, and that a linear ephemeris is good only to about +-9 min",
+     'proposed', 'sectors 11-93 forecast the 2026 sector-100 eclipses to -5 +- 7 s (linear misses by 13 min); 258 times, chi2 538 against 16,209 linear',
+     XD + 'r1850-s100-output.txt'),
 ]:
     rows[(rid, field)] = dict(id=rid, target=XS, column=col,
                               current=xs.loc[rid, col] if col == 'period_days' else '', proposed=prop, status=st, basis=basis, evidence=ev)
@@ -534,9 +535,13 @@ for pid, target, col, prop, st, basis, ev in [
   'Supplement: epoch BTJD 1629.45849 is the shallower eclipse (1.85%); the card note says so too but lists 2.28%',
   'reviews/duet-findings/paper-text/next-eclipses-output.txt'),
  ('A151-apsidal', 'Supplement', 'A151 entry (possible apsidal motion)',
-  'say that P_sec - P_prim = +0.46 s per cycle is the size and sign tidal and relativistic apsidal motion predict for this orbit (+0.28 to +1.55 s; 0.14-0.77 deg per year), so the drift is probably apsidal motion and its continued timing measures the primary\'s k2', 'favoured',
+  'say that P_sec - P_prim = +0.46 s per cycle is the size and sign tidal and relativistic apsidal motion predict for this orbit (+0.28 to +1.55 s; 0.14-0.77 deg per year), so the drift is probably apsidal motion and its continued timing measures the primary\'s k2; full-frame-image times through 2026 give +0.55 +- 0.17 s per cycle', 'favoured',
   'P = 3.916 d, a = 12.8 Rsun, R1 2.2-2.6 Rsun, e 0.11, omega 333 deg; tides dominate GR by 3-25x',
   'reviews/duet-findings/timing/apsidal-rates-output.txt'),
+ ('A47-apsidal', 'Supplement', 'A47 entry (eclipse-interval drift)',
+  'say that full-frame-image times of both eclipses in sectors 2, 29, 69 and 106 give a steady drift of +0.93 +- 0.08 min per year (+3.7 +- 0.3 s per cycle), confirming the larger measured rate, and that it is twice what relativity plus tides give (0.40-0.49 min per year), so a larger primary radius or a third body is needed', 'proposed',
+  'chi2 0.3 for 2 about a line over 7.9 yr; GR alone 0.36 min per year for Gaia masses 1.10 + 1.22 Msun',
+  'reviews/duet-findings/timing/ffi-apsidal-output.txt'),
  ('A48-plates', 'Supplement', 'A48 open issues (Harvard-plate shift)',
   "drop 'or apsidal motion': apsidal motion moves one eclipse by about 10 min over the 830 cycles, not 3.8 h, so the shift is the period's error", 'proposed',
   'GR 1.3e-6 rad per cycle at a = 66 Rsun, e 0.17; tides negligible', 'reviews/duet-findings/timing/apsidal-rates-output.txt'),
@@ -550,7 +555,7 @@ for pid, target, col, prop, st, basis, ev in [
   "replace 'about 0.01 min over this baseline' with 'under 1 min for omega near 20 deg, under 9 min for any e sin omega up to 0.5'; the 14-min drift still needs a third body", 'for decision',
   'only e cos omega = 0.28 is known; the interval change scales with e sin omega', 'reviews/duet-findings/timing/apsidal-rates-output.txt'),
  ('followup-apsidal', 'paper.html', 'Discussion, Predicted eclipses and follow-up',
-  'add that timing both eclipses measures apsidal motion: by 2028 general relativity and tides should move the primary-to-secondary interval by more than 2 min in about 35 A systems, led by A154 (17-37 min; 7.7 from GR alone) and A151 (8-23 min, matching its measured drift), with A44, A61, A147 and A47 the cleanest relativistic cases (GR 3-5 min, tides under a quarter of it)', 'for decision',
+  'add that timing both eclipses measures apsidal motion: by 2028 general relativity and tides should move the primary-to-secondary interval by more than 2 min in about 35 A systems, led by A154 (17-37 min; 7.7 from GR alone) and A151 (8-23 min, matching its measured drift), with A44, A61 and A147 the cleanest relativistic cases (GR 3-5 min, tides under a quarter of it; A47, once on that list, drifts at twice its forecast rate)', 'for decision',
   '96 A systems with a same-period Gaia orbit, e >= 0.1 and e/sigma >= 5; GR + classical tidal term, k2 0.002-0.006 (evolved 0.0003-0.002)',
   'reviews/duet-findings/timing/apsidal-forecast-output.txt'),
 ]:
@@ -588,6 +593,7 @@ put('R1724', 'period', 'adopted_period_days', 'keep 21.782 d: the cycle count ho
 put('R1749', 'secondary', 'secondary_phase', 'keep the column (0.519); a fit at 0.338 is not supported', 'favoured',
     'QLP fold: 6.6 +- 0.7 ppt at 0.519, nothing above 3 ppt near 0.338; box depths elsewhere swing by +-4 ppt', FC)
 
+put('Q025', 'verdict', 'physical_verdict', 'CONFIRMED (TOI-2008.01, TIC 70887357: occultation-only eclipser at Gaia conjunction B, P = 51.70228 +- 0.00005 d, T0 = BTJD 1454.3374); novelty stays KNOWN', 'proposed', 'third target-localised event in FFI sector 106 at the 2019-21 ephemeris (1.8 min); both 2019-21 dips at Gaia conjunction B (1.9 sigma); occultation fits, transit excluded (delta chi2 >= 2,500); no transit at conjunction A in sector 109', 'reviews/duet-findings/novelty/toi2008-ffi-output.txt', target='period-free-review.csv')
 # a period decision replaces the general rewording of the same row
 for rid, field in list(rows):
     if field == 'text' and (rid, 'period') in rows:

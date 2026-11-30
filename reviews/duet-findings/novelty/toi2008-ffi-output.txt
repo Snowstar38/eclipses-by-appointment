@@ -1,0 +1,32 @@
+s106 camera 4 CCD 4 (col 1576, row 1441): 10834 cadences 4233.43-4261.87, aperture 13 px, peak at cutout (np.int64(7), np.int64(8)), 200-s rms 1.44 ppt
+s108 camera 2 CCD 2 (col 1348, row 644): 9870 cadences 4290.99-4318.35, aperture 18 px, peak at cutout (np.int64(7), np.int64(8)), 200-s rms 0.98 ppt
+s109 camera 2 CCD 4 (col 572, row 433): 11173 cadences 4318.57-4345.28, aperture 15 px, peak at cutout (np.int64(7), np.int64(6)), 200-s rms 0.52 ppt
+
+Predictions inside the 2026 sectors:
+   s106 cycle 54: B, 2019-21 ephemeris    4246.262  cadences within 0.5 d  429
+   s106 cycle 54: B, Gaia nominal         4240.514  cadences within 0.5 d  336
+   s108 cycle 55: B, 2019-21 ephemeris    4297.964  cadences within 0.5 d  205
+   s108 cycle 55: B, Gaia nominal         4292.142  cadences within 0.5 d  254
+   s108 cycle 55: A, Gaia nominal         4316.834  cadences within 0.5 d  429
+   s109 cycle 55: A, 2019-21 ephemeris    4322.656  cadences within 0.5 d  432
+   s109 cycle 56: B, Gaia nominal         4343.770  cadences within 0.5 d  429
+
+s106 event: T_mid 4246.2604 +- 0.0015  depth 3.43 ppt  total 7.43 h  ingress 2.55 h  rms 0.46 ppt (n 856)
+   observed - predicted: 2019-21 ephemeris -1.8 min; Gaia nominal conjunction B +5.75 d
+s108 event: data resume at 4297.989, +1.29 h from the fitted centre 4297.9356 +- 0.0030 (egress only, s106 shape fixed; rms 0.43 ppt); observed - predicted -41.0 min
+s109 conjunction A predicted 4322.656 +- 0.33 d: data cover 100% of +-3 sigma; box (7.4 h) depths -0.26 to +0.19 ppt (largest at 4323.06, white-noise error 0.04 ppt)
+
+Linear ephemeris from 3 events (cycles 0, 14, 54): T0 1454.3374 +- 0.0015, P 51.70228 +- 0.00005 d, chi2 0.0 for 1
+   P with errors scaled by sqrt(chi2/dof): +- 0.00005 d; against Gaia SB1 51.62784 +- 0.03940: +1.89 sigma; against Gaia astrometric 51.564 +- 0.099: +1.39 sigma
+   at Gaia's reference epoch (2016.0) the ephemeris is +0.237 d from Gaia's conjunction B 420.055 (sigma 0.182, +1.30)
+   s108 egress-only centre against it: -39.1 min
+   next occultations (conjunction B): cycle 56 BTJD 4349.665 +- 2.3 min
+   next occultations (conjunction B): cycle 57 BTJD 4401.367 +- 2.3 min
+   next occultations (conjunction B): cycle 58 BTJD 4453.070 +- 2.4 min
+   next occultations (conjunction B): cycle 59 BTJD 4504.772 +- 2.4 min
+   next occultations (conjunction B): cycle 60 BTJD 4556.474 +- 2.5 min
+   next occultations (conjunction B): cycle 61 BTJD 4608.176 +- 2.5 min
+   next occultations (conjunction B): cycle 62 BTJD 4659.879 +- 2.6 min
+   next occultations (conjunction B): cycle 63 BTJD 4711.581 +- 2.6 min
+   next occultations (conjunction B): cycle 64 BTJD 4763.283 +- 2.7 min
+   next occultations (conjunction B): cycle 65 BTJD 4814.985 +- 2.8 min

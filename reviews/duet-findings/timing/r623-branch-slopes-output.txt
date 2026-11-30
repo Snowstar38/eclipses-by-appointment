@@ -1,0 +1,38 @@
+22 sector-family groups; local-period errors 0.34-5.94 s; line reduced chi2 inside sectors: median 0.76, max 2.19
+branches fitted to all 160 times (r623-gaia-branches.csv), their local periods against the measured ones:
+   linear ephemerides: slope chi2 235.4 for 22
+   P_out   1800 (e 0.70): times chi2 174.0; slope chi2 26.8 for 22
+   P_out   2000 (e 0.59): times chi2 164.9; slope chi2 24.3 for 22
+   P_out   2200 (e 0.55): times chi2 165.1; slope chi2 24.0 for 22
+   P_out   2500 (e 0.52): times chi2 165.9; slope chi2 24.0 for 22
+   P_out   3000 (e 0.49): times chi2 166.9; slope chi2 24.4 for 22
+   P_out   3500 (e 0.49): times chi2 167.4; slope chi2 24.6 for 22
+   P_out   4000 (e 0.53): times chi2 167.4; slope chi2 24.2 for 22
+   P_out   5000 (e 0.51): times chi2 167.9; slope chi2 24.5 for 22
+   P_out   6500 (e 0.58): times chi2 167.7; slope chi2 24.3 for 22
+   P_out   8000 (e 0.62): times chi2 167.7; slope chi2 24.3 for 22
+   P_out  12000 (e 0.68): times chi2 167.8; slope chi2 24.3 for 22
+local periods alone, P_in per family and amplitude solved linearly, e / omega / T_peri on a grid:
+   P_out   300: eccentric best chi2  118.4 (e 0.85, omega 60, amplitude +53 s); circular  133.4  (dof 16 / 18)
+   P_out   400: eccentric best chi2   70.5 (e 0.55, omega 100, amplitude +79 s); circular  110.2  (dof 16 / 18)
+   P_out   500: eccentric best chi2  145.1 (e 0.90, omega 150, amplitude -114 s); circular  229.8  (dof 16 / 18)
+   P_out   600: eccentric best chi2   12.4 (e 0.20, omega 290, amplitude +155 s); circular   26.8  (dof 16 / 18)
+   P_out   650: eccentric best chi2   12.3 (e 0.15, omega 320, amplitude -149 s); circular   14.9  (dof 16 / 18)
+   P_out   700: eccentric best chi2   38.5 (e 0.25, omega 70, amplitude +195 s); circular   41.7  (dof 16 / 18)
+   P_out   800: eccentric best chi2   76.2 (e 0.65, omega 300, amplitude -158 s); circular  111.3  (dof 16 / 18)
+   P_out  1000: eccentric best chi2   53.7 (e 0.75, omega 160, amplitude -418 s); circular   96.2  (dof 16 / 18)
+   P_out  1200: eccentric best chi2   23.3 (e 0.40, omega 190, amplitude -297 s); circular   34.4  (dof 16 / 18)
+   P_out  1500: eccentric best chi2  133.9 (e 0.85, omega 180, amplitude -175 s); circular  183.6  (dof 16 / 18)
+   P_out  1800: eccentric best chi2   16.6 (e 0.65, omega 310, amplitude +346 s); circular   81.9  (dof 16 / 18)
+   P_out  2000: eccentric best chi2   13.8 (e 0.60, omega 320, amplitude +367 s); circular   44.4  (dof 16 / 18)
+   P_out  2200: eccentric best chi2   13.9 (e 0.55, omega 150, amplitude -401 s); circular   30.8  (dof 16 / 18)
+   P_out  2500: eccentric best chi2   13.7 (e 0.60, omega 330, amplitude +449 s); circular   22.4  (dof 16 / 18)
+   P_out  3000: eccentric best chi2   13.8 (e 0.60, omega 340, amplitude +531 s); circular   17.6  (dof 16 / 18)
+   P_out  3500: eccentric best chi2   13.8 (e 0.65, omega 340, amplitude +614 s); circular   16.1  (dof 16 / 18)
+   P_out  4000: eccentric best chi2   13.8 (e 0.70, omega 160, amplitude -694 s); circular   15.2  (dof 16 / 18)
+   P_out  5000: eccentric best chi2   14.0 (e 0.65, omega 160, amplitude -902 s); circular   14.6  (dof 16 / 18)
+   P_out  8000: eccentric best chi2   14.0 (e 0.80, omega 320, amplitude +1457 s); circular   14.4  (dof 16 / 18)
+the short slope-only island against all 160 times (eccentric light-travel fit at fixed P_out, as r623_gaia_branches.py):
+   P_out 600: times chi2 699.3 for 151 (e 0.79); the >= 1800 d branches give 164.9-174.0
+   P_out 630: times chi2 772.0 for 151 (e 0.95); the >= 1800 d branches give 164.9-174.0
+   P_out 650: times chi2 5451.8 for 151 (e 0.95); the >= 1800 d branches give 164.9-174.0

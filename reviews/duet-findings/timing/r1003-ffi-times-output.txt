@@ -1,0 +1,32 @@
+R1003 s99 cam 4 ccd 2: 1833 frames; spacecraft-time step 199.99991 s (spread 0.00002); target minus header barycentric correction -15.4 s; rms 0.0022
+R1003 s100 cam 3 ccd 3: 2876 frames; spacecraft-time step 199.99990 s (spread 0.00001); target minus header barycentric correction +29.4 s; rms 0.0017
+R1003 s101 cam 2 ccd 1: 2633 frames; spacecraft-time step 199.99990 s (spread 0.00002); target minus header barycentric correction -42.5 s; rms 0.0025
+  rid  sector  cycle  t_mid_btjd  err_s  depth
+R1003      99    334 4048.310044   97.1 0.0133
+R1003      99    335 4051.188578   88.8 0.0145
+R1003      99    340 4065.583896   99.9 0.0127
+R1003      99    341 4068.463359   89.4 0.0144
+R1003      99    342 4071.343124   83.6 0.0153
+R1003     100    343 4074.220181  130.8 0.0076
+R1003     100    344 4077.098236  141.8 0.0071
+R1003     100    345 4079.979124  141.1 0.0071
+R1003     100    346 4082.856112  121.7 0.0082
+R1003     100    347 4085.733621  139.2 0.0072
+R1003     100    348 4088.614505  138.7 0.0072
+R1003     100    349 4091.495865  127.8 0.0079
+R1003     100    350 4094.371897  104.0 0.0097
+R1003     100    351 4097.250672  113.0 0.0089
+R1003     100    352 4100.129713  135.0 0.0075
+R1003     101    353 4103.010946  160.7 0.0092
+R1003     101    354 4105.886784  147.7 0.0100
+R1003     101    355 4108.767107  150.7 0.0098
+R1003     101    356 4111.645674  152.2 0.0097
+R1003     101    357 4114.525150  167.3 0.0088
+R1003     101    358 4117.398889  188.2 0.0079
+R1003     101    359 4120.281393  186.0 0.0097
+R1003     101    360 4123.162115  140.3 0.0106
+R1003     101    361 4126.038131  105.9 0.0142
+local period per sector minus the mean P, FFI times (error scaled by the scatter about the line when above 1):
+  s99:  +23.0 +- 12.4 s per cycle (5 eclipses, median depth 0.014)
+  s100:   +2.1 +- 14.1 s per cycle (10 eclipses, median depth 0.008)
+  s101:  -20.0 +- 17.7 s per cycle (9 eclipses, median depth 0.010)

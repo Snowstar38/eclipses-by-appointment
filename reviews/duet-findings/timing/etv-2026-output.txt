@@ -1,0 +1,20 @@
+R423: 16 pre-2026 times (jitter 0 s), 7 new in sectors [np.int64(109), np.int64(110)] (median error 12 s)
+   forecast linear   : measured minus predicted -275 s (events -245, -260, -262, -267, -326, -279, -285)
+   forecast quadratic: measured minus predicted -529 s (events -486, -505, -512, -521, -585, -541, -552)
+   forecast circular light travel (P3 1437-7300 d at delta-chi2 < 4): measured minus predicted -91 to -6 s
+   forecast eccentric light travel (P3 546-7300 d at delta-chi2 < 4): measured minus predicted -532 to +1880 s
+   refit, all 23 times, jitter 30 s: chi2 linear 390.8 (21 dof), quadratic 387.3 (20)
+   refit circular light travel (m3 <= 0.929 Msun): chi2 3.0 (18 dof) at P3 4298 d, e 0.00, semi-amplitude 1290 s, m3 >= 0.89; delta-chi2 < 4: P3 455-4298 d, semi-amplitude 171-1290 s, m3 >= 0.19-0.89
+      sector O-C / model (s): s35:-1289/-1289  s61:-637/-643  s62:-605/-601  s89:+708/+712  s99:+1135/+1125  s109:+1283/+1282  s110:+1278/+1286
+   refit eccentric light travel (m3 <= 0.929 Msun): chi2 2.5 (16 dof) at P3 1463 d, e 0.45, semi-amplitude 163 s, m3 >= 0.18; delta-chi2 < 4: P3 455-6911 d, semi-amplitude 158-1468 s, m3 >= 0.18-0.79
+      sector O-C / model (s): s35:+147/+149  s61:-160/-162  s62:-163/-162  s89:+148/+148  s99:+129/+127  s109:-99/-102  s110:-134/-123
+R371: 26 pre-2026 times (jitter 52 s), 4 new in sectors [np.int64(110)] (median error 14 s)
+   forecast linear   : measured minus predicted +380 s (events +406, +391, +347, +375)
+   forecast quadratic: measured minus predicted -787 s (events -748, -772, -824, -804)
+   forecast circular light travel (P3 556-7300 d at delta-chi2 < 4): measured minus predicted +303 to +880 s
+   forecast eccentric light travel (P3 423-7300 d at delta-chi2 < 4): measured minus predicted +121 to +11666 s
+   refit, all 30 times, jitter 61 s: chi2 linear 616.9 (28 dof), quadratic 190.1 (27)
+   refit circular light travel (m3 <= 2.05 Msun): chi2 20.5 (25 dof) at P3 6911 d, e 0.00, semi-amplitude 2378 s, m3 >= 2.05; delta-chi2 < 4: P3 4709-6911 d, semi-amplitude 916-2378 s, m3 >= 0.86-2.05
+      sector O-C / model (s): s8:-2347/-2373  s9:-2383/-2376  s35:-1972/-1944  s36:-1929/-1914  s62:-634/-680  s89:+833/+861  s110:+1932/+1918
+   refit eccentric light travel (m3 <= 2.05 Msun): chi2 14.9 (23 dof) at P3 3647 d, e 0.60, semi-amplitude 931 s, m3 >= 1.07; delta-chi2 < 4: P3 961-5159 d, semi-amplitude 359-1949 s, m3 >= 0.46-2.04
+      sector O-C / model (s): s8:-472/-472  s9:-533/-534  s35:-858/-854  s36:-840/-842  s62:-276/-275  s89:+444/+444  s110:+901/+901

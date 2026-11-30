@@ -1,0 +1,62 @@
+A47 (HIP 1060, TIC 70858500) eclipse-shape solution on TESS-SPOC s29 and s69
+
+configuration (central, no third light, linear limb-darkening terms free): smaller star (Gaia component 1) in front at the long eclipse chi2 3079; larger star in front there chi2 18967 (n = 1953; its limb darkening -0.22, -0.35)
+   route 1 to the free fit: chi2 2524, e 0.4354, R/a 0.03889 + 0.02762
+   route 2 to the free fit: chi2 2017, e 0.4459, R/a 0.03939 + 0.02707
+
+adopted fit (lower chi2), everything free: chi2 2017 for n = 1953
+   e     0.44591 +- 0.00008
+   cosi  0.00184 +- 0.00003
+   rL    0.03939 +- 0.00001
+   rS    0.02707 +- 0.00001
+   J     1.03182 +- 0.00704
+   l3    -0.00077 +- 0.00053
+   uL1   0.29338 +- 0.02726
+   uS1   0.36461 +- 0.05815
+   uL2   0.24250 +- 0.04146
+   uS2   0.03504 +- 0.08670
+   omega (deg, per sector): s29 68.09, s69 68.10
+   s29 long  eclipse: rms 0.48 ppt, chi2/n 1.2
+   s29 short eclipse: rms 0.43 ppt, chi2/n 0.9
+   s69 long  eclipse: rms 0.76 ppt, chi2/n 1.0
+   s69 short eclipse: rms 0.78 ppt, chi2/n 1.0
+
+a sin i = 46.38 +- 0.70 Rsun (Gaia K1 + K2, light-curve e); M sin^3 i = 1.093 (component 1) + 1.211 (component 2) Msun; sin i = 0.999998
+R(component 2, larger) = 1.827 +- 0.028 Rsun; R(component 1, smaller) = 1.256 +- 0.019 Rsun; log g 3.998 and 4.279
+one star giving the pair's light at equal temperature: R = 2.23 Rsun (TIC radius 2.28)
+
+systematics (R in Rsun on the same a sin i):
+   linear baseline                                  chi2     2020  R 1.826 + 1.257  J 1.033  e 0.4452
+   limb darkening fixed 0.26/0.30, no third light   chi2     2195  R 1.828 + 1.256  J 1.043  e 0.4460
+   third light 0.05                                 chi2     7140  R 1.823 + 1.310  J 1.083  e 0.4454
+   e fixed at Gaia 0.4417                           chi2     2052  R 1.817 + 1.266  J 1.053  e 0.4417
+
+eclipse times (mid-eclipse: the midpoint of first and fourth contact of the adopted s69 model, shifted to fit each eclipse; errors scaled by sqrt(chi2/n) where above 1):
+   s2   long  1357.74796 +- 4.0 s  (chi2/n 1.37)
+   s2   short 1367.01039 +- 4.3 s  (chi2/n 2.59)
+   s29  long  2105.00545 +- 3.8 s  (chi2/n 1.17)
+   s29  short 2090.16373 +- 2.3 s  (chi2/n 0.92)
+   s69  long  3189.73407 +- 3.3 s  (chi2/n 1.03)
+   s69  short 3198.99928 +- 2.4 s  (chi2/n 1.05)
+   s96  long  3912.88638 +- 5.5 s  (chi2/n 0.56)
+   long eclipses on one period: 24.105080 +- 0.000001 d; residuals -1, -0, +3, -5 s
+   short-to-long interval: s2 14.84269 d +- 6 s, s29 14.84172 d +- 4 s, s69 14.83992 d +- 4 s
+   change -3.20 +- 0.09 s per cycle over 76 cycles (-0.809 min/yr); residuals -6, +6, -2 s (chi2 3.1 for 1 dof); s29 to s69 alone -3.37 +- 0.13
+   s29 to s69 from the fitted omegas: -3.37 s per cycle
+
+expected at pseudo-synchronous rotation (Omega/n = 2.35), GR 2.480e-06 rad/cycle, tides 9.85e-08-2.96e-07 (k2 0.002-0.006): -1.48 to -1.59 s per cycle
+measured -3.20 +- 0.09 s per cycle = 5.592e-06 +- 1.5e-07 rad/cycle; excess over GR + tides 2.91e-06 rad/cycle (18.8 sigma)
+rotation both stars would need for tides to supply the excess:
+   k2 0.004: Omega/n 17.9 (P_rot 1.35 d), v_eq 69 and 47 km/s
+   k2 0.004: Omega/n 19.9 (P_rot 1.21 d), v_eq 76 and 52 km/s
+   k2 0.006: Omega/n 14.4 (P_rot 1.67 d), v_eq 55 and 38 km/s
+   k2 0.006: Omega/n 16.0 (P_rot 1.50 d), v_eq 62 and 42 km/s
+a third body supplying the excess (quadrupole precession, coplanar, circular outer orbit: 3pi/2 q3 (P/P_out)^2 sqrt(1-e^2) per cycle);
+light-travel effect tested on the seven eclipse times (99%: chi2 < 11.34 for 3 dof):
+   m3 0.005 Msun (   5 M_Jup): P_out   3.6 yr, a_out  3.1 au, light-travel semi-amplitude      3 s x sin i_out; coplanar phases allowed 100%; largest amplitude allowed at the most favourable phase     3 s, so sin i_out < 1.00
+   m3 0.010 Msun (  10 M_Jup): P_out   5.1 yr, a_out  3.9 au, light-travel semi-amplitude      8 s x sin i_out; coplanar phases allowed  39%; largest amplitude allowed at the most favourable phase    42 s, so sin i_out < 1.00
+   m3 0.020 Msun (  21 M_Jup): P_out   7.1 yr, a_out  4.9 au, light-travel semi-amplitude     21 s x sin i_out; coplanar phases allowed   0%; largest amplitude allowed at the most favourable phase    11 s, so sin i_out < 0.54
+   m3 0.050 Msun (  52 M_Jup): P_out  11.2 yr, a_out  6.7 au, light-travel semi-amplitude     71 s x sin i_out; coplanar phases allowed   0%; largest amplitude allowed at the most favourable phase    22 s, so sin i_out < 0.31
+   m3 0.100 Msun ( 105 M_Jup): P_out  15.7 yr, a_out  8.4 au, light-travel semi-amplitude    174 s x sin i_out; coplanar phases allowed   0%; largest amplitude allowed at the most favourable phase    52 s, so sin i_out < 0.30
+   m3 0.300 Msun ( 314 M_Jup): P_out  26.1 yr, a_out 12.1 au, light-travel semi-amplitude    696 s x sin i_out; coplanar phases allowed   0%; largest amplitude allowed at the most favourable phase   215 s, so sin i_out < 0.31
+   m3 1.000 Msun (1048 M_Jup): P_out  42.3 yr, a_out 18.1 au, light-travel semi-amplitude   2730 s x sin i_out; coplanar phases allowed   0%; largest amplitude allowed at the most favourable phase   858 s, so sin i_out < 0.31

@@ -1,0 +1,24 @@
+A47 s106 cam 2 ccd 3: 1987 frames; spacecraft-time step 199.99990 s (spread 0.00002); target minus header barycentric correction -8.0 s
+   short eclipse: 648 frames (389 in eclipse), depth 0.311, time 4235.519736 +- 3.6 s (chi2/n 0.67; frame noise 1.10 ppt)
+   long  eclipse: 821 frames (605 in eclipse), depth 0.328, time 4250.357564 +- 5.7 s (chi2/n 0.50; frame noise 1.20 ppt)
+   short eclipse near 4259.62: not covered on both sides, skipped
+   systematics (aperture radius in pixels, baseline order, extra light): interval and times minus the adopted ones (s)
+      R 1.5, order 2, extra light free: first short +1.3, long +13.2, interval +11.9
+      R 3.5, order 2, extra light free: first short +1.4, long +3.4, interval +2.0
+      R 2.5, order 1, extra light free: first short -0.0, long -0.1, interval -0.1
+      R 2.5, order 2, extra light none: first short +1.3, long +2.8, interval +1.5
+      R 2.5, order 3, extra light free: first short +1.9, long +5.3, interval +3.5
+   eclipse length, s106 against the s69 model (stretch 1 = same length; a third body that tilts the orbit changes it):
+      short: stretch 1.00048 +- 0.00057 (a 0.2-min change in a 6.9-h eclipse); time +0.1 s from the fixed-length fit
+      long : stretch 0.99926 +- 0.00049 (a 0.7-min change in a 16-h eclipse); time +1.0 s from the fixed-length fit
+s106 intervals: 1281988 +- 7 (short eclipse 4235.520); combined at their mean cycle 1281988 +- 7
+
+short-to-long interval (s): s2 1282408 +- 6, s29 1282324 +- 4, s69 1282169 +- 4; s106 measured 1281988 +- 7
+forecast for s106 (43 cycles after s69):
+   measured drift (-3.20 s per cycle, from s2, s29, s69): 1282033 +- 7 s; measured minus forecast -45 +- 10 s
+   GR plus tides (-1.48 to -1.59 s per cycle) from s69: 1282101 to 1282106 +- 4 s; measured minus forecast -117 to -112 +- 8 s
+all four intervals: -3.48 +- 0.07 s per cycle over 119 cycles (chi2 23.9 for 2); 2.45 times GR alone (-1.42); excess over GR plus tides 29.0 to 30.7 sigma
+rate between neighbouring intervals (s per cycle): s2-s29 -2.80 +- 0.25, s29-s69 -3.37 +- 0.13, s69-s106 -4.20 +- 0.18
+quadratic in cycle: curvature -0.00866 +- 0.00177 s per cycle^2 (chi2 0.08 for 1); the rate goes from -2.49 at s2 to -4.55 at s106
+one rate through s29, s69 and s106 only: chi2 10.1 for 1
+annular eclipses 2018-2026 on one period: 24.105080 d; residuals -1, -0, +3, -5, +0 s

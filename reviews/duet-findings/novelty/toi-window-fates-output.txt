@@ -1,0 +1,43 @@
+1. Fates
+TOI-586.01 TIC 131979339: main search 18 windows, best-event z 20.0
+   revisit register: cohort next256, P 22.63769 d, z 9.26, triage known_recovery
+   period-free review: no row
+TOI-2008.01 TIC 70887357: main search 3 windows, best-event z 29.2
+   revisit register: no row
+   period-free review Q025: PLAUSIBLE, KNOWN, NOT_CLAIM_ELIGIBLE
+TOI-2544.01 TIC 341419787: main search 43 windows, best-event z not recorded
+   revisit register: cohort remaining_cached, P 21.06888 d, z 9.70, triage weak_noise
+   period-free review Q068: CONFIRMED, KNOWN, KNOWN_RECOVERY, P 21.0690 d, depth 4.0 ppt
+
+2. TOI-2008 dips (trapezoid on a quadratic baseline, +-1 d)
+   s 5 QLP       n  88  T_mid 1454.3413 +- 0.0015 d  depth 3.28 ppt  total 7.57 h  ingress 2.26 h  rms 0.18 ppt
+   s 5 TESS-SPOC n  95  T_mid 1454.3308 +- 0.0020 d  depth 3.02 ppt  total 7.31 h  ingress 2.40 h  rms 0.19 ppt
+   s32 QLP       n 286  T_mid 2178.1693 +- 0.0017 d  depth 3.13 ppt  total 7.63 h  ingress 2.54 h  rms 0.27 ppt
+   s32 TESS-SPOC n 288  T_mid 2178.1694 +- 0.0015 d  depth 3.20 ppt  total 7.42 h  ingress 2.44 h  rms 0.27 ppt
+   s 5 mean T_mid 1454.3375 +- 0.0012 (QLP - TESS-SPOC +0.0105 d)
+   s32 mean T_mid 2178.1693 +- 0.0011 (QLP - TESS-SPOC -0.0001 d)
+   separation 723.8318 d; cycle counts within 3 sigma of Gaia SB1 P: [14] -> 51.7023 d
+
+3. Gaia DR3 SB1: P 51.62784 +- 0.03940 d, e 0.241 +- 0.008, omega 277.9 +- 2.3 deg
+   conjunction A, cycle 21: predicted 1477.304, dip - predicted -22.966 d, sigma 0.884 (independent 1.053), z -25.99
+   conjunction A, cycle 35: predicted 2200.094, dip - predicted -21.924 d, sigma 1.424 (independent 1.532), z -15.39
+   conjunction B, cycle 20: predicted 1452.611, dip - predicted  +1.726 d, sigma 0.905 (independent 0.917), z +1.91
+   conjunction B, cycle 34: predicted 2175.401, dip - predicted  +2.768 d, sigma 1.452 (independent 1.434), z +1.91
+   draws (conjunction B, cycles 20 and 34): sigma 0.906 and 1.453 d, correlation 0.998; joint chi2 3.66 for 2, p 0.160
+   period from the dips 51.7023 d: +1.89 sigma from SB1
+   astrometric (OrbitalTargetedSearchValidated): P 51.564 +- 0.099 d (+1.39 sigma from the dips), e 0.26 +- 0.09, photocentre a0 0.48 mas, inclination 90.1 deg
+   |90 - i| from the Thiele-Innes errors (no correlations): median 4.8, 68% 7.0, 95% 13.8 deg
+
+4. Geometry (TIC R1 1.95 Rsun, Gaia minimum M2 0.36 Msun, R2 ~ M2 in solar units)
+   M1 1.2: a 67.7 Rsun, separation at A 83.7, at B 51.4 (ratio 0.614); eclipse at B needs i > 87.43 deg, at A i > 88.42; a grazing chord at B (b = R1) lasts 5.6 h, a central one 10.5 h
+   M1 1.5: a 71.7 Rsun, separation at A 88.8, at B 54.5 (ratio 0.614); eclipse at B needs i > 87.58 deg, at A i > 88.51; a grazing chord at B (b = R1) lasts 5.3 h, a central one 9.9 h
+
+5. Disc models of the two dips (757 points, 4 light curves, 18 parameters)
+   M1 1.2 R2 0.30: occultation chi2 765, L2 3.11 ppt, b_B 1.58 Rsun (0.81 R1), i 88.24 deg, b_A 2.57 Rsun against R1+R2 2.25; transit chi2 3280 (b 2.03); delta chi2 2515
+   M1 1.2 R2 0.36: occultation chi2 757, L2 3.21 ppt, b_B 1.58 Rsun (0.81 R1), i 88.24 deg, b_A 2.57 Rsun against R1+R2 2.31; transit chi2 3409 (b 2.10); delta chi2 2652
+   M1 1.2 R2 0.45: occultation chi2 777, L2 3.81 ppt, b_B 1.65 Rsun (0.84 R1), i 88.17 deg, b_A 2.68 Rsun against R1+R2 2.40; transit chi2 3508 (b 2.21); delta chi2 2731
+   M1 1.5 R2 0.30: occultation chi2 788, L2 3.05 ppt, b_B 1.53 Rsun (0.78 R1), i 88.40 deg, b_A 2.48 Rsun against R1+R2 2.25; transit chi2 3604 (b 2.03); delta chi2 2816
+   M1 1.5 R2 0.36: occultation chi2 757, L2 3.13 ppt, b_B 1.52 Rsun (0.78 R1), i 88.40 deg, b_A 2.48 Rsun against R1+R2 2.31; transit chi2 3729 (b 2.10); delta chi2 2971
+   M1 1.5 R2 0.45: occultation chi2 767, L2 3.38 ppt, b_B 1.54 Rsun (0.79 R1), i 88.38 deg, b_A 2.51 Rsun against R1+R2 2.40; transit chi2 3831 (b 2.21); delta chi2 3064
+   companion TESS light share, primary 5600 K and 1.95 Rsun: 0.36 Rsun 3400 K 3.8 ppt, 0.45 Rsun 3550 K 7.6 ppt, 0.55 Rsun 3750 K 14.9 ppt
+   companion TESS light share, primary 5900 K and 1.95 Rsun: 0.36 Rsun 3400 K 3.2 ppt, 0.45 Rsun 3550 K 6.3 ppt, 0.55 Rsun 3750 K 12.4 ppt

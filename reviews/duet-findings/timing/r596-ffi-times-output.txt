@@ -1,0 +1,50 @@
+s  8 camera 2 CCD 2: 951 cadences of 30.0 min, 1517.41-1541.99; reference pixel at RA 137.98 Dec -34.76, barycentric shift +26.2 s
+s 35 camera 2 CCD 1: 2815 cadences of 10.0 min, 2255.00-2279.98; reference pixel at RA 129.80 Dec -31.63, barycentric shift +25.1 s
+s 62 camera 2 CCD 1: 10811 cadences of 3.3 min, 2988.45-3014.15; reference pixel at RA 131.88 Dec -34.14, barycentric shift +36.5 s
+s 89 camera 2 CCD 1: 11998 cadences of 3.3 min, 3718.14-3746.60; reference pixel at RA 132.52 Dec -34.39, barycentric shift +35.7 s
+s 99 camera 2 CCD 4: 8408 cadences of 3.3 min, 4046.12-4073.78; reference pixel at RA 139.20 Dec -28.59, barycentric shift -9.5 s
+s109 camera 4 CCD 3: 11173 cadences of 3.3 min, 4318.56-4345.28; reference pixel at RA 133.46 Dec -36.15, barycentric shift -31.0 s
+s110 camera 4 CCD 1: 6919 cadences of 3.3 min, 4345.50-4364.35; reference pixel at RA 139.54 Dec -29.82, barycentric shift +12.2 s
+primary: template depth 184 ppt, 27 eclipses timed
+secondary: template depth 65 ppt, 27 eclipses timed
+
+primary linear ephemeris: T0 1525.868091, P 5.3393858 d
+
+FFI against the house QLP times for the same eclipses (timing/etv-events.csv):
+   s  8 1525.8674: FFI - QLP -2.10 +- 0.50 min
+   s 62 2994.2015: FFI - QLP -2.12 +- 0.36 min
+   s 62 2999.5407: FFI - QLP -1.81 +- 0.39 min
+   s 62 3004.8802: FFI - QLP -1.76 +- 0.40 min
+   s 62 3010.2194: FFI - QLP -1.50 +- 0.35 min
+   s 99 4067.4165: not timed here (its core or one side is uncovered; FFI data gap 4067.19-4067.41)
+
+sector means of O - C (min) against the primary ephemeris; secondaries less their mean offset (-0.39 min from phase 0.5):
+   s  8 (2019.1)  primaries 4:  -2.89 +- 0.21   secondaries 4:  -1.35 +- 0.61
+   s 35 (2021.1)  primaries 4:  +0.17 +- 0.19   secondaries 3:  -0.61 +- 0.56
+   s 62 (2023.1)  primaries 5:  +1.30 +- 0.11   secondaries 4:  +1.21 +- 0.28
+   s 89 (2025.2)  primaries 4:  +0.74 +- 0.12   secondaries 5:  +0.05 +- 0.25
+   s 99 (2026.1)  primaries 2:  -0.01 +- 0.26   secondaries 4:  -0.09 +- 0.32
+   s109 (2026.8)  primaries 5:  -1.08 +- 0.14   secondaries 4:  -0.05 +- 0.36
+   s110 (2026.9)  primaries 3:  -1.09 +- 0.17   secondaries 3:  -1.28 +- 0.38
+
+fits (x = (cycle - 300)/300):
+   primaries   N 27: linear chi2 496.8 for 25, quadratic 13.8 for 24; x^2 term -4.22 +- 0.19 min
+   secondaries N 27: linear chi2 125.4 for 25, quadratic 102.6 for 24; x^2 term -2.43 +- 1.05 min
+   primaries: dP/dt = -1.22e-08 (P/Pdot = 1.20 Myr)
+   primaries in sectors 8-89: linear chi2 155.0, quadratic 5.0 for 14; dP/dt -1.22e-08
+   primaries in sectors 35-110: linear chi2 143.0, quadratic 12.5 for 20; dP/dt -1.20e-08
+
+all 54 eclipses: linear chi2 623.1 for 51, quadratic 127.2 for 50; circular light-travel orbit best 126.9 for 49, outer periods within scaled delta chi2 4: 3716-24951 d (10-68 yr), semi-amplitude 1.8-44.0 min
+   P_out     800 d: chi2   210.9, semi-amplitude 2.48 min
+   P_out    1157 d: chi2   577.1, semi-amplitude 0.67 min
+   P_out    1672 d: chi2   552.1, semi-amplitude 1.05 min
+   P_out    2417 d: chi2   234.9, semi-amplitude 1.46 min
+   P_out    3494 d: chi2   137.3, semi-amplitude 1.73 min
+   P_out    5052 d: chi2   128.0, semi-amplitude 2.66 min
+   P_out    7303 d: chi2   127.0, semi-amplitude 4.82 min
+   P_out   10558 d: chi2   126.9, semi-amplitude 9.45 min
+   P_out   15264 d: chi2   127.0, semi-amplitude 19.20 min
+   P_out   22066 d: chi2   127.2, semi-amplitude 38.57 min
+
+as light travel, the curvature is a line-of-sight acceleration of -0.25 km/s per year (systemic velocity falling); -0.7 km/s across Gaia DR3 (34 months), -1.4 km/s across DR4 (66 months)
+   a tertiary must have m3/d^2 >= 1.34e-03 Msun/au^2: 0.2 Msun within 12 au, 0.5 Msun within 19 au, 1.0 Msun within 27 au

@@ -1,0 +1,69 @@
+A55 (BD+60 397, TIC 11156440): eclipse geometry, radii and apsidal motion from TESS.
+
+Geometry from the three sector-58 TESS-SPOC eclipses (rms 0.71 ppt):
+  t_A (BTJD)   2885.37200 ± 0.00004 (formal)
+  e cos w      0.10489 ± 0.00002 (formal)
+  e sin w      0.45992 ± 0.00029 (formal)
+  i (deg)      89.57486 ± 0.01936 (formal)
+  R1/a         0.08230 ± 0.00004 (formal)
+  R2/a         0.03768 ± 0.00004 (formal)
+  L2/(L1+L2)   0.18031 ± 0.00038 (formal)
+  e = 0.4717, omega = 77.15 deg (Gaia DR3 SB1: 0.459 ± 0.039, 85.3 ± 2.9); star 2 / star 1 TESS surface brightness 1.05
+  limb darkening (0.2, 0.2): e cos w 0.10473 e sin w 0.4626 i 89.99 R1/a 0.0814 R2/a 0.0379 L2 0.1819 rms 0.752 ppt
+  limb darkening (0.4, 0.2): e cos w 0.10478 e sin w 0.4615 i 89.18 R1/a 0.0839 R2/a 0.0370 L2 0.1738 rms 0.769 ppt
+  limb darkening (0.25, 0.3): e cos w 0.10491 e sin w 0.4596 i 89.55 R1/a 0.0824 R2/a 0.0377 L2 0.1807 rms 0.710 ppt
+  limb darkening (0.45, 0.05): e cos w 0.10477 e sin w 0.4617 i 89.29 R1/a 0.0833 R2/a 0.0371 L2 0.1747 rms 0.759 ppt
+
+Per-sector e cos w and e sin w (i, radii, light ratio held; depth scale free):
+  s18      e cos w 0.10507 ± 0.00002   e sin w 0.4600 ± 0.0003   omega 77.134
+  s58      e cos w 0.10489 ± 0.00001   e sin w 0.4599 ± 0.0001   omega 77.152
+  s58-qlp  e cos w 0.10490 ± 0.00001   e sin w 0.4604 ± 0.0002   omega 77.166
+  s85      e cos w 0.10496 ± 0.00002   e sin w 0.4600 ± 0.0002   omega 77.145
+
+Model interval from conjunction A to the middle of eclipse B: 12.22217 d
+
+Single-event times (shape fixed at the sector-58 geometry; centre, depth scale, quadratic baseline):
+  s18      A cycle  -51  t = 1801.37308 ± 0.31 min (formal 0.18)  depth scale 1.007  rms 0.59 ppt
+  s18      B cycle  -51  t = 1813.59804 ± 0.19 min (formal 0.19)  depth scale 1.007  rms 0.37 ppt
+  s58      A cycle    0  t = 2885.37200 ± 0.20 min (formal 0.08)  depth scale 0.975  rms 0.75 ppt
+  s58      B cycle    0  t = 2897.59418 ± 0.12 min (formal 0.12)  depth scale 0.975  rms 0.68 ppt
+  s58      A cycle    1  t = 2906.62687 ± 0.19 min (formal 0.07)  depth scale 0.975  rms 0.71 ppt
+  s58-qlp  A cycle    0  t = 2885.37195 ± 0.20 min (formal 0.08)  depth scale 1.025  rms 0.78 ppt
+  s58-qlp  B cycle    0  t = 2897.59473 ± 0.33 min (formal 0.14)  depth scale 1.026  rms 0.83 ppt
+  s58-qlp  A cycle    1  t = 2906.62689 ± 0.20 min (formal 0.07)  depth scale 1.024  rms 0.74 ppt
+  s85      B cycle   34  t = 3620.25926 ± 0.20 min (formal 0.12)  depth scale 1.002  rms 0.68 ppt
+  s85      A cycle   35  t = 3629.29053 ± 0.51 min (formal 0.22)  depth scale 1.012  rms 1.92 ppt
+
+Interval from conjunction A to conjunction B (same orbit):
+  A ephemeris from sectors 18 + 58: P = 21.254881 ± 0.40 s; sector 85 A event is -3.31 min off it
+  2019 s18                                 cycle  -51  12.22496 d ± 0.37 min  (+4.01 min vs 2022)
+  2022 s58                                 cycle    0  12.22217 d ± 0.23 min  (+0.00 min vs 2022)
+  2022 s58 QLP                             cycle    0  12.22278 d ± 0.38 min  (+0.88 min vs 2022)
+  2024 s85, A from the 2019-22 ephemeris   cycle   34  12.22132 d ± 0.36 min  (-1.23 min vs 2022)
+  2024 s85, A from its own event           cycle   34  12.22361 d ± 0.55 min  (+2.07 min vs 2022)
+  product floor (TESS-SPOC minus QLP on the same sector-58 B eclipse): 0.80 min, added to each interval below
+  line through 2019, 2022 and 2024 (A from the ephemeris): -3.79 ± 0.87 s per cycle, chi2 0.7 for 1 dof
+  QLP only (2019, 2022, 2024): -3.70 ± 0.36 s per cycle, chi2 0.00 for 1 dof; steps -3.68 and -3.73 s per cycle
+  30-min binning of sector 58 moves the A and B times by -0.01, -0.01, +0.00 min
+  sector 85 B event (3620.26): median background -354, 5-95% -461 to -244; quality-flagged 0%
+  sector 85 A event (3629.29): median background 11802, 5-95% -2702 to 46600; quality-flagged 85%
+  sector 85 A event from its ingress alone 3629.29190 ± 0.62 min, from its egress alone 3629.29012 ± 0.19 min
+  2024 s85, A from the ingress alone: 12.22224 d ± 0.65 min (+0.10 min vs 2022)
+  A times against Table A1b (P 21.254843, T0 BTJD 1801.37455): s18 -2.12 min, s58 +0.66 min, s58 +0.70 min, s85 -0.75 min
+  change per cycle: 2019-22 -4.72 ± 0.51 s; 2022-24 -2.18 ± 0.76 s (A from the ephemeris) or +3.66 ± 1.05 s (A from the sector-85 event)
+
+Expected change per cycle of the A-to-B interval (dI/dw = -172.5 min per degree):
+  M2    K1    M1    a     R1    R2   GR only   GR+tides k2=0.002 / 0.004 / 0.006 (s per cycle)
+  1.4  51.4  2.26  49.8  4.09  1.87   -2.24    -4.05 /  -5.86 /  -7.66
+  1.4  54.9  1.91  48.1  3.96  1.81   -2.10    -4.15 /  -6.21 /  -8.26
+  1.4  58.5  1.62  46.7  3.84  1.76   -1.97    -4.32 /  -6.67 /  -9.02
+  1.6  51.4  2.87  53.2  4.38  2.00   -2.56    -4.24 /  -5.91 /  -7.58
+  1.6  54.9  2.45  51.5  4.23  1.94   -2.40    -4.28 /  -6.16 /  -8.04
+  1.6  58.5  2.09  49.9  4.11  1.88   -2.25    -4.38 /  -6.51 /  -8.64
+  1.8  51.4  3.53  56.4  4.64  2.13   -2.88    -4.45 /  -6.02 /  -7.59
+  1.8  54.9  3.03  54.6  4.49  2.06   -2.70    -4.45 /  -6.20 /  -7.95
+  1.8  58.5  2.60  52.9  4.35  1.99   -2.54    -4.50 /  -6.47 /  -8.43
+  2.0  51.4  4.24  59.5  4.89  2.24   -3.20    -4.69 /  -6.18 /  -7.67
+  2.0  54.9  3.65  57.5  4.73  2.17   -3.00    -4.65 /  -6.30 /  -7.95
+  2.0  58.5  3.15  55.8  4.59  2.10   -2.82    -4.66 /  -6.50 /  -8.33
+  The forecast in apsidal-forecast.csv (TIC radius 6.56 Rsun for star 1, 1 Msun) gives 93 min over 2019.5-2028.5, about -36 s per cycle.

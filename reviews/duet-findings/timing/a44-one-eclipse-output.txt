@@ -1,0 +1,32 @@
+ephemeris: P 21.1060199 d, t0 1325.4888 BTJD, box 0.10 d; deepest secondary box at phase 0.3225, S/N 29.5
+eclipse seen (s28): depth 60 ppt, first-to-last contact about 0.14 d
+conjunction A: separation 60.4 Rsun, transverse speed 7.15 Rsun/d, central duration 0.744 d
+conjunction B: separation 19.3 Rsun, transverse speed 22.41 Rsun/d, central duration 0.237 d
+if the eclipse seen is conjunction B: b = 0.81 there, b = 2.54 at the other (no eclipse)
+if the eclipse seen is conjunction A: b = 0.98 there, b = 0.31 at the other (eclipse expected)
+the other conjunction falls at phase 0.6312 after conjunction A, or 0.3688 after B
+
+per light curve: mean flattened flux in the box at the reported secondary phase and at phase 0.631 (where a near-central eclipse would be if the eclipse seen were at apastron)
+  s1 qlp       | phase 0.3225:  +0.01 ppt (4 pts, noise 0.39 ppt/pt) | phase 0.6312:  -0.00 ppt (1 pts, noise 0.39 ppt/pt)
+  s1 tess-spoc | phase 0.3225:  +0.08 ppt (4 pts, noise 0.52 ppt/pt) | phase 0.6312:  +0.76 ppt (4 pts, noise 0.52 ppt/pt)
+  s2 qlp       | phase 0.3225:  -0.27 ppt (5 pts, noise 0.34 ppt/pt) | phase 0.6312:  -0.04 ppt (54 pts, noise 0.34 ppt/pt)
+  s2 tess-spoc | phase 0.3225:  -0.51 ppt (5 pts, noise 0.45 ppt/pt) | phase 0.6312:  -0.08 ppt (69 pts, noise 0.45 ppt/pt)
+  s28 qlp       | phase 0.3225:  -0.08 ppt (14 pts, noise 0.67 ppt/pt) | phase 0.6312:  +0.06 ppt (106 pts, noise 0.67 ppt/pt)
+  s28 tess-spoc | phase 0.3225:  -0.97 ppt (14 pts, noise 0.66 ppt/pt) | phase 0.6312:  +0.18 ppt (107 pts, noise 0.66 ppt/pt)
+  s68 qlp       | phase 0.3225:  +0.23 ppt (21 pts, noise 1.10 ppt/pt) | phase 0.6312:  +0.01 ppt (236 pts, noise 1.10 ppt/pt)
+  s68 tess-spoc | phase 0.3225:  +9.77 ppt (34 pts, noise 1.38 ppt/pt) | phase 0.6312:  +1.78 ppt (241 pts, noise 1.38 ppt/pt)
+  s96 qlp       | phase 0.3225:  -0.02 ppt (43 pts, noise 0.92 ppt/pt) | phase 0.6312:  -0.02 ppt (299 pts, noise 0.92 ppt/pt)
+
+s68 TESS-SPOC PDCSAP around the reported secondary (0.1-d medians, all quality flags shown):
+  3167.97  no data
+  3168.07  no data
+  3168.17  no data
+  3168.27  no data
+  3168.37  no data
+  3168.47  0.9931  (13 pts, 0 flagged)
+  3168.57  0.9967  (43 pts, 0 flagged)
+  3168.67  1.0009  (43 pts, 0 flagged)
+  3168.77  1.0039  (43 pts, 0 flagged)
+  3168.87  1.0056  (43 pts, 0 flagged)
+  3168.97  1.0059  (44 pts, 0 flagged)
+  3169.07  1.0052  (43 pts, 0 flagged)
