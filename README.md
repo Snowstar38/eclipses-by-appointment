@@ -11,6 +11,8 @@
 | Earlier machine or pipeline detection (November 24) | 30 | 16 | 46 |
 | **Total** | **1,494** | **545** | **2,039** |
 
+**Every system in one table:** [PDF](catalogue/systems-table.pdf) · [CSV](catalogue/systems-table.csv), with identifiers, ephemerides, how each was found, confidence and earlier machine-learning or Chopard-Vilhem flags ([notes](catalogue/README.md)).
+
 The 154-target mixed-method review validates one earlier machine-selected eclipse candidate (R1867). The repeat is localized to TIC 257808672, a neighboring source previously catalogued as a variable and flagged by Kostov et al. [Mixed-method measurements and credit](reviews/2026-11-24-mixed-method-154/host-257808672.md)
 
 The paired review of 402 queued Fable targets adds 9 hosts (R1858–R1866). [Paired review and measurements](reviews/2026-11-24-fable-paired-review/README.md)
