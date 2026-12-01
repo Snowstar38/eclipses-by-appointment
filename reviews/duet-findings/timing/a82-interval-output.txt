@@ -1,0 +1,44 @@
+A82 (TIC 317250623, 19.605 d, Gaia e 0.186, omega 36 deg): the primary-to-secondary interval in every TESS
+ephemeris P 19.6052711 d, primary T0 1.67960 BTJD, box duration 3.6 h, secondary at phase 0.5925 (S/N 845)
+
+sector  year     primary O-C (min)   secondary O-C     interval shift    primary depth    secondary depth (ppt)
+  s11  2019.35     -4.38 ± 0.18     +46.16 ± 0.80     +50.53 ± 0.82       nan ±  nan      17.7 ±  0.1  (qlp)
+  s12  2019.43     -0.28 ± 1.11       +nan ±  nan       +nan ±  nan       nan ±  nan       nan ±  nan  (qlp)
+  s13  2019.51      +nan ±  nan     +39.89 ± 1.42       +nan ±  nan       nan ±  nan      17.9 ±  0.1  (qlp)
+  s27  2020.54     +3.74 ± 0.64     +27.29 ± 0.43     +23.56 ± 0.76      93.6 ±  0.1      19.4 ±  0.1  (qlp)
+  s38  2021.37     -5.40 ± 0.12       +nan ±  nan       +nan ±  nan      96.2 ±  0.1       nan ±  nan  (qlp)
+  s65  2023.37     +1.18 ± 0.08      +1.48 ± 0.50      +0.30 ± 0.51      93.4 ±  0.1      19.5 ±  0.1  (tess-spoc)
+  s66  2023.46     -0.71 ± 0.75       +nan ±  nan       +nan ±  nan      93.8 ±  0.1       nan ±  nan  (tess-spoc)
+  s67  2023.54      +nan ±  nan      +1.63 ± 1.06       +nan ±  nan       nan ±  nan      19.6 ±  0.1  (tess-spoc)
+  s93  2025.46     +1.64 ± 0.25     -15.14 ± 0.70     -16.77 ± 0.74      97.0 ±  0.2      20.7 ±  0.1  (qlp)
+  s94  2025.52     +0.09 ± 0.11     -15.63 ± 2.48     -15.72 ± 2.48      79.1 ±  0.1      19.4 ±  0.4  (qlp)
+
+Interval (secondary minus primary O-C), 5 sectors with both eclipses, 6.17 yr:
+  degree 1: slope at 2022 -10.22 ± 0.16 min/yr; chi2 201.2 for 3 (slope error scaled by the scatter: ± 1.27)
+  degree 2: slope at 2022 -10.88 ± 0.17 min/yr, curvature +1.77 ± 0.17 min/yr^2; chi2 98.5 for 2
+  e cos w from the secondary phase +0.1453 (Gaia +0.1505); with Gaia's e sin w +0.109, d(omega)/dt = +0.298 ± 0.005 deg/yr (apsidal period 1208 yr); relativity plus tides give -0.095 min/yr (timing/apsidal-forecast.csv), 108 times less
+  the change of e cos w over the TESS span: -0.0035
+  coplanar third body making that rate (quadrupole order), outer period for m3/(m1+m2+m3) and e_out:
+    m3 fraction 0.10, e_out 0.0: P_out    798 d ( 2.2 yr)
+    m3 fraction 0.10, e_out 0.5: P_out    991 d ( 2.7 yr)
+    m3 fraction 0.20, e_out 0.0: P_out   1129 d ( 3.1 yr)
+    m3 fraction 0.20, e_out 0.5: P_out   1401 d ( 3.8 yr)
+    m3 fraction 0.33, e_out 0.0: P_out   1450 d ( 4.0 yr)
+    m3 fraction 0.33, e_out 0.5: P_out   1800 d ( 4.9 yr)
+    m3 fraction 0.50, e_out 0.0: P_out   1785 d ( 4.9 yr)
+    m3 fraction 0.50, e_out 0.5: P_out   2215 d ( 6.1 yr)
+  mean of the two eclipses' O-C, degree 1: +8.39 ± 0.17, -4.63 ± 0.08; chi2 14.4 for 3
+  mean of the two eclipses' O-C, degree 2: +7.75 ± 0.26, -4.73 ± 0.08, +0.14 ± 0.04; chi2 4.0 for 2
+  mean O-C by sector (min): s11 +20.89, s27 +15.52, s65 +1.33, s93 -6.75, s94 -7.77
+
+22 individual eclipse times (11 primaries, 11 secondaries). No light travel: chi2 5491 for 17
+  circular light travel, best P_out 995 d, semi-amplitude 5.23 min (a sin i 0.63 au), chi2 889 for 15
+  other minima within 25% of the best chi2: 995 d (889)
+  with a 2.36-min scatter term (reduced chi2 1 for the light-travel fit): no light travel chi2 20.6, light travel 12.7 (2 more parameters and the period searched); P_out within dchi2 4: 206-1628 d (not one range)
+  at P_out 365 d (TESS year aliases): chi2 3973
+  at P_out 730 d (TESS year aliases): chi2 2642
+  pri depth: 93.9 ppt at 2022, slope -2.24 ± 0.02 ppt/yr; chi2 14936.5 for 4 (products differ in dilution; same-product pairs below)
+  sec depth: 19.1 ppt at 2022, slope +0.42 ± 0.01 ppt/yr; chi2 203.9 for 5 (products differ in dilution; same-product pairs below)
+    qlp: s11 nan/17.7, s12 nan/nan, s13 nan/17.9, s27 93.6/19.4, s38 96.2/nan, s93 97.0/20.7, s94 79.1/19.4
+    tess-spoc: s65 93.4/19.5, s66 93.8/nan, s67 nan/19.6
+Gaia DR3 SB2 (5193353340543454848): P 19.6065 ± 0.0015 d, goodness of fit 10.75, worse than 93% of the 202 appointment orbits in fable51-nss-appointments.csv

@@ -1,0 +1,65 @@
+A104 (TIC 353453805): what orbit the periastron brightening itself asks for.
+  sector 41: 3658 cadences, 10.0-min
+  sector 55: 3771 cadences, 10.0-min
+  sector 56: 11764 cadences, 3.3-min
+  sector 75: 11675 cadences, 3.3-min
+  sector 76: 10876 cadences, 3.3-min
+  sector 82: 10574 cadences, QLP SAP flux
+  sector 83: 10353 cadences, QLP SAP flux
+  11824 out-of-eclipse 20-min bins; rms with no orbit term 3.88 ppt (weighted)
+
+Fixed orbits (tide + irradiation + beaming; tide only in brackets):
+  eclipse orbit: e 0.4189, w  11.40, periastron at phase -0.0988; S 4.35e-04, irradiation 1.20e-04, beaming 1.35e-03; chi2 7096; residual at -0.12 to -0.10 +0.34 ppt
+    [tide only]: e 0.4189, w  11.40, periastron at phase -0.0988; S 4.44e-04, irradiation 0.00e+00, beaming 0.00e+00; chi2 9609; residual at -0.12 to -0.10 +1.96 ppt
+  Gaia SB2 orbit: e 0.4754, w  24.06, periastron at phase -0.0666; S 2.35e-04, irradiation -2.48e-04, beaming 1.32e-03; chi2 8356; residual at -0.12 to -0.10 +1.73 ppt
+    [tide only]: e 0.4754, w  24.06, periastron at phase -0.0666; S 2.58e-04, irradiation 0.00e+00, beaming 0.00e+00; chi2 10866; residual at -0.12 to -0.10 +3.44 ppt
+
+Free e and w (primary held at conjunction A): best e 0.670, w -25.5 deg, chi2 7005
+  dchi2 < 1: e 0.665-0.670, w -26.0--24.5 deg (e cos w 0.602-0.605)
+  dchi2 < 4: e 0.665-0.675, w -27.0--23.5 deg (e cos w 0.600-0.610)
+  dchi2 < 9: e 0.660-0.675, w -27.5--22.5 deg (e cos w 0.597-0.612)
+  best free orbit: e 0.6700, w -25.50, periastron at phase -0.0950; S 1.07e-05, irradiation -5.19e-04, beaming 1.46e-03; chi2 7005; residual at -0.12 to -0.10 -0.13 ppt
+  eclipse orbit sits dchi2 +92 above the best, Gaia's +1351
+
+Along the eclipses' e cos w = 0.4105 (e sin w free):
+  e sin w 0.000 (e 0.410, w   0.0): chi2 +297.7, S 3.94e-04
+  e sin w 0.040 (e 0.412, w   5.6): chi2 +106.8, S 4.27e-04
+  e sin w 0.060 (e 0.415, w   8.3): chi2 +71.7, S 4.34e-04
+  e sin w 0.080 (e 0.418, w  11.0): chi2 +85.2, S 4.36e-04
+  e sin w 0.100 (e 0.423, w  13.7): chi2 +150.4, S 4.30e-04
+  e sin w 0.120 (e 0.428, w  16.3): chi2 +267.1, S 4.18e-04
+  e sin w 0.150 (e 0.437, w  20.1): chi2 +529.2, S 3.88e-04
+  e sin w 0.194 (e 0.454, w  25.3): chi2 +1043.2, S 3.20e-04
+  e sin w 0.250 (e 0.481, w  31.3): chi2 +1734.5, S 2.05e-04
+
+Physical beaming about 3.3e-04 (B 1.6; up to 6.7e-04 for B 3.2); the free fits above take 1.5e-3 or more, so the free term absorbs something else (spots, the baseline). Same line with beaming held at +-3.3e-04, 0 and none of irradiation:
+  beaming +phys : 0.00: +237, 0.04: +44, 0.06: +0, 0.08: +0, 0.10: +46, 0.12: +137, 0.15: +351, 0.19: +774  (S at 0.06: 4.42e-04; Gaia minus best +774)
+  beaming -phys : 0.00: +271, 0.04: +69, 0.06: +15, 0.08: +0, 0.10: +26, 0.12: +93, 0.15: +260, 0.19: +593  (S at 0.06: 4.46e-04; Gaia minus best +593)
+  no beaming    : 0.00: +252, 0.04: +56, 0.06: +7, 0.08: +0, 0.10: +37, 0.12: +117, 0.15: +309, 0.19: +689  (S at 0.06: 4.44e-04; Gaia minus best +689)
+  tide only     : 0.00: +372, 0.04: +106, 0.06: +30, 0.08: +0, 0.10: +21, 0.12: +93, 0.15: +292, 0.19: +739  (S at 0.06: 4.43e-04; Gaia minus best +739)
+
+The eclipse orbit with physical beaming:
+  eclipse orbit, beaming +phys: e 0.4189, w  11.40, periastron at phase -0.0988; S 4.43e-04, irradiation 9.90e-05, beaming 3.33e-04; chi2 8514; residual at -0.12 to -0.10 +1.55 ppt
+  eclipse orbit, beaming -phys: e 0.4189, w  11.40, periastron at phase -0.0988; S 4.47e-04, irradiation 8.53e-05, beaming -3.33e-04; chi2 10963; residual at -0.12 to -0.10 +2.34 ppt
+
+Residual amplitude spectrum, 0.15-6 c/d (ppt; orbital frequency 0.06968 c/d):
+  median amplitude 0.011 ppt; strongest peaks:
+    0.5575 c/d  0.491 ppt  (46.4 x median)  f/f_orb 8.00  harmonic
+    0.2035 c/d  0.307 ppt  (29.0 x median)  f/f_orb 2.92
+    0.6745 c/d  0.224 ppt  (21.2 x median)  f/f_orb 9.68
+    0.1585 c/d  0.199 ppt  (18.8 x median)  f/f_orb 2.27
+    0.4880 c/d  0.185 ppt  (17.5 x median)  f/f_orb 7.00  harmonic
+    0.8360 c/d  0.168 ppt  (15.9 x median)  f/f_orb 12.00  harmonic
+    0.6270 c/d  0.154 ppt  (14.5 x median)  f/f_orb 9.00  harmonic
+    0.6955 c/d  0.148 ppt  (14.0 x median)  f/f_orb 9.98  harmonic
+  largest at exact harmonics (n f_orb +- 0.003 c/d): n=8 0.491 ppt (46.4 x), n=3 0.291 ppt (27.5 x), n=7 0.185 ppt (17.5 x), n=12 0.168 ppt (15.9 x), n=9 0.154 ppt (14.5 x)
+  harmonics fitted to all the residual / away from periastron (|phase - periastron| > 0.1) / by sector (ppt, phase deg):
+    n= 3: all 0.279 ± 0.019 at 118; far 0.120 ± 0.021 at 48; s41 0.23/48, s55 0.19/96, s56 0.30/115, s75 0.56/110, s76 0.49/163, s82 0.27/114, s83 0.25/129
+    n= 4: all 0.062 ± 0.020 at 257; far 0.154 ± 0.021 at 133; s41 0.22/138, s55 0.22/318, s56 0.09/302, s75 0.15/233, s76 0.12/98, s82 0.27/252, s83 0.15/298
+    n= 5: all 0.094 ± 0.019 at 36; far 0.117 ± 0.021 at 326; s41 0.12/6, s55 0.23/344, s56 0.12/17, s75 0.07/221, s76 0.06/62, s82 0.20/52, s83 0.27/97
+    n= 6: all 0.101 ± 0.019 at 228; far 0.061 ± 0.021 at 196; s41 0.10/144, s55 0.26/199, s56 0.10/206, s75 0.23/305, s76 0.24/243, s82 0.08/247, s83 0.06/148
+    n= 7: all 0.196 ± 0.019 at 255; far 0.310 ± 0.021 at 249; s41 0.32/284, s55 0.15/229, s56 0.24/259, s75 0.23/222, s76 0.23/250, s82 0.21/288, s83 0.12/224
+    n= 8: all 0.505 ± 0.019 at 271; far 0.601 ± 0.020 at 276; s41 0.51/260, s55 0.51/265, s56 0.46/273, s75 0.48/291, s76 0.42/285, s82 0.66/264, s83 0.58/265
+    n= 9: all 0.160 ± 0.019 at 244; far 0.250 ± 0.020 at 236; s41 0.17/225, s55 0.04/302, s56 0.16/240, s75 0.38/257, s76 0.16/250, s82 0.22/210, s83 0.07/300
+    n=12: all 0.183 ± 0.019 at 183; far 0.181 ± 0.021 at 167; s41 0.14/179, s55 0.17/186, s56 0.20/181, s75 0.21/188, s76 0.25/176, s82 0.17/206, s83 0.15/169
+  free frequency near 8 f_orb (away from periastron): 0.557434 c/d (1-sigma 0.557422-0.557446); 8 f_orb = 0.557454; ratio 7.9997; data span 1164 d over sectors [np.int64(41), np.int64(55), np.int64(56), np.int64(75), np.int64(76), np.int64(82), np.int64(83)]
