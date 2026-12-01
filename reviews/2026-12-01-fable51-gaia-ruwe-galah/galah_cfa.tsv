@@ -1,0 +1,167 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-01T19:40:57 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-01T19:40:57	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2bA/638/A145&-c=328.883917%20-68.815722&-c.rs=15&-out.all	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	MaxTuples=50000	
+#INFO	-c=328.883917-68.815722,rs=15.	
+#Constraint -out.all
+
+#RESOURCE=yCat_36380145
+#Name: J/A+A/638/A145
+#Title: GALAH survey. FGK binary stars (Traven+, 2020)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/638/a145	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/638/a145	    IVOID of underlying data collection
+#INFO	creator=Traven G.	    First author or institution
+#INFO	cites=bibcode:2020A&A...638A.145T	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2020	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/638/A145	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36380145	    Dataset identifier that can be used for citation
+#INFO	publication_date=2021-02-18	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_A_638_A145_catalog:
+#Name: J/A+A/638/A145/catalog
+#Title: Catalogue of 12760 successfully analysed binary stars (described in table A1 of the paper)
+#Column	_r	(F6.3)	Distance from center (328.883917-68.815722)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	spectID	(I15)	Unique per-observation star ID (spectrum ID) (sobject_id)	[ucd=meta.id;meta.main]
+#Column	2MASS	(A16)	2MASS ID number by default (star_id)	[ucd=meta.id]
+#Column	GaiaDR2	(I19)	Gaia DR2 identifier (gaia_id)	[ucd=meta.id]
+#Column	Field	(I4)	? GALAH field identification number (field_id)	[ucd=meta.id;obs.field]
+#Column	RAJ2000	(F10.6)	Right ascension from 2MASS, J2000 (raj2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination from 2MASS, J2000 (dej2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Bmag	(F6.3)	? B magnitude from APASS (Bmag)	[ucd=phot.mag;em.opt.B]
+#Column	e_Bmag	(F6.3)	? Uncertainty of Bmag (e_Bmag)	[ucd=stat.error;phot.mag]
+#Column	Vmag	(F6.3)	? V magnitude from APASS (Vmag)	[ucd=phot.mag;em.opt.V]
+#Column	e_Vmag	(F6.3)	? Uncertainty of Vmag (e_Vmag)	[ucd=stat.error;phot.mag]
+#Column	GBPmag	(F9.6)	? G_BP magnitude from Gaia DR2 (GBPmag)	[ucd=phot.mag;em.opt.B]
+#Column	e_GBPmag	(F9.6)	? Uncertainty of GBPmag (e_GBPmag)	[ucd=stat.error;phot.mag]
+#Column	Gmag	(F9.6)	G magnitude from Gaia DR2 (Gmag)	[ucd=phot.mag;em.opt]
+#Column	e_Gmag	(F9.6)	Uncertainty of Gmag (e_Gmag)	[ucd=stat.error;phot.mag]
+#Column	GRPmag	(F9.6)	? G_RP magnitude from Gaia DR2 (GRPmag)	[ucd=phot.mag;em.opt.R]
+#Column	e_GRPmag	(F9.6)	? Uncertainty of GRPmag (e_GRPmag)	[ucd=stat.error;phot.mag]
+#Column	Jmag	(F6.3)	? J magnitude from 2MASS (Jmag)	[ucd=phot.mag;em.IR.J]
+#Column	e_Jmag	(F6.3)	? Uncertainty of Jmag (e_Jmag)	[ucd=stat.error;phot.mag]
+#Column	Hmag	(F6.3)	? H magnitude from 2MASS (Hmag)	[ucd=phot.mag;em.IR.H]
+#Column	e_Hmag	(F6.3)	? Uncertainty of Hmag (e_Hmag)	[ucd=stat.error;phot.mag]
+#Column	Kmag	(F6.3)	? Ks magnitude from 2MASS (Kmag)	[ucd=phot.mag;em.IR.K]
+#Column	e_Kmag	(F6.3)	? Uncertainty of Kmag (e_Kmag)	[ucd=stat.error;phot.mag]
+#Column	W1mag	(F6.3)	? W1 magnitude from WISE (W1mag)	[ucd=phot.mag;em.IR.3-4um]
+#Column	e_W1mag	(F6.3)	? Uncertainty of W1mag (e_W1mag)	[ucd=stat.error;phot.mag]
+#Column	W2mag	(F6.3)	? W2 magnitude from WISE (W2mag)	[ucd=phot.mag;em.IR.4-8um]
+#Column	e_W2mag	(F6.3)	? Uncertainty of W2mag (e_W2mag)	[ucd=stat.error;phot.mag]
+#Column	plx	(A10.4)	Parallax from Gaia DR2 (parallax)	[ucd=pos.parallax.trig]
+#Column	e_plx	(A10.4)	Uncertainty of parallax (e_parallax)	[ucd=stat.error;pos.parallax]
+#Column	snc1	(F8.4)	? S/N per pixel in the HERMES blue channel (sn_c1)	[ucd=stat.snr]
+#Column	snc2	(F8.4)	? S/N per pixel in the HERMES green channel (sn_c2)	[ucd=stat.snr]
+#Column	snc3	(F8.4)	? S/N per pixel in the HERMES red channel (sn_c3)	[ucd=stat.snr]
+#Column	snc4	(F8.4)	? S/N per pixel in the HERMES IR channel (sn_c4)	[ucd=stat.snr]
+#Column	Flag	(I2)	[0/32]? Flags in a bitmask format (flag_cannon)	[ucd=meta.code.error]
+#Column	Teff1-16	(F7.2)	Effective temperature - primary component 16 percentile (teff1_16)	[ucd=phys.temperature.effective]
+#Column	Teff1-50	(F7.2)	Effective temperature - primary component 50 percentile (teff1_50)	[ucd=phys.temperature.effective]
+#Column	Teff1-84	(F7.2)	Effective temperature - primary component 84 percentile (teff1_84)	[ucd=phys.temperature.effective]
+#Column	Teff1-mean	(F7.2)	Effective temperature - primary component mean value (teff1_mean)	[ucd=phys.temperature.effective;stat.mean]
+#Column	Teff1-mode	(F7.2)	Effective temperature - primary component mode value (teff1_mode)	[ucd=phys.temperature.effective]
+#Column	Teff2-16	(F7.2)	Effective temperature - secondary component 16 percentile (teff2_16)	[ucd=phys.temperature.effective]
+#Column	Teff2-50	(F7.2)	Effective temperature - secondary component 50 percentile (teff2_50)	[ucd=phys.temperature.effective]
+#Column	Teff2-84	(F7.2)	Effective temperature - secondary component 84 percentile (teff2_84)	[ucd=phys.temperature.effective]
+#Column	Teff2-mean	(F7.2)	Effective temperature - secondary component mean value (teff2_mean)	[ucd=phys.temperature.effective;stat.mean]
+#Column	Teff2-mode	(F7.2)	Effective temperature - secondary component mode value (teff2_mode)	[ucd=phys.temperature.effective]
+#Column	logg1-16	(F4.2)	Surface gravity - primary component 16 percentile (logg1_16)	[ucd=phys.gravity]
+#Column	logg1-50	(F4.2)	Surface gravity - primary component 50 percentile (logg1_50)	[ucd=phys.gravity]
+#Column	logg1-84	(F4.2)	Surface gravity - primary component 84 percentile (logg1_84)	[ucd=phys.gravity]
+#Column	logg1-mean	(F4.2)	Surface gravity - primary component mean value (logg1_mean)	[ucd=phys.gravity;stat.mean]
+#Column	logg1-mode	(F4.2)	Surface gravity - primary component mode value (logg1_mode)	[ucd=phys.gravity]
+#Column	logg2-16	(F4.2)	Surface gravity - secondary component 16 percentile (logg2_16)	[ucd=phys.gravity]
+#Column	logg2-50	(F4.2)	Surface gravity - secondary component 50 percentile (logg2_50)	[ucd=phys.gravity]
+#Column	logg2-84	(F4.2)	Surface gravity - secondary component 84 percentile (logg2_84)	[ucd=phys.gravity]
+#Column	logg2-mean	(F4.2)	Surface gravity - secondary component mean value ( logg2_mean)	[ucd=phys.gravity;stat.mean]
+#Column	logg2-mode	(F4.2)	Surface gravity - secondary component mode value (logg2_mode)	[ucd=phys.gravity]
+#Column	[Fe/H]-16	(F5.2)	Iron abundance ([Fe/H]) 16 percentile (feh_16)	[ucd=phys.abund.Fe]
+#Column	[Fe/H]-50	(F5.2)	Iron abundance ([Fe/H]) 50 percentile (feh_50)	[ucd=phys.abund.Fe]
+#Column	[Fe/H]-84	(F5.2)	Iron abundance ([Fe/H]) 84 percentile (feh_84)	[ucd=phys.abund.Fe]
+#Column	[Fe/H]-mean	(F5.2)	Iron abundance ([Fe/H]) mean value (feh_mean)	[ucd=phys.abund.Fe;stat.mean]
+#Column	[Fe/H]-mode	(F5.2)	Iron abundance ([Fe/H]) mode value (feh_mode)	[ucd=phys.abund.Fe]
+#Column	RV1-16	(F9.4)	RV - primary component 16 percentile (V1_16)	[ucd=phys.veloc;pos.heliocentric]
+#Column	RV1-50	(F9.4)	RV - primary component 50 percentile (V1_50)	[ucd=phys.veloc;pos.heliocentric]
+#Column	RV1-84	(F9.4)	RV - primary component 84 percentile (V1_84)	[ucd=phys.veloc;pos.heliocentric]
+#Column	RV1-mean	(F9.4)	RV - primary component mean value (V1_mean)	[ucd=phys.veloc;pos.heliocentric]
+#Column	RV1-mode	(F9.4)	RV - primary component mode value (V1_mode)	[ucd=phys.veloc;pos.heliocentric]
+#Column	RV2-16	(F9.4)	RV - secondary component 16 percentile (V2_16)	[ucd=phys.veloc;pos.heliocentric]
+#Column	RV2-50	(F9.4)	RV - secondary component 50 percentile (V2_50)	[ucd=phys.veloc;pos.heliocentric]
+#Column	RV2-84	(F9.4)	RV - secondary component 84 percentile (V2_84)	[ucd=phys.veloc;pos.heliocentric]
+#Column	RV2-mean	(F9.4)	RV - secondary component mean value (V2_mean)	[ucd=phys.veloc;pos.heliocentric]
+#Column	RV2-mode	(F9.4)	RV - secondary component mode value (V2_mode)	[ucd=phys.veloc;pos.heliocentric]
+#Column	ratio1-16	(F7.5)	Ratio of spectral flux in GALAH band 1 16 percentile (ratio1_16)	[ucd=phot.flux;arith.ratio]
+#Column	ratio1-50	(F7.5)	Ratio of spectral flux in GALAH band 1 50 percentile (ratio1_50)	[ucd=phot.flux;arith.ratio]
+#Column	ratio1-84	(F7.5)	Ratio of spectral flux in GALAH band 1 84 percentile (ratio1_84)	[ucd=phot.flux;arith.ratio]
+#Column	ratio1-mean	(F7.5)	Ratio of spectral flux in GALAH band 1 mean value (ratio1_mean)	[ucd=phot.flux;arith.ratio]
+#Column	ratio1-mode	(F7.5)	Ratio of spectral flux in GALAH band 1 mode value (ratio1_mode)	[ucd=phot.flux;arith.ratio]
+#Column	ratio2-16	(F7.5)	Ratio of spectral flux in GALAH band 2 16 percentile (ratio2_16)	[ucd=phot.flux;arith.ratio]
+#Column	ratio2-50	(F7.5)	Ratio of spectral flux in GALAH band 2 50 percentile (ratio2_50)	[ucd=phot.flux;arith.ratio]
+#Column	ratio2-84	(F7.5)	Ratio of spectral flux in GALAH band 2 84 percentile (ratio2_84)	[ucd=phot.flux;arith.ratio]
+#Column	ratio2-mean	(F7.5)	Ratio of spectral flux in GALAH band 2 mean value (ratio2_mean)	[ucd=phot.flux;arith.ratio]
+#Column	ratio2-mode	(F7.5)	Ratio of spectral flux in GALAH band 2 mode value (ratio2_mode)	[ucd=phot.flux;arith.ratio]
+#Column	ratio3-16	(F7.5)	Ratio of spectral flux in GALAH band 3 16 percentile (ratio3_16)	[ucd=phot.flux;arith.ratio]
+#Column	ratio3-50	(F7.5)	Ratio of spectral flux in GALAH band 3 50 percentile (ratio3_50)	[ucd=phot.flux;arith.ratio]
+#Column	ratio3-84	(F7.5)	Ratio of spectral flux in GALAH band 3 84 percentile (ratio3_84)	[ucd=phot.flux;arith.ratio]
+#Column	ratio3-mean	(F7.5)	Ratio of spectral flux in GALAH band 3 mean value (ratio3_mean)	[ucd=phot.flux;arith.ratio]
+#Column	ratio3-mode	(F7.5)	Ratio of spectral flux in GALAH band 3 mode value (ratio3_mode)	[ucd=phot.flux;arith.ratio]
+#Column	ratio4-16	(F7.5)	Ratio of spectral flux in GALAH band 4 16 percentile (ratio4_16)	[ucd=phot.flux;arith.ratio]
+#Column	ratio4-50	(F7.5)	Ratio of spectral flux in GALAH band 4 50 percentile (ratio4_50)	[ucd=phot.flux;arith.ratio]
+#Column	ratio4-84	(F7.5)	Ratio of spectral flux in GALAH band 4 84 percentile (ratio4_84)	[ucd=phot.flux;arith.ratio]
+#Column	ratio4-mean	(F7.5)	Ratio of spectral flux in GALAH band 4 mean value (ratio4_mean)	[ucd=phot.flux;arith.ratio]
+#Column	ratio4-mode	(F7.5)	Ratio of spectral flux in GALAH band 4 mode value (ratio4_mode)	[ucd=phot.flux;arith.ratio]
+#Column	vmic1-16	(F6.4)	Microturbulence - primary component 16 percentile (vmic1_16)	[ucd=phys.veloc.microTurb]
+#Column	vmic1-50	(F6.4)	Microturbulence - primary component 50 percentile (vmic1_50)	[ucd=phys.veloc.microTurb]
+#Column	vmic1-84	(F6.4)	Microturbulence - primary component 84 percentile (vmic1_84)	[ucd=phys.veloc.microTurb]
+#Column	vmic1-mean	(F6.4)	Microturbulence - primary component mean value (vmic1_mean)	[ucd=phys.veloc.microTurb]
+#Column	vmic1-mode	(F6.4)	Microturbulence - primary component mode value (vmic1_mode)	[ucd=phys.veloc.microTurb]
+#Column	vmic2-16	(F6.4)	Microturbulence - secondary component 16 percentile (vmic2_16)	[ucd=phys.veloc.microTurb]
+#Column	vmic2-50	(F6.4)	Microturbulence - secondary component 50 percentile (vmic2_50)	[ucd=phys.veloc.microTurb]
+#Column	vmic2-84	(F6.4)	Microturbulence - secondary component 84 percentile (vmic2_84)	[ucd=phys.veloc.microTurb]
+#Column	vmic2-mean	(F6.4)	Microturbulence - secondary component mean value (vmic2_mean)	[ucd=phys.veloc.microTurb]
+#Column	vmic2-mode	(F6.4)	Microturbulence - secondary component mode value (vmic2_mode)	[ucd=phys.veloc.microTurb]
+#Column	vbroad1-16	(F7.4)	Line broadening - primary component 16 percentile (vbroad1_16)	[ucd=spect.line.broad;spect.line]
+#Column	vbroad1-50	(F7.4)	Line broadening - primary component 50 percentile (vbroad1_50)	[ucd=spect.line.broad;spect.line]
+#Column	vbroad1-84	(F7.4)	Line broadening - primary component 84 percentile (vbroad1_84)	[ucd=spect.line.broad;spect.line]
+#Column	vbroad1-mean	(F7.4)	Line broadening - primary component mean value (vbroad1_mean)	[ucd=spect.line.broad;stat.mean]
+#Column	vbroad1-mode	(F7.4)	Line broadening - primary component mode value (vbroad1_mode)	[ucd=spect.line.broad;spect.line]
+#Column	vbroad2-16	(F7.4)	Line broadening - secondary component 16 percentile (vbroad2_16)	[ucd=spect.line.broad;spect.line]
+#Column	vbroad2-50	(F7.4)	Line broadening - secondary component 50 percentile (vbroad2_50)	[ucd=spect.line.broad;spect.line]
+#Column	vbroad2-84	(F7.4)	Line broadening - secondary component 84 percentile (vbroad2_84)	[ucd=spect.line.broad;spect.line]
+#Column	vbroad2-mean	(F7.4)	Line broadening - secondary component mean value (vbroad2_mean)	[ucd=spect.line.broad;stat.mean]
+#Column	vbroad2-mode	(F7.4)	Line broadening - secondary component mode value (vbroad2_mode)	[ucd=spect.line.broad;spect.line]
+#Column	E(B-V)-16	(F7.3)	Interstellar reddening 16 percentile (reddening_16)	[ucd=phot.color.excess]
+#Column	E(B-V)-50	(F7.3)	Interstellar reddening 50 percentile (reddening_50)	[ucd=phot.color.excess]
+#Column	E(B-V)-84	(F7.3)	Interstellar reddening 84 percentile (reddening_84)	[ucd=phot.color.excess]
+#Column	E(B-V)-mean	(F7.3)	Interstellar reddening mean value (reddening_mean)	[ucd=phot.color.excess]
+#Column	E(B-V)-mode	(F7.3)	Interstellar reddening mode value (reddening_mode)	[ucd=phot.color.excess]
+#Column	R1-16	(F6.2)	Stellar radius - primary component 16 percentile (r1_16)	[ucd=phys.size.radius]
+#Column	R1-50	(F6.2)	Stellar radius - primary component 50 percentile (r1_50)	[ucd=phys.size.radius]
+#Column	R1-84	(F6.2)	Stellar radius - primary component 84 percentile (r1_84)	[ucd=phys.size.radius]
+#Column	R1-mean	(F6.2)	Stellar radius - primary component mean value (r1_mean)	[ucd=phys.size.radius]
+#Column	R1-mode	(F6.2)	Stellar radius - primary component mode value (r1_mode)	[ucd=phys.size.radius]
+#Column	R2-16	(F6.2)	Stellar radius - secondary component 16 percentile (r2_16)	[ucd=phys.size.radius]
+#Column	R2-50	(F6.2)	Stellar radius - secondary component 50 percentile (r2_50)	[ucd=phys.size.radius]
+#Column	R2-84	(F6.2)	Stellar radius - secondary component 84 percentile (r2_84)	[ucd=phys.size.radius]
+#Column	R2-mean	(F6.2)	Stellar radius - secondary component mean value (r2_mean)	[ucd=phys.size.radius]
+#Column	R2-mode	(F6.2)	Stellar radius - secondary component mode value (r2_mode)	[ucd=phys.size.radius]
+#Column	chi2	(F9.2)	Overall chi2 of the fit (chi2_binary_pipeline)	[ucd=stat.fit.chi2]
+#Column	chi2sp	(F9.2)	Chi2 of the spectroscopic fit (chi2_binary_pipeline_spec)	[ucd=stat.fit.chi2]
+#Column	chi2ph	(F9.2)	Chi2 of the photometric fit (chi2_binary_pipeline_phot)	[ucd=stat.fit.chi2]
+#Column	RUWE	(F10.6)	? Renormalised unit weight error (ruwe)	[ucd=meta.code.qual]
+_r	recno	spectID	2MASS	GaiaDR2	Field	RAJ2000	DEJ2000	Bmag	e_Bmag	Vmag	e_Vmag	GBPmag	e_GBPmag	Gmag	e_Gmag	GRPmag	e_GRPmag	Jmag	e_Jmag	Hmag	e_Hmag	Kmag	e_Kmag	W1mag	e_W1mag	W2mag	e_W2mag	plx	e_plx	snc1	snc2	snc3	snc4	Flag	Teff1-16	Teff1-50	Teff1-84	Teff1-mean	Teff1-mode	Teff2-16	Teff2-50	Teff2-84	Teff2-mean	Teff2-mode	logg1-16	logg1-50	logg1-84	logg1-mean	logg1-mode	logg2-16	logg2-50	logg2-84	logg2-mean	logg2-mode	[Fe/H]-16	[Fe/H]-50	[Fe/H]-84	[Fe/H]-mean	[Fe/H]-mode	RV1-16	RV1-50	RV1-84	RV1-mean	RV1-mode	RV2-16	RV2-50	RV2-84	RV2-mean	RV2-mode	ratio1-16	ratio1-50	ratio1-84	ratio1-mean	ratio1-mode	ratio2-16	ratio2-50	ratio2-84	ratio2-mean	ratio2-mode	ratio3-16	ratio3-50	ratio3-84	ratio3-mean	ratio3-mode	ratio4-16	ratio4-50	ratio4-84	ratio4-mean	ratio4-mode	vmic1-16	vmic1-50	vmic1-84	vmic1-mean	vmic1-mode	vmic2-16	vmic2-50	vmic2-84	vmic2-mean	vmic2-mode	vbroad1-16	vbroad1-50	vbroad1-84	vbroad1-mean	vbroad1-mode	vbroad2-16	vbroad2-50	vbroad2-84	vbroad2-mean	vbroad2-mode	E(B-V)-16	E(B-V)-50	E(B-V)-84	E(B-V)-mean	E(B-V)-mode	R1-16	R1-50	R1-84	R1-mean	R1-mode	R2-16	R2-50	R2-84	R2-mean	R2-mode	chi2	chi2sp	chi2ph	RUWE
+arcsec	 	 	 	 	 	deg	deg	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mas	mas	 	 	 	 	 	K	K	K	K	K	K	K	K	K	K	[cm/s2]	[cm/s2]	[cm/s2]	[cm/s2]	[cm/s2]	[cm/s2]	[cm/s2]	[cm/s2]	[cm/s2]	[cm/s2]	[-]	[-]	[-]	[-]	[-]	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s	km/s	mag	mag	mag	mag	mag	Rsun	Rsun	Rsun	Rsun	Rsun	Rsun	Rsun	Rsun	Rsun	Rsun	 	 	 	
+------	--------	---------------	----------------	-------------------	----	----------	----------	------	------	------	------	---------	---------	---------	---------	---------	---------	------	------	------	------	------	------	------	------	------	------	----------	----------	--------	--------	--------	--------	--	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	----	----	----	----	----	----	----	----	----	----	-----	-----	-----	-----	-----	---------	---------	---------	---------	---------	---------	---------	---------	---------	---------	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	------	------	------	------	------	------	------	------	------	------	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	-------	------	------	------	------	------	------	------	------	------	------	---------	---------	---------	----------
+ 0.001	    7071	161013003201080	21553215-6848566	6396094094960755840	 151	328.883917	-68.815722	14.587	 0.153	13.905	 0.135	14.073703	 0.001559	13.711796	 0.000257	13.188942	 0.001345	12.563	 0.023	12.219	 0.030	12.151	 0.026	12.120	 0.024	12.123	 0.024			 21.0855	 29.7360	 36.5628	 43.6023	 1	5683.72	5697.85	5710.07	5696.97	5701.52	5186.33	5214.02	5246.63	5215.23	5209.66	4.27	4.32	4.36	4.31	4.32	4.18	4.24	4.30	4.24	4.22	-0.57	-0.56	-0.55	-0.56	-0.56	   0.5701	   0.4471	   0.3442	   0.4529	   0.4372	 -39.4804	 -39.6939	 -39.8513	 -39.6816	 -39.7149	0.34444	0.35678	0.36886	0.35682	0.35632	0.37395	0.38574	0.39766	0.38590	0.38360	0.39433	0.40563	0.41735	0.40587	0.40546	0.41129	0.42236	0.43392	0.42263	0.42112	1.0837	1.0916	1.0989	1.0915	1.0933	0.9811	0.9977	1.0140	0.9978	1.0002	12.0317	12.4401	12.8304	12.4310	12.2649	 4.0489	 4.1843	 4.4202	 4.2416	 4.0249	  0.021	  0.023	  0.026	  0.023	  0.023	  1.09	  1.10	  1.11	  1.10	  1.10	  0.82	  0.83	  0.84	  0.83	  0.83	  5340.03	  5334.65	     4.98	  1.064797
+
