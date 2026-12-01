@@ -1,0 +1,49 @@
+R1533 TIC 160134482: O - C against P = 0.673651 d, T0 = BTJD 3116.223446 (sector 66 SPOC primary)
+(1) template per event, sector means (min):
+                   err           n           oc       
+eclipse            pri   sec   pri   sec    pri    sec
+sector product                                        
+12     qlp        0.32  1.07  20.0  18.0 -15.72 -18.53
+       tess-spoc  0.29  0.27  29.0  29.0 -16.25 -16.10
+39     qlp        0.10  0.34  31.0  32.0  -0.69   0.62
+       tess-spoc  0.05  0.15  38.0  37.0  -0.69   0.37
+66     qlp        0.07  0.27  27.0  26.0   0.12   0.70
+       spoc       0.05  0.17  33.0  32.0   0.09  -0.25
+       tess-spoc  0.05  0.16  33.0  33.0   0.10  -0.17
+91     qlp        0.08  0.33  26.0  26.0  -5.37  -5.35
+92     qlp        0.07  0.43  30.0  30.0  -5.95  -5.43
+93     qlp        0.08  0.34  30.0  32.0  -6.36  -6.10
+(2) one trapezoid per sector and eclipse, no template (min):
+  s12 qlp        pri -17.05 +- 0.34 (T14 1.30 h)  sec -16.59 +- 1.10 (T14 1.33 h)
+  s12 tess-spoc  pri -16.92 +- 0.25 (T14 1.29 h)  sec -16.35 +- 0.38 (T14 1.57 h)
+  s39 qlp        pri  -1.68 +- 0.09 (T14 1.42 h)  sec  -0.34 +- 0.29 (T14 1.51 h)
+  s39 tess-spoc  pri  -1.72 +- 0.04 (T14 1.42 h)  sec  -0.34 +- 0.15 (T14 1.56 h)
+  s66 qlp        pri  -0.84 +- 0.07 (T14 1.43 h)  sec  -0.27 +- 0.26 (T14 1.43 h)
+  s66 spoc       pri  -0.89 +- 0.04 (T14 1.44 h)  sec  -1.29 +- 0.13 (T14 1.46 h)
+  s66 tess-spoc  pri  -0.87 +- 0.04 (T14 1.44 h)  sec  -1.13 +- 0.14 (T14 1.47 h)
+  s91 qlp        pri  -6.32 +- 0.07 (T14 1.42 h)  sec  -6.67 +- 0.28 (T14 1.35 h)
+  s92 qlp        pri  -6.89 +- 0.06 (T14 1.41 h)  sec  -6.06 +- 0.25 (T14 1.42 h)
+  s93 qlp        pri  -7.21 +- 0.07 (T14 1.40 h)  sec  -6.82 +- 0.26 (T14 1.41 h)
+secondary minus primary, best product per sector (min): {12: 0.15, 39: 1.06, 66: -0.35, 91: 0.02, 92: 0.52, 93: 0.26}; chi2 about zero 5.4 for 6; about their mean 4.0 for 5
+common motion (mean of the two) range 16.1 min
+both eclipses, sector means (0.5 min floor): line chi2 515 for 4; parabola chi2 13.2 for 3, dP/dt = -9.42e-09 d/d (-0.30 s per year)
+  sector bootstrap: -0.27 s per year (68%: -0.34 to -0.19)
+tess-point sectors after 110: [115, 116, 133]
+circular light-travel orbits (5 parameters, 6 sector means): best chi2 0.00; with chi2 < 4:
+  P_out  0.3-1   yr: A   7.6-  8.1 min, a12 sin i 0.92-0.97 au, m3 >= 2.46-2.77 Msun; 2027 O - C -1 to +11 min
+  P_out    1-2   yr: A   7.3-  8.8 min, a12 sin i 0.88-1.06 au, m3 >= 1.25-2.29 Msun; 2027 O - C -2 to +14 min
+  P_out    2-3   yr: A   7.3-  7.8 min, a12 sin i 0.88-0.93 au, m3 >= 0.68-0.78 Msun; 2027 O - C +7 to +11 min
+  P_out    3-6   yr: A   7.3- 11.5 min, a12 sin i 0.88-1.38 au, m3 >= 0.38-1.09 Msun; 2027 O - C +8 to +13 min
+  P_out    6-10  yr: A   7.2- 10.8 min, a12 sin i 0.86-1.30 au, m3 >= 0.34-0.40 Msun; 2027 O - C -2 to +10 min
+  P_out   10-17  yr: A  10.8- 30.7 min, a12 sin i 1.30-3.69 au, m3 >= 0.40-0.97 Msun; 2027 O - C -8 to -2 min
+  P_out   17-30  yr: A  30.8-128.5 min, a12 sin i 3.70-15.45 au, m3 >= 0.97-6.08 Msun; 2027 O - C -10 to -7 min
+  smallest amplitude 7.2 min (a12 sin i 0.86 au); smallest tertiary 0.34 Msun (at P_out 7.2 yr)
+parabola forecast for 2027 (BTJD 4500-4560): [-22.7, -24.6] min
+tertiary no heavier than one of the pair's 0.66 Msun stars (a heavier main-sequence star would outshine them and warm the 3,900-4,200 K colour): P_out 5.8-14.0 yr, 2027 O - C -6 to +10 min
+sector-12 clock check, camera 1 (fold symmetry, min; residual of s12 about the line through later sectors):
+  R239 (5.359 d, sectors [12, 39, 66, 93]): +0.5
+  R277 (2.910 d, sectors [12, 39, 66, 93]): +1.0
+  R314 (5.387 d, sectors [12, 38, 65]): +0.3
+  R433 (6.721 d, sectors [12, 38, 91]): -0.2
+  R618 (5.964 d, sectors [12, 39, 65]): -9.5
+  R658 (3.198 d, sectors [12, 39, 91]): +5.2
