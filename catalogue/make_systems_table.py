@@ -7,6 +7,11 @@ repository; nothing is queried online and nothing is imputed. Where the
 repository holds no value, the cell is left empty. The `*_source` columns name
 the file each value was taken from.
 
+reviews/duet-findings/host-table/period-corrections.csv carries the periods and
+durations a later re-analysis replaced; those rows show the new value and a note
+naming the old one. A correction names the value it replaces, and the build stops
+if a row no longer resolves to it.
+
 Run from the repository root:
 
     python3 catalogue/make_systems_table.py
@@ -20,6 +25,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 OUT_CSV = 'catalogue/systems-table.csv'
 OUT_PDF = 'catalogue/systems-table.pdf'
+
+
+def iglob(pattern):
+    """Sorted glob matches with forward slashes, so the `*_source` columns read
+    the same whichever platform builds the table."""
+    return sorted(f.replace(os.sep, '/') for f in glob.glob(pattern, recursive=True))
 
 
 def rows(path):
@@ -153,7 +164,7 @@ def add_nss(sid, period, ecc, kind, k1, src):
     nss.setdefault(str(sid), dict(P=num(period), e=num(ecc), type=kind or '', K1=num(k1), src=src))
 
 
-for f in sorted(glob.glob('**/*.csv', recursive=True)):
+for f in iglob('**/*.csv'):
     if 'release-sha256' in f or f.startswith('catalogue/'):
         continue
     try:
@@ -167,7 +178,7 @@ for f in sorted(glob.glob('**/*.csv', recursive=True)):
                 add_nss(x[sk].strip(), x['period'], x.get('eccentricity'), x.get('nss_solution_type'), x.get('semi_amplitude_primary'), f)
     except (UnicodeDecodeError, csv.Error):
         continue
-for f in sorted(glob.glob('reviews/**/gaia-nss.json', recursive=True)):
+for f in iglob('reviews/**/gaia-nss.json'):
     try:
         d = json.load(open(f))
     except Exception:
@@ -218,7 +229,7 @@ for f in ['appointments-review.csv', 'gap-review.csv', 'magnitude-review.csv', '
 P_COLS = ('period_days', 'period_d', 'phot_period_d', 'representative_eclipse_period_days')
 D_COLS = ('depth_ppt', 'depth_median_ppt', 'raw_depth_median_ppt')
 V_COLS = ('physical_verdict', 'physical_tier', 'tier')
-for f in sorted(glob.glob('reviews/**/RESULTS.csv', recursive=True)):
+for f in iglob('reviews/**/RESULTS.csv'):
     for x in rows(f):
         verdict = next((x[c] for c in V_COLS if x.get(c)), '').upper()
         if not ('CONFIRMED' in verdict or 'PROBABLE' in verdict):
@@ -228,7 +239,7 @@ for f in sorted(glob.glob('reviews/**/RESULTS.csv', recursive=True)):
         if p is None or t not in tics or 'P' in by_tic.get(t, {}):
             continue
         by_tic[t].update(P=p, D=next((num(x[c]) for c in D_COLS if num(x.get(c)) is not None), None), src=f)
-for f in sorted(glob.glob('reviews/**/evidence/*/fit-results.json', recursive=True)):
+for f in iglob('reviews/**/evidence/*/fit-results.json'):
     t = os.path.basename(os.path.dirname(f))
     if t not in tics or 'P' in by_tic.get(t, {}):
         continue
@@ -279,7 +290,7 @@ def a_depth(s):
     return '–'.join(vals) if re.search(r'[–-]', s) and len(vals) == 2 else vals[0]
 
 
-def measurements(a):
+def base_measurements(a):
     rid, tic = a['review_id'], a['tic']
     out = dict(P='', Psrc='', D='', D2='', dur='')
     if rid.startswith('A') and rid in A1b:
@@ -314,6 +325,67 @@ def measurements(a):
     if rid in gve:
         out.update(P=gve[rid]['eclipse_period_days'].split('|')[0], Psrc='reviews/duet-findings/gaia-geometry/gaia-vs-eclipse.csv')
     return out
+
+
+# ---------------------------------------------------------------- later refits
+# Periods, depths and durations that a later re-analysis replaced. The review
+# sheets are dated records and keep their original values; this file carries the
+# correction, so the row a reader sees is the current one and the superseded
+# value stays recoverable beside it.
+CORRECTIONS = {r['review_id']: r for r in rows('reviews/duet-findings/host-table/period-corrections.csv')}
+CORRECTED = set()
+
+
+def measurements(a):
+    """The resolved measurements for a row, with any later refit applied.
+
+    A correction names the value it replaces. If the row no longer carries that
+    value the correction is stale -- its source file may have been superseded in
+    turn -- and applying it silently would hide the disagreement, so it raises.
+    """
+    out = base_measurements(a)
+    c = CORRECTIONS.get(a['review_id'])
+    if not c:
+        return out
+    was = c['superseded_period_days']
+    if was and num(out['P']) is not None and abs(num(out['P']) - num(was)) > 1e-6:
+        raise SystemExit(
+            f"{a['review_id']}: the correction in period-corrections.csv replaces P = {was} d "
+            f"but the row now resolves to {out['P']} d from {out['Psrc']}. Re-check the refit.")
+    changed = []
+    if c['corrected_period_days']:
+        out.update(P=c['corrected_period_days'], Psrc=c['evidence_file'])
+        changed.append('period')
+    elif c['status'] == 'open':
+        # The tabled period is excluded and nothing replaces it, so the column
+        # has no value to hold. The note carries what it used to say.
+        out.update(P='', Psrc=c['evidence_file'])
+    if c['corrected_primary_duration_h']:
+        out['dur'] = c['corrected_primary_duration_h']
+        changed.append('duration')
+    if changed or c['status'] == 'open':
+        CORRECTED.add(a['review_id'])
+    return out
+
+
+def correction_note(rid):
+    """The note a corrected row carries in the table, or None."""
+    c = CORRECTIONS.get(rid)
+    if not c or rid not in CORRECTED:
+        return None
+    if c['status'] == 'open':
+        return (f"Period open: the tabled {c['superseded_period_days']} d is excluded and no single period "
+                f"fits ({c['evidence_file']})")
+    bits = []
+    if c['corrected_period_days']:
+        u = f" +- {c['period_uncertainty_days']}" if c['period_uncertainty_days'] else ''
+        bits.append(f"period refitted to {c['corrected_period_days']}{u} d, superseding {c['superseded_period_days']} d")
+    elif c['superseded_period_days']:
+        bits.append(f"period {c['superseded_period_days']} d re-checked and kept")
+    if c['corrected_primary_duration_h']:
+        bits.append(f"duration remeasured to {c['corrected_primary_duration_h']} h")
+    text = '; '.join(bits)
+    return text[:1].upper() + text[1:] + f" ({c['evidence_file']})"
 
 
 # ---------------------------------------------------------------- earlier identifications
@@ -392,6 +464,9 @@ def build():
         if rid == 'A73':
             theo = (theo + '; ' if theo else '') + 'His October astrometric search records seven TESS dips on this star'
         notes = []
+        cn = correction_note(rid)
+        if cn:
+            notes.append(cn)
         if rid in WRONG_HOST:
             notes.append(WRONG_HOST_NOTE)
         if rid in UNRECONCILED:
@@ -531,7 +606,8 @@ def make_pdf():
         'Gaia orbit: Gaia DR3 two-body solution type, period (d) and eccentricity where the repository holds the row. '
         'Method: the category above. ML, TCV: flags above. Note: W = listed host star is too large for the orbit '
         '(eclipses most likely on a blended pair; stays counted); R = in Chopard-Vilhem\'s public September list but not yet '
-        'reconciled in the text. The CSV adds names for the A-labelled systems, Gaia G, eclipse duration, Gaia K1, the detailed '
+        "reconciled in the text; F = a later re-analysis replaced this row's period or duration, and its CSV note gives the "
+        'superseded value and the file that establishes the new one. The CSV adds names for the A-labelled systems, Gaia G, eclipse duration, Gaia K1, the detailed '
         'method, the date added, the detailed prior-flag text, the evidence file and the file each value came from. '
         'Blank cells mean the repository holds no value for that system; nothing is imputed.', B))
     story.append(Paragraph('Not in this table', H2))
@@ -565,7 +641,8 @@ def make_pdf():
         tcv = TCV.get(th.split('; His October')[0], '') if th else ''
         if r['row_id'] == 'A73':
             tcv = (tcv + ' ' if tcv else '') + 'Ast'
-        note = ('W' if r['row_id'] in WRONG_HOST else '') + ('R' if r['row_id'] in UNRECONCILED else '')
+        note = (('W' if r['row_id'] in WRONG_HOST else '') + ('R' if r['row_id'] in UNRECONCILED else '')
+                + ('F' if r['row_id'] in CORRECTED else ''))
         data.append([r['row_id'], 'C' if r['confidence'] == 'confirmed' else 'P', r['tic'], r['gaia_dr3_source_id'],
                      fmt(r['ra_deg'], 4), fmt(r['dec_deg'], 4), r['tess_mag'], short_p(r['eclipse_period_d'], 11),
                      short_p(r['primary_depth_ppt'], 9), short_p(r['secondary_depth_ppt'], 9),
