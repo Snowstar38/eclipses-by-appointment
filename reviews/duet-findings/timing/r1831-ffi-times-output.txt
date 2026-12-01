@@ -1,0 +1,56 @@
+s  1 camera 2 CCD 1: 1267 cadences of 30.0 min, 1325.33-1353.16; reference pixel at RA 333.30 Dec -63.50, barycentric shift -31.9 s
+s 13 camera 2 CCD 2: 1283 cadences of 30.0 min, 1653.95-1682.35; reference pixel at RA 309.86 Dec -68.50, barycentric shift -34.8 s
+s 27 camera 2 CCD 2: 3351 cadences of 10.0 min, 2036.29-2060.64; reference pixel at RA 331.29 Dec -64.09, barycentric shift -19.4 s
+s 67 camera 2 CCD 2: 10224 cadences of 3.3 min, 3126.65-3154.40; reference pixel at RA 330.46 Dec -65.88, barycentric shift -11.1 s
+s 94 camera 2 CCD 2: 9882 cadences of 3.3 min, 3856.56-3881.43; reference pixel at RA 327.85 Dec -66.53, barycentric shift -12.8 s
+s 95 camera 2 CCD 1: 9846 cadences of 3.3 min, 3882.62-3907.54; reference pixel at RA 335.34 Dec -64.86, barycentric shift -19.8 s
+s101 camera 4 CCD 3: 10225 cadences of 3.3 min, 4101.32-4126.52; reference pixel at RA 328.35 Dec -68.20, barycentric shift +3.7 s
+s102 camera 4 CCD 2: 9805 cadences of 3.3 min, 4127.58-4151.78; reference pixel at RA 343.70 Dec -69.53, barycentric shift +25.2 s
+s103 camera 3 CCD 2: 9912 cadences of 3.3 min, 4152.03-4178.21; reference pixel at RA 316.12 Dec -74.25, barycentric shift -46.4 s
+s104 camera 2 CCD 1: 10045 cadences of 3.3 min, 4178.95-4205.01; reference pixel at RA 323.26 Dec -67.43, barycentric shift -17.2 s
+primary: template depth 222 ppt, 48 eclipses timed (18 in the held-out 2026 sectors)
+secondary: template depth 50 ppt, 51 eclipses timed (20 in the held-out 2026 sectors)
+
+primary linear ephemeris from sectors 1-95 (30 eclipses): T0 1334.448228, P 4.6329218 +- 0.0000011 d; chi2 722.8 for 28
+   2026 primaries: 18 timed, O - C mean +3.47 +- 0.07 min (prediction error 0.54 min); mean depth scale 1.008
+   2026 secondaries: 20 timed, O - C mean +1.89 +- 0.15 min (prediction error 0.54 min); mean depth scale 1.049
+   even primaries: mean depth scale 1.003 +- 0.002 (23)
+   odd primaries: mean depth scale 0.999 +- 0.003 (25)
+
+all sectors, primary ephemeris T0 1334.447470, P 4.6329259 d. Sector means of O - C (min); secondaries less their mean offset (-1.08 min from phase 0.5):
+   s  1 (2018.6)  primaries  5:  +3.67 +- 0.19   secondaries  6:  +4.09 +- 0.79
+   s 13 (2019.5)  primaries  6:  +0.85 +- 0.23   secondaries  6:  +0.27 +- 0.94
+   s 27 (2020.5)  primaries  5:  -1.65 +- 0.19   secondaries  5:  -1.36 +- 0.85
+   s 67 (2023.5)  primaries  6:  -3.50 +- 0.13   secondaries  4:  -2.14 +- 0.35
+   s 94 (2025.5)  primaries  4:  -1.18 +- 0.14   secondaries  5:  -0.30 +- 0.35
+   s 95 (2025.6)  primaries  4:  -0.87 +- 0.15   secondaries  5:  -0.66 +- 0.35
+   s101 (2026.2)  primaries  4:  +0.65 +- 0.14   secondaries  5:  +0.92 +- 0.32
+   s102 (2026.3)  primaries  6:  +0.65 +- 0.11   secondaries  4:  +0.69 +- 0.30
+   s103 (2026.3)  primaries  4:  +1.25 +- 0.13   secondaries  5:  +0.52 +- 0.27
+   s104 (2026.4)  primaries  4:  +1.44 +- 0.15   secondaries  6:  -0.37 +- 0.32
+
+all 99 eclipses: linear chi2 1820.7 for 96; quadratic 302.6 for 95, n^2 term 3.75e-03 +- 1.72e-04 s (dP/dt 1.87e-08 +- 8.58e-10)
+circular light-travel orbit: best P_out 17360 d, chi2 303.0 for 94, semi-amplitude 46.40 min; outer periods within scaled delta chi2 4: 5864-18199 d
+   P_out     300 d: chi2   1673.9, semi-amplitude 1.10 min
+   P_out     438 d: chi2   1465.8, semi-amplitude 1.37 min
+   P_out     638 d: chi2   1091.1, semi-amplitude 1.91 min
+   P_out     931 d: chi2   1248.1, semi-amplitude 2.01 min
+   P_out    1358 d: chi2    545.2, semi-amplitude 3.31 min
+   P_out    1981 d: chi2   1389.9, semi-amplitude 1.96 min
+   P_out    2889 d: chi2    517.3, semi-amplitude 2.99 min
+   P_out    4215 d: chi2    342.0, semi-amplitude 4.02 min
+   P_out    6147 d: chi2    313.2, semi-amplitude 6.84 min
+   P_out    8967 d: chi2    306.1, semi-amplitude 13.15 min
+   P_out   13079 d: chi2    303.7, semi-amplitude 26.78 min
+   P_out   19078 d: chi2    350.1, semi-amplitude 45.13 min
+quadratic from sectors 1-95 predicts the 2026 primaries to +0.23 +- 0.07 min
+
+primaries alone (48): linear chi2 1539.9, quadratic 63.7 for 45; dP/dt = 1.960e-08 +- 6.1e-10 (0.62 s per year; P/Pdot 0.65 Myr)
+   period change across the 7.9-yr span: dP/P = 1.2e-05
+   as light travel: line-of-sight acceleration 1.47e-05 m/s^2 = +0.46 km/s per year (receding faster); +2.5 km/s across Gaia DR4 (66 months)
+   a tertiary must have m3/d^2 >= 2.48e-03 Msun/au^2: 0.1 Msun within 6 au, 0.2 Msun within 9 au, 0.5 Msun within 14 au, 1.0 Msun within 20 au
+   m3 0.2 Msun at the largest separation, 9 au: a circular orbit there has P_out 19 yr and a light-travel semi-amplitude of ~8 min
+   m3 0.5 Msun at the largest separation, 14 au: a circular orbit there has P_out 36 yr and a light-travel semi-amplitude of ~27 min
+   m3 1.0 Msun at the largest separation, 20 au: a circular orbit there has P_out 55 yr and a light-travel semi-amplitude of ~61 min
+   circular light-travel orbit on the primaries: best chi2 63.7 for 44; outer periods within scaled delta chi2 4: 8132-30000 d (22-82 yr), semi-amplitude 11.4-145.9 min
+   quadratic on the 2018-2025 primaries predicts the 18 primaries of 2026 to +0.23 +- 0.07 min (a straight line: +3.47)

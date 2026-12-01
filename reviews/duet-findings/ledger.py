@@ -660,7 +660,7 @@ put('R1697', 'secondary', 'secondary_phase, secondary_depth_ppt', 'phase 0.7034,
     'shallower eclipses in s49 and s76 at phase 0.7034 and 0.7033', D + 'sparse-period-fix-output.txt')
 put('R1697', 'limitation', 'limitation', 'replace the double-lined twin reading and the factor-of-two alternative: a secondary eclipse exists at phase 0.7034 of 31.305 d', 'proposed',
     'the period is 31.3054 d', D + 'sparse-period-fix-output.txt')
-put('R1785', 'period', 'adopted_period_days', '29.2547 +- 0.0002 (epoch 2047.8078, the short eclipse); long eclipse (2.9-3.0 times longer, 0.7-0.8 of the depth) at phase 0.5227 (e sin w about 0.5)', 'proposed',
+put('R1785', 'period', 'adopted_period_days', '29.25469 +- 0.00002 (epoch 2047.8078, the short eclipse); long eclipse (2.9-3.0 times longer, 0.7-0.8 of the depth) at phase 0.5227 (e sin w about 0.5)', 'proposed',
     'short eclipses in s27, s67 and s94 are 37 and 25 cycles apart (48 tabled cycles miss by 10 h); the long ones, on full-frame images and QLP SAP flux, at phase 0.5227 in s67 and s94; '
     'both predicted in s105 (2026) and seen there 1.0 and 15 min from prediction', D + 'r1785-period-output.txt')
 put('R1785', 'secondary', 'secondary_phase, secondary_depth_ppt', 'phase 0.5227, 280-300 ppt on full-frame images', 'proposed',
