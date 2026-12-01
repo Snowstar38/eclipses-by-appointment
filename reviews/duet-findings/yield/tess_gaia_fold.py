@@ -49,10 +49,12 @@ def rank(k):
 def load(k):
     os.makedirs(CACHE, exist_ok=True); f = os.path.join(CACHE, k.split('/')[-1])
     if not os.path.exists(f):
-        urllib.request.urlretrieve(B + k, f)
+        urllib.request.urlretrieve(B + k, f + '.part'); os.rename(f + '.part', f)
     d = fits.open(f)[1].data
     names = d.columns.names
-    col = ('KSPSAP_FLUX' if 'KSPSAP_FLUX' in names else 'DET_FLUX') if 'qlp' in k else 'PDCSAP_FLUX'
+    # QLP: SAP_FLUX. Its detrended KSPSAP_FLUX/DET_FLUX removes eclipses longer than a few hours in some sectors
+    # (host-table/r1643_depth.py); the 2-d running median below does the detrending here.
+    col = 'SAP_FLUX' if 'qlp' in k else 'PDCSAP_FLUX'
     t, fl = d['TIME'], d[col]
     m = np.isfinite(t) & np.isfinite(fl) & (d['QUALITY'] == 0)
     t, fl = np.array(t[m], float), np.array(fl[m], float)

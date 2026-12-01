@@ -384,8 +384,8 @@ PAPER = [
   'proposed', 'triage_fresh*.py plots only bulk_events.py dip windows; 61 of 61 Gaia-period finds are dip-flagged, 49 also pass the appointment test',
   'reviews/duet-findings/yield/fresh-band-channels-output.txt'),
   ('yield-bands', 'paper.html', 'Discussion (why the appointments method works, and its yield)',
-  "replace the reading of 1.0 (G < 10) against 2.1 (G 10-11) per hundred as a property of the method: the Gaia orbits predict the same 6.4-6.6 eclipsing systems per hundred in every band, and most of the bright band's shortfall is eclipsers already catalogued (38 Prsa/IJspeert eclipsing binaries among the main-search targets are shown to be the Gaia orbit, 14 of them by a TESS fold on Gaia's period, and 13 more sit at Gaia's conjunctions in the TESS windows); counting these with the new finds, the three bands yield 0.36, 0.40 and 0.34 of the geometric expectation",
-  'for decision', 'new finds alone: band-free fit predicts 27.7 at G < 10 against 14 (p = 0.003); band terms p = 0.032 (24 verified catalogued), 0.095 (38 with the TESS fold), 0.18 (45 with TESS window support), 0.24 (51 with both), 0.33 (76 not robustly contradicted), 0.30 (all 77 on the target); of the 9 catalogue entries robustly a different signal by phase (19 before scaling the Gaia errors by fit quality), TESS pixels, VSX and the event times put 4 off the target, 4 on the Gaia orbit and 1 on the target; the window statistic flags the same 48% of strong deep-eclipse stars in every band',
+  "replace the reading of 1.0 (G < 10) against 2.1 (G 10-11) per hundred as a property of the method: the Gaia orbits predict the same 6.4-6.6 eclipsing systems per hundred in every band, and most of the bright band's shortfall is eclipsers already catalogued (38 Prsa/IJspeert eclipsing binaries among the main-search targets are shown to be the Gaia orbit, 14 of them by a TESS fold on Gaia's period, and 14 more sit at Gaia's conjunctions in the TESS windows); counting these with the new finds, the three bands yield 0.37, 0.40 and 0.34 of the geometric expectation",
+  'for decision', 'new finds alone: band-free fit predicts 27.7 at G < 10 against 14 (p = 0.003); band terms p = 0.032 (24 verified catalogued), 0.16 (38 with the TESS fold), 0.18 (45 with TESS window support), 0.32 (52 with both), 0.33 (76 not robustly contradicted), 0.30 (all 77 on the target); of the 9 catalogue entries robustly a different signal by phase (19 before scaling the Gaia errors by fit quality), TESS pixels, VSX and the event times put 4 off the target, 4 on the Gaia orbit and 1 on the target; the window statistic flags the same 48% of strong deep-eclipse stars in every band',
   'reviews/duet-findings/yield/catalogue-check-output.txt'),
   ('sample-m-giants', 'paper.html', 'Methods (main appointment search sample)',
   "say that about 80 of the 6,357 targets are M giants (M_G < -1) whose Gaia SB1 solutions (median K1 1.2 km/s, companions of about 0.02 Msun) would put the star outside its own Roche lobe, so these solutions are not binary orbits and cannot give an eclipse at Gaia's period; or drop them from the per-hundred denominators",
@@ -667,10 +667,16 @@ put('R1785', 'secondary', 'secondary_phase, secondary_depth_ppt', 'phase 0.5227,
     'long eclipses 9.6-10.0 h at half depth in s67, s94 and s105', D + 'r1785-period-output.txt')
 put('R1785', 'limitation', 'limitation', 'replace the factor-of-two alternative (30.49095 d) with: an eccentric orbit, e at least 0.5', 'proposed',
     'the period is 29.2547 d', D + 'r1785-period-output.txt')
-put('R1737', 'limitation', 'limitation', 'say that the TESS eclipses fit neither the tabled 40.463836 d nor 80.927672 d, nor any single period from 1 to 1000 d; the star may saturate in TESS', 'proposed',
-    'five QLP eclipses (1637.83, 1678.18, 2385.81, 2388.92, 3117.39); the first two are 40.35 d apart', D + 'sparse-period-fix-output.txt')
-put('R1737', 'period', 'adopted_period_days', 'leave 40.463836 until the period is known; do not move to 80.93: the TESS eclipses fit neither', 'for decision',
-    'no period from 1 to 1000 d puts its five QLP eclipses at two phases or fewer without flat data at a prediction', D + 'sparse-period-fix-output.txt')
+put('R1737', 'period', 'adopted_period_days', '64.32857 +- 0.00001 (epoch 1637.8306, the deeper eclipse); shallower eclipse at phase 0.6273 (e cos w about 0.20)', 'proposed',
+    'six eclipses on full-frame images of s12-s104 fit 64.32857 d at two phases (O-C within 0.7 min, chi2 2.5 for 3), and no other period from 1 to 1200 d '
+    'avoids predicting an eclipse on flat data (32.16 d predicts 7); neither 40.463836 nor 80.927672 d fits', D + 'r1737-ffi-output.txt')
+put('R1737', 'secondary', 'secondary_phase, secondary_depth_ppt', 'phase 0.6273, about 265 ppt (deeper eclipse about 330 ppt) on an 8-px full-frame aperture', 'proposed',
+    'shallower eclipses in s13, s39 and s104 at 1678.1833, 2385.7969 and 4186.9969', D + 'r1737-ffi-output.txt')
+put('R1737', 'duration', 'duration_h', 'about 12.8 (deeper) and 12.0 (shallower), trapezoid T14', 'proposed',
+    'full-frame-image fits of all six eclipses: 12.6-13.0 h and 11.9-12.0 h', D + 'r1737-ffi-output.txt')
+put('R1737', 'limitation', 'limitation', 'replace the factor-of-two alternative and the twin reading with: an eccentric orbit of 64.33 d whose two eclipses differ in depth', 'proposed',
+    'the period is 64.32857 d; the flux deficit at each eclipse sits on the star\'s own light (0.03-0.14 px); the QLP dip at 2388.92 is not in the star (no deficit within 8 px)',
+    D + 'r1737-ffi-output.txt')
 put('R1643', 'duration', 'duration_h', 'about 27 (half depth, sectors 58 and 85)', 'proposed',
     'QLP SAP, TESS-SPOC and full-frame images agree at all three predicted eclipses (53-58 ppt, 25-28 h)', D + 'r1643-depth-output.txt')
 put('R1643', 'secondary', 'secondary_phase, secondary_depth_ppt', 'none: the tabled phase 0.9682 falls inside the primary eclipse, 0.78 d before its centre', 'proposed',

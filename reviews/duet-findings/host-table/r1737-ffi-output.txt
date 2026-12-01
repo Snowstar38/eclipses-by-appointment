@@ -1,0 +1,46 @@
+s12 camera 2 CCD 3: star at cutout (8.91, 9.40); 8 px aperture, 560 e/s; bad columns []; 1234 cadences 1624.97-1652.87, robust rms 3.8 ppt
+   QLP eclipse 1637.828 (326 ppt on QLP): flux deficit centroid (8.85, 8.12), 1.29 px from tess-point's position and 0.03 px from the light centroid of the same 3 x 3 pixels (8.88, 8.11); (66 e/s in the peak pixel, 429 e/s in all); star aperture +323.1 ppt
+s13 camera 2 CCD 4: star at cutout (9.46, 9.20); 8 px aperture, 829 e/s; bad columns []; 1283 cadences 1653.95-1682.35, robust rms 3.0 ppt
+   QLP eclipse 1678.182 (274 ppt on QLP): flux deficit centroid (9.23, 8.22), 1.01 px from tess-point's position and 0.14 px from the light centroid of the same 3 x 3 pixels (9.36, 8.27); (75 e/s in the peak pixel, 325 e/s in all); star aperture +260.1 ppt
+s39 camera 2 CCD 3: star at cutout (9.11, 9.14); 9 px aperture, 637 e/s; bad columns [7]; 3865 cadences 2361.78-2389.72, robust rms 6.2 ppt
+   QLP eclipse 2385.807 (266 ppt on QLP): flux deficit centroid (8.96, 8.34), 0.81 px from tess-point's position and 0.11 px from the light centroid of the same 3 x 3 pixels (9.01, 8.44); (74 e/s in the peak pixel, 283 e/s in all); star aperture +326.3 ppt
+   QLP eclipse 2388.918 (104 ppt on QLP): flux deficit centroid (0.24, 9.79), 8.90 px from tess-point's position and 0.20 px from the light centroid of the same 3 x 3 pixels (0.18, 9.98); (3 e/s in the peak pixel, 67 e/s in all); star aperture -3.4 ppt
+s66 camera 2 CCD 3: star at cutout (8.58, 8.93); 8 px aperture, 752 e/s; bad columns []; 11141 cadences 3097.68-3124.22, robust rms 8.0 ppt
+   QLP eclipse 3117.388 (396 ppt on QLP): flux deficit centroid (8.34, 7.99), 0.98 px from tess-point's position and 0.13 px from the light centroid of the same 3 x 3 pixels (8.47, 8.02); (85 e/s in the peak pixel, 425 e/s in all); star aperture +331.2 ppt
+s93 camera 2 CCD 3: star at cutout (8.81, 9.34); 8 px aperture, 896 e/s; bad columns []; 10348 cadences 3829.96-3855.55, robust rms 6.2 ppt
+s100 camera 4 CCD 4: star at cutout (9.27, 9.09); 8 px aperture, 738 e/s; bad columns []; 10577 cadences 4074.21-4100.36, robust rms 7.4 ppt
+s103 camera 2 CCD 3: star at cutout (9.06, 8.74); 8 px aperture, 881 e/s; bad columns []; 9671 cadences 4152.75-4177.95, robust rms 5.9 ppt
+s104 camera 1 CCD 1: star at cutout (9.37, 8.65); 8 px aperture, 788 e/s; bad columns []; 10030 cadences 4178.63-4204.75, robust rms 6.8 ppt
+
+eclipse s12: BTJD 1637.8303 +- 0.0014, depth 334 ppt, T14 12.55 h (43 points)
+eclipse s13: BTJD 1678.1833 +- 0.0006, depth 262 ppt, T14 12.04 h (58 points)
+eclipse s39: BTJD 2385.7969 +- 0.0006, depth 329 ppt, T14 11.94 h (172 points)
+eclipse s66: BTJD 3117.3873 +- 0.0004, depth 337 ppt, T14 13.00 h (516 points)
+eclipse s100: BTJD 4082.3166 +- 0.0004, depth 324 ppt, T14 12.94 h (518 points)
+eclipse s104: BTJD 4186.9969 +- 0.0004, depth 271 ppt, T14 11.97 h (518 points)
+
+periods 1-1200 d putting all 6 eclipses at one or two phases: 83 groups; predicting no eclipse on flat data: 1
+   P ~ 64.3286 d: eclipses predicted on flat data 0; family 1 1637.83, 3117.39, 4082.32
+   P ~ 32.1643 d: eclipses predicted on flat data 7; family 1 1637.83, 3117.39, 4082.32
+   P ~ 21.4429 d: eclipses predicted on flat data 13; family 1 1637.83, 3117.39, 4082.32
+   P ~ 16.0822 d: eclipses predicted on flat data 20; family 1 1637.83, 3117.39, 4082.32
+   P ~ 12.8658 d: eclipses predicted on flat data 25; family 1 1637.83, 3117.39, 4082.32
+   P ~ 10.7214 d: eclipses predicted on flat data 32; family 1 1637.83, 3117.39, 4082.32
+
+ephemeris: P = 64.32857 +- 0.00001 d; family 1 T0 1637.8306, family 2 T0 1678.1828 (phase 0.6273 after family 1); chi2 2.5 for 3
+   s12 1637.8303  family 1  depth 334 ppt  T14 12.55 h  O-C -0.4 min
+   s13 1678.1833  family 2  depth 262 ppt  T14 12.04 h  O-C +0.7 min
+   s39 2385.7969  family 2  depth 329 ppt  T14 11.94 h  O-C -0.2 min
+   s66 3117.3873  family 1  depth 337 ppt  T14 13.00 h  O-C -0.5 min
+   s100 4082.3166  family 1  depth 324 ppt  T14 12.94 h  O-C +0.5 min
+   s104 4186.9969  family 2  depth 271 ppt  T14 11.97 h  O-C -0.2 min
+   e cos w ~ 0.200 (secondary phase 0.6273); T14 family 1 12.83 h, family 2 11.98 h
+   next family 1: BTJD 4403.959
+   next family 1: BTJD 4468.288
+   next family 2: BTJD 4444.311
+   next family 1: BTJD 4532.616
+   next family 2: BTJD 4508.640
+   next family 1: BTJD 4596.945
+   next family 2: BTJD 4572.968
+   next family 1: BTJD 4661.273
+   next family 2: BTJD 4637.297
