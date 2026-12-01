@@ -1,0 +1,20 @@
+R1633 TIC 39135098, QLP s80: 3479.90-3506.33, gaps 3484.81-3489.49, 3489.93-3491.88, 3493.34-3493.57, 3500.00-3500.22, 3503.68-3505.76
+
+eclipses: centre (BTJD), error (min), depth (ppt), T14 (h), T23/T14, partial
+  3481.5064    1.4   182.5   5.66  0.2  
+  3492.5874    1.1   208.7   6.24  0.2  
+  3498.2341    0.7   241.6   7.25  0.2  
+  3503.6948    2.9   240.1   7.90  0.2  partial
+
+intervals between the full eclipses (d): [11.0809, 5.6467]
+
+one period, all eclipses alike: best P = 5.5809 d, residuals [43.3, -73.1, 21.7] min, chi2 6395 for 1 degrees of freedom
+two eclipse types: type A at [3481.5064, 3492.5874] (11.0809 d apart per cycle), type B at [3498.2341], phase [0.5096] (e cos w about +0.015); partial eclipses at [np.float64(3503.695)] fall at type-A phase [np.float64(0.002)]
+
+full-frame-image check: centre, error (min), diluted depth (ppt), T14 (h), offset from QLP (min)
+  3481.5019    0.7   191.3   7.25    -6.5  
+  3492.5934    0.7   191.2   7.25    +8.6  
+  3498.2336    0.7   189.6   7.25    -0.7  
+  3503.6843    0.7   198.0   7.39   -15.1  partial
+full-frame times: intervals [11.0914, 5.6402] d; one period would need the second to be half the first (off by 136 min); type-B phase 0.5085
+period from the two photometries: 11.0862 +- 0.0053 d (type-A eclipses one cycle apart)

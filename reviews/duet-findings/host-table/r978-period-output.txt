@@ -1,0 +1,26 @@
+Eclipses (QLP sector 86 shows none; it is flattened to +-35 ppt wiggles there):
+ source         t  depth_ppt  half_depth_h
+QLP s18 1799.5673        189           5.5
+FFI s58 2896.6744        255           4.6
+QLP s58 2896.6756        270           4.6
+FFI s58 2907.9128        179           6.2
+QLP s58 2907.9152        195           6.1
+FFI s85 3617.2628        312           3.1
+QLP s85 3617.2918        196           4.2
+FFI s86 3650.3461        245           4.6
+FFI s86 3661.5830        194           5.6
+QLP s86 3661.5831        173           6.1
+
+Sector 85: ingress in the data gap BTJD 3616.98-3617.20, egress ends at 3617.44; not used for timing.
+
+Sector-85 egress end vs prediction: the shallower eclipse predicted at 3617.2504 lasts about 5.6 h at half depth, so it would end near 3617.410
+
+Shallower eclipses (cycles [0, 25, 42]): P = 44.33372 +- 0.00008 d, T0 = 1799.5681; residuals -1.1, +2.7, -1.6 min
+Deeper eclipses at phase 0.7465, 0.7465 (2, FFI s58, FFI s86)
+e cos w ~ pi/2 (phase - 0.5) = +0.387 (first order)
+
+Shorter periods: every factor of 44.335 d puts an eclipse where full-frame images are flat:
+  P/2 = 22.1669 d predicts BTJD 2885.744 (sector 58): +0.5 +- 0.8 ppt in 69 frames
+  P/4 = 11.0834 d predicts BTJD 1810.651 (sector 18): -1.2 +- 1.4 ppt in 8 frames
+  P/j for j = 2..44 on QLP sectors 18, 58 and 85 (a predicted shallow eclipse with flat data, under 45 ppt):
+    excluded: j=2, j=3, j=4, j=5, j=6, j=7, j=8, j=9, j=10, j=11, j=12, j=13, j=14, j=15, j=16, j=17, j=18, j=19, j=20, j=21, j=22, j=23, j=24, j=25, j=26, j=27, j=28, j=29, j=30, j=31, j=32, j=33, j=34, j=35, j=36, j=37, j=38, j=39, j=40, j=41, j=42, j=43, j=44; not excluded: none

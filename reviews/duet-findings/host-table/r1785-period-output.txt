@@ -1,0 +1,19 @@
+Eclipses on full-frame images (QLP has the short ones and loses the long ones: its depth at the sector-67 long
+eclipse is 18 ppt, and nothing at the sector-94 one):
+ sector  kind         t  depth_ppt  half_depth_h  both_sides
+     27 short 2047.8078        360          3.00        True
+     67 short 3130.2320        398          3.28        True
+     67  long 3145.5226        298         10.00        True
+     94 short 3861.5984        359          3.50        True
+     94  long 3876.8913        281          9.56        True
+
+Short-eclipse intervals 1082.4242 and 731.3664 d: at the tabled 15.245475 d these are 71.000 and 47.973 cycles (the second misses by 10.0 h);
+  as 37 and 25 cycles they give 29.25471 and 29.25466 d.
+P = 29.25469 +- 0.00002 d, T0 = 2047.8080 (short eclipse); residuals -0.3, +0.7, -0.4 min
+Long eclipse at phase 0.5227, 0.5227; durations long/short = 3.00
+  first order: e cos w = +0.036, e sin w = +0.50 (from the duration ratio), e >= 0.50
+
+Checks:
+  half the period (14.627 d) predicts an eclipse at BTJD 3144.859 (sector 67, against the 0.5 d before it): -3.6 +- 1.9 ppt
+  sector 105 (2026) short eclipse predicted at BTJD 4212.6550: seen at 4212.6556 (+1.0 min), 364 ppt, 3.28 h at half depth
+  sector 105 (2026) long eclipse predicted at BTJD 4227.9468: seen at 4227.9362 (-15.3 min), 287 ppt, 9.72 h at half depth

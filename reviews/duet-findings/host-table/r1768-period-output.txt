@@ -1,0 +1,25 @@
+R1768 TIC 260689132: QLP sectors [np.int64(19), np.int64(59), np.int64(73), np.int64(86)], 24923 points
+  s19: 1817.33-1840.97, gaps 1827.66-1830.41
+  s59: 2911.27-2936.64, gaps 2922.58-2924.80
+  s73: 3285.83-3312.54, gaps 3286.31-3287.66, 3298.93-3306.21
+  s86: 3636.51-3662.82, gaps 3637.09-3639.41, 3641.51-3642.99, 3649.55-3650.07, 3650.49-3652.88, 3654.24-3657.68
+
+Every eclipse deeper than 10% (trapezoid fits):
+ sector        tc  depth_ppt  T14_h  T23_over_T14   n  rms_ppt    kind
+     19 1821.2867      264.2  11.33           0.2  48      4.7 shallow
+     19 1824.8241      400.3   5.38           0.0  67      3.7    deep
+     59 2913.9168      412.7   5.28           0.0 604     10.0    deep
+     59 2932.1649      266.7  10.85           0.2 605     10.0 shallow
+     59 2935.6998      414.1   5.38           0.0 605     10.4    deep
+
+Deep eclipses: cycle numbers [0, 50, 51], P = 21.78187 d, T0 = 1824.8241 BTJD, residuals [0.0, -0.8, 0.8] min
+Shallow eclipses at phase [0.8376, 0.8377]; duration ratio shallow/deep 2.07
+
+Aliases (every predicted deep or shallow eclipse that falls on data, and the mean dip there):
+  P = 21.782              : 5 covered predictions with an eclipse, 0 covered with none
+  P/2 = 10.891            : 5 covered predictions with an eclipse, 8 covered with none
+  tabled 12.623433        : 2 covered predictions with an eclipse, 2 covered with none
+  tabled 2P = 25.246867   : 2 covered predictions with an eclipse, 1 covered with none
+
+Edge-on Keplerian solution for the deep eclipse as primary: e = 0.632, w = 33.5 deg (e cos w = +0.527, e sin w = +0.349); gives phase 0.8381, duration ratio 2.07
+e cos w from the phase alone, first order: +0.530

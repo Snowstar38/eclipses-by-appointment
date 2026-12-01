@@ -92,7 +92,10 @@ def star_minus_ref(t, ra, dec, ra_ref, dec_ref):
 def ffi_lc(ra, dec, sector, cam, ccd, windows, half=7, ap=2.5, ann=(4.5, 7.0), threads=32):
     ks = frames(sector, cam, ccd)
     sel = [k for k in ks if any(a - 0.01 <= utc_btjd(k) <= b + 0.01 for a, b in windows)]
-    h0, h1, off = header(ks[len(ks) // 2])
+    mid = len(ks) // 2                    # some frames carry no WCS (sector 105 has them): take the nearest that does
+    for j in sorted(range(len(ks)), key=lambda i: abs(i - mid)):
+        h0, h1, off = header(ks[j])
+        if 'CTYPE1' in h1: break
     x, y = WCS(h1).all_world2pix(ra, dec, 0)
     c0, r0 = int(round(float(x))), int(round(float(y)))
     rows = (r0 - half, r0 + half)

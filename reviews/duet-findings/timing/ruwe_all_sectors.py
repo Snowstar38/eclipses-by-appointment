@@ -49,7 +49,9 @@ def product(k):
     return 'spoc' if k.startswith('tess/public/tid') else ('tess-spoc' if 'tess-spoc' in k else 'qlp')
 
 
-def load(k):
+def load(k, raw=False):
+    """raw=True takes QLP's SAP_FLUX: its detrended KSPSAP_FLUX/DET_FLUX removes eclipses longer than a few hours
+    in some sectors (host-table/sparse_period_fix.py, r1785_period.py)."""
     os.makedirs(CACHE, exist_ok=True); f = os.path.join(CACHE, k.split('/')[-1])
     if not os.path.exists(f):
         for _ in range(3):
@@ -58,7 +60,7 @@ def load(k):
             except Exception:
                 pass
     d = fits.open(f)[1].data; names = d.columns.names
-    col = ('KSPSAP_FLUX' if 'KSPSAP_FLUX' in names else ('DET_FLUX' if 'DET_FLUX' in names else 'SAP_FLUX')) if 'qlp' in k else 'PDCSAP_FLUX'
+    col = ('SAP_FLUX' if raw else ('KSPSAP_FLUX' if 'KSPSAP_FLUX' in names else ('DET_FLUX' if 'DET_FLUX' in names else 'SAP_FLUX'))) if 'qlp' in k else 'PDCSAP_FLUX'
     t, fl = np.array(d['TIME'], float), np.array(d[col], float)
     m = np.isfinite(t) & np.isfinite(fl) & (np.array(d['QUALITY']) == 0)
     t, fl = t[m], fl[m]

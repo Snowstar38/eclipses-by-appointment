@@ -1,0 +1,49 @@
+Rows: 33 (R957, R1022, R1028, R1029, R1030, R1032, R1034, R1038, R1090, R1418, R1446, R1497, R1535, R1627, R1634, R1681, R1692, R1695, R1696, R1703, R1719, R1723, R1727, R1730, R1735, R1738, R1740, R1757, R1768, R1775, R1776, R1788, R1802)
+
+review_id     P_tab    P_used  epochs  present  absent  unclear  ref_depth_ppt present_parities absent_parities                                                          verdict
+     R957 39.429548 39.429241       5        5       0        0           32.6               01                                 no missing eclipse: alternate eclipses both seen
+    R1022  6.821870  6.816900       2        2       0        0          306.1                0                                    no missing eclipse: one parity only, untested
+    R1028  5.578611  5.578600       3        3       0        0           50.4               01                                 no missing eclipse: alternate eclipses both seen
+    R1029 15.101534 15.096500       2        2       0        0          373.3               01                                 no missing eclipse: alternate eclipses both seen
+    R1030 34.210084 34.210084       1        1       0        0          275.5                0                                    no missing eclipse: one parity only, untested
+    R1032 13.467878 13.467878       3        2       0        1            1.4               01                                 no missing eclipse: alternate eclipses both seen
+    R1034  7.446961  7.436950       2        2       0        0           98.6                0                                    no missing eclipse: one parity only, untested
+    R1038 11.803183 11.855700       3        3       0        0          146.0               01                                 no missing eclipse: alternate eclipses both seen
+    R1090  8.558350  8.558350       4        4       0        0          117.6                0                                    no missing eclipse: one parity only, untested
+    R1418 20.520640 20.520825       4        4       0        0           39.3               01                                 no missing eclipse: alternate eclipses both seen
+    R1446 25.176123 25.176491       5        5       0        0           28.7               01                                 no missing eclipse: alternate eclipses both seen
+    R1497  9.425934  9.425934       4        3       1        0          143.5                0               1 tabled period is half the true one (every other eclipse missing)
+    R1535  5.558682  5.557033       2        2       0        0           82.5               01                                 no missing eclipse: alternate eclipses both seen
+    R1627 20.783596 20.783698       3        3       0        0          338.7               01                                 no missing eclipse: alternate eclipses both seen
+    R1634 32.385233 32.420300       2        2       0        0          273.3               01                                 no missing eclipse: alternate eclipses both seen
+    R1681 14.283131 14.293100       2        2       0        0           62.1               01                                 no missing eclipse: alternate eclipses both seen
+    R1692 42.711729 42.711134       3        3       0        0          363.2               01                                 no missing eclipse: alternate eclipses both seen
+    R1695 12.888596 12.888600       2        2       0        0           20.9               01                                 no missing eclipse: alternate eclipses both seen
+    R1696 23.280073 23.280074       3        3       0        0          226.2               01                                 no missing eclipse: alternate eclipses both seen
+    R1703 35.558183 35.558183       2        2       0        0          162.7                0                                    no missing eclipse: one parity only, untested
+    R1719 11.002899 11.003167       5        5       0        0           11.4               01                                 no missing eclipse: alternate eclipses both seen
+    R1723 13.406475 13.406475       1        1       0        0          222.8                0                                    no missing eclipse: one parity only, untested
+    R1727 20.546899 20.546899       1        1       0        0          247.7                1                                    no missing eclipse: one parity only, untested
+    R1730 17.336076 17.336100       2        2       0        0          297.9               01                                 no missing eclipse: alternate eclipses both seen
+    R1735 33.864574 33.864800       2        2       0        0          350.3                0                                    no missing eclipse: one parity only, untested
+    R1738 11.093299 11.093237       3        3       0        0          182.7               01                                 no missing eclipse: alternate eclipses both seen
+    R1740 11.714726 11.715380       2        2       0        0          319.9               01                                 no missing eclipse: alternate eclipses both seen
+    R1757 27.297182 27.297370       2        2       0        0          326.0                1                                    no missing eclipse: one parity only, untested
+    R1768 12.623433 12.623660       4        2       2        0          330.9                0              01                         missing eclipses at both parities: check
+    R1775 18.141047 18.140967       3        3       0        0           87.4               01                                 no missing eclipse: alternate eclipses both seen
+    R1776  6.717396  6.717351       5        5       0        0          243.0               01                                 no missing eclipse: alternate eclipses both seen
+    R1788 59.114504 59.113840       2        2       0        0          105.9               01                                 no missing eclipse: alternate eclipses both seen
+    R1802 15.017858 15.018834       4        4       0        0          346.8               01                                 no missing eclipse: alternate eclipses both seen
+
+review_id       tic        P  sector product   n    t_pred  offset_d  depth_ppt  err_ppt  n_core  status
+    R1497 387460505 9.425934      55     qlp -76 2820.1807      0.00     142.65     1.77       5 present
+    R1497 387460505 9.425934      82     qlp   0 3536.5517      0.00     146.68     1.69      14 present
+    R1497 387460505 9.425934      82     qlp   1 3545.9777      0.02       4.37     1.66      13  absent
+    R1497 387460505 9.425934      82     qlp   2 3555.4036      0.00     143.49     1.79      14 present
+
+review_id       tic        P  sector product    n    t_pred  offset_d  depth_ppt  err_ppt  n_core  status
+    R1768 260689132 12.62366      19     qlp -116 1824.8201      0.00     328.39     2.11       4 present
+    R1768 260689132 12.62366      19     qlp -115 1837.4438     -0.02       0.71     2.14       4  absent
+    R1768 260689132 12.62366      59     qlp  -28 2935.7022      0.00     333.32     1.78      40 present
+    R1768 260689132 12.62366      73     qlp    0 3289.1647      0.02       1.98     1.86      39  absent
+

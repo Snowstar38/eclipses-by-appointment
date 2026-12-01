@@ -1,0 +1,21 @@
+R1497 TIC 387460505: QLP sectors [np.int64(55), np.int64(82)], 11520 points
+
+Every eclipse in the two sectors (trapezoid fits):
+ sector         tc  tc_err  depth_ppt  T14_h  T14_err_h  T23_over_T14   n  rms_ppt
+     55 2801.32933 0.00040  149.22102  2.544     0.0384           0.2  86  3.70165
+     55 2820.17982 0.00035  150.17632  2.520     0.0336           0.2  82  4.56402
+     82 3536.55247 0.00025  150.31868  2.520     0.0216           0.2 345  5.65560
+     82 3555.40493 0.00035  148.14767  2.544     0.0312           0.2 345  5.71903
+
+Intervals between successive eclipses (d): [18.8505, 716.3727, 18.8525]   in units of the tabled period: [2.0, 76.0, 2.0]
+
+Where the tabled period puts an eclipse between the observed ones:
+  2810.7546: in a data gap (QLP points within 0.3 d: 5, none in the eclipse core)
+  3545.9787: QLP points within 0.3 d 246, within the eclipse core (+-0.04 d) 35, mean dip 0.5 +- 1.0 ppt (the observed eclipses are 149 ppt deep)
+      full-frame images: 433 frames within 0.6 d (3 pointing-settle frames dropped), data from -0.601 d; core mean -2.2 +- 1.5 ppt
+
+Linear ephemeris at twice the tabled period: P = 18.85190 +- 0.00001 d, T0 = 2801.32853 BTJD; residuals [1.15, -0.89, -0.27, 0.54] min
+
+Phase coverage at P = 18.8519 d: 91% of 400 phase bins (each 1.13 h) have data
+  uncovered phase ranges: 0.338-0.415, 0.470-0.485
+  deepest box of the primary's core width away from the primary: phase 0.452, 4.3 +- 0.9 ppt (4.6 sigma); 3-sigma limit on a secondary in covered phases: median 2.7 ppt

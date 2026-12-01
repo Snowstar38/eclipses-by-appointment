@@ -1,0 +1,70 @@
+Rows with n_events_prim <= 8: 189
+
+verdict
+no missing eclipse                    180
+missing eclipses: check                 6
+no reference                            1
+every other eclipse missing             1
+no light curve or no covered epoch      1
+
+review_id     P_tab    P_used  epochs  present  absent  unclear  ref_depth_ppt                     verdict
+     R978 11.083501 11.083348     7.0      5.0     2.0      0.0          168.2     missing eclipses: check
+    R1497  9.425934  9.425934     4.0      3.0     1.0      0.0          143.5 every other eclipse missing
+    R1680 14.574819 14.574532     7.0      5.0     2.0      0.0          348.7     missing eclipses: check
+    R1697  9.230941  9.231205     7.0      4.0     2.0      1.0          179.5     missing eclipses: check
+    R1737 40.463836 40.333800     3.0      2.0     1.0      0.0          289.2     missing eclipses: check
+    R1768 12.623433 12.623660     4.0      2.0     2.0      0.0          330.8     missing eclipses: check
+    R1785 15.245475 15.245655     5.0      3.0     2.0      0.0          284.0     missing eclipses: check
+
+review_id    P_used  sector product    n    t_pred  offset_d  depth_ppt  err_ppt  n_core  status
+     R978 11.083348      18     qlp -164 1799.5417     0.010     168.19     0.80       9 present
+     R978 11.083348      18     qlp -163 1810.6250    -0.015       0.77     0.39      10  absent
+     R978 11.083348      58     qlp  -66 2885.7097     0.000       0.72     0.43      84  absent
+     R978 11.083348      58     qlp  -65 2896.7931    -0.020     137.22     0.55      84 present
+     R978 11.083348      58     qlp  -64 2907.8764     0.020     170.35     0.42      84 present
+     R978 11.083348      85     qlp    0 3617.2107     0.000     183.59     0.63      45 present
+     R978 11.083348      86     qlp    4 3661.5441     0.020     147.45     0.51      82 present
+
+review_id   P_used  sector product   n    t_pred  offset_d  depth_ppt  err_ppt  n_core  status
+    R1497 9.425934      55     qlp -76 2820.1807      0.00     142.64     1.78       5 present
+    R1497 9.425934      82     qlp   0 3536.5517      0.00     146.74     1.69      14 present
+    R1497 9.425934      82     qlp   1 3545.9777      0.02       4.35     1.66      13  absent
+    R1497 9.425934      82     qlp   2 3555.4036      0.00     143.50     1.79      14 present
+
+review_id    P_used  sector   product   n    t_pred  offset_d  depth_ppt  err_ppt  n_core  status
+    R1680 14.574532      18 tess-spoc -77 1793.3882     0.020      -0.23     0.66       8  absent
+    R1680 14.574532      18 tess-spoc -76 1807.9627     0.015      -1.38     1.20       7  absent
+    R1680 14.574532      19 tess-spoc -75 1822.5373    -0.010     308.85     4.44       8 present
+    R1680 14.574532      19 tess-spoc -74 1837.1118     0.020     349.83    16.82       8 present
+    R1680 14.574532      59 tess-spoc   0 2915.6272    -0.020     353.87     0.41      68 present
+    R1680 14.574532      59 tess-spoc   1 2930.2017     0.020     319.53     6.76      61 present
+    R1680 14.574532      86       qlp  50 3644.3538    -0.020     348.66     0.14      71 present
+
+review_id   P_used  sector   product   n    t_pred  offset_d  depth_ppt  err_ppt  n_core  status
+    R1697 9.231205      22 tess-spoc -82 1901.5223     0.020       1.64     0.48       6 unclear
+    R1697 9.231205      22 tess-spoc -81 1910.7535    -0.020       0.29     0.41       6  absent
+    R1697 9.231205      22 tess-spoc -80 1919.9847     0.015      -0.15     0.50       6  absent
+    R1697 9.231205      49 tess-spoc  -1 2649.2499    -0.020     124.26     1.15      19 present
+    R1697 9.231205      49 tess-spoc   0 2658.4811     0.020     233.05     0.42      19 present
+    R1697 9.231205      76 tess-spoc  77 3369.2838    -0.020     125.91     1.42      57 present
+    R1697 9.231205      76 tess-spoc  78 3378.5150     0.020     233.04     0.35      57 present
+
+review_id  P_used  sector product   n    t_pred  offset_d  depth_ppt  err_ppt  n_core  status
+    R1737 40.3338      12     qlp -60 1637.8343      0.00     309.80     2.18       8 present
+    R1737 40.3338      13     qlp -59 1678.1681      0.00     268.67     1.35       7 present
+    R1737 40.3338      39     qlp -42 2363.8427      0.02       2.36     1.10      25  absent
+
+review_id   P_used  sector product    n    t_pred  offset_d  depth_ppt  err_ppt  n_core  status
+    R1768 12.62366      19     qlp -116 1824.8201      0.00     328.31     2.12       4 present
+    R1768 12.62366      19     qlp -115 1837.4438     -0.02       0.64     2.13       4  absent
+    R1768 12.62366      59     qlp  -28 2935.7022      0.00     333.31     1.78      40 present
+    R1768 12.62366      73     qlp    0 3289.1647      0.02       2.07     1.86      39  absent
+
+review_id    P_used  sector product    n    t_pred  offset_d  depth_ppt  err_ppt  n_core  status
+    R1785 15.245655      27     qlp -119 2047.8093     0.000     283.96     1.28      14 present
+    R1785 15.245655      67     qlp  -48 3130.2507    -0.020     284.50     0.91      57 present
+    R1785 15.245655      67     qlp  -47 3145.4964     0.015     230.27     5.44      57 present
+    R1785 15.245655      94     qlp    0 3862.0422     0.020      -6.32    15.93      56  absent
+    R1785 15.245655      94     qlp    1 3877.2878     0.020     -56.54    12.52      57  absent
+
+no reference: R1032

@@ -503,11 +503,28 @@ put('R1683', 'secondary', 'secondary_phase, secondary_depth_ppt', 'phase 0.5005,
 put('R1754', 'period', 'adopted_period_days', 'P (eccentric, e >~ 0.15) favoured over the twin 2P', 'favoured',
     'T14 6.33 h is 0.68 of the circular-twin eclipse at 2P (calibration rows 0.86-1.99), and one GALAH spectrum separates the components by 109.4 km/s, 1.16 times the generous circular ceiling at 2P (1 of 48 controls reaches that at its own P)',
     D + 'survey-velocity-2p-output.txt')
-for rid, txt in [('R1775', '142.3 km/s in one GALAH spectrum: 1.59 times the circular-twin ceiling at 2P (no control above 1.38), 1.26 at P'),
-                 ('R1497', '146.1 km/s in one GALAH spectrum: 1.39 times the circular-twin ceiling at 2P (control maximum 1.38)')]:
+for rid, txt in [('R1775', '142.3 km/s in one GALAH spectrum: 1.59 times the circular-twin ceiling at 2P (no control above 1.38), 1.26 at P')]:
     put(rid, 'period', 'period_resolution', 'P favoured over the twin 2P (eccentric at P)', 'favoured',
         txt + '; every photometrically tested equal-dip row above 1.1 has light curves against twins at 2P',
         D + 'survey-velocity-2p-output.txt')
+
+put('R1497', 'period', 'adopted_period_days', '18.85190 (epoch 2801.32854); one eclipse per orbit, no secondary above 2.7 ppt in the 91% of phases covered', 'proposed',
+    'the four eclipses (s55, s82) are 18.851, 716.373 and 18.853 d apart; the tabled period puts an eclipse at BTJD 3545.98 between the two s82 ones, '
+    'where QLP has 35 points in the eclipse core at 0.4 +- 1.0 ppt and full-frame-image photometry -2.2 +- 1.5 ppt, against 149 ppt eclipses; '
+    'GALAH\'s 146.1 km/s separation, 1.39 times the circular ceiling at 18.85 d, then means an eccentric orbit',
+    D + 'r1497-period-output.txt')
+put('R1775', 'period', 'period_resolution', 'adopted: P = 18.140942 d (epoch 2036.6484) on an eccentric orbit (e >= about 0.35), not twins at 2P', 'proposed',
+    'fitted T14 3.69 +- 0.04 h over five eclipses (QLP s27, s67; FFI s105) is 0.55 of the shortest circular-twin eclipse at 2P and 0.69 at P '
+    '(calibration: 0.86-1.99 for circular twins, 0.92-1.62 for 2P rows); GALAH 142.3 km/s, 1.59 times the circular-twin ceiling at 2P, agrees',
+    D + 'r1775-duration-output.txt')
+put('R1768', 'period', 'adopted_period_days', '21.78187 (epoch 1824.8241); secondary at phase 0.8376, 265 ppt and 11.0 h against the primary\'s 409 ppt and 5.3 h (e cos w about +0.53, e about 0.6)', 'proposed',
+    'deep eclipses at BTJD 1824.824, 2913.917 and 2935.700 (cycles 0, 50, 51; residuals under 1 min) and shallow ones 3.54 d before two of them, in QLP s19 and s59; '
+    'the tabled 12.623433 d joins the s19 and s59 deep eclipses across 88 cycles instead of 51 and misses s59\'s other two eclipses, and its epoch (BTJD 3289.138, s73) has no eclipse (3.7 +- 1.9 ppt); '
+    'P/2 is excluded by 8 covered predictions with no eclipse', D + 'r1768-period-output.txt')
+put('R1768', 'secondary', 'secondary_phase, secondary_depth_ppt', 'phase 0.8376, 265 ppt (QLP)', 'proposed',
+    'two shallow eclipses (s19, s59) at the same phase, both twice as long as the primaries', D + 'r1768-period-output.txt')
+put('R1768', 'attribution', 'attribution', 'on target in the two sectors with eclipses (s19, s59: 1.1-1.2 arcsec); the s73 "neighbour preferred" difference image was taken at a predicted time with no eclipse', 'for decision',
+    'no R1768 eclipse falls on s73 data at the true period (the predicted ones fall in the data gaps and before the sector start)', D + 'r1768-period-output.txt')
 
 # Equal-dip rows at 10 d and beyond: the double-eclipse rows' eccentricities predict as many single-eclipse
 # rows as the table holds, so the invisible-secondary 2P test, which assumes a circular orbit at P, does not apply there
@@ -612,6 +629,52 @@ put('R1749', 'secondary', 'secondary_phase', 'keep the column (0.519); a fit at 
     'QLP fold: 6.6 +- 0.7 ppt at 0.519, nothing above 3 ppt near 0.338; box depths elsewhere swing by +-4 ppt', FC)
 
 put('Q025', 'verdict', 'physical_verdict', 'CONFIRMED (TOI-2008.01, TIC 70887357: occultation-only eclipser at Gaia conjunction B, P = 51.70228 +- 0.00005 d, T0 = BTJD 1454.3374); novelty stays KNOWN', 'proposed', 'third target-localised event in FFI sector 106 at the 2019-21 ephemeris (1.8 min); both 2019-21 dips at Gaia conjunction B (1.9 sigma); occultation fits, transit excluded (delta chi2 >= 2,500); no transit at conjunction A in sector 109', 'reviews/duet-findings/novelty/toi2008-ffi-output.txt', target='period-free-review.csv')
+put('R1633', 'period', 'adopted_period_days', '11.0862 +- 0.0053 (type-A eclipse at BTJD 3492.59): near-twin eclipses with the secondary at phase 0.5085', 'proposed',
+    'in s80 the full eclipses are 11.081 and 5.647 d apart (QLP; 11.091 and 5.640 on full-frame images), so one period near 5.57 d misses by 2.3 h (chi2 6395 for 1); '
+    'the full-frame depths (190 ppt) and T14 (7.25 h) are the same for all three (QLP\'s 182-242 ppt drift is its own), so the two types are near-twins with e cos w about +0.013',
+    D + 'r1633-period-output.txt')
+put('R1724', 'period', 'adopted_period_days', 'keep 21.782 d: of the periods its good-quality eclipses allow (1481.24/n), only n = 68 predicts both the 33% eclipse at the start of s73 (BTJD 3285.85) and the 30% dip in flagged s86 cadences (3656.15)', 'proposed',
+    'deep and shallow eclipses 4.06 d apart in s19, shallow in s73; P = 87.13/k (k = 1-4) all predict the s86 dip, and only k = 4 the s73-start eclipse',
+    D + 'r1724-aliases-output.txt')
+put('R1039', 'limitation', 'limitation', 'say that the eclipses allow 46 periods, 733.659/n d (10.33-733.7 d), four of them shorter than the tabled 17.468 d (10.333, 11.645, 11.833, 17.062), not only the factor of two', 'proposed',
+    'two full eclipses (s24, s51) and a partial one at the start of s78; every other covered prediction checked for flat data', D + 'alias-search-output.txt')
+put('R1778', 'limitation', 'limitation', 'replace the factor-of-two alternative (8.686 d, which the flat s59 excludes, as period_resolution says) with: longer periods 1824.18/n remain (21 values, 18.24-364.8 d); the tabled 17.373 d is the shortest the eclipses allow', 'proposed',
+    'three equal eclipses (s19, s59, s86); every other covered prediction checked for flat data', D + 'alias-search-output.txt')
+put('R978', 'period', 'adopted_period_days', '44.33372 +- 0.00008 (deeper eclipse at BTJD 2896.674); shallower eclipse at phase 0.2535, about 190 against 250 ppt', 'proposed',
+    'shallower eclipses at cycles 0, 25 and 42 (QLP s18, FFI s58, s86) fit to under 3 min, the deeper ones (FFI s58, s86) at phase 0.7465 of them; '
+    'P/2 and P/4 predict eclipses on flat full-frame images (+0.5 +- 0.8 and -1.2 +- 1.4 ppt), every P/j to j = 44 one on flat QLP data; the tabled 11.0835 d is P/4',
+    D + 'r978-period-output.txt')
+put('R978', 'secondary', 'secondary_phase, secondary_depth_ppt', 'phase 0.2535, about 190 ppt (with the deeper eclipse as the epoch); the tabled 0.2454, 4.9 ppt is not an eclipse', 'proposed',
+    'the two eclipse types alternate 11.24 and 33.09 d apart', D + 'r978-period-output.txt')
+put('R1680', 'period', 'adopted_period_days', '24.29157 +- 0.00002 (epoch 1798.1711, the shorter eclipse); equally deep longer eclipse at phase 0.6064 (e cos w about 0.17, e sin w about 0.20)', 'proposed',
+    'eclipses alternate 14.73 and 9.56 d apart in s18 and s19 (and 14.73 in s59), equal in depth (385-399 ppt) and alternating 5.5-5.9 and 8.5-9.4 h; '
+    'neither 14.5748 nor 29.1496 d fits the times; one period alone fits with no flat prediction', D + 'sparse-period-fix-output.txt')
+put('R1680', 'secondary', 'secondary_phase, secondary_depth_ppt', 'phase 0.6064, depth equal to the primary\'s (0.97 of it)', 'proposed',
+    'three long eclipses at phase 0.6063-0.6064', D + 'sparse-period-fix-output.txt')
+put('R1680', 'limitation', 'limitation', 'drop the factor-of-two alternative (29.149638 d): the eclipse times exclude it', 'proposed',
+    'the period is 24.2916 d', D + 'sparse-period-fix-output.txt')
+put('R1697', 'period', 'adopted_period_days', '31.30542 +- 0.00001 (epoch 1907.1812); shallower eclipse (0.52 of the depth, 1.38 times longer) at phase 0.7034 (e cos w about 0.32)', 'proposed',
+    'deep eclipses in s22, s49 and s76 fit to under 0.5 min; the s22 eclipse falls at phase 0.61 of the tabled 9.230941 d and neither it nor 18.461882 d fits the times; one period alone fits with no flat prediction',
+    D + 'sparse-period-fix-output.txt')
+put('R1697', 'secondary', 'secondary_phase, secondary_depth_ppt', 'phase 0.7034, about 135 ppt (TESS-SPOC)', 'proposed',
+    'shallower eclipses in s49 and s76 at phase 0.7034 and 0.7033', D + 'sparse-period-fix-output.txt')
+put('R1697', 'limitation', 'limitation', 'replace the double-lined twin reading and the factor-of-two alternative: a secondary eclipse exists at phase 0.7034 of 31.305 d', 'proposed',
+    'the period is 31.3054 d', D + 'sparse-period-fix-output.txt')
+put('R1785', 'period', 'adopted_period_days', '29.2547 +- 0.0002 (epoch 2047.8078, the short eclipse); long eclipse (2.9-3.0 times longer, 0.7-0.8 of the depth) at phase 0.5227 (e sin w about 0.5)', 'proposed',
+    'short eclipses in s27, s67 and s94 are 37 and 25 cycles apart (48 tabled cycles miss by 10 h); the long ones, on full-frame images and QLP SAP flux, at phase 0.5227 in s67 and s94; '
+    'both predicted in s105 (2026) and seen there 1.0 and 15 min from prediction', D + 'r1785-period-output.txt')
+put('R1785', 'secondary', 'secondary_phase, secondary_depth_ppt', 'phase 0.5227, 280-300 ppt on full-frame images', 'proposed',
+    'long eclipses 9.6-10.0 h at half depth in s67, s94 and s105', D + 'r1785-period-output.txt')
+put('R1785', 'limitation', 'limitation', 'replace the factor-of-two alternative (30.49095 d) with: an eccentric orbit, e at least 0.5', 'proposed',
+    'the period is 29.2547 d', D + 'r1785-period-output.txt')
+put('R1737', 'limitation', 'limitation', 'say that the TESS eclipses fit neither the tabled 40.463836 d nor 80.927672 d, nor any single period from 1 to 1000 d; the star may saturate in TESS', 'proposed',
+    'five QLP eclipses (1637.83, 1678.18, 2385.81, 2388.92, 3117.39); the first two are 40.35 d apart', D + 'sparse-period-fix-output.txt')
+put('R1737', 'period', 'adopted_period_days', 'leave 40.463836 until the period is known; do not move to 80.93: the TESS eclipses fit neither', 'for decision',
+    'no period from 1 to 1000 d puts its five QLP eclipses at two phases or fewer without flat data at a prediction', D + 'sparse-period-fix-output.txt')
+put('R1643', 'duration', 'duration_h', 'about 27 (half depth, sectors 58 and 85)', 'proposed',
+    'QLP SAP, TESS-SPOC and full-frame images agree at all three predicted eclipses (53-58 ppt, 25-28 h)', D + 'r1643-depth-output.txt')
+put('R1643', 'secondary', 'secondary_phase, secondary_depth_ppt', 'none: the tabled phase 0.9682 falls inside the primary eclipse, 0.78 d before its centre', 'proposed',
+    'the eclipse lasts about 27 h at half depth', D + 'r1643-depth-output.txt')
 # a period decision replaces the general rewording of the same row
 for rid, field in list(rows):
     if field == 'text' and (rid, 'period') in rows:
