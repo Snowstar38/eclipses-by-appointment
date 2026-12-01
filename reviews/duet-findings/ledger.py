@@ -459,9 +459,21 @@ for rid, field, col, prop, st, basis, ev in [
      "say that the eclipse timing follows a light-travel orbit at Gaia's 910-d astrometric period (timing alone 912.9 d, 909-915 d; semi-amplitude 549 s), so the system is a triple with a tertiary of about the pair's mass, and that a linear ephemeris is good only to about +-9 min",
      'proposed', 'sectors 11-93 forecast the 2026 sector-100 eclipses to -5 +- 7 s (linear misses by 13 min); 258 times, chi2 538 against 16,209 linear',
      XD + 'r1850-s100-output.txt'),
+    ('R1831', 'period', 'period_days', '4.632931 (epoch 1334.44346): a 31 ppt secondary sits at phase 0.500 of the 4.633-d spacing', 'proposed',
+     'secondary 30.6 +- 0.3 ppt at phase 0.500 in the fold, 27-37 ppt in each of the six sectors (1, 13, 27, 67, 94, 95); at 9.27 d it would be a fourth dip per orbit; alternate primaries equal (192 vs 186 +- 6 ppt, 3.56 vs 3.52 +- 0.03 h)',
+     'reviews/duet-findings/host-table/ground-sb2-events-output.txt'),
+    ('R1827', 'period', 'period_status', 'adopted: P = 20.232938 d (epoch 1905.66810) on an eccentric orbit (e >= about 0.5), not twins at 2P', 'proposed',
+     'fitted T14 3.05 h is 0.44 of the shortest circular-twin eclipse at 2P (calibration: 0.86-1.99 for circular twins, 0.92-1.62 for 2P rows, 0.46-0.59 for eccentric rows at P) and 0.55 at P; phases 0.38-0.58 are not covered by sectors 22 and 48',
+     'reviews/duet-findings/host-table/ground-sb2-2p-output.txt'),
+    ('R1828', 'period', 'period_status', 'adopted: P = 21.235848 d (epoch 1818.04691) on an eccentric orbit (e >= about 0.45), not twins at 2P', 'proposed',
+     'fitted T14 5.76 h is 0.48 of the shortest circular-twin eclipse at 2P; no secondary at any phase above 2.3 ppt (S/N 4.3; 0.3 +- 0.4 ppt at phase 0.5)',
+     'reviews/duet-findings/host-table/ground-sb2-2p-output.txt'),
+    ('R1832', 'period', 'period_status', 'adopted: P = 14.527846 d (epoch 1658.39081) on an eccentric orbit (e >= about 0.4), not twins at 2P', 'proposed',
+     'fitted T14 3.98 h is 0.52 of the shortest circular-twin eclipse at 2P; no secondary at any phase above 2.5 ppt (S/N 4.1; -0.7 +- 0.6 ppt at phase 0.5)',
+     'reviews/duet-findings/host-table/ground-sb2-2p-output.txt'),
 ]:
     rows[(rid, field)] = dict(id=rid, target=XS, column=col,
-                              current=xs.loc[rid, col] if col == 'period_days' else '', proposed=prop, status=st, basis=basis, evidence=ev)
+                              current=xs.loc[rid, col] if col in ('period_days', 'period_status') else '', proposed=prop, status=st, basis=basis, evidence=ev)
 
 put('R969', 'text', 'interpretation',
     "say that Gaia's edge-on 1389-d orbit (photocentre 8.4 mas, about 1.4 au) is too large for a faint third star, so the system is a triple in which Gaia most likely sees a brighter tertiary (or a dark companion of at least 1.3 Msun), and that the eclipse times should carry a light-travel delay of about +-12-14 min",

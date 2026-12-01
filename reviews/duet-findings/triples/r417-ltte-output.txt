@@ -1,0 +1,72 @@
+32 times (15 A, 17 B)
+M0 common period + linear apsidal drift: chi2 176.4 for 28;  dD/dt = +8.124 +- 0.047 min/yr
+M1 + quadratic apsidal term: chi2 160.2 for 27;  curvature -0.089 +- 0.022 min/yr^2
+M2 linear apsidal + light-travel orbit: best P_out 220 d, chi2 133.5 for 25;  semi-amplitude 1.26 +- 0.18 min
+   local chi2 minima (P_out, chi2):
+         220 d  chi2  133.5  amplitude  1.26 min
+         324 d  chi2  140.9  amplitude  1.94 min
+         168 d  chi2  141.4  amplitude  1.09 min
+        1395 d  chi2  145.2  amplitude  1.99 min
+         160 d  chi2  146.3  amplitude  1.14 min
+         286 d  chi2  149.7  amplitude  1.35 min
+   errors scaled by 2.51: chi2 drop 6.8; noise trials give 5.0 median, 11.5 at 95%; false-alarm fraction 0.27
+   M1 curvature with scaled errors: -1.6 sigma
+
+95% upper limit on the light-travel semi-amplitude (errors scaled), and the smallest semi-amplitude a third body
+able to tilt the pair at 0.153 deg/yr can have at that period (mutual inclination 45 deg, which needs the least
+mass; |sin i_out| >= sin(88 - 45) = 0.68 since the inner orbit is near edge-on):
+   allowed outer periods on a 2-d grid, 150-1800 d: 150-824 d (338 of 826 grid points); every period above 824 d is excluded
+   P_out   150 d: limit  1.73 min; m3 >= 0.010 Msun, predicted >=  0.02 min
+   P_out   200 d: limit  1.16 min; m3 >= 0.018 Msun, predicted >=  0.04 min
+   P_out   300 d: limit  1.62 min; m3 >= 0.041 Msun, predicted >=  0.13 min
+   P_out   400 d: limit  1.45 min; m3 >= 0.074 Msun, predicted >=  0.29 min
+   P_out   600 d: limit  2.04 min; m3 >= 0.175 Msun, predicted >=  0.86 min
+   P_out   800 d: limit  2.72 min; m3 >= 0.336 Msun, predicted >=  1.89 min
+   P_out  1000 d: limit  1.16 min; m3 >= 0.584 Msun, predicted >=  3.55 min  EXCLUDED
+   P_out  1200 d: limit  1.54 min; m3 >= 0.975 Msun, predicted >=  6.07 min  EXCLUDED
+   P_out  1500 d: limit  3.06 min; m3 >= 2.157 Msun, predicted >= 12.36 min  EXCLUDED
+
+Residuals of M2 (min):
+   A s  9 cycle    0  M0  +3.65  M2  +3.30 +- 1.38
+   A s  9 cycle    1  M0  +1.69  M2  +1.76 +- 1.38
+   A s 10 cycle    2  M0  +0.25  M2  +0.65 +- 0.76
+   A s 10 cycle    3  M0  -0.83  M2  -0.25 +- 0.76
+   A s 36 cycle   56  M0  -2.15  M2  -1.36 +- 0.48
+   A s 36 cycle   57  M0  -1.48  M2  -1.02 +- 0.48
+   A s 63 cycle  112  M0  +1.15  M2  +0.32 +- 0.33
+   A s 63 cycle  113  M0  +1.60  M2  +0.60 +- 0.39
+   A s 89 cycle  166  M0  +0.38  M2  +0.05 +- 0.31
+   A s 89 cycle  167  M0  +0.33  M2  +0.36 +- 0.31
+   A s 89 cycle  168  M0  -0.21  M2  +0.27 +- 0.31
+   A s 90 cycle  169  M0  -2.24  M2  -1.29 +- 0.96
+   A s 90 cycle  170  M0  -3.59  M2  -2.20 +- 0.96
+   A s 99 cycle  193  M0  -0.33  M2  +0.94 +- 0.66
+   A s110 cycle  215  M0  -3.95  M2  -4.13 +- 0.87
+   B s  9 cycle    0  M0  -1.23  M2  -1.88 +- 0.77
+   B s  9 cycle    1  M0  -0.57  M2  -0.76 +- 0.79
+   B s 10 cycle    2  M0  +0.08  M2  +0.27 +- 0.76
+   B s 10 cycle    3  M0  +0.60  M2  +1.05 +- 0.81
+   B s 36 cycle   57  M0  +0.66  M2  +1.14 +- 0.39
+   B s 36 cycle   58  M0  +0.59  M2  +0.68 +- 0.38
+   B s 62 cycle  111  M0  -0.31  M2  -0.91 +- 0.52
+   B s 62 cycle  112  M0  -1.06  M2  -2.02 +- 0.52
+   B s 63 cycle  113  M0  +9.16  M2  +7.97 +- 9.01
+   B s 63 cycle  114  M0  -3.58  M2  -4.84 +- 9.01
+   B s 89 cycle  167  M0  -2.22  M2  -2.72 +- 0.76
+   B s 90 cycle  169  M0  -2.20  M2  -1.84 +- 1.17
+   B s 90 cycle  170  M0  -0.56  M2  +0.27 +- 1.17
+   B s 99 cycle  192  M0  -0.97  M2  +0.48 +- 0.77
+   B s 99 cycle  193  M0  -2.06  M2  -0.97 +- 0.77
+   B s110 cycle  215  M0  +2.94  M2  +2.34 +- 0.80
+   B s110 cycle  216  M0  +3.13  M2  +2.54 +- 0.80
+
+Sector means of O-C about M0 (min), A and B separately: common shifts are light-travel, opposite ones apsidal
+   s  9  A  +2.67  B  -0.91
+   s 10  A  -0.29  B  +0.32
+   s 36  A  -1.82  B  +0.63
+   s 62  A    ---  B  -0.69
+   s 63  A  +1.34  B  +2.79
+   s 89  A  +0.17  B  -2.22
+   s 90  A  -2.92  B  -1.38
+   s 99  A  -0.33  B  -1.52
+   s110  A  -3.95  B  +3.03
