@@ -1,0 +1,29 @@
+Sector-level times on the 2021-23 linear ephemeris (O-C in s; error = larger of curvature and jackknife):
+  s20 pri (30-min): qlp -577 +- 11, tess-spoc -578 +- 8
+  s20 sec (30-min): qlp -498 +- 13, tess-spoc -500 +- 9
+  s43 pri (10-min): qlp -197 +- 12, tess-spoc -199 +- 11
+  s43 sec (10-min): qlp -83 +- 13, tess-spoc -85 +- 15
+  s44 pri (10-min): qlp -34 +- 19, tess-spoc -30 +- 20
+  s44 sec (10-min): qlp +81 +- 16, tess-spoc +77 +- 15
+  s45 pri (10-min): qlp +119 +- 12, tess-spoc +117 +- 12
+  s45 sec (10-min): qlp +206 +- 10, tess-spoc +203 +- 11
+  s60 pri (3-min): qlp +22 +- 16, tess-spoc +25 +- 13
+  s60 sec (3-min): qlp +62 +- 11, tess-spoc +54 +- 15
+  s71 pri (3-min): qlp +6 +- 7, tess-spoc +6 +- 9
+  s71 sec (3-min): qlp -3 +- 8, tess-spoc -6 +- 9
+  s72 pri (3-min): qlp -34 +- 3, tess-spoc -37 +- 2
+  s72 sec (3-min): qlp -41 +- 2, tess-spoc -43 +- 4
+  s73 pri (3-min): qlp +17 +- 7, tess-spoc +22 +- 11
+  s73 sec (3-min): qlp +4 +- 10, tess-spoc +4 +- 10
+QLP minus TESS-SPOC: at most 9 s, median 3 s over 16 sector-eclipse pairs (same epochs, independent pipelines)
+Fits (765 single-eclipse times from 2021-23; sector 20 added as its two sector-level times):
+  2021-23, no slow term: best outer period 273.97 d (chi2 1596.2), e 0.103, |A| 252 s; at DR4's 280.14 d delta chi2 +634.6; predicts sector 20 pri -249 s (P3 free) / -474 s (DR4), sec -243 s (P3 free) / -468 s (DR4)
+  2021-23 + quadratic: best outer period 279.64 d (chi2 1495.6), e 0.096, |A| 267 s; at DR4's 280.14 d delta chi2 -0.5; predicts sector 20 pri -1034 s (P3 free) / -1091 s (DR4), sec -1028 s (P3 free) / -1084 s (DR4)
+  + sector 20, no slow term: best outer period 278.70 d (chi2 2234.7), e 0.186, |A| 303 s; at DR4's 280.14 d delta chi2 +118.0; sector-20 pulls -9.5, -0.2
+  + sector 20 + quadratic: best outer period 275.72 d (chi2 1562.3), e 0.077, |A| 252 s; at DR4's 280.14 d delta chi2 +487.9; sector-20 pulls +0.4, +8.1
+  + sector 20 + cubic: best outer period 279.52 d (chi2 1530.0), e 0.099, |A| 275 s; at DR4's 280.14 d delta chi2 -0.6; sector-20 pulls -3.9, +4.5
+  pri only, + sector 20 + cubic: best outer period 279.74 d (chi2 325.4), e 0.093, |A| 279 s; at DR4's 280.14 d delta chi2 +0.1; sector-20 pulls -0.0
+  sec only, + sector 20 + cubic: best outer period 276.68 d (chi2 260.5), e 0.066, |A| 250 s; at DR4's 280.14 d delta chi2 -11.8; sector-20 pulls +0.0
+  cubic profile, outer period (d) and delta chi2: 272 +158.4, 273 +107.8, 274 +68.9, 275 +42.6, 276 +24.8, 277 +12.7, 278 +5.2, 279 +1.1, 280 -0.5, 281 -0.3, 282 +1.5, 283 +4.6, 284 +9.0, 285 +14.6, 286 +21.7
+  slow term at DR4's period, about its best line over 2020-23: -119 to +89 s; local dP/dt +4.2e-06 d/yr in 2020, -4.3e-06 d/yr in 2023
+  eclipsing pair's mean longitude at BTJD 2714.61 (a DR4 periastron) with A > 0: 272.1 deg; DR4 photocentre omega 89.7 deg (180 deg apart: the pair moves opposite the photocentre, so the light is the tertiary's)
