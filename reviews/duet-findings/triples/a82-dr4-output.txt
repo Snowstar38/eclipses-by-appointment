@@ -1,0 +1,26 @@
+15 sector O-C (8 primary, 7 secondary), 2.36 min scatter added
+1. Light travel alone: chi2 12.7 without, 12.5 with; amplitude -0.67 +- 1.60 min; the photocentre orbit (0.863 au) needs at least 7.17 min
+   amplitude fixed at +7.17 min: chi2 36.5 (+23.8)
+   amplitude fixed at -7.17 min: chi2 28.9 (+16.2)
+   dark tertiary for that photocentre: m3 >= 0.535 Msun (0.520 at 1 sigma down)
+
+2. N-body eclipse times (light travel + the tertiary's pull), chi2 for 15 - 3 free:
+   no tertiary: chi2 342.2
+   m3 0.50: best chi2  22.8 (z -1, i 89, node 200, mutual inclination 113 deg); 0 of 72 orientations under chi2 21 (5% for 12 dof)
+   m3 0.60: best chi2  24.9 (z -1, i 91, node 200, mutual inclination 113 deg); 0 of 72 orientations under chi2 21 (5% for 12 dof)
+   m3 0.70: best chi2  16.9 (z +1, i 89, node  60, mutual inclination 28 deg); 2 of 72 orientations under chi2 21 (5% for 12 dof)
+   m3 0.85: best chi2  14.7 (z +1, i 91, node  60, mutual inclination 27 deg); 2 of 72 orientations under chi2 21 (5% for 12 dof)
+   m3 1.00: best chi2  21.4 (z +1, i 91, node  60, mutual inclination 27 deg); 0 of 72 orientations under chi2 21 (5% for 12 dof)
+
+3. Forecast for 2027.5 (BTJD 4580) from the solutions within chi2 4 of each mass's best, m3 >= 0.6:
+   m3 0.60 z -1 i 91 node 200 (chi2 24.9): primary O-C  -29.0 min, interval  -13.0 min
+   m3 0.60 z +1 i 89 node  60 (chi2 26.1): primary O-C   +0.3 min, interval  -28.3 min
+   m3 0.60 z -1 i 89 node 200 (chi2 26.6): primary O-C  -29.3 min, interval  -14.3 min
+   m3 0.60 z +1 i 91 node  60 (chi2 28.5): primary O-C   -0.9 min, interval  -26.6 min
+   m3 0.70 z +1 i 89 node  60 (chi2 16.9): primary O-C   +2.9 min, interval  -33.1 min
+   m3 0.70 z +1 i 91 node  60 (chi2 18.4): primary O-C   +1.5 min, interval  -31.3 min
+   m3 0.85 z +1 i 91 node  60 (chi2 14.7): primary O-C   +4.9 min, interval  -37.7 min
+   m3 0.85 z +1 i 89 node  60 (chi2 14.9): primary O-C   +6.5 min, interval  -39.8 min
+   m3 1.00 z +1 i 91 node  60 (chi2 21.4): primary O-C   +8.0 min, interval  -43.5 min
+   m3 1.00 z +1 i 89 node  60 (chi2 23.5): primary O-C   +9.8 min, interval  -45.7 min
+   range: primary O-C -29 to +10 min; interval -46 to -13 min (2025.5: primary about +1, interval -16 min)

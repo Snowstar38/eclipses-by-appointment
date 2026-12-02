@@ -1,0 +1,19 @@
+1. DR4 periastron passages (BTJD, year; error from t_periastron and P):
+     896.0  2017.39 +- 0.02
+    2581.9  2022.00 +- 0.14
+    4267.8  2026.62 +- 0.27
+   TESS visits: 2019.2, 2021.2, 2023.2, 2025.2; next after the 2026.6 periastron about 2027.2
+
+2. Tilt per interval, d|i - 90| (deg), 2019->21, 21->23, 23->25, 25->27, all orientations:
+   144 runs; share of the 2019-2025 change in 2021->23: median 0.79 (16-84%: 0.63-0.92); 2025->27 against 2021->23: median 1.02 (0.57-1.32), same sign in 100%
+
+3. Light travel alone (21 times):
+   chi2 686.2 for 17 without; errors scaled by 6.35: amplitude -3 +- 46 s; the photocentre orbit (0.798 au) needs at least 373 s
+
+4. N-body eclipse times, chi2 for 21 - 4 free (1-min scatter):
+   no tertiary: 68.0
+   m3 0.20 (pair orbit 0.328 au): best  24.9 (z +1, i 88, node 135, mutual inclination 34 deg); 1 of 96 under 27.6 (5% for 17 dof)
+   m3 0.40 (pair orbit 0.619 au): best  22.0 (z +1, i 92, node 120, mutual inclination 44 deg); 2 of 96 under 27.6 (5% for 17 dof)
+   m3 0.55 (pair orbit 0.817 au): best  22.5 (z +1, i 92, node 120, mutual inclination 44 deg); 1 of 96 under 27.6 (5% for 17 dof)
+   m3 0.80 (pair orbit 1.116 au): best  36.3 (z +1, i 92, node 120, mutual inclination 44 deg); 0 of 96 under 27.6 (5% for 17 dof)
+   tilt of the best (0.4, i 92, node 120): d|i-90| per interval [-0.044 -0.224 -0.008 -0.235] deg

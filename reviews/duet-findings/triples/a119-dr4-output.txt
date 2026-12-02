@@ -1,0 +1,17 @@
+1. Radial-velocity orbit
+   pair m1 1.413 + m2 1.456 Msun (sin i = 1); a12 sin i = 0.5457 +- 0.0811 au; light-travel semi-amplitude +272 +- 40 s (sign fixed by the RVs)
+   mass function 0.0597 Msun -> m3 = 0.99 Msun at i = 102.925 deg; a_out 2.189 au; photocentre 0.449 au -> tertiary light fraction beta = 0.051
+
+2. Light travel alone (RV orbit shape, amplitude free)
+   a119-earthshine-sap.csv: amplitude +125 +- 88 s (chi2 42.1 -> 40.1 for 40 dof); expected +272
+   a119-earthshine-pdc.csv: amplitude -86 +- 97 s (chi2 43.6 -> 42.8 for 41 dof); expected +272
+
+3. N-body eclipse times (offsets per family and a period free; i 88/92 deg, node 0-345 deg)
+   a119-earthshine-sap.csv: no tertiary chi2 42.1 for 41 dof
+     RV orbit: best 38.0 (i 88, node 15, mutual inclination 42 deg), median 41.8, worst 53.7
+     astrometric orbit: best 35.8 (i 88, node 45, mutual inclination 18 deg), median 41.8, worst 51.4
+     RV orbit, pull only (light travel off): best 47.1, median 51.7
+   a119-earthshine-pdc.csv: no tertiary chi2 43.6 for 42 dof
+     RV orbit: best 39.3 (i 92, node 30, mutual inclination 27 deg), median 45.4, worst 62.0
+     astrometric orbit: best 42.8 (i 88, node 240, mutual inclination 168 deg), median 47.9, worst 55.7
+     RV orbit, pull only (light travel off): best 40.6, median 45.0
