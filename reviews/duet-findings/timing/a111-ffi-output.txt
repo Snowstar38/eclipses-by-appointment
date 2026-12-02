@@ -1,0 +1,24 @@
+A111 TIC 20379300: light-curve ephemeris P 32.605738 d, T0 9.50409 BTJD, box 7.20 h, secondary at phase 0.3600 (S/N 121)
+
+FFI 2.0 px, events (min against the light-curve ephemeris): s9 sec -4.94±8.08, s36 pri +2.18±0.54, s36 sec +18.12±3.82, s90 pri +0.66±0.29, s90 sec +3.40±2.46, s100 pri -0.74±0.34, s100 sec +2.53±2.53
+   secondary minus primary by sector: s36 +15.94±3.86, s90 +2.74±2.47, s100 +3.27±2.55
+   drift -2.718 ± 0.929 min/yr (scatter term 0.00 min; chi2 about a constant 9.3 for 2); forecast -0.228 (GR alone -0.190)
+   FFI primaries alone: P 32.605704 d; residuals s36 -0.27±0.54, s90 +0.42±0.29, s100 -0.48±0.34
+   secondaries against that primary ephemeris (+ g2 P): s9 -8.50±8.08, s36 +15.68±3.82, s90 +3.18±2.46, s100 +2.80±2.53
+
+FFI 1.5 px, events (min against the light-curve ephemeris): s9 sec -1.43±17.89, s36 pri +1.55±0.74, s36 sec +31.05±5.12, s90 pri +0.89±0.31, s90 sec -2.17±2.21, s100 pri +0.18±0.36, s100 sec +3.06±2.44
+   secondary minus primary by sector: s36 +29.50±5.18, s90 -3.06±2.23, s100 +2.88±2.46
+   drift -6.173 ± 2.445 min/yr (scatter term 7.90 min; chi2 about a constant 33.4 for 2); forecast -0.228 (GR alone -0.190)
+
+FFI 2.5 px, events (min against the light-curve ephemeris): s9 sec -4.92±7.26, s36 pri +3.99±0.52, s36 sec +1.14±3.85, s90 pri +0.51±0.30, s90 sec +2.88±2.76, s100 pri -1.04±0.36, s100 sec -0.80±2.85
+   secondary minus primary by sector: s36 -2.85±3.89, s90 +2.37±2.78, s100 +0.24±2.87
+   drift +0.790 ± 0.959 min/yr (scatter term 0.00 min; chi2 about a constant 1.2 for 2); forecast -0.228 (GR alone -0.190)
+
+Light-curve products timed with the 2.0-px FFI templates:
+   s9 qlp      : s9 sec +6.93±6.81; sec minus FFI +11.87
+   s9 tess-spoc: s9 sec +17.73±3.96; sec minus FFI +22.67
+   s36 qlp      : s36 sec +5.07±3.50; sec minus FFI -13.05
+   s36 tess-spoc: s36 pri +1.90±0.50, s36 sec +22.05±3.46; pri minus FFI -0.28; sec minus FFI +3.94
+   s63 qlp      : s63 sec -7.99±2.92
+   s63 tess-spoc: s63 sec +15.92±4.68
+   s90 qlp      : s90 pri +1.68±0.33, s90 sec +4.77±2.40; pri minus FFI +1.02; sec minus FFI +1.37

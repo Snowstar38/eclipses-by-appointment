@@ -696,6 +696,27 @@ put('R968', 'host', 'limitation', 'add: a third star gives about 60% of the ligh
 put('R1314', 'host', 'limitation', 'add: the evolved A star the TIC row describes is a third star giving about 70% of the light; the eclipses are in a fainter pair', 'favoured',
     'eccentric eclipse-shape fit gives third light 0.70; Gaia epoch-RV scatter 6.3 km/s against 40 for a pair-dominated spectrum',
     'reviews/duet-findings/triples/third-light-survey-output.txt')
+put('R1346', 'host', 'limitation', 'add: a close third star: both eclipses swing together by up to 97 min within 196 days (2019-2024), too fast for light travel, so the outer orbit is short (about 0.3-2 yr) and the eclipse times are not on a linear ephemeris', 'favoured',
+    'sector means +38, -13, -43, +53 min (primaries), secondaries within 1-2 min of them; light travel would need at least 170 Msun; QLP SAP and TESS-SPOC agree to 0.1 min',
+    'reviews/duet-findings/triples/compact-triple-etv-output.txt')
+put('R1094', 'host', 'limitation', 'add: a close third star: eclipse times span 141 min over 2018-2025 and the two eclipses move apart by up to 24 min per cycle within a year, so the adopted linear ephemeris predicts eclipses only to about an hour', 'favoured',
+    '33 sectors on QLP SAP, TESS-SPOC and SPOC flux (products agree to 1 min); dynamical delay of a third star on a 2-14 yr orbit; the earlier lone-sector dismissal came from QLP detrended flux',
+    'reviews/duet-findings/triples/compact-triple-etv-output.txt')
+put('R994', 'host', 'limitation', 'add: the eclipsing pair is a faint companion (about 7% of the light) of the brighter single star the TIC row describes, on Gaia DR3\'s 330-d AstroSpectroSB1 orbit; light travel moves the eclipses by up to 9 min peak to peak each orbit', 'favoured',
+    'eclipse-time drifts inside s27, s67, s94 match the pair\'s velocity on Gaia\'s orbit (k = M1/M2 0.84 +- 0.14); third light 0.93 from the eclipse shape, L3 >= 0.90 from the ellipsoidal term; bright star\'s epoch RVs span only the outer orbit',
+    'reviews/duet-findings/triples/astrospectro-ltte-output.txt')
+put('R954', 'host', 'limitation', 'add: the eclipsing pair is a faint companion (about 7% of the light) of the brighter single star the TIC row describes, on Gaia DR3\'s 337-d eccentric AstroSpectroSB1 orbit; light travel moves the eclipses by up to 15 min peak to peak each orbit', 'favoured',
+    'six sector means (-4.9 to +2.5 min) fit Gaia\'s orbit, scaled chi2 230 -> 91; third light 0.90-0.93 from the eclipse shape, L3 >= 0.90 from the ellipsoidal term',
+    'reviews/duet-findings/triples/astrospectro-ltte-output.txt')
+put('R756', 'host', 'limitation', 'add: an eclipsing G8 dwarf + M dwarf (about 0.49 Msun, 0.40 Rsun) on Gaia\'s 26.54-d AstroSpectroSB1 orbit; grazing primary, and no secondary eclipse because Gaia\'s e 0.48 and omega 40 deg put the secondary conjunction at phase 0.740 with impact parameter 1.55', 'favoured',
+    'eclipse fit with Gaia e, omega: k 0.44, b 0.82, |90 - i| 1.7 deg against Gaia\'s 2.0; flat light at four covered secondary conjunctions',
+    'reviews/duet-findings/triples/r756-calibrator-output.txt')
+put('R1549', 'host', 'limitation', 'add: a compact triple on Gaia DR3\'s 276-d astrometric orbit: the tertiary\'s pull makes the eclipses jump 50-70 min late at each outer periastron and drift early between, so a linear ephemeris misses them by up to 40 min', 'favoured',
+    '255 eclipses in 32 sectors; leading dynamical delay chi2 440,511 -> 1,104; timing alone gives P2 277.8 +- 0.2 d against Gaia\'s 276.0 +- 0.6; m3/M123 >= 0.44',
+    'reviews/duet-findings/triples/orbital-timing-output.txt')
+put('R1243', 'host', 'limitation', 'add: a triple: light travel on Gaia DR3\'s 1,020-d astrometric orbit moves the eclipses by up to +-13 min; tertiary of about 1.5-2 Msun', 'favoured',
+    'seven sectors; light travel on Gaia\'s orbit chi2 10,293 -> 186 for 188 eclipses, 1.83 +- 0.08 times the photocentre amplitude, f(m3) 0.38 Msun',
+    'reviews/duet-findings/triples/orbital-timing-output.txt')
 # a period decision replaces the general rewording of the same row
 for rid, field in list(rows):
     if field == 'text' and (rid, 'period') in rows:

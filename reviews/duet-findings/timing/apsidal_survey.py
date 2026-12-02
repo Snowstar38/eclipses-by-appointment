@@ -11,6 +11,7 @@ Gaia's omega is fixed to the eclipse convention by matching the sign of Gaia's e
 phase (phase - 0.5 = (2/pi) e cos w); where |phase - 0.5| < 0.005 or Gaia's |cos w| < 0.2 the sign is left open.
 dw/dt is GR plus tides from the forecast table (gr_deg_per_yr x (1 + tide_over_gr)).
 
+QLP sectors are read as detrended flux here; apsidal_sap.py repeats the survey on QLP SAP flux, which keeps long eclipses.
 Needs numpy, pandas, astropy. Run from the repository root (network: stpubdata); takes review ids as arguments
 (default: all not in apsidal-measure.csv, except A55, A8 and A119); prints to timing/apsidal-survey-output.txt and
 writes timing/apsidal-survey.csv. A second pass with --summary rebuilds the output from the CSV."""
