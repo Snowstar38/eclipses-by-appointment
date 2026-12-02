@@ -1,0 +1,51 @@
+R625: Gaia Acceleration9 g = (+0.39, +1.96) mas/yr^2, gdot = (-6.22, +1.30) mas/yr^3 (errors 0.05-0.24); parallax 1.330 mas; angle between g and gdot 89 deg; |gdot|/|g| = 3.18 /yr (2 pi / that = 2.0 yr)
+   TESS: 10 primary and 10 secondary sector means over 5.1 yr; linear ephemeris chi2 222.9 for 17 dof
+   circular orbits matched exactly to Gaia; P ranges where the dark-tertiary delay fits the TESS means no worse than a linear ephemeris (+4):
+      851-869 d (dark m3 0.67-0.70 Msun)
+   best: P 860 d, a_ph 0.93 mas, i 149 deg, delay semi-amplitude 2.96 min, chi2 86.8 (linear 222.9), dark m3 0.68 Msun
+      P    300 d: a_ph   4.22 mas, i 134 deg, delay semi-amplitude   18.89 min, dark m3   50.45 Msun, timing chi2  49191.7
+      P    502 d: a_ph   2.71 mas, i  20 deg, delay semi-amplitude    5.67 min, dark m3    6.82 Msun, timing chi2   5422.3
+      P    698 d: a_ph   1.43 mas, i 120 deg, delay semi-amplitude    7.69 min, dark m3    1.47 Msun, timing chi2   9338.3
+      P   1003 d: a_ph   0.99 mas, i 152 deg, delay semi-amplitude    2.92 min, dark m3    0.66 Msun, timing chi2   1279.0
+      P   1506 d: a_ph   2.35 mas, i 121 deg, delay semi-amplitude   12.54 min, dark m3    1.44 Msun, timing chi2  40558.6
+      P   2003 d: a_ph   4.91 mas, i 112 deg, delay semi-amplitude   28.45 min, dark m3    3.53 Msun, timing chi2  63228.3
+      P   3007 d: a_ph  15.28 mas, i 104 deg, delay semi-amplitude   92.65 min, dark m3   25.28 Msun, timing chi2 105534.3
+      P   4984 d: a_ph  66.71 mas, i  98 deg, delay semi-amplitude  412.58 min, dark m3  680.22 Msun, timing chi2 5093709.6
+      P   7993 d: a_ph 271.11 mas, i  95 deg, delay semi-amplitude 1687.78 min, dark m3     inf Msun, timing chi2 1200186.6
+   at P 698-1522 d (dark m3 <= 1.5 Msun) Gaia implies a delay semi-amplitude of 1.6-12.9 min (dark m3 0.62-1.48); TESS mean O-C range 2.1 min (primaries)
+   size test, best chi2 over P and phase for s x that semi-amplitude:  s 0.25: 48  s 0.5: 32  s 0.75: 19  s 1.0: 51  s 1.5: 237  s 2.0: 492  s 4.0: 2373
+   phase test: Gaia's orbits reach chi2 86.8; random phases reach that or less in 12% of 200 trials
+R114: Gaia Acceleration9 g = (-1.44, -0.10) mas/yr^2, gdot = (+4.38, +8.97) mas/yr^3 (errors 0.18-0.65); parallax 3.354 mas; angle between g and gdot 120 deg; |gdot|/|g| = 6.90 /yr (2 pi / that = 0.9 yr)
+   TESS: 3 primary and 3 secondary sector means over 6.0 yr; linear ephemeris chi2 39.0 for 3 dof
+   circular orbits matched exactly to Gaia; P ranges where the dark-tertiary delay fits the TESS means no worse than a linear ephemeris (+4):
+      246-246 d (dark m3 50.18-50.18 Msun); 287-287 d (dark m3 5.76-5.76 Msun); 639-639 d (dark m3 0.71-0.71 Msun); 690-805 d (dark m3 0.35-0.45 Msun); 981-981 d (dark m3 0.38-0.38 Msun); 1410-1425 d (dark m3 0.67-0.68 Msun)
+   best: P 287 d, a_ph 4.34 mas, i 61 deg, delay semi-amplitude 9.41 min, chi2 32.0 (linear 39.0), dark m3 5.76 Msun
+      P    300 d: a_ph   6.76 mas, i  74 deg, delay semi-amplitude   16.15 min, dark m3   14.92 Msun, timing chi2  20235.0
+      P    502 d: a_ph   4.25 mas, i 112 deg, delay semi-amplitude    9.77 min, dark m3    2.72 Msun, timing chi2     65.8
+      P    698 d: a_ph   1.41 mas, i  59 deg, delay semi-amplitude    3.00 min, dark m3    0.44 Msun, timing chi2     37.8
+      P   1003 d: a_ph   1.61 mas, i  71 deg, delay semi-amplitude    3.77 min, dark m3    0.39 Msun, timing chi2    232.2
+      P   1506 d: a_ph   3.73 mas, i  78 deg, delay semi-amplitude    9.05 min, dark m3    0.77 Msun, timing chi2    841.2
+      P   2003 d: a_ph   7.76 mas, i  81 deg, delay semi-amplitude   19.02 min, dark m3    1.62 Msun, timing chi2  79625.1
+      P   3007 d: a_ph  24.06 mas, i  84 deg, delay semi-amplitude   59.38 min, dark m3    7.88 Msun, timing chi2 134506.8
+      P   4984 d: a_ph 104.85 mas, i  87 deg, delay semi-amplitude  259.55 min, dark m3  167.20 Msun, timing chi2 1921338.1
+      P   7993 d: a_ph 425.86 mas, i  88 deg, delay semi-amplitude 1055.31 min, dark m3 4277.85 Msun, timing chi2   8521.4
+   at P 612-1938 d (dark m3 <= 1.5 Msun) Gaia implies a delay semi-amplitude of 2.8-17.4 min (dark m3 0.35-1.47); TESS mean O-C range 0.1 min (primaries)
+   size test, best chi2 over P and phase for s x that semi-amplitude:  s 0.25: 36  s 0.5: 33  s 0.75: 31  s 1.0: 30  s 1.5: 30  s 2.0: 31  s 4.0: 26
+   phase test: Gaia's orbits reach chi2 36.8; random phases reach that or less in 58% of 200 trials
+R1125: Gaia Acceleration9 g = (-1.36, -4.44) mas/yr^2, gdot = (-5.65, +1.00) mas/yr^3 (errors 0.05-0.22); parallax 4.551 mas; angle between g and gdot 83 deg; |gdot|/|g| = 1.23 /yr (2 pi / that = 5.1 yr)
+   TESS: 8 primary and 8 secondary sector means over 4.6 yr; linear ephemeris chi2 6103.2 for 13 dof
+   circular orbits matched exactly to Gaia; P ranges where the dark-tertiary delay fits the TESS means no worse than a linear ephemeris (+4):
+      320-320 d (dark m3 9.40-9.40 Msun); 445-445 d (dark m3 2.07-2.07 Msun); 805-899 d (dark m3 0.40-0.49 Msun); 949-1457 d (dark m3 0.35-0.38 Msun); 1489-2211 d (dark m3 0.38-0.67 Msun); 2755-3007 d (dark m3 1.23-1.63 Msun); 8537-8823 d (dark m3 515.30-647.11 Msun)
+   best: P 1835 d, a_ph 3.83 mas, i 27 deg, delay semi-amplitude 3.23 min, chi2 129.6 (linear 6103.2), dark m3 0.47 Msun
+      P    300 d: a_ph   6.85 mas, i  57 deg, delay semi-amplitude   10.44 min, dark m3    7.47 Msun, timing chi2  38589.3
+      P    502 d: a_ph   6.23 mas, i 112 deg, delay semi-amplitude   10.57 min, dark m3    3.11 Msun, timing chi2  45306.9
+      P    698 d: a_ph   3.31 mas, i  79 deg, delay semi-amplitude    5.93 min, dark m3    0.86 Msun, timing chi2   9441.2
+      P   1003 d: a_ph   2.04 mas, i  64 deg, delay semi-amplitude    3.36 min, dark m3    0.36 Msun, timing chi2   1514.5
+      P   1506 d: a_ph   2.85 mas, i  43 deg, delay semi-amplitude    3.53 min, dark m3    0.38 Msun, timing chi2   3855.0
+      P   2003 d: a_ph   4.58 mas, i  26 deg, delay semi-amplitude    3.66 min, dark m3    0.54 Msun, timing chi2   4141.5
+      P   3007 d: a_ph  13.83 mas, i  52 deg, delay semi-amplitude   19.80 min, dark m3    1.63 Msun, timing chi2   5825.2
+      P   4984 d: a_ph  60.21 mas, i  68 deg, delay semi-amplitude  102.13 min, dark m3   15.19 Msun, timing chi2 458837.8
+      P   7993 d: a_ph 244.57 mas, i  77 deg, delay semi-amplitude  434.79 min, dark m3  327.21 Msun, timing chi2  40116.9
+   at P 653-2910 d (dark m3 <= 1.5 Msun) Gaia implies a delay semi-amplitude of 3.2-17.6 min (dark m3 0.35-1.46); TESS mean O-C range 5.8 min (primaries)
+   size test, best chi2 over P and phase for s x that semi-amplitude:  s 0.25: 185  s 0.5: 48  s 0.75: 50  s 1.0: 89  s 1.5: 552  s 2.0: 687  s 4.0: 1168
+   phase test: Gaia's orbits reach chi2 129.6; random phases reach that or less in 11% of 200 trials
