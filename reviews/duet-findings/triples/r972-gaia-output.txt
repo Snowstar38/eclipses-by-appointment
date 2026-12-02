@@ -1,0 +1,29 @@
+1. Gaia DR3 RVs: 30 transits, radial_velocity_error 2.44 km/s -> epoch scatter 10.7 km/s; rv_amplitude_robust 31.5 km/s
+   if the G dwarf (1.0 Msun) were the eclipsing primary with a 0.78 Msun companion: K1 94 km/s, scatter 66, robust amplitude ~188 km/s
+   if the G dwarf (1.0 Msun) were the eclipsing primary with a 0.6 Msun companion: K1 78 km/s, scatter 55, robust amplitude ~155 km/s
+   if the G dwarf (1.0 Msun) were the eclipsing primary with a 0.4 Msun companion: K1 57 km/s, scatter 40, robust amplitude ~113 km/s
+
+2. photocentre orbit: P 1863 +- 174 d, e 0.140, a 13.61 mas = 2.12 au at parallax 6.431 mas, i 79.8 deg, omega 148 or 328 deg
+   a (au) 2.5/16/50/84/97.5%: [1.63 1.86 2.15 2.49 2.87]; i 16-84%: [77.6 83.3]
+   M_G of the whole system 4.40 (no extinction)
+
+3. luminous triple (G dwarf + eclipsing pair of two dwarfs), total M_G 4.15-4.45: 14738 combinations; largest photocentre 1.81 au
+   photocentre >= 1.63 au: 4669 combinations; m_A 1.01-1.12, m1 0.45-0.77, m2 0.37-0.71 Msun; pair's TESS light fraction 0.04-0.22; pair's own orbit 1.68-2.06 au; Teff2/Teff1 0.78-1.00
+   photocentre >= 1.86 au: none
+   with the pair's TESS light fraction measured by triples/r972_light.py (0.16-0.20, L3 0.80-0.84): 1206 combinations; m_A 1.01-1.08, m1 0.64-0.81, m2 0.37-0.70 Msun; photocentre 1.39-1.74 au (9.0-11.2 mas, Gaia's 7% quantile at the top); pair's orbit 1.70-1.86 au (light-travel semi-amplitude 14-15 min); G dwarf's velocity semi-amplitude 11-13 km/s
+   dark companion with the pair as the light source, photocentre 1.63 au (2.5%): f(m) 0.17 Msun; m3 >= 1.12 Msun for a 1.8 Msun pair, 0.98 for 1.4
+   dark companion with the pair as the light source, photocentre 2.15 au (median): f(m) 0.38 Msun; m3 >= 1.65 Msun for a 1.8 Msun pair, 1.46 for 1.4
+
+4. sector means of both eclipses (min): BTJD 1750 +20.3, BTJD 2838 -12.3, BTJD 3381 -0.0, BTJD 3571 -1.9 (errors 0.1-0.3 min)
+   straight line: rms 8.3 min
+   Gaia orbit, pair's omega 328 deg, a12 1.70 au: rms 5.6 min
+   Gaia orbit, pair's omega 328 deg, a12 2.12 au: rms 5.2 min
+   Gaia orbit, pair's omega 328 deg, a12 2.50 au: rms 4.8 min
+   Gaia orbit, pair's omega 148 deg, a12 1.70 au: rms 11.4 min
+   Gaia orbit, pair's omega 148 deg, a12 2.12 au: rms 12.3 min
+   Gaia orbit, pair's omega 148 deg, a12 2.50 au: rms 13.0 min
+   a12 1.70 au: random periastron times and omegas do as well or better in 40% of trials
+   a12 2.12 au: random periastron times and omegas do as well or better in 32% of trials
+   2027 (s121 ~BTJD 4613, s122 ~4640): straight line O-C -19 min
+   Gaia orbit at a12 1.70 au: s121 eclipses -12 min from the straight line (16-84%: -24 to +10)
+   Gaia orbit at a12 2.12 au: s121 eclipses -15 min from the straight line (16-84%: -30 to +13)

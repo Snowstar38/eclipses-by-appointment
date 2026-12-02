@@ -681,6 +681,21 @@ put('R1643', 'duration', 'duration_h', 'about 27 (half depth, sectors 58 and 85)
     'QLP SAP, TESS-SPOC and full-frame images agree at all three predicted eclipses (53-58 ppt, 25-28 h)', D + 'r1643-depth-output.txt')
 put('R1643', 'secondary', 'secondary_phase, secondary_depth_ppt', 'none: the tabled phase 0.9682 falls inside the primary eclipse, 0.78 d before its centre', 'proposed',
     'the eclipse lasts about 27 h at half depth', D + 'r1643-depth-output.txt')
+put('R972', 'host', 'limitation', 'add: the eclipses are in a fainter pair of K/M dwarfs (about 18% of the TESS light) that orbits the G dwarf the TIC row describes every 5.1 yr (Gaia DR3 AstroSpectroSB1); the tabled depths are diluted about 5.5 times and the TIC Teff, radius and mass are the third star\'s', 'favoured',
+    'eclipse shape gives third light 0.82 (0.80-0.84); measured ellipsoidal 0.5 +- 0.35 ppt against 2.3-4.6 for an undiluted pair; Gaia epoch-RV scatter 10.7 km/s against 40-66 if the G dwarf were in the 1.66-d pair',
+    'reviews/duet-findings/triples/r972-light-output.txt, r972-gaia-output.txt')
+put('R1318', 'host', 'limitation', 'add: the eclipses are in a fainter pair (about 20% of the TESS light) beside the F star the TIC row describes, which is a third star; the tabled depths are diluted about five times', 'favoured',
+    'eclipse shape gives third light 0.80; measured ellipsoidal 0.24 +- 0.09 ppt against 3.2-6.5 for an undiluted pair; Gaia epoch-RV scatter 13 km/s against 67 if the F star were in the 2.4-d pair',
+    'reviews/duet-findings/triples/third-light-survey-output.txt')
+put('R1608', 'host', 'limitation', 'add: a third star gives about 60% of the light (the tabled depths are diluted about 2.5 times) and dominates the spectrum Gaia measured', 'favoured',
+    'eclipse shape gives third light 0.60 (0.55-0.62); Gaia epoch-RV scatter 10.3 km/s against 45 for a pair-dominated spectrum; DR3 astrometric acceleration (RUWE 5.5)',
+    'reviews/duet-findings/triples/third-light-survey-output.txt')
+put('R968', 'host', 'limitation', 'add: a third star gives about 60% of the light and dominates the spectrum Gaia measured; the tabled depths are diluted about 2.5 times', 'favoured',
+    'eccentric eclipse-shape fit gives third light 0.60 (no third light worse by scaled chi2 3546); Gaia epoch-RV scatter 5.4 km/s against 52 for a pair-dominated spectrum',
+    'reviews/duet-findings/triples/third-light-survey-output.txt')
+put('R1314', 'host', 'limitation', 'add: the evolved A star the TIC row describes is a third star giving about 70% of the light; the eclipses are in a fainter pair', 'favoured',
+    'eccentric eclipse-shape fit gives third light 0.70; Gaia epoch-RV scatter 6.3 km/s against 40 for a pair-dominated spectrum',
+    'reviews/duet-findings/triples/third-light-survey-output.txt')
 # a period decision replaces the general rewording of the same row
 for rid, field in list(rows):
     if field == 'text' and (rid, 'period') in rows:
