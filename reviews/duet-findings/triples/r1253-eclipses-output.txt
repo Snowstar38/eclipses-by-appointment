@@ -1,0 +1,63 @@
+R1253: P 2.3546043 d, T0 0.29940 BTJD; secondary at phase 0.195 (pipeline SNR 8.2); box width 0.15 d
+Median O-C per sector and product (min; sd of single events in brackets):
+   s 16 pri: qlp +13.93 (0.31, n 8); tess-spoc +14.42 (0.60, n 8)
+   s 16 sec: qlp  -4.80 (1.36, n 6); tess-spoc  -4.33 (1.45, n 7)
+   s 17 pri: qlp +14.52 (0.17, n 8); tess-spoc +13.09 (3.35, n 9)
+   s 17 sec: qlp  -7.75 (1.45, n 8); tess-spoc  -8.00 (5.50, n 9)
+   s 56 pri: qlp  -1.38 (0.27, n 12); tess-spoc  -1.14 (0.13, n 12)
+   s 56 sec: qlp -11.63 (0.90, n 11); tess-spoc -11.60 (0.93, n 12)
+   s 57 pri: qlp  -1.06 (0.43, n 10); tess-spoc  -0.84 (0.33, n 10)
+   s 57 sec: qlp -11.62 (0.85, n 10); tess-spoc -11.58 (0.81, n 10)
+   s 76 pri: qlp  +7.05 (0.64, n 10); tess-spoc  +6.60 (0.99, n 11)
+   s 76 sec: qlp -10.71 (22.29, n 11); tess-spoc -10.72 (6.03, n 11)
+   s 77 pri: qlp  +5.95 (0.56, n 6); tess-spoc  +5.66 (0.50, n 5)
+   s 77 sec: qlp -10.85 (0.74, n 7); tess-spoc -10.84 (0.77, n 6)
+   s 83 pri: qlp  -3.02 (0.55, n 11)
+   s 83 sec: qlp -11.75 (0.84, n 10)
+   s 84 pri: qlp  -4.02 (0.46, n 10)
+   s 84 sec: qlp -11.82 (0.85, n 9)
+
+Best product per sector, primary and secondary median O-C (min) and their difference:
+   s 16 primary +14.42  secondary  -4.33  primary - secondary +18.75
+   s 17 primary +13.09  secondary  -8.00  primary - secondary +21.08
+   s 56 primary  -1.14  secondary -11.60  primary - secondary +10.46
+   s 57 primary  -0.84  secondary -11.58  primary - secondary +10.73
+   s 76 primary  +6.60  secondary -10.72  primary - secondary +17.32
+   s 77 primary  +5.66  secondary -10.84  primary - secondary +16.50
+   s 83 primary  -3.02  secondary -11.75  primary - secondary  +8.74
+   s 84 primary  -4.02  secondary -11.82  primary - secondary  +7.81
+   2022-2024 (s56-84): primaries span 10.6 min (sd 4.5); secondaries span 1.1 min (sd 0.48)
+
+Folded primary per sector (best product): profile minimum and deficit centroid (min, against the ephemeris), depth, FWHM, asymmetry
+   s 16 tess-spoc minimum +16.20 +- 0.59  centroid +20.20  depth 234.1 ppt  FWHM 162.8 min  asymmetry -0.203
+   s 17 tess-spoc minimum +15.04 +- 0.95  centroid +14.58  depth 233.9 ppt  FWHM 161.9 min  asymmetry -0.001
+   s 56 tess-spoc minimum  +1.06 +- 0.05  centroid  +1.01  depth 220.7 ppt  FWHM 162.4 min  asymmetry -0.002
+   s 57 tess-spoc minimum  +1.35 +- 0.06  centroid  +1.27  depth 225.5 ppt  FWHM 162.5 min  asymmetry +0.008
+   s 76 tess-spoc minimum  +8.95 +- 0.06  centroid +10.18  depth 218.6 ppt  FWHM 162.3 min  asymmetry -0.055
+   s 77 tess-spoc minimum  +8.05 +- 0.09  centroid  +8.17  depth 219.7 ppt  FWHM 162.5 min  asymmetry +0.004
+   s 83 qlp       minimum  -0.70 +- 0.06  centroid  -0.54  depth 219.4 ppt  FWHM 162.2 min  asymmetry -0.003
+   s 84 qlp       minimum  -1.74 +- 0.06  centroid  -1.47  depth 217.5 ppt  FWHM 162.1 min  asymmetry -0.001
+
+Secondary search on all TESS-SPOC/QLP data folded at P (0.0025-phase bins): binned rms 0.14 ppt; deepest bin outside the primary 0.38 ppt at phase 0.114; at the pipeline's phase 0.195 +0.20 ppt; phase 0.47-0.53 -0.02 ppt
+Even and odd eclipses at P (the two eclipses of the 2P orbit), median O-C (min): s16 +14.0/+14.4, s17 +14.0/+11.4, s56 -1.1/-1.2, s57 -0.6/-0.8, s76 +6.7/+6.1, s77 +5.9/+5.4, s83 -2.5/-3.2, s84 -3.5/-4.4
+Even and odd eclipse depth in the central quarter-width (ppt): s16 217.1/229.0, s17 222.8/221.0, s56 208.4/212.7, s57 213.0/218.4, s76 205.6/210.1, s77 208.0/213.8, s83 206.0/212.4, s84 204.5/209.5
+   even minus odd O-C per sector (min): -0.4, +2.6, +0.1, +0.2, +0.6, +0.6, +0.6, +0.9; slope of odd on even sector medians +0.97
+
+Light travel, circular, on the primaries (76 eclipses, 0.3-min floor): linear ephemeris chi2 10662
+   local minima of chi2 over P3 = 60-2400 d (best eight):
+   P3   1122 d: chi2   111.4 (72 dof), K   8.2 min, a12 sin i 0.99 au, f(m3) 0.10 Msun
+   P3    826 d: chi2   119.0 (72 dof), K   6.6 min, a12 sin i 0.79 au, f(m3) 0.10 Msun
+   P3    404 d: chi2   422.9 (72 dof), K   5.6 min, a12 sin i 0.67 au, f(m3) 0.25 Msun
+   P3    338 d: chi2   924.8 (72 dof), K   5.3 min, a12 sin i 0.63 au, f(m3) 0.30 Msun
+   P3    148 d: chi2  1848.3 (72 dof), K   5.6 min, a12 sin i 0.67 au, f(m3) 1.81 Msun
+   P3    242 d: chi2  3141.4 (72 dof), K   6.5 min, a12 sin i 0.78 au, f(m3) 1.09 Msun
+   P3    124 d: chi2  3379.5 (72 dof), K   5.3 min, a12 sin i 0.63 au, f(m3) 2.21 Msun
+   P3    220 d: chi2  3677.2 (72 dof), K   7.4 min, a12 sin i 0.89 au, f(m3) 1.98 Msun
+
+Gaia DR3 Acceleration9 (significance 35.3): acceleration 3.21 mas/yr^2, its derivative 6.74 mas/yr^3, 2.9 deg apart; jerk/acceleration +2.10 per yr
+   P3 1122 d (+-24 d): timing phase at 2016.0 gives theta  53.0 deg (mod 180, +-17); Gaia's ratio needs 134.3 deg; photocentre 1.28 mas = 0.323 au against the pair's 0.99 au
+   P3 826 d (+-15 d): timing phase at 2016.0 gives theta  98.9 deg (mod 180, +-20); Gaia's ratio needs 142.9 deg; photocentre 2.69 mas = 0.682 au against the pair's 0.79 au
+
+Simulated Acceleration9 fit over DR3's span (circular, edge-on); Gaia's jerk/acceleration +2.10 +- 0.11 per yr:
+   P3 1122 d: simulated jerk/acceleration -3.13 per yr at the best fit, -8.13 to -1.35 across P3 1098-1144 d (delta chi2 < reduced chi2)
+   P3 826 d: simulated jerk/acceleration +22.89 per yr at the best fit, -47.06 to +256.07 across P3 814-842 d (delta chi2 < reduced chi2)

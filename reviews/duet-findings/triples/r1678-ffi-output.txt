@@ -1,0 +1,19 @@
+R1678 QLP ephemeris: P 9.338207 d, T0 1.30580 BTJD
+  s19 cam 2 ccd 2 pri: 130 frames, centroid (6.9, 7.3) in the cutout; shape d 0.0488 d, G 1.05; rms 0.0010
+  s19 cam 2 ccd 2 sec: 144 frames, centroid (6.9, 7.3) in the cutout; shape d 0.0493 d, G 1.07; rms 0.0010
+  s25 cam 4 ccd 4 pri: 133 frames, centroid (7.6, 7.3) in the cutout; shape d 0.0485 d, G 1.06; rms 0.0011
+  s25 cam 4 ccd 4 sec: 144 frames, centroid (7.6, 7.4) in the cutout; shape d 0.0500 d, G 1.09; rms 0.0011
+ sector kind  cycle        btjd  err_min  depth  both_sides  oc_min
+     19  pri    195 1822.263084     0.51 0.0870        True    9.97
+     19  pri    196 1831.605996     0.51 0.0870        True   16.75
+     19  pri    197 1840.947767     0.51 0.0878        True   21.88
+     19  sec    194 1817.608726     1.06 0.0423        True   31.21
+     19  sec    195 1826.951237     1.04 0.0431        True   37.40
+     19  sec    196 1836.291520     0.99 0.0450        True   40.39
+     25  pri    213 1990.340212     0.57 0.0851        True   -5.29
+     25  pri    214 1999.677048     0.57 0.0850        True   -7.26
+     25  pri    215 2009.014861     0.58 0.0845        True   -7.83
+     25  sec    212 1985.693047     1.24 0.0414        True   26.30
+     25  sec    213 1995.027015     1.23 0.0420        True   20.20
+     25  sec    214 2004.363569     1.23 0.0422        True   17.82
+check s19, FFI minus QLP (min): +2.1, +2.3, -11.8, -10.6, -14.4; mean -6.48

@@ -1,0 +1,20 @@
+R1678 (TIC 297650480): 29 QLP eclipses in 7 sectors; P1 9.338199 d; Gaia DR3 Orbital P2 219.4 +- 0.4 d, T_p 303.3 +- 13.2 BTJD, e2 0.123 +- 0.028; photocentre light-travel semi-amplitude 3.04 min
+
+secondary offset constant: linear ephemeris chi2 13706 (26 dof)
+  LT   Gaia priors: chi2    79.5 (22 dof, reduced  3.61); P2 221.3 +- 0.4, T_p 284, e2 0.02 +- 0.03; moved P +4.2, T_p -1.5, e -3.6 sigma; s +7.66 +- 0.20; sec-pri offset +4.2 min
+  D    Gaia priors: chi2    78.0 (22 dof, reduced  3.55); P2 221.2 +- 0.4, T_p 285, e2 0.01 +- 0.00; moved P +4.0, T_p -1.4, e -4.2 sigma; A +1351.4 +- 0.0 min -> m3/M123 >= 14.95; sec-pri offset +4.2 min
+  D    no priors  : chi2    68.4 (22 dof, reduced  3.11); P2 222.2 +- 0.6, T_p 48, e2 0.00 +- 0.00; moved P +6.4, T_p -19.4, e -4.3 sigma; A +2059.0 +- 0.0 min -> m3/M123 >= 22.89; sec-pri offset +4.2 min
+  D+Q  Gaia priors: chi2    36.7 (20 dof, reduced  1.84); P2 220.0 +- 0.3, T_p 301, e2 0.20 +- 0.02; moved P +1.4, T_p -0.2, e +2.7 sigma; A +39.6 +- 4.3 min -> m3/M123 >= 0.41; B -4.2 +- 0.4 min; sec-pri offset +4.2 min
+
+secondary offset drifting linearly: linear ephemeris chi2 13705 (25 dof)
+  LT   Gaia priors: chi2    78.1 (21 dof, reduced  3.72); P2 221.3 +- 0.4, T_p 284, e2 0.02 +- 0.03; moved P +4.2, T_p -1.5, e -3.6 sigma; s +7.66 +- 0.20; sec-pri offset +4.2 min, drift +0.5 min per 1000 d
+  D    Gaia priors: chi2    76.7 (21 dof, reduced  3.65); P2 221.2 +- 0.4, T_p 285, e2 0.01 +- 0.00; moved P +4.0, T_p -1.4, e -4.2 sigma; A +1413.6 +- 0.0 min -> m3/M123 >= 15.64; sec-pri offset +4.2 min, drift +0.5 min per 1000 d
+     residuals by sector (min): s18 0.7, s19 0.7, s52 2.1, s58 1.1, s59 0.7, s79 0.9, s86 0.7
+  D    no priors  : chi2    66.9 (21 dof, reduced  3.18); P2 222.2 +- 0.6, T_p 48, e2 0.00 +- 0.00; moved P +6.4, T_p -19.4, e -4.3 sigma; A +1983.9 +- 0.0 min -> m3/M123 >= 22.06; sec-pri offset +4.2 min, drift +0.5 min per 1000 d
+  D+Q  Gaia priors: chi2    36.0 (19 dof, reduced  1.89); P2 220.0 +- 0.3, T_p 301, e2 0.20 +- 0.02; moved P +1.4, T_p -0.2, e +2.7 sigma; A +39.7 +- 4.4 min -> m3/M123 >= 0.41; B +4.2 +- 0.4 min; sec-pri offset +4.2 min, drift +0.4 min per 1000 d
+
+Sector 25 primaries on the full-frame images (FFI minus QLP primary offset in s19 +2.2 min removed): cycle 213 -5.6 +- 0.6, cycle 214 -7.5 +- 0.6, cycle 215 -8.1 +- 0.6 min
+  LT   fitted to QLP only predicts -9.0, -9.8, -9.1 min: chi2 13.5 for 3 (errors with a 1-min floor)
+  D+Q  fitted to QLP only predicts -3.8, -6.7, -7.8 min: chi2 3.0 for 3 (errors with a 1-min floor)
+  D+Q with sector 25: chi2 38.0 (23 dof); P2 220.2 +- 0.2, e2 0.19 +- 0.02; moved P +1.7, T_p -0.3, e +2.5 sigma; A +40.3 +- 4.3 min -> m3/M123 >= 0.42; B +4.0 +- 0.4 min
+  LT  with sector 25: chi2 93.1 (25 dof); s +7.74
