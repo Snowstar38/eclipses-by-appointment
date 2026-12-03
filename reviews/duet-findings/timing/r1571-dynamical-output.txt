@@ -1,0 +1,35 @@
+dropped: 2 events with errors of 10 min or more (sector 26 QLP, [28.8, 59.3] min)
+180 eclipses (91 secondaries), BTJD 1768-3660; median error 0.31 min
+floor that brings D+Q to reduced chi2 1 with its formal-error solution: 0.99 min
+
+LT      formal chi2      2493 for 171; with floor chi2   232.4, BIC   279.1
+        P2 473.81 +- 0.19 d, periastron BTJD 2147.4 +- 0.6, e2 0.763 +- 0.006, A_LT -50.2 +- 0.6 min
+        residuals: rms 1.22 min, robust rms 1.12 min
+D       formal chi2      3121 for 172; with floor chi2   272.4, BIC   313.9
+        P2 473.92 +- 0.19 d, periastron BTJD 2143.9 +- 0.4, e2 0.539 +- 0.004, A +21.0 +- 0.2 min -> m3/M123 >= 0.32
+        residuals: rms 1.31 min, robust rms 1.27 min
+D+Q     formal chi2      1715 for 170; with floor chi2   164.6, BIC   216.5
+        P2 473.67 +- 0.19 d, periastron BTJD 2143.2 +- 0.4, e2 0.411 +- 0.017, A +27.1 +- 1.1 min -> m3/M123 >= 0.52, B -4.4 +- 0.4 min (|B|/A 0.16), g 77 deg
+        residuals: rms 1.04 min, robust rms 0.81 min
+D+Q+LT  formal chi2      1069 for 168; with floor chi2   112.7, BIC   175.0
+        P2 473.79 +- 0.19 d, periastron BTJD 2152.9 +- 1.0, e2 0.600 +- 0.022, A +15.9 +- 2.5 min -> m3/M123 >= 0.21, B +3.2 +- 0.4 min (|B|/A 0.20), g 64 deg, light travel +8.2 +- 2.9 min
+        residuals: rms 0.87 min, robust rms 0.77 min
+
+D+Q residual rms 1.04 min; within 0.05 of periastron 1.78 min, elsewhere 0.91 min
+  pair 1.0 Msun: m3 >= 1.09 Msun, a2 1.52 au, periastron 0.90 au, pair a1 0.085 au; light-travel semi-amplitude of the pair at most 6.6 min
+  pair 1.5 Msun: m3 >= 1.64 Msun, a2 1.74 au, periastron 1.03 au, pair a1 0.097 au; light-travel semi-amplitude of the pair at most 7.6 min
+  pair 2.0 Msun: m3 >= 2.19 Msun, a2 1.92 au, periastron 1.13 au, pair a1 0.107 au; light-travel semi-amplitude of the pair at most 8.3 min
+  pair 2.5 Msun: m3 >= 2.74 Msun, a2 2.06 au, periastron 1.22 au, pair a1 0.115 au; light-travel semi-amplitude of the pair at most 9.0 min
+  Mardling-Aarseth: a2(1 - e2)/a1 = 10.58 against a critical 4.80 (pair 1.0 Msun, q_out 1.09)
+  Mardling-Aarseth: a2(1 - e2)/a1 = 10.58 against a critical 4.80 (pair 2.0 Msun, q_out 1.09)
+
+D+Q forecast (delay term only, min; the linear ephemeris is the fit's own):
+  BTJD 4000: -30.8
+  BTJD 4100: +35.5
+  BTJD 4200: +16.7
+  BTJD 4300: -6.7
+  BTJD 4400: -26.5
+  BTJD 4500: -16.9
+  BTJD 4600: +32.2
+  BTJD 4700: +10.6
+  BTJD 4800: -12.6
