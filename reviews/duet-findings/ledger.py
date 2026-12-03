@@ -605,6 +605,12 @@ for pid, target, col, prop, st, basis, ev in [
  ('R417-dr4rv', 'Supplement', 'R417 entry (tertiary)',
   "add that Gaia DR4's epoch velocities show the tertiary's pull on the pair (K3 2.37 +- 0.68 km/s on DR4's astrometric orbit), giving a12 sin i 0.073 au, the photocentre's value, and m3 about 0.12 Msun", 'proposed',
   'velocities and astrometry agree; 3.5 sigma against a constant systemic velocity', 'reviews/duet-findings/triples/dr4-orbit-epoch-rv-output.txt'),
+ ('heartbeats-gaia-periastron', 'paper.html', 'Table 3 (heartbeats) and the heartbeat paragraph',
+  "add TIC 252527211 (1.05 ppt, SB2, 21.35 d, e 0.59) and TIC 180670084 (1.17 ppt, SB2, 23.18 d, e 0.57) as heartbeats found at Gaia's periastron, with TIC 245641254 (about 12 ppt, SB1, 37.65 d) as likely", 'for decision',
+  'tidal shape on Gaia P, e, omega fitted at periastron; none of 60 random orbital phases as large for the two SB2s (0.03 for TIC 245641254); 8, 4 and 4 passages', 'reviews/duet-findings/heartbeats/heartbeat-candidates-tess-output.txt'),
+ ('TIC316045876-triple', 'CHECKCARD.csv', 'TIC 316045876 note',
+  "add that the 5.855-d eclipsing pair is the unseen companion on Gaia's 198.9-d orbit, a hierarchical triple with the RV star outside; the withdrawal as a 197-d eclipser stands", 'proposed',
+  'no 5.854-d reflex in the DR4 velocities; the eclipsed star gives 0.29 +- 0.05 of the light where the photocentre needs 0.25-0.27 for the companion; a three-body model with no free amplitude fits the eclipse times at chi2 95-111 for 23 (a line 1,066)', 'reviews/duet-findings/triples/tic316045876-nbody-output.txt'),
 ]:
     put(pid, 'paper', col, prop, st, basis, ev, target=target)
 # rows whose TIC host cannot be the eclipsed star (Roche lobe at the eclipse period)
