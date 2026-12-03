@@ -329,9 +329,9 @@ PAPER = [
  ('A28', 'paper.html', 'A28 note', "note that A28's eclipses and DR3 parallax need M_tot = 3.0-5.3 Msun, 1.8-3.0x Gaia's SB2 mass sum: Gaia's semi-amplitudes are too small by 17-31% or a third star gives about a third of the light", 'favoured',
  "limb-darkened eclipse geometries that reproduce the fitted T14 and ingress fractions give a = 84-101 Rsun against Gaia's a sin i = 69.6; Gaia's goodness of fit is 14.9; a new RV orbit or a spectroscopic light ratio would settle it",
  'reviews/duet-findings/masses/a28-output.txt'),
- ('A119', 'paper.html', 'A119 note', "note that Gaia also fits a 601-d astrometric orbit, so A119 is a triple; its light-travel semi-amplitude must be >= 3.4 min and its systemic velocity must swing by >= 9.8 km/s, which TESS timing cannot test but Gaia DR4's epoch RVs can", 'favoured',
-  "same calculation gives 3.25 min for A95 against the measured 3.4 +- 0.3; Earthshine's 44 TESS times give -122 +- 96 s (SAP) or +109 +- 105 s (PDCSAP) at Gaia's orbit, consistent with zero and with the bound",
-  'reviews/duet-findings/triples/dr4-gamma-predictions-output.txt'),
+ ('A119', 'paper.html', 'A119 note', "note that A119 is a triple: the eclipsing pair's systemic velocity follows Gaia's 596-d astrometric orbit (DR4 epoch velocities, K 9.2 +- 0.9 km/s), so a tertiary of about 0.84 Msun orbits the 1.41 + 1.46 Msun pair; its 235-s light-travel swing is below what the TESS times can yet test", 'proposed',
+  "36 DR4 double-lined epochs, components reassigned from |v1 - v2|; chi2 319 (constant) -> 78 for 34 on the astrometric orbit; DR4's own SB1 outer orbit (602 d, K 11.2 +- 1.6) and DR3's 601-d astrometric orbit agree",
+  'reviews/duet-findings/triples/a119-gamma-output.txt'),
  ('A19-A72-A74', 'paper.html', 'A19, A72 and A74 notes', "add that Gaia's astrometric inclinations are edge-on within their errors (91.2 +- 2.4, 91.8 +- 3.0 and 90.3 +- 1.6 deg), as the eclipses require", 'proposed',
   'periods and conjunction times also agree with the eclipses; rms pull 0.91 over 12 checks on four astrometric orbits', 'reviews/duet-findings/gaia-geometry/astrometric-eclipsers-output.txt'),
  ('A95', 'paper.html', 'A95 note', "add that the timing follows Gaia's 541-d astrometric orbit in phase as well as period (amplitude 3.48 +- 0.25 min with Gaia's phase fixed; free phase within 9 deg)", 'proposed',
@@ -721,8 +721,20 @@ put('R1549', 'host', 'limitation', 'add: a compact triple on Gaia DR3\'s 276-d a
     '255 eclipses in 32 sectors; leading dynamical delay chi2 440,511 -> 1,104; timing alone gives P2 277.8 +- 0.2 d against Gaia\'s 276.0 +- 0.6; m3/M123 >= 0.44',
     'reviews/duet-findings/triples/orbital-timing-output.txt')
 put('R1243', 'host', 'limitation', 'add: a triple: light travel on Gaia DR3\'s 1,020-d astrometric orbit moves the eclipses by up to +-13 min; tertiary of about 1.5-2 Msun', 'favoured',
-    'seven sectors; light travel on Gaia\'s orbit chi2 10,293 -> 186 for 188 eclipses, 1.83 +- 0.08 times the photocentre amplitude, f(m3) 0.38 Msun',
-    'reviews/duet-findings/triples/orbital-timing-output.txt')
+    'seven sectors; light travel on Gaia\'s orbit chi2 10,293 -> 186 for 188 eclipses, 1.83 +- 0.08 times the photocentre amplitude, f(m3) 0.38 Msun; the same orbit carries the ASAS-SN V seasons of 2015-2017 at their mean epochs (chi2 4.0 for 3)',
+    'reviews/duet-findings/triples/r1243-long-baseline-output.txt')
+put('R808', 'host', 'limitation', 'add: Gaia DR4 orbits the eclipsing pair itself at e 0.745 (1.43 + 0.80 Msun): the one eclipse per orbit is the companion crossing the brighter star near periastron, and the other conjunction (phase 0.824) is too wide for a secondary eclipse', 'proposed',
+    'DR4 AstroSpectroSB1 conjunction -0.08 +- 0.11 d from the TESS ephemeris; projected separations 1.0 and 4.0 Rsun at the two conjunctions',
+    'reviews/duet-findings/triples/r808-dr4-output.txt')
+put('R1233', 'host', 'limitation', 'add: a triple on Gaia DR4\'s 1,462-d orbit: the eclipsing pair (1.39 Msun) gives only about 15% of the light beside a 1.02 Msun tertiary, so the tabled 38 and 8 ppt depths are diluted about 6.6 times, and light travel moves the eclipses by up to +-12 min', 'proposed',
+    'twelve TESS-SPOC sector means on DR4\'s orbit, chi2 9,188 -> 10.4 for 8, A -714 +- 9 s; 47 DR4 epoch velocities K 15.1 +- 0.7 km/s of opposite sign; photocentre gives the light fraction; DR4 NssMasses 1.00 and 1.50 Msun',
+    'reviews/duet-findings/triples/r1233-dr4-masses-output.txt')
+put('R1253', 'host', 'limitation', 'add: a triple: light travel on Gaia DR4\'s eccentric 1,233-d orbit moves the eclipses by up to +-9 min, so a linear ephemeris misses them by that much', 'proposed',
+    '76 primaries 2019-2024, chi2 10,663 for a line, 137 on DR4\'s orbit with only the amplitude free (A +557 s), 95 for a free eccentric orbit near it (1,340 d, e 0.48)',
+    'reviews/duet-findings/triples/dr4-batch2-timing-output.txt')
+put('R1125', 'host', 'limitation', 'add: a triple on Gaia DR4\'s 6.9-yr orbit with a dark tertiary of about 0.6 Msun; the eclipse times also need a slow period change of -0.74 min per yr^2', 'favoured',
+    'DR4 epoch velocities give K3 3.4 +- 0.6 km/s on the astrometric orbit (light travel 372 s); sixteen sector means on that fixed orbit chi2 251 -> 11.4 for 12 with the quadratic term',
+    'reviews/duet-findings/triples/dr4-batch2-timing-output.txt')
 # a period decision replaces the general rewording of the same row
 for rid, field in list(rows):
     if field == 'text' and (rid, 'period') in rows:

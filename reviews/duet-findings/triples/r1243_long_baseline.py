@@ -5,8 +5,11 @@ P = 0.6708 d). Frame: the weighted linear ephemeris of those eclipses, T0 0.2142
 ASAS-SN: season mid-times in the same frame, V camera bb, fitted by Fable from Sky Patrol v2 with a brightness-matched
 time-zero correction (-3.2 +- 2.4 min) and a 5.1-min season floor already in the errors:
   2015 +62.6 +- 11.2, 2016 +35.8 +- 7.4, 2017 +20.3 +- 28.9 min.
-Their mean epochs are not in hand: each season is placed at its observing-season centre (1 May; RA 224, Dec +58 from
-Hawaii) and a +-50 d epoch uncertainty is added in quadrature through each model's local slope (iterated).
+Each season sits at the mean BTJD of its fit's own in-eclipse points (Fable's season-epochs.csv: n 5/8/5, rms
+99.9/105.5/117.0 d; the season labels are March-to-March bins, 2013 + (JD - 2456000) // 365.25, so "2015" is centred on
+September 2014, "2016" on July 2015 and "2017" on August 2016). Each epoch's uncertainty, rms/sqrt(n), is added in
+quadrature through each model's local slope (iterated). The g-band "2018" season (mean epoch BTJD 1124.5, rms 18.5 d,
+n 4), not fitted, is the out-of-sample check.
 
 Models (all with a free linear ephemeris):
   LT      light travel on Gaia DR3's Orbital solution (shape from A, B, F, G; P, T_p, e refitted with Gaia's errors as
@@ -26,9 +29,10 @@ AU_D = 499.004784 / 86400
 ev = [r for r in csv.DictReader(open('reviews/duet-findings/triples/orbital-timing-events.csv')) if r['review_id'] == 'R1243' and r['kind'] == 'pri']
 t_tess = np.array([float(r['btjd']) for r in ev]); s_tess = np.array([float(r['err_min']) for r in ev])
 E_tess = np.round((t_tess - T0) / P1); y_tess = (t_tess - T0 - P1 * E_tess) * 1440
-# ASAS-SN seasons: 1 May of each year in BTJD (BJD - 2457000)
-t_g = np.array([2457143.5, 2457509.5, 2457874.5]) - 2457000; y_g = np.array([62.6, 35.8, 20.3]); s_g0 = np.array([11.2, 7.4, 28.9])
-E_g = np.round((t_g - T0) / P1); SIG_T = 50.0
+# ASAS-SN seasons at the mean epoch of each fit's in-eclipse points (BTJD); epoch sigma = rms/sqrt(n)
+T_G0 = np.array([-89.232, 210.027, 604.879])
+t_g = T_G0.copy(); y_g = np.array([62.6, 35.8, 20.3]); s_g0 = np.array([11.2, 7.4, 28.9])
+E_g = np.round((t_g - T0) / P1); SIG_T = np.array([44.7, 37.3, 52.3])
 
 x = next(r for r in csv.DictReader(open(NSS)) if r['review_id'] == 'R1243' and r['nss_solution_type'] == 'Orbital')
 g = lambda k: float(x[k])
@@ -79,7 +83,8 @@ def fit(kind, use_g=True, starts=None):
 grid = lambda extra=(): [np.r_[0, 0, s0, P, Tp, pri[2], *extra] for P in np.linspace(700, 1500, 9) for Tp in pri[1] + np.linspace(0, 1, 6, endpoint=False) * P for s0 in (-2, 2)]
 print(f"R1243 (TIC 158619708): Gaia DR3 Orbital P {pri[0]:.1f} +- {sig[0]:.1f} d, T_p {pri[1]:.1f} +- {sig[1]:.1f} BTJD, e {pri[2]:.3f} +- {sig[2]:.3f}; "
       f"photocentre light-travel semi-amplitude {amp:.1f} min")
-print(f"TESS: {len(t_tess)} eclipses, sectors 15-77 (2019.6-2024.2). ASAS-SN V seasons 2015-2017 at 1 May, epoch +-{SIG_T:.0f} d.\n")
+print(f"TESS: {len(t_tess)} eclipses, sectors 15-77 (2019.6-2024.2). ASAS-SN V seasons at mean epochs BTJD "
+      + ", ".join(f"{v:+.1f}" for v in T_G0) + " (sigma " + ", ".join(f"{v:.0f}" for v in SIG_T) + " d).\n")
 rows = []
 best = {}
 for kind, use_g, st in [('LT', False, grid()), ('LT', True, grid()), ('LT-free', True, grid()), ('LT+Q', True, grid((0,))), ('Q', True, [np.r_[0, 0, 0]])]:
@@ -105,12 +110,14 @@ for kind, use_g, st in [('LT', False, grid()), ('LT', True, grid()), ('LT-free',
         print(f"         quadratic {c2:+.1f} +- {sc2:.1f} min per (1e4 cycles)^2: dP/dt {dPdt:+.2e} s/yr on the 0.6708-d family "
               f"({2 * dPdt:+.2e} s/yr on the 1.3416-d orbit), P/Pdot {P1 / (dPdE / P1) / 365.25 / 1e6:.1f} Myr")
     rows.append((kind, use_g, ct, cg)); best[(kind, use_g)] = q
-    t18 = np.array([2458239.5 - 2457000]); E18 = np.round((t18 - T0) / P1)
-    print(f"         predicts 2018 May {model(q, t18, E18, kind)[0]:+.1f} min (ASAS-SN g 2018, not fitted: +23.6, errors 5-7 min)")
+    t18 = np.array([1124.478]); E18 = np.round((t18 - T0) / P1)     # the g "2018" season's mean in-eclipse epoch (January 2018)
+    d18 = (model(q, t18 + 18.5, E18 + 18.5 / P1, kind)[0] - model(q, t18 - 18.5, E18 - 18.5 / P1, kind)[0]) / 2
+    print(f"         predicts the g 2018 season (BTJD 1124.5 +- 18.5 rms) at {model(q, t18, E18, kind)[0]:+.1f} min, +-{abs(d18):.1f} over its spread "
+          f"(ASAS-SN g 2018, not fitted: +23.6, errors 5-7 min)")
 
-print("\nRobustness of the LT+Q quadratic and of LT's ASAS-SN misfit to where the seasons sit (season centre, epoch uncertainty):")
-for d0, sg in [(-30, 50), (0, 50), (30, 50), (0, 25), (0, 90)]:
-    t_g = np.array([2457143.5, 2457509.5, 2457874.5]) - 2457000 + d0; E_g = np.round((t_g - T0) / P1); SIG_T = sg
+print("\nRobustness of the LT+Q quadratic and of LT's ASAS-SN misfit to where the seasons sit (offset from the mean epochs, epoch sigma scale):")
+for d0, sg in [(-30, 1.0), (0, 1.0), (30, 1.0), (0, 0.5), (0, 2.0)]:
+    t_g = T_G0 + d0; E_g = np.round((t_g - T0) / P1); SIG_T = np.array([44.7, 37.3, 52.3]) * sg
     q1, _, _, cg1, _ = fit('LT', True, [best[('LT', True)]])
     q2, c2v, _, cg2, _ = fit('LT+Q', True, [best[('LT+Q', True)]])
-    print(f"   centre 1 May {d0:+d} d, +-{sg} d: LT ASAS-SN chi2 {cg1:5.1f} (3); LT+Q ASAS-SN chi2 {cg2:4.1f}, quadratic {q2[-1]:+.0f} +- {np.sqrt(c2v[-1, -1]):.0f} ({q2[-1] / np.sqrt(c2v[-1, -1]):.1f} sigma)")
+    print(f"   mean {d0:+d} d, sigma x{sg:.1f}: LT ASAS-SN chi2 {cg1:5.1f} (3); LT+Q ASAS-SN chi2 {cg2:4.1f}, quadratic {q2[-1]:+.0f} +- {np.sqrt(c2v[-1, -1]):.0f} ({q2[-1] / np.sqrt(c2v[-1, -1]):.1f} sigma)")

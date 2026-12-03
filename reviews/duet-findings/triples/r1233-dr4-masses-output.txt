@@ -1,0 +1,35 @@
+R1233: DR4 Orbital P 1462.5 +- 10.9 d, e 0.284 +- 0.012, omega 287.3 deg, periastron BTJD 1240.5 +- 9.7, i 88.37 deg, significance 120; photocentre 2.588 mas at parallax 1.799 mas = 1.438 au
+        DR4 SB1 of the same source: P 1492 +- 52 d, e 0.36, omega 265 deg, K 15.9 +- 1.0 km/s
+
+Timing (12 sector means, 6 of them secondaries, BTJD 1722-3387): line chi2 9188 for 9
+  DR4 orbit, amplitude free: chi2 10.4 for 8, A -714 +- 9 s, a12 sin i 1.431 +- 0.017 au
+  periastron free: best shift +15 d (DR4 error 10 d), chi2 9.4, A -720 s
+  period free: best shift +28 d (DR4 error 11 d), chi2 9.3, A -724 s
+    pri s 15 BTJD  1722.3  O-C  -7.40 +- 0.32 min  residual +0.07
+    sec s 15 BTJD  1724.5  O-C  -6.08 +- 2.36 min  residual +1.30
+    pri s 22 BTJD  1912.1  O-C  -9.57 +- 0.35 min  residual -0.31
+    sec s 22 BTJD  1915.2  O-C  -6.80 +- 1.21 min  residual +2.30
+    sec s 48 BTJD  2621.6  O-C +12.91 +- 0.97 min  residual -1.48
+    pri s 48 BTJD  2624.7  O-C +14.04 +- 0.29 min  residual -0.24
+    sec s 49 BTJD  2649.6  O-C +14.84 +- 1.42 min  residual +0.24
+    pri s 49 BTJD  2653.4  O-C +14.71 +- 0.25 min  residual +0.26
+    pri s 75 BTJD  3354.6  O-C  -9.37 +- 0.27 min  residual -0.17
+    sec s 75 BTJD  3354.7  O-C  -9.47 +- 0.93 min  residual -0.42
+    pri s 76 BTJD  3380.7  O-C  -8.76 +- 0.36 min  residual +0.37
+    sec s 76 BTJD  3387.4  O-C  -8.82 +- 1.05 min  residual +0.13
+
+Epoch RVs (47 valid, BTJD -95-1810, median error 2.4 km/s): constant chi2 975 for 46
+  DR4 orbit, K free: K +15.13 +- 0.68 km/s, gamma -9.19 km/s, chi2 82.1 for 45 (residual rms 3.6 km/s)
+  residuals at the 4.476-d eclipse period: semi-amplitude 3.0 km/s, chi2 49.8 (from 82.1); the best of 40,000 trial periods in 0.4-60 d reaches 49.6 at 1.351 d, so no inner orbit is seen
+
+Sign: A is negative and K positive, so the eclipsing pair moves opposite to the star whose spectrum Gaia measured.
+  a12 = 1.431 (+0.017 / -0.017) au (timing), a3 = 1.951 (+0.089 / -0.089) au (RVs), a = 3.382 (+0.090 / -0.090) au
+  total mass 2.413 (+0.196 / -0.186) Msun: eclipsing pair m12 1.392 (+0.139 / -0.132), measured star m3 1.021 (+0.059 / -0.057); mass ratio m3/m12 0.734 (+0.036 / -0.033)
+  photocentre 1.438 au -> measured star's G-band light fraction 0.848 (+0.023 / -0.022), pair/measured-star flux ratio 0.179 (+0.031 / -0.031)
+  Gaia DR4 NssMasses (ORBITAL_SB1_M1): m1 1.001 (0.945-1.057), m2 1.496 (1.337-1.667), flux ratio 0.236 (0.184-0.291)
+  undiluted depths of the 38.3 and 8.2 ppt eclipses with the pair at 0.15 of the light: 253 and 54 ppt
+
+Forecast on the DR4 orbit with the fitted amplitude (minutes, on the fit's linear ephemeris):
+  BTJD 4340 late 2026 (sector 110): +6.2 min
+  BTJD 4640 mid 2027 (about sector 121): -7.1 min
+  BTJD 4805 early 2028 (about sector 127): -9.1 min
