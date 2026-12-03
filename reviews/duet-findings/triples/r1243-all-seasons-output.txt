@@ -1,0 +1,21 @@
+R1243 (TIC 158619708): Gaia DR3 Orbital P 1020.5 +- 115.9 d, T_p 674.3 +- 106.6 BTJD, e 0.090 +- 0.059; photocentre light-travel semi-amplitude 7.0 min
+TESS: 188 eclipses, sectors 15-77 (2019.6-2024.2). ASAS-SN V seasons at mean epochs BTJD V2015 -89.2, V2016 +210.0, V2017 +604.9, g2018 +1124.5, g2019 +1322.3, g2020 +1703.3, g2022 +2509.2, g2023 +2721.6; observed +62.6 +- 11.2, +35.8 +- 7.4, +20.3 +- 28.9, +30.1 +- 10.1, +26.6 +- 59.3, +0.9 +- 8.9, -8.4 +- 9.3, +13.1 +- 16.4 min.
+
+LT      TESS only     chi2 TESS  185.6 (188), predicts ASAS-SN seasons +34.5, +15.1, +9.3, +21.5, +7.6, -2.1, -5.2, -13.6 min
+         s +1.83 +- 0.08, P3 1139 +- 22 d, T_p 800, e 0.07; Gaia elements moved [1.0, 1.2, -0.3] sigma
+LT      TESS+ASAS-SN  chi2 TESS  186.7 (188), ASAS-SN   7.3 (8): predicted +44.1, +26.8, +11.0, +29.4, +15.0, -1.6, -3.1, -14.2 min
+         s +1.99 +- 0.08, P3 1115 +- 18 d, T_p 861, e 0.06; Gaia elements moved [0.8, 1.7, -0.5] sigma
+LT-free TESS+ASAS-SN  chi2 TESS  186.6 (188), ASAS-SN   6.9 (8): predicted +43.5, +28.9, +10.4, +30.1, +16.2, -1.5, -3.0, -14.0 min
+         s +1.99 +- 0.08, P3 1102 +- 21 d, T_p 877, e 0.02; Gaia elements moved [0.7, 1.9, -1.1] sigma
+LT+Q    TESS+ASAS-SN  chi2 TESS  185.8 (188), ASAS-SN   3.4 (8): predicted +54.6, +34.3, +16.2, +27.8, +12.9, -1.6, -5.9, -13.3 min
+         s +1.83 +- 0.08, P3 1100 +- 19 d, T_p 847, e 0.12; Gaia elements moved [0.7, 1.6, 0.6] sigma
+         quadratic +137.9 +- 57.3 min per (1e4 cycles)^2: dP/dt +9.01e-02 s/yr on the 0.6708-d family (+1.80e-01 s/yr on the 1.3416-d orbit), P/Pdot 0.6 Myr
+Q       TESS+ASAS-SN  chi2 TESS 3196.7 (188), ASAS-SN 244.4 (8): predicted +180.0, +141.0, +96.3, +49.4, +35.1, +13.0, -9.7, -10.2 min
+         quadratic +1125.7 +- 13.5 min per (1e4 cycles)^2: dP/dt +7.36e-01 s/yr on the 0.6708-d family (+1.47e+00 s/yr on the 1.3416-d orbit), P/Pdot 0.1 Myr
+
+Robustness of the LT+Q quadratic to where the seasons sit (offset from the mean epochs, epoch sigma scale):
+   mean -30 d, sigma x1.0: LT ASAS-SN chi2   7.3 (8); LT+Q ASAS-SN chi2  3.6, quadratic +129 +- 57 (2.3 sigma)
+   mean +0 d, sigma x1.0: LT ASAS-SN chi2   7.3 (8); LT+Q ASAS-SN chi2  3.4, quadratic +138 +- 57 (2.4 sigma)
+   mean +30 d, sigma x1.0: LT ASAS-SN chi2   7.4 (8); LT+Q ASAS-SN chi2  3.3, quadratic +148 +- 58 (2.6 sigma)
+   mean +0 d, sigma x0.5: LT ASAS-SN chi2   7.3 (8); LT+Q ASAS-SN chi2  3.4, quadratic +139 +- 56 (2.5 sigma)
+   mean +0 d, sigma x2.0: LT ASAS-SN chi2   7.1 (8); LT+Q ASAS-SN chi2  3.4, quadratic +135 +- 60 (2.2 sigma)
