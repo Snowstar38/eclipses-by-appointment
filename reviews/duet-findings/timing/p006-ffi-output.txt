@@ -1,0 +1,11 @@
+s8 cycle 0: 56 frames, t_mid 1526.76457 +- 6.70 min, depth 0.1451, shape d 0.0404 d, O-C -94.55 min, ingress and egress covered: False
+s9 cycle 1: 56 frames, t_mid 1551.91519 +- 2.05 min, depth 0.0454, shape d 0.0726 d, O-C +2.12 min, ingress and egress covered: True
+s35 cycle 30: 172 frames, t_mid 2279.33784 +- 0.91 min, depth 0.0487, shape d 0.0758 d, O-C +4.42 min, ingress and egress covered: True
+s62 cycle 59: 516 frames, t_mid 3006.75609 +- 0.78 min, depth 0.0480, shape d 0.0771 d, O-C +0.37 min, ingress and egress covered: True
+s89 cycle 88: 516 frames, t_mid 3734.17390 +- 0.78 min, depth 0.0478, shape d 0.0776 d, O-C -4.30 min, ingress and egress covered: True
+s99: frames cover BTJD 4046.11-4073.78; the predicted primaries (4060.26) fall outside them (gaps 4052.64-4052.85, 4055.74-4063.01, 4067.19-4067.40)
+
+sweep sector means for comparison (its own ephemeris, min): s8 +32.5 +- 7.7, s9 +28.2 +- 6.8, s35 +10.7 +- 4.6, s62 -3.8 +- 0.9, s89 +2.2 +- 0.9
+degree 1: chi2 6.8 for 2; residuals (min) -4.4, +1.2, +0.6, -0.7
+degree 2: chi2 1.4 for 1; residuals (min) -1.1, +0.8, -0.6, +0.2; quadratic term -1.75e-03 min/cycle^2, dP/dt -3.55e-05 d/yr
+circular light travel, P_out 1000-12000 d: best chi2 0.0 for 0 at 4900 d, semi-amplitude 9.2 min
