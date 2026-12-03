@@ -1,0 +1,36 @@
+R1286: 124 primary and 125 secondary event times, BTJD 2448-3259
+1. Per-season fits (slope in min per 100 d; velocity = c x slope, relative to the mean ephemeris):
+   2021 (sectors 42-44): 146 events, mean BTJD 2487; line chi2 137.1 / 143, parabola 135.1 / 142 (errors x 1.00 after this); slope +2.76 +- 0.16 (primaries +2.82 +- 0.21, secondaries +2.67 +- 0.27); v = +5.8 +- 0.3 km/s; curvature -2.4 +- 1.7 min per (100 d)^2 = -18 +- 13 km/s/yr
+   2023 (sectors 70-71): 103 events, mean BTJD 3234; line chi2 194.2 / 100, parabola 181.8 / 99 (errors x 1.36 after this); slope +11.59 +- 0.36 (primaries +11.79 +- 0.44, secondaries +11.19 +- 0.63); v = +24.1 +- 0.7 km/s; curvature -14.2 +- 5.5 min per (100 d)^2 = -108 +- 42 km/s/yr
+   change in line-of-sight velocity: +18.4 +- 0.8 km/s over 2.05 yr, a mean acceleration of +9.0 km/s/yr
+
+Gaia DR3 Acceleration9: g = (+3.71, +7.43) mas/yr^2, gdot = (+9.63, +14.77) mas/yr^3, significance 43.5, goodness of fit 16.0; parallax 4.534 mas
+   |g| = 8.30 mas/yr^2 = 1.83 au/yr^2 = 8.7 km/s/yr on the sky; |gdot|/|g| = 2.12 /yr (2 pi over that = 3.0 yr); angle between g and gdot 7 deg
+   total acceleration with the TESS line-of-sight mean: about 12.5 km/s/yr (different epochs: Gaia 2014.6-2017.4, TESS 2021-2023)
+
+2. Linear ephemeris chi2 1590.7 for 246 dof; cubic 256.0
+   dark tertiary (no free scale): best P 924 d, a_ph 4.29 mas, i 87 deg, semi-amplitude 7.86 min, chi2 471.9, dark m3 0.95 Msun (1.6 Msun pair)
+   within chi2 + 25 of that: P 916-924 d, dark m3 0.95-0.96 Msun
+   free scale: best P 1121 d, scale +1.85, chi2 251.9 (Gaia semi-amplitude 9.10 min, pair 16.80 min)
+      P    200 d: a_ph  28.50 mas, i  93, semi-amp  52.21 min, dark m3 828.08, chi2 dark 681077.2, scaled  1083.5 (s +0.03)
+      P    300 d: a_ph  16.86 mas, i  87, semi-amp  30.87 min, dark m3  79.21, chi2 dark  76218.3, scaled  1587.6 (s +0.01)
+      P    401 d: a_ph  11.67 mas, i  88, semi-amp  21.39 min, dark m3  16.93, chi2 dark   9909.4, scaled   389.9 (s +0.26)
+      P    500 d: a_ph  12.92 mas, i  93, semi-amp  23.66 min, dark m3  15.12, chi2 dark   3182.8, scaled  1330.0 (s +0.27)
+      P    601 d: a_ph  19.17 mas, i  89, semi-amp  35.15 min, dark m3  30.90, chi2 dark  30100.3, scaled  1295.1 (s -0.09)
+      P    803 d: a_ph   4.50 mas, i  87, semi-amp   8.25 min, dark m3   1.16, chi2 dark    965.3, scaled   733.9 (s -0.66)
+      P   1000 d: a_ph   4.45 mas, i  87, semi-amp   8.15 min, dark m3   0.93, chi2 dark   1555.6, scaled  1220.3 (s -0.51)
+      P   1202 d: a_ph   5.46 mas, i  87, semi-amp  10.00 min, dark m3   1.04, chi2 dark   1323.1, scaled  1106.3 (s +0.60)
+      P   1497 d: a_ph   8.03 mas, i  87, semi-amp  14.71 min, dark m3   1.46, chi2 dark    705.8, scaled   678.7 (s -1.21)
+      P   2001 d: a_ph  15.43 mas, i  87, semi-amp  28.27 min, dark m3   3.05, chi2 dark    760.6, scaled   585.1 (s +1.72)
+      P   2996 d: a_ph  44.46 mas, i  88, semi-amp  81.49 min, dark m3  16.80, chi2 dark   3487.7, scaled  1548.8 (s -0.13)
+      P   4987 d: a_ph 189.26 mas, i  89, semi-amp 347.03 min, dark m3 393.29, chi2 dark  18537.1, scaled  1583.6 (s -0.02)
+
+3. Free circular light travel (period, amplitude, phase free), lowest local minima:
+   P3  1016.7 d: chi2   251.2, semi-amplitude 15.15 min (a12 sin i 1.82 au, mass function 0.780 Msun)
+   P3   422.2 d: chi2   305.3, semi-amplitude  6.79 min (a12 sin i 0.82 au, mass function 0.408 Msun)
+   P3   633.8 d: chi2   320.5, semi-amplitude 12.46 min (a12 sin i 1.50 au, mass function 1.118 Msun)
+   P3   268.1 d: chi2   395.4, semi-amplitude  4.09 min (a12 sin i 0.49 au, mass function 0.221 Msun)
+   P3   342.2 d: chi2   420.3, semi-amplitude  5.75 min (a12 sin i 0.69 au, mass function 0.377 Msun)
+   P3   196.4 d: chi2   491.3, semi-amplitude  2.75 min (a12 sin i 0.33 au, mass function 0.125 Msun)
+   P3   235.2 d: chi2   523.4, semi-amplitude  3.44 min (a12 sin i 0.41 au, mass function 0.171 Msun)
+   P3   154.7 d: chi2   571.0, semi-amplitude  1.99 min (a12 sin i 0.24 au, mass function 0.076 Msun)
