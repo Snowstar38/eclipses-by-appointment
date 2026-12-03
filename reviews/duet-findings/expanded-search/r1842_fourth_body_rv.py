@@ -7,7 +7,7 @@ r1842_sector20.py, a second, circular light-travel orbit of period P4 (amplitude
 A fourth body moves the whole triple, the star whose spectrum Gaia measures included, so each accepted P4 fixes the
 systemic-velocity curve gamma(t) = c d(delta4)/dt over DR4's epoch-RV span (2014 July 25 to 2020 January 20,
 BTJD -136 to 1869). Printed and written to r1842-fourth-body-rv.csv: chi2 per P4, the light-travel semi-amplitude, K4, the
-minimum fourth-body mass, and gamma's range, slope and scatter about a straight line over that span. A magnetic cycle in the contact pair moves no velocity, so the epoch velocities tell
+minimum fourth-body mass, the sine and cosine coefficients a4, b4 of the delay (delay = a4 sin 2 pi t/P4 + b4 cos 2 pi t/P4, t in BTJD), and gamma's range, slope and scatter about a straight line over that span. A magnetic cycle in the contact pair moves no velocity, so the epoch velocities tell
 the two apart. Needs numpy, pandas, scipy. Run from the repository root; prints what is kept in
 expanded-search/r1842-fourth-body-rv-output.txt."""
 import numpy as np, pandas as pd
@@ -107,12 +107,12 @@ for yr in (2.0, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8, 10, 12, 15, 20, 30):
     w = 2 * np.pi / P4
     gam = C_KMS * (a4 * w * np.cos(w * tg) - b4 * w * np.sin(w * tg)) / 86400   # km/s: d(delay)/dt, delay in s, t in d
     lin = np.polyval(np.polyfit(tg, gam, 1), tg)
-    rows.append(dict(P4_yr=yr, chi2=c, dchi2_vs_cubic=c - ccub, amp_s=amp, K4_kms=C_KMS * amp * w / 86400,
+    rows.append(dict(P4_yr=yr, chi2=c, dchi2_vs_cubic=c - ccub, amp_s=amp, a4_s=a4, b4_s=b4, K4_kms=C_KMS * amp * w / 86400,
                      gamma_range_kms=np.ptp(gam), gamma_rms_about_line_kms=np.std(gam - lin),
                      gamma_slope_kms_yr=np.polyfit(tg, gam, 1)[0] * 365.25, m4_min=m4min(amp, P4)))
 R = pd.DataFrame(rows)
 print("Circular fourth-body light-travel orbit in place of the cubic (DR4's 280.14-d orbit kept, its e, omega, T, A free):")
-print(R.round(2).to_string(index=False))
+print(R.drop(columns=['a4_s', 'b4_s']).round(2).to_string(index=False))
 ok = R[(R.dchi2_vs_cubic <= 4) & (R.m4_min <= 1.0)]
 print(f"\nP4 fitting as well as the cubic (delta chi2 <= 4) with a fourth body of at most 1 M_sun (sin i = 1, triple "
       f"{M_TRIPLE} M_sun): {ok.P4_yr.min():g}-{ok.P4_yr.max():g} yr. Over DR4's RV span (BTJD -136 to 1869) gamma then "
@@ -120,4 +120,4 @@ print(f"\nP4 fitting as well as the cubic (delta chi2 <= 4) with a fourth body o
       f"{ok.gamma_slope_kms_yr.abs().min():.2f}-{ok.gamma_slope_kms_yr.abs().max():.2f} km/s/yr and "
       f"{ok.gamma_rms_about_line_kms.min():.1f}-{ok.gamma_rms_about_line_kms.max():.1f} km/s rms about a straight line; "
       f"a magnetic cycle changes nothing.")
-R.to_csv('reviews/duet-findings/expanded-search/r1842-fourth-body-rv.csv', index=False, float_format='%.4g')
+R.to_csv('reviews/duet-findings/expanded-search/r1842-fourth-body-rv.csv', index=False, float_format='%.6g')

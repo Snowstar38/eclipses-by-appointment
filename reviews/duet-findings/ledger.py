@@ -593,6 +593,12 @@ for pid, target, col, prop, st, basis, ev in [
   'add that timing both eclipses measures apsidal motion: by 2028 general relativity and tides should move the primary-to-secondary interval by more than 2 min in about 35 A systems, led by A154 (17-37 min; 7.7 from GR alone) and A151 (8-23 min, matching its measured drift), with A44, A61 and A147 the cleanest relativistic cases (GR 3-5 min, tides under a quarter of it; A47, once on that list, drifts at twice its forecast rate)', 'for decision',
   '96 A systems with a same-period Gaia orbit, e >= 0.1 and e/sigma >= 5; GR + classical tidal term, k2 0.002-0.006 (evolved 0.0003-0.002)',
   'reviews/duet-findings/timing/apsidal-forecast-output.txt'),
+ ('R1571-triple', 'Supplement', 'R1571 entry (timing)',
+  'add that the eclipse times repeat a 65-min sawtooth every 473.8 d (e about 0.77), primaries and secondaries together, too large for light travel (f(m3) 164 Msun): a compact eccentric triple whose dynamical delay dominates; next catch-up BTJD 4517 +- 2 (TESS sectors 117-118)', 'proposed',
+  '182 eclipses over 37 sectors; every light-travel orbit within 10% of the best chi2 needs f(m3) >= 164 Msun', 'reviews/duet-findings/timing/r1571-ltt-test-output.txt'),
+ ('R417-dr4rv', 'Supplement', 'R417 entry (tertiary)',
+  "add that Gaia DR4's epoch velocities show the tertiary's pull on the pair (K3 2.37 +- 0.68 km/s on DR4's astrometric orbit), giving a12 sin i 0.073 au, the photocentre's value, and m3 about 0.12 Msun", 'proposed',
+  'velocities and astrometry agree; 3.5 sigma against a constant systemic velocity', 'reviews/duet-findings/triples/dr4-orbit-epoch-rv-output.txt'),
 ]:
     put(pid, 'paper', col, prop, st, basis, ev, target=target)
 # rows whose TIC host cannot be the eclipsed star (Roche lobe at the eclipse period)

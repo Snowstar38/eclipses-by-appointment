@@ -78,7 +78,8 @@ def residual_rms(t, s, c, D, X, Y):
     return math.sqrt(np.mean((w - D @ coef) ** 2))
 
 
-def circ_fits(rid):
+def circ_fits(rid, window=4.0, grid=None):
+    """circular light-travel fits on a grid of outer periods; returns those within window of the best chi2, and the best"""
     rows = [r for r in csv.DictReader(open(os.path.join(HERE, 'etv4-times.csv'))) if r['rid'] == rid]
     if rid == 'R630':   # R630's two sector-15 times on TESS-SPOC, as in etv_orbits.py
         sp = [r for r in csv.DictReader(open(os.path.join(HERE, 's1415-tspoc-times.csv')))
@@ -90,7 +91,7 @@ def circ_fits(rid):
     t = np.array([float(r['t_mid_btjd']) for r in rows]); E = np.array([float(r['cycle']) for r in rows])
     sd = np.hypot(np.array([float(r['err_s']) for r in rows]), JIT[rid]) / 86400
     out = []
-    for P3 in np.geomspace(400, 7300, 400):
+    for P3 in (np.geomspace(400, 7300, 400) if grid is None else grid):
         ph = 2 * np.pi * t / P3
         A = np.column_stack([np.ones_like(t), E, np.sin(ph), np.cos(ph)]) / sd[:, None]
         c = np.linalg.lstsq(A, t / sd, rcond=None)[0]
@@ -101,7 +102,7 @@ def circ_fits(rid):
         tp = -phi * P3 / (2 * np.pi)
         out.append((P3, chi2, amp, tp))
     best = min(o[1] for o in out)
-    return [o for o in out if o[1] < best + 4], best
+    return [o for o in out if o[1] < best + window], best
 
 
 def lum(m):
