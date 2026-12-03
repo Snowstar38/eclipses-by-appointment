@@ -134,7 +134,7 @@ def fit_event(tt, yy, tc, tx, ty, w, kern=0.0):
     return tc + s0, err, len(t), np.sqrt(rms2)
 
 
-def run(rid, tic, P0, sec_min=15, durs=(0.06, 0.1, 0.15, 0.22)):
+def run(rid, tic, P0, sec_min=15, durs=(0.06, 0.1, 0.15, 0.22), sec_clear=False, sec_at=None):
     ks = keys(tic)
     lcs = {}
     # QLP's clock is not barycentric in sectors 14-15 and from 100 on (time_offsets.py): no QLP times from those
@@ -166,10 +166,14 @@ def run(rid, tic, P0, sec_min=15, durs=(0.06, 0.1, 0.15, 0.22)):
         ph = ((ft - t0) / P + 0.5) % 1 - 0.5
         tx, ty = template(ph * P, fy, w)
         # secondary: deepest box away from primary
-        phs = ((allt - t0) / P) % 1; grid = np.linspace(0.1, 0.9, 321); depS = []
+        # sec_clear: search for the secondary only where its fitting window (w either side) clears the primary
+        # (w plus half the box), so that a secondary cannot lock onto the primary's wing
+        lo = min(0.45, max(0.1, (w + 0.5 * D) / P + 0.005)) if sec_clear else 0.1
+        phs = ((allt - t0) / P) % 1; grid = np.linspace(lo, 1 - lo, 321); depS = []
         for g in grid:
             m = np.abs(phs - g) < 0.5 * D / P; depS.append(-np.mean(ally[m]) if m.sum() > 20 else 0)
-        g2 = grid[int(np.argmax(depS))]; m2 = np.abs(phs - g2) < 0.5 * D / P
+        g2 = grid[int(np.argmax(depS))] if sec_at is None else sec_at  # sec_at: a known secondary phase
+        m2 = np.abs(phs - g2) < 0.5 * D / P
         noise = 1.4826 * np.median(np.abs(ally - np.median(ally)))
         snr2 = max(depS) / (noise / np.sqrt(max(m2.sum(), 1)))
         ph2 = ((ft - t0) / P - g2 + 0.5) % 1 - 0.5
