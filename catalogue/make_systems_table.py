@@ -145,12 +145,29 @@ for f, sk in [('reviews/duet-findings/gaia-errors/fable51-nss-appointments.csv',
             r2s[x['review_id']][x[sk].strip()] += 1
 
 
+# Gaia DR3 orbit rows saved with each system's review evidence (reviews/<batch>/evidence/<TIC>/gaia-nss.json)
+e2s = collections.defaultdict(collections.Counter)
+for f in iglob('reviews/**/evidence/*/gaia-nss.json'):
+    t = f.split('/')[-2]
+    if t not in tics:
+        continue
+    try:
+        d = json.load(open(f))
+    except Exception:
+        continue
+    for x in (d if isinstance(d, list) else [d]):
+        if isinstance(x, dict) and str(x.get('source_id', '')).isdigit():
+            e2s[t][str(x['source_id'])] += 1
+
+
 def gaia_id(a):
     if a['gaia_dr3'].strip():
         return a['gaia_dr3'].strip()
     c = t2s.get(a['tic'])
     if not c:
         c = r2s.get(a['review_id'])
+    if not c:
+        c = e2s.get(a['tic'])
     return next(iter(c)) if c and len(c) == 1 else ''
 
 
@@ -164,8 +181,17 @@ def add_nss(sid, period, ecc, kind, k1, src):
     nss.setdefault(str(sid), dict(P=num(period), e=num(ecc), type=kind or '', K1=num(k1), src=src))
 
 
+# The solution each system's own review used comes first; other DR3 tables (DR4 files left out) fill the rest.
+for f in iglob('reviews/**/gaia-nss.json'):
+    try:
+        d = json.load(open(f))
+    except Exception:
+        continue
+    for x in (d if isinstance(d, list) else [d]):
+        if isinstance(x, dict):
+            add_nss(x.get('source_id'), x.get('period'), x.get('eccentricity'), x.get('nss_solution_type'), x.get('semi_amplitude_primary'), f)
 for f in iglob('**/*.csv'):
-    if 'release-sha256' in f or f.startswith('catalogue/'):
+    if 'release-sha256' in f or f.startswith('catalogue/') or 'dr4' in f.lower():
         continue
     try:
         with open(f, encoding='utf-8-sig', errors='replace', newline='') as fh:
@@ -178,14 +204,6 @@ for f in iglob('**/*.csv'):
                 add_nss(x[sk].strip(), x['period'], x.get('eccentricity'), x.get('nss_solution_type'), x.get('semi_amplitude_primary'), f)
     except (UnicodeDecodeError, csv.Error):
         continue
-for f in iglob('reviews/**/gaia-nss.json'):
-    try:
-        d = json.load(open(f))
-    except Exception:
-        continue
-    for x in (d if isinstance(d, list) else [d]):
-        if isinstance(x, dict):
-            add_nss(x.get('source_id'), x.get('period'), x.get('eccentricity'), x.get('nss_solution_type'), x.get('semi_amplitude_primary'), f)
 gve = {r['review_id']: r for r in rows('reviews/duet-findings/gaia-geometry/gaia-vs-eclipse.csv')}
 
 # ---------------------------------------------------------------- photometry, keyed by TIC
