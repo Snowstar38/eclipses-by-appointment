@@ -210,8 +210,12 @@ for f in iglob('**/*.csv'):
             sk = next((k for k in h if k in ('source_id', 'gaia_dr3', 'gaia_source_id')), None)
             if not sk or 'period' not in h or not ('eccentricity' in h or 'nss_solution_type' in h):
                 continue
+            # A file without a solution-type column that carries t_periastron, e and K1 only (no K2) is an SB1 solution.
+            sb1 = 'nss_solution_type' not in h and {'t_periastron', 'eccentricity', 'semi_amplitude_primary'} <= set(h) \
+                and 'semi_amplitude_secondary' not in h
             for x in r:
-                add_nss(x[sk].strip(), x['period'], x.get('eccentricity'), x.get('nss_solution_type'), x.get('semi_amplitude_primary'), f)
+                add_nss(x[sk].strip(), x['period'], x.get('eccentricity'), x.get('nss_solution_type') or ('SB1' if sb1 else ''),
+                        x.get('semi_amplitude_primary'), f)
     except (UnicodeDecodeError, csv.Error):
         continue
 gve = {r['review_id']: r for r in rows('reviews/duet-findings/gaia-geometry/gaia-vs-eclipse.csv')}

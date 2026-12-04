@@ -1,0 +1,126 @@
+validation, no injection: 16 targets, 125 windows; window points 0.997 of the saved count (median); best-box SNR / saved: median 0.984, within 10% in 67%, r = 0.978; same duration in 66%, same time to 0.1 d in 63%
+
+own-model injections: 2086 targets (p_det >= 0.01, no accepted eclipse), 4172 injections, 92.1% with an eclipse on data
+
+recovery among covered injections, weighted by p_det, against the yield model (expected, found from fresh-band-yield.csv):
+                   targets  p_det_sum  appointment  dip_harvest  either  expected  found  found/expected  expected x appointment  expected x either  found/(expected x either)
+group                                                                                                                                                                         
+deep (>=60 ppt)      960.0     50.622        0.939        0.997   0.998    54.586     40           0.733                  51.247             54.454                      0.735
+long (>30 h)         195.0     33.984        0.164        0.486   0.533    35.287      4           0.113                   5.771             18.822                      0.213
+shallow (<60 ppt)    872.0     62.244        0.746        0.859   0.915    65.515     17           0.259                  48.903             59.973                      0.283
+all groups: expected x either = 133.2 against 61 found (ratio 0.46; before the efficiency 0.39)
+
+by orbit significance:
+                                targets  p_det_sum  appointment  dip_harvest  either
+group             significance                                                      
+deep (>=60 ppt)   <15             223.0     12.443        0.925        1.000   1.000
+                  15-30           435.0     21.391        0.937        0.996   0.996
+                  >=30            302.0     16.788        0.951        0.997   0.998
+long (>30 h)      <15               2.0      0.274        0.000        0.000   0.000
+                  15-30            30.0      4.872        0.166        0.228   0.355
+                  >=30            163.0     28.838        0.165        0.535   0.569
+shallow (<60 ppt) <15             450.0     27.744        0.749        0.836   0.899
+                  15-30           260.0     18.335        0.740        0.845   0.908
+                  >=30            162.0     16.165        0.749        0.914   0.952
+
+observed, same bins:
+                                    expected  found  found/expected
+group             significance_bin                                 
+deep (>=60 ppt)   <15                  13.44      6            0.45
+                  15-30                22.87     16            0.70
+                  >=30                 18.28     18            0.98
+long (>30 h)      <15                   0.41      0            0.00
+                  15-30                 4.95      0            0.00
+                  >=30                 29.93      4            0.13
+shallow (<60 ppt) <15                  28.55      2            0.07
+                  15-30                19.36      7            0.36
+                  >=30                 17.61      8            0.45
+
+why covered injections fail the appointment cuts (a failure can carry several):
+ap_reasons
+not_injected    518
+maxbox          397
+far             353
+null             67
+z                52
+snr              39
+halves           27
+offset            1
+long group: best box 14 h in 86% of covered injections; far ratio median 1.11
+
+triage display (2049 targets, 3895 covered injections; saved harvest windows in the other sectors):
+flag on the injected eclipse / that flag among the three plotted windows / flagged in two or more sectors:
+                   harvest  on_sheet  repeat  targets  expected  found  expected x on_sheet  found/(expected x on_sheet)
+group                                                                                                                   
+deep (>=60 ppt)      0.994     0.990   0.853    969.0    54.586     40               54.029                        0.740
+long (>30 h)         0.504     0.459   0.300    199.0    35.287      4               16.212                        0.247
+shallow (<60 ppt)    0.859     0.853   0.704    881.0    65.515     17               55.858                        0.304
+                                harvest  on_sheet  repeat  targets
+group             significance                                    
+deep (>=60 ppt)   <15             0.995     0.984   0.864    234.0
+                  15-30           0.989     0.987   0.834    435.0
+                  >=30            0.999     0.998   0.867    300.0
+long (>30 h)      <15             0.000     0.000   0.000      3.0
+                  15-30           0.166     0.166   0.127     30.0
+                  >=30            0.567     0.515   0.333    166.0
+shallow (<60 ppt) <15             0.837     0.829   0.689    455.0
+                  15-30           0.824     0.819   0.662    264.0
+                  >=30            0.938     0.931   0.779    162.0
+
+targets without an accepted eclipse with flagged harvest dips in two or more sectors at one conjunction, against control times 1/8, 1/4 and 3/8 of a period away; the injections give the number the missing eclipses would add:
+  deep (>=60 ppt): 54 at the conjunction, controls 43.3 +- 9.0, excess 10.7; if the 14.0 missing eclipses were in the data they would add about 12.1
+  long (>30 h): 25 at the conjunction, controls 18.7 +- 3.9, excess 6.3; if the 12.2 missing eclipses were in the data they would add about 8.0
+  shallow (<60 ppt): 42 at the conjunction, controls 32.8 +- 6.9, excess 9.2; if the 38.9 missing eclipses were in the data they would add about 32.1
+  repeated at the conjunction and at no control time (8): TIC 458113086 (long), TIC 201596986 (shallow), TIC 292407699 (shallow), TIC 313271160 (shallow), TIC 325176822 (deep), TIC 103631748 (deep), TIC 22513851 (deep), TIC 333795656 (deep)
+
+deep and shallow groups, found against expected x on-sheet, Poisson fit of found rate ~ M2^a significance^b depth^c:
+  -2 ln L   495.7  
+  -2 ln L   482.2  significance +0.77 +- 0.21
+  -2 ln L   475.3  M2 +1.05 +- 0.23
+  -2 ln L   483.3  depth +0.46 +- 0.14
+  -2 ln L   469.8  M2 +0.95 +- 0.26, significance +0.49 +- 0.21
+  -2 ln L   466.4  M2 +0.72 +- 0.30, depth +0.26 +- 0.15, significance +0.54 +- 0.22
+                               targets  expected_on_sheet  found  ratio
+group             M2 (Msun)                                            
+deep (>=60 ppt)   (0.0, 0.25]       69               2.41      1   0.41
+                  (0.25, 0.4]      225               9.12      5   0.55
+                  (0.4, 0.6]       362              17.39     10   0.58
+                  (0.6, 0.9]       310              19.19     15   0.78
+                  (0.9, 5.0]        73               5.86      9   1.54
+shallow (<60 ppt) (0.0, 0.25]      565              17.38      2   0.12
+                  (0.25, 0.4]      300              15.32      2   0.13
+                  (0.4, 0.6]       174              12.94      5   0.39
+                  (0.6, 0.9]        86               8.17      2   0.24
+                  (0.9, 5.0]        21               2.20      6   2.72
+
+depth-duration grid (160 targets, covered injections): appointment cuts / dip harvest / either
+
+ap_pass:
+grid_dur      2     5     10    20    30    45
+grid_depth                                    
+3           0.01  0.20  0.32  0.32  0.32  0.10
+6           0.26  0.46  0.55  0.57  0.57  0.24
+12          0.54  0.63  0.72  0.71  0.71  0.35
+25          0.73  0.75  0.86  0.79  0.77  0.27
+50          0.82  0.89  0.86  0.89  0.87  0.38
+100         0.87  0.90  0.95  0.93  0.91  0.32
+
+bulk_flag:
+grid_dur      2     5     10    20    30    45
+grid_depth                                    
+3           0.03  0.14  0.06  0.11  0.08  0.06
+6           0.39  0.58  0.51  0.46  0.51  0.48
+12          0.92  0.92  0.95  0.96  0.89  0.87
+25          0.99  0.98  0.99  0.97  0.97  0.99
+50          0.99  1.00  0.98  1.00  0.99  0.96
+100         1.00  1.00  0.99  1.00  0.99  0.99
+
+either:
+grid_dur      2     5     10    20    30    45
+grid_depth                                    
+3           0.04  0.30  0.36  0.39  0.38  0.16
+6           0.54  0.77  0.77  0.72  0.76  0.60
+12          0.92  0.96  0.97  0.98  0.92  0.90
+25          0.99  0.99  0.99  0.98  0.98  0.99
+50          1.00  1.00  0.98  1.00  0.99  0.97
+100         1.00  1.00  0.99  1.00  0.99  0.99

@@ -3,8 +3,8 @@
 chances() in fresh_band_yield.py counts an eclipse as detectable when the central depth
 (R2/R1)^2 clears the floor, at any impact parameter b < 1. A grazing eclipse removes only the
 overlap of the two discs. This reruns the model with the depth at each drawn b (uniform discs,
-overlap area / pi R1^2, capped at the central value; limb darkening would make grazing
-eclipses shallower still), for the 2 and 5 ppt floors, and prints expected against found by
+overlap area / pi R1^2, capped at the central value; limb darkening, not modelled, deepens
+near-central eclipses by about 8% and makes grazing ones shallower), for the 2 and 5 ppt floors, and prints expected against found by
 group. usage: python3 grazing_depth.py [repo-root=.]   (numpy, pandas, SciPy)"""
 import csv, glob, importlib.util, os, sys
 import numpy as np, pandas as pd
