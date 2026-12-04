@@ -1,0 +1,15 @@
+1. Poisson fits, found = expected (conditioned on f) x exp(...), 2159 targets, 61 found
+  lM2                    lM2 +0.62+-0.24   2NLL 186.0
+  lM2+lsig               lM2 +0.50+-0.27  lsig +0.24+-0.20   2NLL 184.6
+  lM2+lsig+gof+lruwe     lM2 +0.61+-0.28  lsig +0.30+-0.21  gof -0.21+-0.10  lruwe +0.58+-0.22   2NLL 174.9
+  lK+lsig                lK +0.66+-0.37  lsig +0.26+-0.22   2NLL 184.5
+  lM2+lK+lsig            lM2 +0.22+-0.67  lK +0.40+-0.87  lsig +0.24+-0.20   2NLL 184.4
+
+  M2 < 0.4 by goodness_of_fit (expected, found): (-9, 0] 14.0/7, (0, 1] 9.0/1, (1, 2] 5.9/2, (2, 40] 3.5/0
+  M2 < 0.4 by RUWE: (0.0, 1.1] 11.8/3, (1.1, 1.4] 8.9/3, (1.4, 2.0] 7.1/4, (2.0, 50.0] 4.6/0
+
+2. log10 RUWE, median regressions (bootstrap errors); predicted photocentre alpha: median 0.111 mas, 90% below 0.238
+  all targets            n 2173: on log alpha +0.149+-0.013;  split: orbit size +0.046+-0.019, parallax +0.228+-0.014, BP-RP +0.044+-0.013
+  found                  n   61: on log alpha +0.129+-0.094;  split: orbit size -0.045+-0.132, parallax +0.021+-0.120, BP-RP +0.024+-0.096
+  not found, M2 < 0.4    n  977: on log alpha +0.179+-0.017;  split: orbit size +0.057+-0.031, parallax +0.270+-0.020, BP-RP +0.042+-0.023
+  not found, M2 >= 0.4   n 1135: on log alpha +0.161+-0.014;  split: orbit size +0.054+-0.042, parallax +0.184+-0.020, BP-RP +0.032+-0.015
