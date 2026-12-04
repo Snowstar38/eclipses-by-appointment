@@ -160,6 +160,14 @@ for f in iglob('reviews/**/evidence/*/gaia-nss.json'):
             e2s[t][str(x['source_id'])] += 1
 
 
+# TIC -> Gaia DR3 cross-match for rows no repository table identifies (catalogue/tic-gaia-dr3-crossmatch.csv):
+# TIC 8.2's DR2 id carried to DR3 through gaiadr3.dr2_neighbourhood, or a cone at the TIC position where TIC has no DR2 id
+x2s = {}
+for x in rows('catalogue/tic-gaia-dr3-crossmatch.csv'):
+    if x['source_id'].strip().isdigit():
+        x2s[(x['review_id'].strip(), x['tic'].strip())] = x['source_id'].strip()
+
+
 def gaia_id(a):
     if a['gaia_dr3'].strip():
         return a['gaia_dr3'].strip()
@@ -168,7 +176,9 @@ def gaia_id(a):
         c = r2s.get(a['review_id'])
     if not c:
         c = e2s.get(a['tic'])
-    return next(iter(c)) if c and len(c) == 1 else ''
+    if c and len(c) == 1:
+        return next(iter(c))
+    return '' if c else x2s.get((a['review_id'], a['tic']), '')
 
 
 # ---------------------------------------------------------------- Gaia orbit rows, keyed by source_id
