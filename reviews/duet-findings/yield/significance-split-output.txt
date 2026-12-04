@@ -1,0 +1,66 @@
+Expected (conditioned chance x own on-sheet recovery) against every channel's finds at Gaia's period
+  flat q, q <= 1                                expected  108.2; accepted 61 (0.56); all channels 67 (0.62)
+  flat q, q <= 0.85                             expected  123.4; accepted 61 (0.49); all channels 67 (0.54)
+  log-flat q, q <= 1                            expected  139.0; accepted 61 (0.44); all channels 67 (0.48)
+  Moe & Di Stefano 2017 short-period q, q <= 1  expected  108.3; accepted 61 (0.56); all channels 67 (0.62)
+  flat q, q <= 1, giants 1.0-3.0 Msun           expected  102.5; accepted 61 (0.60); all channels 67 (0.65)
+
+flat q, by primary class and minimum companion mass:
+                           targets  expected  accepted  all_channels  all/expected  P(<= all)
+cls               m2b                                                                        
+dwarf, BP-RP <= 1 < 0.4        650    18.857        10            10         0.530      0.020
+                  0.4-0.9      647    32.640        24            24         0.735      0.072
+                  > 0.9         55     5.129         5             5         0.975      0.593
+dwarf, BP-RP > 1  < 0.4        182     5.636         0             0         0.000      0.004
+                  0.4-0.9      112     6.192         4             5         0.808      0.415
+                  > 0.9          7     0.593         2             2         3.372      0.978
+giant/subgiant    < 0.4        155     5.491         0             1         0.182      0.027
+                  0.4-0.9      276    20.015         8            11         0.550      0.021
+                  > 0.9         89    13.618         8             9         0.661      0.129
+
+by orbit significance:
+       targets  expected  accepted  all_channels  all/expected  P(<= all)
+sigb                                                                     
+< 15       721    27.434         8             8         0.292      0.000
+15-30      777    32.085        23            23         0.717      0.059
+>= 30      675    48.651        30            36         0.740      0.036
+
+by significance and primary class:
+                         targets  expected  accepted  all_channels  all/expected  P(<= all)
+sigb  cls                                                                                  
+< 15  dwarf, BP-RP <= 1      570    21.296         7             7         0.329      0.000
+      dwarf, BP-RP > 1        84     3.108         1             1         0.322      0.184
+      giant/subgiant          67     3.030         0             0         0.000      0.048
+15-30 dwarf, BP-RP <= 1      546    22.546        19            19         0.843      0.267
+      dwarf, BP-RP > 1       100     3.446         0             0         0.000      0.032
+      giant/subgiant         131     6.092         4             4         0.657      0.273
+>= 30 dwarf, BP-RP <= 1      236    12.784        13            13         1.017      0.597
+      dwarf, BP-RP > 1       117     5.866         5             6         1.023      0.628
+      giant/subgiant         322    30.001        12            17         0.567      0.007
+
+by significance and minimum companion mass:
+               targets  expected  accepted  all_channels  all/expected  P(<= all)
+sigb  m2b                                                                        
+< 15  < 0.4        487    13.425         3             3         0.223      0.001
+      0.4-0.9      212    11.752         3             3         0.255      0.003
+      > 0.9         22     2.257         2             2         0.886      0.607
+15-30 < 0.4        386    11.721         6             6         0.512      0.053
+      0.4-0.9      360    17.378        12            12         0.691      0.117
+      > 0.9         31     2.985         5             5         1.675      0.918
+>= 30 < 0.4        114     4.838         1             2         0.413      0.139
+      0.4-0.9      463    29.715        21            25         0.841      0.223
+      > 0.9         98    14.098         8             9         0.638      0.105
+
+Poisson fits of found/expected (power laws in minimum companion mass and significance):
+  flat q, q <= 1                           all    accepted     M2^0.51 ± 0.24 (-2 ln L down 4.8); significance^0.33 ± 0.19 (-2 ln L down 3.2); M2^0.41 ± 0.27 and significance^0.18 ± 0.21 (-2 ln L down 5.6)
+  flat q, q <= 1                           all    all channels M2^0.44 ± 0.23 (-2 ln L down 4.0); significance^0.45 ± 0.19 (-2 ln L down 6.3); M2^0.24 ± 0.26 and significance^0.35 ± 0.21 (-2 ln L down 7.1)
+  flat q, q <= 1                           dwarfs all channels M2^0.62 ± 0.27 (-2 ln L down 5.8); significance^0.74 ± 0.25 (-2 ln L down 9.5); M2^0.45 ± 0.30 and significance^0.61 ± 0.26 (-2 ln L down 11.9)
+  flat q, q <= 1                           giants all channels M2^0.27 ± 0.52 (-2 ln L down 0.3); significance^0.56 ± 0.42 (-2 ln L down 1.9); M2^-0.07 ± 0.58 and significance^0.59 ± 0.50 (-2 ln L down 1.9)
+  Moe & Di Stefano 2017 short-period q, q <= 1 all    accepted     M2^0.56 ± 0.26 (-2 ln L down 4.9); significance^0.34 ± 0.19 (-2 ln L down 3.2); M2^0.46 ± 0.28 and significance^0.19 ± 0.21 (-2 ln L down 5.9)
+  Moe & Di Stefano 2017 short-period q, q <= 1 all    all channels M2^0.48 ± 0.25 (-2 ln L down 4.1); significance^0.46 ± 0.19 (-2 ln L down 6.3); M2^0.28 ± 0.29 and significance^0.36 ± 0.21 (-2 ln L down 7.4)
+  Moe & Di Stefano 2017 short-period q, q <= 1 dwarfs all channels M2^0.62 ± 0.28 (-2 ln L down 4.9); significance^0.72 ± 0.26 (-2 ln L down 8.6); M2^0.47 ± 0.32 and significance^0.60 ± 0.26 (-2 ln L down 10.8)
+  Moe & Di Stefano 2017 short-period q, q <= 1 giants all channels M2^0.44 ± 0.52 (-2 ln L down 0.7); significance^0.62 ± 0.43 (-2 ln L down 2.3); M2^0.09 ± 0.60 and significance^0.59 ± 0.49 (-2 ln L down 2.3)
+  log-flat q, q <= 1                       all    accepted     M2^0.69 ± 0.24 (-2 ln L down 8.8); significance^0.42 ± 0.19 (-2 ln L down 5.1); M2^0.58 ± 0.27 and significance^0.21 ± 0.21 (-2 ln L down 9.8)
+  log-flat q, q <= 1                       all    all channels M2^0.62 ± 0.23 (-2 ln L down 7.9); significance^0.54 ± 0.19 (-2 ln L down 9.0); M2^0.41 ± 0.26 and significance^0.37 ± 0.21 (-2 ln L down 11.5)
+  log-flat q, q <= 1                       dwarfs all channels M2^0.77 ± 0.26 (-2 ln L down 9.0); significance^0.82 ± 0.25 (-2 ln L down 11.5); M2^0.59 ± 0.30 and significance^0.64 ± 0.25 (-2 ln L down 15.6)
+  log-flat q, q <= 1                       giants all channels M2^0.51 ± 0.52 (-2 ln L down 1.0); significance^0.66 ± 0.44 (-2 ln L down 2.6); M2^0.17 ± 0.60 and significance^0.59 ± 0.53 (-2 ln L down 2.6)
