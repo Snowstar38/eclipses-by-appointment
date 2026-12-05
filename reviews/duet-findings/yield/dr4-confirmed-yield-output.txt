@@ -1,0 +1,136 @@
+2173 yield targets; 2038 matched to a DR4 row list; expected 108.2, found 67
+
+by DR4 confirmation:
+                  targets  expected  found  found/expected  P(<= found)
+conf                                                                   
+confirmed            1885    95.660     61           0.638        0.000
+not confirmed          69     2.133      0           0.000        0.118
+not in DR4 table      219    10.376      6           0.578        0.108
+
+by significance and DR4 confirmation:
+                        targets  expected  found  found/expected  P(<= found)
+sigb  conf                                                                   
+< 15  confirmed             560    21.758      8           0.368        0.001
+      not confirmed          55     1.720      0           0.000        0.179
+      not in DR4 table      106     3.956      0           0.000        0.019
+15-30 confirmed             707    29.488     23           0.780        0.133
+      not confirmed          12     0.342      0           0.000        0.710
+      not in DR4 table       58     2.255      0           0.000        0.105
+>= 30 confirmed             618    44.415     30           0.675        0.014
+      not confirmed           2     0.072      0           0.000        0.931
+      not in DR4 table       55     4.165      6           1.440        0.871
+
+confirmed orbits only:
+       targets  expected  found  found/expected  P(<= found)
+sigb                                                        
+< 15       560    21.758      8           0.368        0.001
+15-30      707    29.488     23           0.780        0.133
+>= 30      618    44.415     30           0.675        0.014
+
+                   targets  expected  found  found/expected  P(<= found)
+cls                                                                     
+dwarf, BP-RP <= 1     1166    49.286     37           0.751        0.042
+dwarf, BP-RP > 1       255    10.999      6           0.546        0.079
+giant/subgiant         464    35.375     18           0.509        0.001
+
+         targets  expected  found  found/expected  P(<= found)
+m2b                                                           
+< 0.4        807    24.937     11           0.441        0.001
+0.4-0.9      949    53.504     35           0.654        0.005
+> 0.9        129    17.219     15           0.871        0.352
+
+                         targets  expected  found  found/expected  P(<= found)
+sigb  cls                                                                     
+< 15  dwarf, BP-RP <= 1      447    16.539      7           0.423        0.007
+      dwarf, BP-RP > 1        61     2.545      1           0.393        0.278
+      giant/subgiant          52     2.674      0           0.000        0.069
+15-30 dwarf, BP-RP <= 1      499    20.904     19           0.909        0.392
+      dwarf, BP-RP > 1        89     3.085      0           0.000        0.046
+      giant/subgiant         119     5.498      4           0.728        0.358
+>= 30 dwarf, BP-RP <= 1      220    11.843     11           0.929        0.480
+      dwarf, BP-RP > 1       105     5.368      5           0.931        0.552
+      giant/subgiant         293    27.203     14           0.515        0.004
+
+                           targets  expected  found  found/expected  P(<= found)
+cls               m2b                                                           
+dwarf, BP-RP <= 1 < 0.4        525    15.110     10           0.662        0.113
+                  0.4-0.9      597    30.053     22           0.732        0.079
+                  > 0.9         44     4.123      5           1.213        0.766
+dwarf, BP-RP > 1  < 0.4        149     4.810      0           0.000        0.008
+                  0.4-0.9      100     5.595      4           0.715        0.343
+                  > 0.9          6     0.593      2           3.372        0.978
+giant/subgiant    < 0.4        133     5.016      1           0.199        0.040
+                  0.4-0.9      252    17.856      9           0.504        0.017
+                  > 0.9         79    12.503      8           0.640        0.125
+
+With the windows where appoint.py put them: each target's expectation times the share of its A and B windows that
+hold Gaia's nominal conjunction (gaia-errors/window-centring.csv, miss); targets without saved windows keep theirs.
+  2173 targets with saved windows; expected 108.2 -> 106.3 inside the windows
+confirmed orbits, by sigb:
+       targets  expected  in_windows  found  found/in_windows  P(<= found)
+sigb                                                                      
+< 15       560    21.758      21.569      8             0.371        0.001
+15-30      707    29.488      29.197     23             0.788        0.145
+>= 30      618    44.415      43.140     30             0.695        0.022
+
+confirmed orbits, by werr:
+       targets  expected  in_windows  found  found/in_windows  P(<= found)
+werr                                                                      
+< 30      1574    81.051      81.051     54             0.666        0.001
+30-60      207     9.153       9.129      6             0.657        0.195
+60-90       66     2.906       2.453      1             0.408        0.297
+>= 90       38     2.550       1.274      0             0.000        0.280
+
+confirmed orbits, by sigb and werr:
+             targets  expected  in_windows  found  found/in_windows  P(<= found)
+sigb  werr                                                                      
+< 15  < 30       427    18.342      18.342      6             0.327        0.001
+      30-60       91     2.424       2.412      2             0.829        0.567
+      60-90       28     0.726       0.656      0             0.000        0.519
+      >= 90       14     0.266       0.159      0             0.000        0.853
+15-30 < 30       618    26.548      26.548     21             0.791        0.164
+      30-60       64     2.265       2.253      1             0.444        0.342
+      60-90       14     0.309       0.250      1             3.996        0.973
+      >= 90       11     0.367       0.146      0             0.000        0.864
+>= 30 < 30       529    36.161      36.161     27             0.747        0.070
+      30-60       52     4.464       4.464      3             0.672        0.348
+      60-90       24     1.871       1.547      0             0.000        0.213
+      >= 90       13     1.918       0.968      0             0.000        0.380
+
+confirmed orbits, by sigb and cls:
+                         targets  expected  in_windows  found  found/in_windows  P(<= found)
+sigb  cls                                                                                   
+< 15  dwarf, BP-RP <= 1      447    16.539      16.359      7             0.428        0.008
+      dwarf, BP-RP > 1        61     2.545       2.545      1             0.393        0.278
+      giant/subgiant          52     2.674       2.665      0             0.000        0.070
+15-30 dwarf, BP-RP <= 1      499    20.904      20.736     19             0.916        0.406
+      dwarf, BP-RP > 1        89     3.085       3.085      0             0.000        0.046
+      giant/subgiant         119     5.498       5.376      4             0.744        0.377
+>= 30 dwarf, BP-RP <= 1      220    11.843      11.812     11             0.931        0.483
+      dwarf, BP-RP > 1       105     5.368       5.368      5             0.931        0.552
+      giant/subgiant         293    27.203      25.960     14             0.539        0.008
+
+with the G 11.5-12 leads whose events DR4 times (dr4_lead_cycles.py; E007 recurring in dr4_lead_predictions.py) counted as finds:
+       tic  significance               cls    M2          conf    ex lead
+ 398556213        14.813 dwarf, BP-RP <= 1 0.469     confirmed 0.016 E020
+ 372172730        10.227 dwarf, BP-RP <= 1 0.262 not confirmed 0.056 E018
+1511057635         9.427 dwarf, BP-RP <= 1 0.730     confirmed 0.103 E026
+ 149477061        50.573    giant/subgiant 0.664     confirmed 0.094 E007
+ 313271160        30.896    giant/subgiant 0.670     confirmed 0.082 E013
+ 437230472        63.601    giant/subgiant 1.098     confirmed 0.206 Z125
+  34308477        21.072 dwarf, BP-RP <= 1 0.294     confirmed 0.007 Z003
+       targets  expected  found  with_leads  ratio  P(<= with_leads)
+sigb                                                                
+< 15       721    27.434      8          11  0.401             0.000
+15-30      777    32.085     23          24  0.748             0.086
+>= 30      675    48.651     36          39  0.802             0.091
+all: 74 of 108.2 (0.68)
+
+found systems whose DR3 orbit DR4 does not confirm:
+      tic  significance               cls     M2 dr4_types dr4_P_match
+259614821       37.2932  dwarf, BP-RP > 1 0.7377       NaN         NaN
+170402154       40.3630 dwarf, BP-RP <= 1 0.8093       NaN         NaN
+332915881       42.4000    giant/subgiant 0.9637       NaN         NaN
+ 55662895       55.4461    giant/subgiant 0.7107   Orbital         NaN
+ 98160330       34.6081 dwarf, BP-RP <= 1 0.4521       NaN         NaN
+167461087       40.3505    giant/subgiant 0.8959       NaN         NaN
