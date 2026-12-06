@@ -1,0 +1,14 @@
+1974 fresh-band targets with a DR4 spectroscopic orbit and a nonzero DR3 chance; 78 found
+medians by DR3 significance: |e4 - e3|, e3, e4, M2 DR4/DR3
+  < 15  : 0.055, 0.302, 0.299, 0.984
+  15-30 : 0.030, 0.261, 0.261, 0.994
+  >= 30 : 0.015, 0.210, 0.213, 0.996
+
+expected finds (conditioned chance x on-sheet recovery) on DR3 and on DR4 elements:
+       targets   E_dr3   E_dr4  found  found/E_dr3  found/E_dr4  P(<= found | dr4)
+< 15     625.0  23.839  23.338   15.0        0.629        0.643              0.045
+15-30    725.0  30.429  31.581   30.0        0.986        0.950              0.435
+>= 30    624.0  45.048  44.727   33.0        0.733        0.738              0.042
+all     1974.0  99.316  99.646   78.0        0.785        0.783              0.015
+found/expected as significance^a, DR3 elements: a = 0.10 +- 0.17
+found/expected as significance^a, DR4 elements: a = 0.10 +- 0.17

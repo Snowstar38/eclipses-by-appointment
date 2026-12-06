@@ -1,0 +1,36 @@
+2422 targets with saved windows (23558 windows); 2059 with a DR4 spectroscopic solution at DR3's period (20067 windows)
+DR4 conjunction error (T_p and period, at the window): median 1.00 d; DR3 window spread sig: median 3.04 d
+
+1. Accepted eclipsers: eclipse time against DR3's window centre and DR4's conjunction
+   56 eclipsers: median |eclipse - DR3 centre| 1.01 d, |eclipse - DR4 conjunction| 0.45 d; DR4 closer for 42
+   AstroSpectroSB1   29: DR3 0.92 d, DR4 0.46 d
+   SB1               27: DR3 1.44 d, DR4 0.36 d
+   DR4 off by more than 5 d: 3: TIC 162437782 (AstroSpectroSB1, significance 5.9, +17.6 d), TIC 357128110 (AstroSpectroSB1, significance 13.4, -12.8 d), TIC 418062110 (SB1, significance 17.7, -6.0 d)
+
+2. Windows holding DR4's conjunction, by DR3 significance (share of windows; targets)
+             targets  share_in
+sigb  found                   
+< 15  False      602     0.788
+      True         9     0.687
+15-30 False      764     0.910
+      True        24     0.883
+>= 30 False      636     0.961
+      True        24     1.000
+
+3. Yield with each target's expectation cut by its share of windows that hold DR4's conjunction
+   targets with a DR4 spectroscopic solution at DR3's period:
+       targets  expected  in_DR4_windows  found  found/in  P(<= found)
+sigb                                                                  
+< 15       569    22.127          18.658      8     0.429        0.005
+15-30      713    29.756          27.635     23     0.832        0.219
+>= 30      623    44.788          42.823     30     0.701        0.025
+
+4. Does DR4's own significance predict which orbits yield eclipses? (same targets; finds as above, then with the
+   catalogued eclipsers on Gaia's orbit and the DR4-timed leads, catalogued_fresh_finds.py)
+   1740 targets; DR4/DR3 significance ratio median 1.58 below DR3 significance 15, 0.81 at 30 or more
+   finds accepted + later: rate ~ significance^(0.32 +- 0.19); -2 ln L down 2.8
+   finds accepted + later: rate ~ sig4^(-0.06 +- 0.18); -2 ln L down 0.1
+   finds accepted + later: rate ~ significance^(0.36 +- 0.20) * sig4^(-0.16 +- 0.18); -2 ln L down 3.5
+   finds + catalogued + leads: rate ~ significance^(0.09 +- 0.17); -2 ln L down 0.3
+   finds + catalogued + leads: rate ~ sig4^(-0.16 +- 0.17); -2 ln L down 1.0
+   finds + catalogued + leads: rate ~ significance^(0.15 +- 0.17) * sig4^(-0.20 +- 0.17); -2 ln L down 1.7
