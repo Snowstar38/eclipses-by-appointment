@@ -1,0 +1,20 @@
+Events (trapezoid on a quadratic baseline, QLP SAP flux):
+   s11 B: BTJD 1619.1265 +- 0.0006, depth 44.6 +- 0.1 ppt, T14 86.8 +- 0.1 h, ingress 6.9 +- 0.1 h, rms 0.51 ppt, contacts with data 1234
+   s37 A: BTJD 2318.4911 +- 0.0460, depth 18.1 +- 0.6 ppt, T14 80.0 +- 0.6 h, ingress 28.8 +- 2.3 h, rms 2.96 ppt, contacts with data 123
+   s38 B: BTJD 2341.3886 +- 0.0013, depth 49.5 +- 0.2 ppt, T14 86.5 +- 0.1 h, ingress 6.8 +- 0.1 h, rms 1.18 ppt, contacts with data 1234
+   s64 B: BTJD 3063.6644 +- 0.0011, depth 47.6 +- 0.2 ppt, T14 86.9 +- 0.1 h, ingress 7.0 +- 0.1 h, rms 0.96 ppt, contacts with data 1234
+   s65 A: BTJD 3086.2525 +- 0.0088, depth 12.6 +- 0.2 ppt, T14 92.3 +- 0.8 h, ingress 21.0 +- 0.7 h, rms 0.95 ppt, contacts with data 1234
+
+Occultation ephemeris (3 events, cycles [0, 16, 32]): T_B = BTJD 1619.1259 +- 0.0006 + 45.14177 +- 0.00004 E (chi2 21.7 for 1); Gaia DR3 P = 45.1162 +- 0.0171 (+1.5 sigma)
+   transit s37 at phase 0.4926 of the occultation ephemeris (-8.0 h from half a period)
+   transit s65 at phase 0.5004 of the occultation ephemeris (+0.5 h from half a period)
+   Gaia DR3 e = 0.031 +- 0.011 (2.8 sigma); omega 84.8 +- 21.6 deg
+
+Geometry (circular, uniform discs for the occultation): occultation depth 45.7 ppt (companion 4.6% of the light), T14 86.8 h, T23 72.9 h; transit depth 12.6 ppt, T14 92.3 h
+   k = R2/R1 = 0.088, b = 0.00, a/R1 = 4.36 (i = 90.0 deg); residuals [0.009, -0.0109, -0.0314]
+   companion surface brightness in TESS 6.18 times the giant mean
+   Gaia K1 39.4155 km/s: a1 = 35.2 Rsun, f(M) = 0.286 Msun
+   R1 14.0 Rsun (photometric 18.09 at DR3 parallax, no extinction): a 61 Rsun, M1 + M2 1.50, M1 0.63, M2 0.86 Msun, R2 1.23 Rsun
+   R1 18.1 Rsun (photometric 18.09 at DR3 parallax, no extinction): a 79 Rsun, M1 + M2 3.23, M1 1.79, M2 1.44 Msun, R2 1.59 Rsun
+   R1 22.0 Rsun (photometric 18.09 at DR3 parallax, no extinction): a 96 Rsun, M1 + M2 5.81, M1 3.68, M2 2.13 Msun, R2 1.94 Rsun
+   coming occultations (BTJD): 4417.92, 4463.06, 4508.20, 4553.34, 4598.48, 4643.62, 4688.77, 4733.91, 4779.05; transits half a period after each
