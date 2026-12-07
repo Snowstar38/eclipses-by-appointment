@@ -1,0 +1,22 @@
+{
+ "tic": "376809564",
+ "gaia_dr3": "5245511870079542144",
+ "ra_deg": 153.451634,
+ "dec_deg": -65.706507,
+ "tier": "confirmed",
+ "period_days": 5.922886,
+ "period_err_days": 1.2e-06,
+ "epoch_btjd": 2878.7536,
+ "depth_ppt": 29.0,
+ "secondary_phase": 0.499,
+ "secondary_depth_ppt": 7.8,
+ "primary_events": 29,
+ "sectors": "10|11|36|37|38|64|90",
+ "claim_basis": "no earlier eclipse candidate in the sources checked",
+ "prior_evidence": "None as an eclipsing binary: not in VSX, TESS-EBs (Prsa+2022), IJspeert+2024 (either table), Gaia DR3 vari_eclipsing_binary or DR4 veb, ASAS-SN variables, Kostov+2025 tables 3-4 (table 2 lists it only as a searched TIC), Schanche+2019, TOI/CTOI, or the paper's catalogue/repository. SIMBAD: HD 89009A (otype *), B at 6.8\". Gaia DR4 SB1 orbit P 5.922615 +- 0.000186 d, K1 46.4 km/s.",
+ "interpretation": "Detached eclipsing binary in the A component of the bound visual pair HD 89009 AB (Gaia DR3 parallaxes 1.359/1.338 mas, common proper motion, 6.8\" apart): ~8-h primary eclipse on Gaia's spectroscopic conjunction A (the RV primary eclipsed), circular-orbit secondary at phase 0.499. Undiluted primary ~51 ppt in A's own light (Gaia G: 55/62/41 mmag at three mid-eclipse transits). A one-wave phase-locked modulation (~2% peak-to-peak in the blended aperture, ~4% in A; maximum near phase 0.2, minimum near 0.55) is present in TESS 2019-2025 and in A's Gaia photometry 2014-2020; not ellipsoidal in shape, origin unidentified (spots or irradiation).",
+ "evidence": "Own TESScut aperture photometry (8-9 px, both A and B inside), 7 sectors; blind BLS peak 5.92282 d (rank 1; 2.961 is the half alias, excluded by the 7.8-ppt secondary and equal odd/even depths). 29 individual eclipse times (template fit) give P 5.922886 +- 0.000001 d (O-C rms 1.9 min); odd/even depths 29.13/28.86 ppt, odd/even timing +0.2/-0.2 min; blended primary 29.0 ppt, secondary 7.8 ppt at phase 0.499. Difference images (PSF fit, WCS zero-point from a multi-source fit of the direct image, bootstrap over events + 0.05 px floor) in S10, S36, S64, S90 put the deficit 0.9, 0.8, 1.3, 0.3\" from A (0.3-1.2 sigma) and 6.6, 7.6, 7.8, 6.6\" from B (5.4-7.4 sigma); a two-PSF apportionment gives B -0.03, -0.14, -0.22, +0.01 of the deficit. No other Gaia DR3 source within 60\" is capable (next brightest G 14.01 at 45.8\" needs 947%). Second look, Gaia DR4 per-transit G photometry (resolves A and B): four A transits inside the primary window are fainter by 54.6, 61.8, 40.9 and 8.6 mmag against 48.3, 56.9, 38.1, 7.1 predicted from the TESS template diluted by A's light share (BTJD 308-1854, up to 434 cycles before T0, so the ephemeris holds over 9.6 yr); B at the same epochs is flat to +-1.9 mmag (scatter 2.7).",
+ "limitation": "",
+ "gaia_dr4_tie": "Primary on conjunction A: dphi +0.0236 (MC with full DR4 correlations: median +0.0212, 95% [-0.0028, +0.0444]); P_TESS - P_Gaia = +1.5 sigma; predicted B-A separation 0.511, observed 0.499.",
+ "catalogue_corrections": ""
+}

@@ -1,11 +1,11 @@
 {
-  "ledger_sha256": "d1c6d82dd4bfc9515922d1d57f59733b2250b99e8fc4f490bab16bf976d9720c",
+  "ledger_sha256": "336c3cfa4bd4dfb99d24b954bc15b15c996f0d11c77d3e6289977ff5b420ddab",
   "delta_sha256": "5f0c4559d5aec7d24a763508e3e850134836b65eacaf0953ba646083f73b498b",
   "identity_accounting_sha256": "dbea96b2106e044147de62b07e2c51ddfc77a83a5e10b83402f148ea0e903d28",
   "accepted": {
-    "all": 2039,
-    "confirmed": 1494,
-    "probable": 545
+    "all": 2050,
+    "confirmed": 1501,
+    "probable": 549
   },
   "operation": {
     "prior_known_removals": 17,
@@ -13,21 +13,21 @@
     "A74_probable_to_confirmed": 1,
     "later_eligible_dip_additions": 8
   },
-  "scientific_register_rows": 1963,
-  "reviewed_R_rows": 1865,
+  "scientific_register_rows": 1974,
+  "reviewed_R_rows": 1876,
   "post_R675": {
-    "rows": 1190,
+    "rows": 1201,
     "physical": {
-      "confirmed": 719,
-      "probable": 463,
+      "confirmed": 726,
+      "probable": 467,
       "plausible": 8
     },
     "novelty": {
-      "new_claim": 271,
+      "new_claim": 279,
       "not_claim_eligible": 7,
       "known_prior_recovery": 41,
       "pending_novelty": 1,
-      "prior_machine_candidate_validation": 870,
+      "prior_machine_candidate_validation": 873,
       "prior_transit_classification_at_different_period": 0
     }
   },
@@ -44,13 +44,14 @@
     "Re-measurement of unpromoted TESS-SPOC full-frame threshold-crossing events": 325,
     "Eclipse search of ground-survey spectroscopic binaries": 350,
     "Gaia epoch photometry at spectroscopic conjunctions": 9,
-    "Gaia epoch photometry with wider eclipse windows": 4
+    "Gaia epoch photometry with wider eclipse windows": 4,
+    "Gaia DR4 spectroscopic-orbit period fold": 11
   },
   "counted_scientific_tier": {
-    "CONFIRMED": 1310,
-    "PROBABLE": 534
+    "CONFIRMED": 1317,
+    "PROBABLE": 538
   },
-  "map_sha256": "51fe7e87ca8c4492f857309dc8db238ac4c9569e1c3dd0b8a43aa05e3b2eaed1",
+  "map_sha256": "61a6882b3afd9222915d0ff8e191fbe9ed89c7b500449845f4ff1dbfe87301a2",
   "period_free_reviews": {
     "reviewed": 380,
     "confirmed": 29,
@@ -82,9 +83,10 @@
     "TESS_SPOC_FFI_TCE_remeasurement": 325,
     "ground_survey_spectroscopic_binary_eclipse_search": 350,
     "Gaia_epoch_photometry": 9,
-    "Gaia_epoch_photometry_wider_windows": 4
+    "Gaia_epoch_photometry_wider_windows": 4,
+    "Gaia_DR4_period_fold": 11
   },
-  "claim_decision_sha256": "748422d8e0e193d182b1119fed45da9f1b6874a550fed7639550fdd5096b7320",
+  "claim_decision_sha256": "c21e605626f587f0952c3d0fbfae817e4dcd40718ce97e336d8698135515e4de",
   "prior_publication_before_reconciliation": {
     "all": 917,
     "confirmed": 812,
@@ -103,25 +105,28 @@
     "newly_reviewed_supplementary_catalogue_checks": "ASAS-SN, SB9 and WDS unavailable; no added eclipsing claim"
   },
   "latest_review_campaign": {
-    "date": "2026-11-24",
-    "reviewed_distinct_fields": 154,
-    "distinct_counted_hosts": 1,
+    "date": "2026-12-06",
+    "reviewed_distinct_fields": 50,
+    "distinct_counted_hosts": 11,
     "prior_identifications_removed": 0,
-    "count_change_from_prior_publication": 1,
+    "count_change_from_prior_publication": 11,
+    "known_recoveries_not_counted": 32,
+    "not_eclipses": 5,
     "searches": {
-      "neighbours": 1
+      "Gaia DR4 spectroscopic-orbit period fold, G 8-9": 11
     },
     "counts_by_tier": {
-      "confirmed": 1
+      "confirmed": 7,
+      "probable": 4
     },
     "numbered_reviews": {
-      "first": "R1867",
-      "last": "R1867"
+      "first": "R1868",
+      "last": "R1878"
     },
-    "receipt": "reviews/2026-11-24-mixed-method-154/README.md",
-    "host_register": "reviews/2026-11-24-mixed-method-154/host-stars.csv",
-    "ledger_sha256": "d1c6d82dd4bfc9515922d1d57f59733b2250b99e8fc4f490bab16bf976d9720c",
-    "scope": "One confirmed validation of a prior unvetted machine candidate in a neighbouring Gaia source."
+    "receipt": "reviews/2026-12-06-dr4-orbit-fold/README.md",
+    "host_register": "reviews/2026-12-06-dr4-orbit-fold/host-stars.csv",
+    "ledger_sha256": "336c3cfa4bd4dfb99d24b954bc15b15c996f0d11c77d3e6289977ff5b420ddab",
+    "scope": "Fifty Gaia DR4 conjunction-consistent eclipse attributions at G 8-9 reviewed; eleven counted additions, 32 known recoveries recorded and not counted, five non-eclipses."
   },
   "literature_corrections": {
     "removed_claims": [

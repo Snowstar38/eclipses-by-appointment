@@ -1,0 +1,22 @@
+{
+ "tic": "282792989",
+ "gaia_dr3": "429933373155195904",
+ "ra_deg": 0.86372,
+ "dec_deg": 62.35781,
+ "tier": "probable",
+ "period_days": 3.2567685,
+ "period_err_days": 1.8e-06,
+ "epoch_btjd": 3135.7432,
+ "depth_ppt": 2.24,
+ "secondary_phase": null,
+ "secondary_depth_ppt": null,
+ "primary_events": 54,
+ "sectors": "17|18|24|58|77|78|84|85",
+ "claim_basis": "no earlier eclipse candidate in the sources checked",
+ "prior_evidence": "VSX: HIP 279 type VAR, P 1.62798 d (half the orbit: the ellipsoidal signal, not an eclipse). Gaia DR3 vari_classifier DSCT|GDOR|SXPHE; SIMBAD BD+61 2583, Pu*, B8V. Not in Prsa+2022, Gaia DR3 vari_eclipsing_binary, IJspeert+2024, Kostov+2025 t3/t4, ASAS-SN variables, Schanche+2019, TOI/CTOI, or the eclipses-by-appointment accepted catalogue (5\"); that repo's field-selection.csv lists the TIC as below_first_sector_gate (searched, not flagged).",
+ "interpretation": "Ellipsoidal B8 binary (Gaia DR4 SB1, P 3.2568 d, e 0.045, K1 80 km/s, f(m) 0.18 Msun) with a shallow, short (2.7 h, V-shaped) grazing primary eclipse at conjunction A on top of a 12-ppt double-humped ellipsoidal light curve. No secondary to 0.13 ppt (3 sigma) means a surface-brightness ratio below ~0.06 in the TESS band, so the companion is much cooler than a single main-sequence star of the mass the orbit requires; worth spectroscopy.",
+ "evidence": "Own aperture photometry from 15x15 TESScut cutouts (r=2 px, local background), 8 of 9 sectors (17, 18, 24, 58, 77, 78, 84, 85; noisy s57 left out; scattered-light stretches at BTJD 1790-1792.3, 3595.3-3597.2, 3623.5-3626.5 cut). The ellipsoidal signal was removed with 6 orbital harmonics (amplitudes free per sector group) plus per-segment quadratics, then a 1-d running median. Blind BLS over 0.5-40 d (6.2e5 frequencies) peaks at 3.25676 d (peak/median 7.8; next peaks P/2 and 2P). 54 events fitted individually: P = 3.2567685 +- 0.0000018 d, T0 = BTJD 3135.74320 +- 0.00034, O-C rms 4.9 min (2-3 min per-event errors). Trapezoid depth 2.24 ppt, T14 2.74 h, T12 1.05 h; odd 2.26 +- 0.04 (n=25) vs even 2.15 +- 0.05 ppt (n=29, errors from event scatter), mean odd/even O-C -1.4 vs +1.3 min: no doubled period, and the RV orbit has this P. No secondary: scan robust sd 0.04 ppt, -0.09 ppt at conj B (phase 0.47), 0.08 ppt at 0.5. Difference images built per pixel after the same harmonic fit (the ellipsoidal curvature would otherwise leak into a plain OOT-minus-in image), deficit fitted with the target's own image as an empirical PRF, jackknife errors over 5-8 events per sector: deficit 2.6-6.7\" from the target (0.2-0.3 sigma) in s17, s24, s58, s77, s84; s78 15.9\" (0.7 sigma); s18 and s85 too noisy. The two capable Gaia DR3 sources (G 12.06 at 49.6\" and G 12.16 at 53.0\", needing 5-6% eclipses) are excluded per sector at 3.4/3.6 sigma (s58), 5.2/5.3 (s77), 3.1/3.4 (s24), 3.2/3.3 (s84), 2.9/3.1 (s17); combined over 6 sectors the deficit is 1.5 +- 5.6\" from the target and 51\"/54\" (9.5/10.2 sigma) from the two capable sources. Every other source within 60\" would need >100% (brightest G 15.56 at 19.5\" needs 132%). Second look: TESS-SPOC PDCSAP s57, s58, s77, s78, s84, s85 (QLP s57 included as a check) shows the dip in every sector, 2.1-2.5 ppt, centres within 1.4 min of the TESScut ephemeris.",
+ "limitation": "No secondary eclipse to 0.13 ppt although the Gaia DR4 mass function implies a companion of at least about 1.5 solar masses; the eclipse geometry is unexplained.",
+ "gaia_dr4_tie": "Eclipse at conjunction A (primary behind): dphi +0.0093 central; omega is unconstrained at e 0.045 +- 0.020, so the uncorrelated MC is wide ([-0.13, +0.15]); round-1 chunk MC window +-0.025 with the dip inside. Conj B at +0.48 (phase ~0.52 after the eclipse): no dip. P_ecl - P_Gaia = -0.000042 d (-0.4 sigma). The ellipsoidal minima also fall at the conjunctions.",
+ "catalogue_corrections": "VSX HIP 279 'VAR' P 1.62798 d is half the orbital period; it is an ellipsoidal + eclipsing binary with P = 3.2567685 d. Gaia DR3 class DSCT|GDOR|SXPHE and SIMBAD Pu* are wrong for this light curve."
+}

@@ -1,0 +1,22 @@
+{
+ "tic": "184354125",
+ "gaia_dr3": "5526874696596010496",
+ "ra_deg": 127.199379,
+ "dec_deg": -41.533462,
+ "tier": "confirmed",
+ "period_days": 3.9461036,
+ "period_err_days": 1e-05,
+ "epoch_btjd": 3497.94715,
+ "depth_ppt": 9.0,
+ "secondary_phase": 0.5079,
+ "secondary_depth_ppt": 3.2,
+ "primary_events": 47,
+ "sectors": "8|34|35|61|88|89|109|110",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "IJspeert+2024 TESS OBAF eclipsing-binary candidates (J/A+A/691/A242, score 2), no period given there. Not in VSX (only two G 15-16 ROT variables at 41\" and 56\"), Prsa+2022, IJspeert+2024 Gaia-eccentricity table, Kostov+2025 tables 2-4, Gaia DR3 VEB/vclassre, ASAS-SN variables, Schanche+2019, SB9, ExoFOP TOI/CTOI, the paper's accepted-systems (5\") or repo grep; no K2/Kepler coverage. SIMBAD HD 71998, '*'.",
+ "interpretation": "Detached, near-circular early-type single-lined binary (Gaia SB1, K1 58 km/s; BP-RP 0.02 at E(B-V) 0.27): 9.0 ppt primary at Gaia conjunction A and a 3.2 ppt secondary at phase 0.5079 (e cos w ~ +0.012). Primary and secondary times shift together by +-6 min between seasons, a light-travel-time signature of a probable third body.",
+ "evidence": "Own 2.5-px aperture photometry on 15x15 TESScut cutouts, 8 of the 9 sectors (s8, 34, 35, 61, 88, 89, 109, 110; s62 left out, it has a background spike on one event, and it is used in the second look). Blind BLS (0.5-13 d) on s61 peaks at 1.97419 d; at that period the alternate events differ (9.3 vs 5.1 ppt) and the O-C splits by 44 min, so the true period is double. 47 individually fitted primary times give P = 3.9461036 d (error 1e-5 d, set by the timing variations; formal 2e-6). Odd/even primaries 9.16 +- 0.09 vs 9.16 +- 0.07 ppt, O-C +0.7/-0.4 min; secondary 5.2 ppt trapezoid (3.0-3.3 ppt in a fixed-width box) at phase 0.5079. Per-season O-C of primaries +6.5, -3.0/-3.5, +6.4, -5.8/-5.1, +2.2/+2.9 min, with the secondaries matching to <1 min (etv.txt). Difference images (2-D Gaussian fit to out-minus-in, sigma = event/frame bootstrap plus 0.2 px floor): s8 (5 ev): deficit 5.2\" from the target (0.8 sigma); nearest Gaia source G 19.69 at 11\" is 6\" (0.9 sigma) away; s34 (6 ev): deficit 0.5\" from the target (0.1 sigma); nearest Gaia source G 18.95 at 9\" is 8\" (2.1 sigma) away; s35 (5 ev): deficit 9.7\" from the target (1.0 sigma); nearest Gaia source G 19.69 at 11\" is 2\" (0.2 sigma) away; s61 (6 ev): deficit 0.4\" from the target (0.1 sigma); nearest Gaia source G 18.95 at 9\" is 8\" (2.1 sigma) away; s88 (5 ev): deficit 0.7\" from the target (0.2 sigma); nearest Gaia source G 18.95 at 9\" is 9\" (2.3 sigma) away; s89 (6 ev): deficit 0.6\" from the target (0.2 sigma); nearest Gaia source G 18.95 at 9\" is 9\" (2.2 sigma) away; s109 (7 ev): deficit 1.2\" from the target (0.3 sigma); nearest Gaia source G 18.95 at 9\" is 9\" (2.2 sigma) away; s110 (7 ev): deficit 1.0\" from the target (0.2 sigma); nearest Gaia source G 18.95 at 9\" is 9\" (2.3 sigma) away. No Gaia DR3 source within 60\" can make the dip (the easiest, G 14.18 at 52\" and G 14.26 at 32\", would need 157% and 170%). Second look: TESS-SPOC FFI PDCSAP s61 and s62 folded on this ephemeris: depth 9.3 ppt, 12 primaries with O-C +5.6 to +7.4 min (the same season offset as the TESScut s61 events), secondary 3.27 +- 0.02 ppt at 0.5079.",
+ "limitation": "",
+ "gaia_dr4_tie": "Primary at DR4 SB1 conjunction A: dphi = -0.030 (-2.8 h), inside the MC 16-84% range [-0.57, +0.32] d; P_ecl - P_Gaia = -0.00008 d (-0.6 sigma). The secondary at 0.508 vs Gaia's 0.465 is a 1.5 sigma tension in e cos w.",
+ "catalogue_corrections": ""
+}

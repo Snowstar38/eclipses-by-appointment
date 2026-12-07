@@ -1,6 +1,6 @@
 """Build the master table of every accepted eclipsing system.
 
-Writes catalogue/systems-table.csv (one row per accepted system, 2,039 rows at
+Writes catalogue/systems-table.csv (one row per accepted system, 2,050 rows at
 the time of writing) and catalogue/systems-table.pdf (the same table, landscape,
 with a header page). Every value is copied from a file already in this
 repository; nothing is queried online and nothing is imputed. Where the
@@ -88,6 +88,7 @@ ORIGIN = {
 
 METHOD = {
     'Gaia spectroscopic-orbit period fold': 'Gaia-orbit period fold',
+    'Gaia DR4 spectroscopic-orbit period fold': 'Gaia-orbit period fold',
     'Archival photometric screening of short Gaia spectroscopic orbits': 'Gaia-orbit period fold',
     'conjunction_windows': 'Appointment windows',
     'Gaia spectroscopic conjunction windows': 'Appointment windows',
@@ -290,7 +291,8 @@ for f, pk in [('reviews/2026-11-22-eclipse-review/host-stars.csv', 'adopted_peri
               ('reviews/2026-11-24-expanded-search/host-stars.csv', 'period_days'),
               ('reviews/2026-11-24-fable-paired-review/host-stars.csv', 'period_days'),
               ('reviews/2026-11-24-fable-shortlist/host-stars.csv', 'period_days'),
-              ('reviews/2026-11-24-mixed-method-154/host-stars.csv', 'period_days')]:
+              ('reviews/2026-11-24-mixed-method-154/host-stars.csv', 'period_days'),
+              ('reviews/2026-12-06-dr4-orbit-fold/host-stars.csv', 'period_days')]:
     for x in rows(f):
         HOST_TABLES[x['review_id']] = (x, pk, f)
 
@@ -444,7 +446,8 @@ PRIOR = {
 }
 NOV24_PRIOR = {}
 for f in ['reviews/2026-11-24-expanded-search/host-stars.csv', 'reviews/2026-11-24-fable-paired-review/host-stars.csv',
-          'reviews/2026-11-24-fable-shortlist/host-stars.csv', 'reviews/2026-11-24-mixed-method-154/host-stars.csv']:
+          'reviews/2026-11-24-fable-shortlist/host-stars.csv', 'reviews/2026-11-24-mixed-method-154/host-stars.csv',
+          'reviews/2026-12-06-dr4-orbit-fold/host-stars.csv']:
     for x in rows(f):
         if x.get('prior_evidence'):
             NOV24_PRIOR[x['review_id']] = x['prior_evidence']

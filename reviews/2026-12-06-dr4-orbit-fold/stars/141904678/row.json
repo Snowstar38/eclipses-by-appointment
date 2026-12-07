@@ -1,0 +1,22 @@
+{
+ "tic": 141904678,
+ "gaia_dr3": "5329340350256839040",
+ "ra_deg": 130.261605,
+ "dec_deg": -47.460408,
+ "tier": "confirmed",
+ "period_days": 6.264295,
+ "period_err_days": 2e-06,
+ "epoch_btjd": 2936.90139,
+ "depth_ppt": 33.3,
+ "secondary_phase": 0.4844,
+ "secondary_depth_ppt": 7.7,
+ "primary_events": 27,
+ "sectors": "8|9|35|36|61|62|89",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "IJspeert et al. 2024 (J/A+A/691/A242, obaf-eb1): ECLIPSR score 1.0 in SPOC years 1 and 3 and QLP years 1 and 3, with periods 12.535, 12.528, 12.530 d (twice the true period) and 6.2617 d. TESS-SPOC multi-sector DV report s56-s69: TCE_1 P 6.26429 d, 36.6 ppt, and TCE_2 at the same period, 8.4 ppt (the secondary). VSX and Gaia DR3 vclassre list it only as ACV|roAm|roAp|SXARI (Gaia classifier, no period). Not in Gaia DR3 veb, Prsa+2022, Kostov+2025 tables 2-4 (only a 28.7 arcsec neighbour is in table 2), ASAS-SN variables, Schanche+2019, TOI/CTOI, or the paper's catalogue (none within 5 arcsec, no git grep hit). SIMBAD: HD 74250, type *.",
+ "interpretation": "Detached, slightly eccentric EB with a 9200 K A-type primary (R 3.8 Rsun) and a cooler companion: 33 ppt primary and 7.7 ppt secondary at phase 0.484, plus low-amplitude ellipsoidal/reflection variation out of eclipse. The Gaia DR3 chemically-peculiar/roAp class is the classifier reacting to the eclipses.",
+ "evidence": "Own aperture photometry from 15x15 TESScut cutouts in sectors 8, 9, 35, 36, 61, 62 and 89. Blind BLS (0.5-20 d, 10-min bins) top peak 6.26430 d, then P/2 and 2P. The period from 27 fitted primary times is 6.264295 +- 0.000002 d (O-C rms 1.6 min, with sector-mean offsets of +2.8, +0.1, -1.3 and +1.4 min, so errors are scaled by the reduced chi-square). Depth 33.3 ppt (sector values 29.7-30.4 ppt in a core box, steady), T14 5.5 h, V-shaped. Odd/even 33.24 +- 0.03 / 33.26 +- 0.03 ppt, timing difference 0.3 min, so P is not doubled. Secondary at phase 0.4844, 7.7 ppt, 4.8 h, present in all 26 covered events (7.1-8.1 ppt). Difference images (2-D Gaussian fit to the mean out-minus-in image, referred to the out-of-eclipse fit), offset from the target: S8 0.4 +- 0.3, S9 0.0 +- 0.3, S35 6.1 +- 2.9 (one noisy event), S36 0.3 +- 0.4, S61 0.3 +- 0.3, S62 0.1 +- 0.3, S89 0.4 +- 0.3 arcsec. The one capable Gaia DR3 source within 60 arcsec, G 11.99 at 57.3 arcsec (would need a 57% dip), is excluded at 160-200 sigma in six sectors and 18 sigma in S35. The G 15.97 source at 3.0 arcsec would need a dip over 2000% and has a different parallax (1.18 vs 2.11 mas). Second look: the TESS-SPOC FFI light curves (an independent reduction, S8-S62) folded on this ephemeris give a 35.8 ppt primary 0.9 min from the predicted time over 23 events and the secondary at 0.484. ASAS-SN V3 is saturated at V 8.9 (45 ppt scatter; 36 +- 16 ppt at the predicted phase).",
+ "limitation": "",
+ "gaia_dr4_tie": "Primary on DR4 conjunction A: delta-phi +0.007 (round-1 68% [-0.011, +0.026]); conjunction B excluded. Secondary observed at 0.4844 against 0.4792 predicted from Gaia e 0.059, omega 123.5 deg (e cos omega -0.024 observed vs -0.033 Gaia, about 1.5 sigma). TESS P 6.264295 vs Gaia 6.264105 +- 0.000087 (+2.2 sigma).",
+ "catalogue_corrections": "VSX/Gaia DR3 type ACV|roAm|roAp|SXARI: the star is a detached eclipsing binary (EA), P 6.264295 d. IJspeert+2024 period 12.53 d (3 of 4 rows) is twice the true period."
+}

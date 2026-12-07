@@ -1,0 +1,17 @@
+# TIC 110310815 (known recovery, not counted)
+
+**Tier:** confirmed. **Claim basis:** known prior eclipsing-binary identification.
+
+**Ephemeris:** P = 15.2186422 +- 2.1e-06 d, T0 = BTJD 3086.86212; primary 91.8 ppt, 9 events; secondary 31.7 ppt at phase 0.7075; sectors 14|40|41|74|81.
+
+**Interpretation.** Eccentric (e=0.37) detached eclipsing binary in HD 182898B, the fainter member of the 4.5" visual pair STF 2522, on B's own Gaia DR4 AstroSpectroSB1 orbit. Primary 92 ppt and secondary 32 ppt (phase 0.7075) undiluted; in a blended aperture they are 23.2 and 8.0 ppt.
+
+**Evidence.** Own 15x15 TESScut aperture photometry (22-25 px, which includes HD 182898A), 5 sectors s14-s81 (s54 cutout unusable), 27,866 cadences. Blind BLS (1-30 d) top peak 15.2186 d (7.61 is the half alias). 9 primaries timed: T0 3086.86212 +- 0.00008 BTJD, P 15.2186422 +- 0.0000021 d, O-C rms 0.3 min; 4 secondaries alone give 15.218635 +- 0.000008. Odd/even depths 23.14 +- 0.06 vs 23.14 +- 0.03 ppt (blended), times -0.04 +- 0.11 vs +0.07 +- 0.19 min. Blended depths 23.2 ppt (primary) and 8.0 ppt (secondary, phase 0.7075), deblended with the TIC T-band ratio (target 25.2% of the pair) to 91.8 and 31.7 ppt. HD 182898A (G 7.71, 4.5", same parallax and proper motion) is capable: it needs a 3.1% dip, against 9.4% for the target. Difference images with Gaussian-PRF fits registered on both Gaia positions: s14 deficit 1.05" from the target (1.7 sigma) and 5.6" from A (9.0 sigma); s40 1.08" (2.3 sigma) vs 4.8" (5.3 sigma); s74 0.09" (0.2 sigma) vs 4.7" (8.0 sigma); s81 0.39" (0.5 sigma) vs 4.2" (5.0 sigma). A two-PSF fit puts 0.90-1.26 of the deficit on the target and 0 +- 1.5 sigma on A. A WCS-free check agrees: the out-minus-in centroid shift from the direct-image centroid along the A-B line is -3.6, -3.5 and -3.1" in s40, s74 and s81, against -3.4" expected if B eclipses and +1.1" if A does (5-8 sigma from A). Second look: CDIPS image-subtraction photometry at the target's Gaia position (s14, s40, s41) folded on this ephemeris: 5 eclipses, depth 88 ppt, O-C within 1.8 min, secondary 26 ppt at 0.7075. TESS-SPOC has no light curve for this TIC, only for A.
+
+**Gaia DR4 orbit.** Gaia DR4 AstroSpectroSB1 2026436974121336576 (the target itself; A has no DR4 orbit): P 15.21398 +- 0.00159 (TESS-Gaia +2.9 sigma; TESS is far better determined), e 0.370 +- 0.029, w 12 +- 8 deg; primary on conjunction A, dphi -0.002 +- 0.026; conjunction B predicted at 0.726 +- 0.03, secondary observed at 0.7075.
+
+**Prior evidence.** IJspeert+2024 (J/A+A/691/A242) obaf-eb1: this TIC is listed with score 2 (QLP P 15.2190 y2, 7.5994 y4), and the 4.5" companion TIC 110310823 (HD 182898A) with score 4, P 15.2186 (SPOC y2). Not in VSX, Prsa+2022, Gaia DR3 VEB, Kostov+2025, ASAS-SN variables, Schanche+2019, SB9, TOI/CTOI, or the paper's catalogue. SIMBAD HD 182898B; WDS 19258+2846 = STF 2522 AB, 4.5", mags 7.74/8.79.
+
+**Catalogue corrections.** IJspeert+2024 obaf-eb1 gives the 15.2186-d EB to TIC 110310823 (HD 182898A, score 4); the eclipses are on TIC 110310815 (HD 182898B). Its QLP y4 period for 110310815, 7.5994 d, is wrong; the true period is 15.2186422 d. Gaia DR4 period 15.21398 is 2.9 sigma short.
+
+**Plots:** [diff_s14.png](diff_s14.png) · [diff_s40.png](diff_s40.png) · [diff_s74.png](diff_s74.png) · [diff_s81.png](diff_s81.png) · [fold_tesscut.png](fold_tesscut.png) · [secondary_tesscut.png](secondary_tesscut.png) · [secondlook_CDIPS.png](secondlook_CDIPS.png)

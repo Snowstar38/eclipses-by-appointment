@@ -1,6 +1,6 @@
 # Eclipses by Appointment
 
-**2,039 accepted eclipsing systems (1,494 confirmed and 545 probable).** The physical catalogue includes systems reported in earlier work. Théo Chopard-Vilhem's original September survey lists 50 of these hosts. The [comparison by system](reviews/2026-11-24-shared-stars/spectroscopic-overlap.csv) records the dated identifications and revisions. The orbit-informed review archive retains 29 plausible cases outside this count; the separate period-free review has 69 plausible outcomes. The prior 913-claim baseline reconciled 917 earlier public claims by removing 17 known systems and adding 13 already accepted private systems; eight additions initially raised it to 921; subsequent literature checks exclude R706, R725 and R727, giving 918. A74 is promoted from probable to confirmed, and C57 from plausible to probable. Catalogue non-matches are bounded searches, not an exhaustive priority claim.
+**2,050 accepted eclipsing systems (1,501 confirmed and 549 probable).** The physical catalogue includes systems reported in earlier work. Théo Chopard-Vilhem's original September survey lists 50 of these hosts. The [comparison by system](reviews/2026-11-24-shared-stars/spectroscopic-overlap.csv) records the dated identifications and revisions. The orbit-informed review archive retains 29 plausible cases outside this count; the separate period-free review has 69 plausible outcomes. The prior 913-claim baseline reconciled 917 earlier public claims by removing 17 known systems and adding 13 already accepted private systems; eight additions initially raised it to 921; subsequent literature checks exclude R706, R725 and R727, giving 918. A74 is promoted from probable to confirmed, and C57 from plausible to probable. Catalogue non-matches are bounded searches, not an exhaustive priority claim.
 
 | Earlier eclipse evidence | Confirmed | Probable | Total |
 |---|---:|---:|---:|
@@ -9,9 +9,13 @@
 | Prior machine-selected candidate (added November 22–23) | 536 | 288 | 824 |
 | No earlier public eclipse flag found in the sources checked (November 24) | 8 | 1 | 9 |
 | Earlier machine or pipeline detection (November 24) | 30 | 16 | 46 |
-| **Total** | **1,494** | **545** | **2,039** |
+| No earlier eclipse candidate in the sources checked (December 6) | 5 | 3 | 8 |
+| Earlier machine or pipeline detection (December 6) | 2 | 1 | 3 |
+| **Total** | **1,501** | **549** | **2,050** |
 
 **Every system in one table:** [PDF](catalogue/systems-table.pdf) · [CSV](catalogue/systems-table.csv), with identifiers, ephemerides, how each was found, confidence and earlier machine-learning or Chopard-Vilhem flags ([notes](catalogue/README.md)).
+
+A review of fifty eclipse attributions from **Gaia DR4** spectroscopic orbits at G 8–9 adds 11 systems (R1868–R1878; seven confirmed, four probable), eight with no earlier eclipse candidate in the sources checked. Among them, resolved Gaia DR4 photometry settles HD 89009A as the eclipsing member of a bound 6.8″ pair, and V0998 Cen shows day-long total eclipses of its spotted giant. The review also recovers 32 previously identified eclipsing binaries on their DR4 orbits, which are not counted, and gives 29 catalogue corrections, among them TOI-1145.01 on the wrong star. [Review](reviews/2026-12-06-dr4-orbit-fold/README.md) · [Added systems](reviews/2026-12-06-dr4-orbit-fold/host-stars.csv) · [Corrections](reviews/2026-12-06-dr4-orbit-fold/catalogue-corrections.csv)
 
 The 154-target mixed-method review validates one earlier machine-selected eclipse candidate (R1867). The repeat is localized to TIC 257808672, a neighboring source previously catalogued as a variable and flagged by Kostov et al. [Mixed-method measurements and credit](reviews/2026-11-24-mixed-method-154/host-257808672.md)
 
@@ -67,9 +71,9 @@ In the November 5 baseline, by search method, 106 accepted systems come from pre
 
 Among 242 individually reviewed G 10-11.5 period-fold candidates, 230 are confirmed (including three known recoveries), nine probable, two non-eclipsing heartbeat stars and one plausible. These are a reviewed subset, not the denominator for the full period-fold search. Catalogue non-matches retain their stated search scope.
 
-![Sky distribution of all 2,039 accepted eclipsing systems](overview.png)
+![Sky distribution of all 2,050 accepted eclipsing systems](overview.png)
 
-The overview graphic combines the current paper first page, sky positions of all 2,039 accepted systems, and the illustrated eclipse example. [Reproduction script](overview/make_overview.py) and [data and instructions](overview/README.md).
+The overview graphic combines the current paper first page, sky positions of all 2,050 accepted systems, and the illustrated eclipse example. [Reproduction script](overview/make_overview.py) and [data and instructions](overview/README.md).
 
 **Related work.** The method is not new. Théo Chopard-Vilhem deposited the same search on Zenodo on 2026 September 27, two weeks before this work began ([10.5281/zenodo.22998328](https://doi.org/10.5281/zenodo.22998328): 9,389 Gaia spectroscopic orbits, 93 eclipsing systems at 13 to 119 days), and on October 13 an open record of the same test on near-edge-on Gaia astrometric orbits ([10.5281/zenodo.23342415](https://doi.org/10.5281/zenodo.23342415)). The first published application of the method is Chopard-Vilhem 2026, Res. Notes AAS 10, 323 ([10.3847/2515-5172/aebd86](https://doi.org/10.3847/2515-5172/aebd86)); the survey is under review at New Astronomy. Our initial literature search missed these records because it did not include Zenodo. The paper cites both records and does not claim priority for the method. A reader of this work pointed us to the records.
 

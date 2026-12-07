@@ -1,56 +1,87 @@
 {
   "status": "PASS",
-  "previous_release_commit": "948d44dc6f6da4cbd98fb338b2512d243aab0d69",
-  "previous_count": 2038,
-  "counted": 2039,
+  "previous_release_commit": "92acda463a8a5b316681382b36927f2bac0a66c6",
+  "previous_count": 2039,
+  "counted": 2050,
   "tiers": {
-    "all": 2039,
-    "confirmed": 1494,
-    "probable": 545
+    "confirmed": 1501,
+    "probable": 549
   },
-  "accepted_this_revision": 1,
+  "accepted_this_revision": 11,
   "prior_identifications_removed": 0,
-  "scientific_register": 1963,
+  "scientific_register": 1974,
   "pdf_pages": {
-    "paper.pdf": 268,
+    "paper.pdf": 270,
     "supplement.pdf": 1
   },
-  "new_paper_pages": [
-    1,
-    196
-  ],
   "accepted_this_revision_by_prior_evidence": {
-    "previously_unvetted_machine_candidate": 1
+    "no earlier eclipse candidate in the sources checked": 8,
+    "earlier public machine or TESS pipeline detection": 2,
+    "earlier public TESS pipeline detection": 1
   },
-  "validated_review": "R1867",
-  "validated_host": "257808672",
-  "host_sha256": "9197db9b011e83eaf3006c7721a96f8b3edcca72a97eb79ff1912440a78a0bd7",
-  "report_sha256": "96441c14791d16e104d875ba80dabc285ad722b66c03a796f7946332a25f8e49",
+  "validated_review": "R1868-R1878",
+  "validated_host": "5370235,59488906,117378334,376809564,456954031,242412119,4581909,282792989,54772170,19321805,122464835",
+  "host_sha256": "57ebce79d716d1daf245d33ad019e9413914fa821b762ad1428d49d4197bc50e",
+  "report_sha256": {
+    "R1868": "dcb6055270658feaed4d1a893e608e373ce2793515503e3b34c5a90e0d8ff1cc",
+    "R1869": "9dde679416d6fcf6c14a09ad890f330e6963731d76a231a9001f29a24c899357",
+    "R1870": "39620910c0374abfb6caa3f73dc0f750ea8b3b7d2913157019e4481b656dde47",
+    "R1871": "ec2864a4881783faf8840704565d120630963e7f0c1d6dd492168048a912c2fa",
+    "R1872": "a35f3cf6a7d40c35c3b60b5ec20d021963608bcf330445f8c308e238a1e143d0",
+    "R1873": "a05ba118dd256f34ecb8ab86a91697a868345d910ee63238771a2577a64dc796",
+    "R1874": "5d233d1d4289f5d7fc57309a4346438245515ecb743142bf2fceb051e4c10b22",
+    "R1875": "6eca69ccf9fd83011af4963920d81bc218701427edbbb079f122a44940c62f19",
+    "R1876": "40fcd72c8b41f393f204b68138500d7b6be4e1854c0c4854af99b135a48cf0f6",
+    "R1877": "e1951b8a160a10c80794b3fe4851604b575e7ac81af3449a5f28767331779386",
+    "R1878": "5dcfa5dfd4872475bddc672a4f12f24c9f4f509bdb1fc94fa011564eca18ee79"
+  },
   "append_only_source_and_destination_digests": {
     "accepted-systems.csv": {
-      "old_sha256": "c3c93e2d4eff2124c45fefd865d355b9fdc1eaf1369ae3fb01aa49497e48efa9",
-      "new_sha256": "d1c6d82dd4bfc9515922d1d57f59733b2250b99e8fc4f490bab16bf976d9720c"
-    },
-    "overview/systems.csv": {
-      "old_sha256": "4311dd687b005d00b0882f03c643a2e626fa929a9d2b282c196ace4eb28f22ed",
-      "new_sha256": "51fe7e87ca8c4492f857309dc8db238ac4c9569e1c3dd0b8a43aa05e3b2eaed1"
-    },
-    "scientific-review-register.csv": {
-      "old_sha256": "01d5eb6bb46c4752d6a4899352c9e2ad24aaa61f7aea12a84ac813dc2fc8f27a",
-      "new_sha256": "426bd3d7e1dc29e839fe78b4a4fafb7650b552420438c29d31e25b0ff50b42f5"
+      "old_sha256": "d1c6d82dd4bfc9515922d1d57f59733b2250b99e8fc4f490bab16bf976d9720c",
+      "new_sha256": "336c3cfa4bd4dfb99d24b954bc15b15c996f0d11c77d3e6289977ff5b420ddab"
     },
     "claim-adjudication.csv": {
-      "old_sha256": "79e18c1c4da89b2c19362e5dd4c77424eae33a7ad41924162da048c36a65761b",
-      "new_sha256": "748422d8e0e193d182b1119fed45da9f1b6874a550fed7639550fdd5096b7320"
+      "old_sha256": "748422d8e0e193d182b1119fed45da9f1b6874a550fed7639550fdd5096b7320",
+      "new_sha256": "c21e605626f587f0952c3d0fbfae817e4dcd40718ce97e336d8698135515e4de"
+    },
+    "scientific-review-register.csv": {
+      "old_sha256": "426bd3d7e1dc29e839fe78b4a4fafb7650b552420438c29d31e25b0ff50b42f5",
+      "new_sha256": "604d2a1402e689f5be0b64c161e71ab84826ccf87362155fc59d931e00d64cb9"
+    },
+    "overview/systems.csv": {
+      "old_sha256": "51fe7e87ca8c4492f857309dc8db238ac4c9569e1c3dd0b8a43aa05e3b2eaed1",
+      "new_sha256": "61a6882b3afd9222915d0ff8e191fbe9ed89c7b500449845f4ff1dbfe87301a2"
     }
   },
   "checks": [
-    "Pinned prior release",
-    "Four registers append exactly one row each",
-    "Catalogue and map identities, positions and tiers",
-    "Source report hash in adjudication",
-    "PDF totals and review identifier",
-    "PDF links contain no local files"
+    {
+      "check": "Pinned prior release",
+      "status": "PASS"
+    },
+    {
+      "check": "Four registers append exactly 11 rows each",
+      "status": "PASS"
+    },
+    {
+      "check": "Catalogue and map identities, positions and tiers",
+      "status": "PASS"
+    },
+    {
+      "check": "Source report hash in adjudication",
+      "status": "PASS"
+    },
+    {
+      "check": "PDF totals and review identifier",
+      "status": "PASS"
+    },
+    {
+      "check": "PDF links contain no local files",
+      "status": "PASS"
+    },
+    {
+      "check": "No duplicate TIC among accepted systems",
+      "status": "PASS"
+    }
   ],
   "scope": "Integration integrity. Global release digest and campaign evidence are assembled with the complete campaign release."
 }
