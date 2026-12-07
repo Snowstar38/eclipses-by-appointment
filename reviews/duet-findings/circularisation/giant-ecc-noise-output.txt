@@ -1,0 +1,45 @@
+Rayleigh scale k of Gaia e/sigma_e (k = 1: quoted errors right) for main-search giants by Roche filling
+   fill 0.265-0.4                     n  401: median z 2.03 -> k 1.72; q25 -> k 1.66; mixture k 1.66 +- 0.07 with 20% eccentric tail
+   fill 0.4-0.6                       n  290: median z 1.70 -> k 1.44; q25 -> k 1.36; mixture k 1.54 +- 0.05 with 5% eccentric tail
+   fill 0.6-1.0                       n  112: median z 1.85 -> k 1.57; q25 -> k 1.47; mixture k 1.70 +- 0.09 with 7% eccentric tail
+   fill 0.4-1.0                       n  402: median z 1.73 -> k 1.47; q25 -> k 1.41; mixture k 1.59 +- 0.04 with 5% eccentric tail
+
+fill 0.4-1 in terciles of goodness_of_fit F2, quoted sigma_e and sigma_e x 1.24 exp(0.18 F2):
+  F2 -2.45 to +0.69 (median +0.13):
+   quoted                             n  134: median z 1.46 -> k 1.24; q25 -> k 1.16; mixture k 1.40 +- 0.08 with 5% eccentric tail
+   F2-scaled                          n  134: median z 1.26 -> k 1.07; q25 -> k 1.00; mixture k 1.19 +- 0.06 with 4% eccentric tail
+  F2 +0.69 to +1.84 (median +1.27):
+   quoted                             n  134: median z 1.85 -> k 1.58; q25 -> k 1.32; mixture k 1.57 +- 0.07 with 2% eccentric tail
+   F2-scaled                          n  134: median z 1.11 -> k 0.94; q25 -> k 0.85; mixture k 1.00 +- 0.04 with 2% eccentric tail
+  F2 +1.84 to +44.85 (median +2.53):
+   quoted                             n  134: median z 2.18 -> k 1.85; q25 -> k 1.66; mixture k 1.76 +- 0.09 with 10% eccentric tail
+   F2-scaled                          n  134: median z 0.96 -> k 0.81; q25 -> k 0.77; mixture k 0.85 +- 0.04 with 5% eccentric tail
+  all:
+   F2-scaled                          n  402: median z 1.12 -> k 0.95; q25 -> k 0.85; mixture k 0.99 +- 0.03 with 4% eccentric tail
+
+fill 0.4-1, e > 0.05 at 5 sigma (quoted errors): 22 of 402 (5.5%); a Rayleigh law of scale 1 puts 0.0015 above 5 sigma
+fill 0.4-1, e > 0.05 at 5 sigma (F2-scaled errors): 9 of 402 (2.2%); a Rayleigh law of scale 1 puts 0.0015 above 5 sigma
+
+Gaia DR3 e for eclipsing giants beyond the edge, against |e cos w| from the eclipse spacing:
+   TIC 399188408: fill 0.63, Gaia e 0.031 +- 0.011 (z 2.8, F2 +1.16); eclipse e cos w 0.0001 +- 0.0004
+   TIC 331825104: fill 0.41, Gaia e 0.024 +- 0.017 (z 1.5, F2 +2.72); eclipse e cos w -0.0004 +- 0.0014
+   TIC 196915110: fill 0.40, Gaia e 0.035 +- 0.023 (z 1.5, F2 +0.99); eclipse e cos w +0.0003 +- 0.0022
+   TIC 369760020: fill 0.51, Gaia e 0.012 +- 0.007 (z 1.6, F2 +2.38); eclipse e cos w +0.006 +- 0.003
+
+fill 0.4-1, mixture k in sixths of F2:
+   F2 median -0.47 (n 67): k 1.47 +- 0.11, scaled by 1.24 exp(0.18 F2) -> 1.29
+   F2 median +0.40 (n 67): k 1.32 +- 0.11, scaled by 1.24 exp(0.18 F2) -> 0.99
+   F2 median +0.97 (n 67): k 1.39 +- 0.09, scaled by 1.24 exp(0.18 F2) -> 0.94
+   F2 median +1.58 (n 67): k 1.74 +- 0.11, scaled by 1.24 exp(0.18 F2) -> 1.05
+   F2 median +2.13 (n 67): k 1.61 +- 0.10, scaled by 1.24 exp(0.18 F2) -> 0.88
+   F2 median +2.81 (n 67): k 1.95 +- 0.16, scaled by 1.24 exp(0.18 F2) -> 0.95
+   fit: k = 1.39 exp((0.094 +- 0.041) F2) (chi2 8.2 for 4 dof); the conjunction-pull law is 1.24 exp(0.18 F2), slope 0.10-0.22 at 68%
+
+Gaia DR4 orbits of the fresh-band giants (622 of 737 with a DR4 spectroscopic orbit at the DR3 period):
+   DR4 fill 0.265-0.4                 n  150: median z 1.69 -> k 1.44; q25 -> k 1.17; mixture k 1.25 +- 0.07 with 24% eccentric tail
+      SB1                             n  107: median z 1.77 -> k 1.50; q25 -> k 1.30; mixture k 1.27 +- 0.08 with 24% eccentric tail
+      AstroSpectroSB1                 n   40: median z 1.59 -> k 1.35; q25 -> k 0.99; mixture k 1.27 +- 0.17 with 24% eccentric tail
+   DR4 fill 0.4-1.0                   n  121: median z 1.31 -> k 1.11; q25 -> k 1.06; mixture k 1.17 +- 0.06 with 3% eccentric tail
+      SB1                             n   96: median z 1.23 -> k 1.05; q25 -> k 1.04; mixture k 1.10 +- 0.06 with 2% eccentric tail
+      AstroSpectroSB1                 n   23: median z 1.62 -> k 1.38; q25 -> k 1.43; mixture k 1.34 +- 0.15 with 5% eccentric tail
+   fill 0.4-1: median e 0.047 in DR3, 0.028 in DR4 for the same 121 orbits
