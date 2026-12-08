@@ -1,0 +1,42 @@
+# Ask 1: does DR4's eclipsing-binary period match the eclipse period?
+
+381 of 2,050 catalogue rows have a DR4 vari_eclipsing_binary row
+   DR4 EB period = 1x              163
+   DR4 EB period = none of these   155
+   DR4 EB period = 2x               32
+   DR4 EB period = 0.5x             25
+   DR4 EB period = 3x                3
+   DR4 EB period = 1/3x              1
+
+   155 disagree with the eclipse period and with every alias tried
+   (41% of the stars DR4's EB table does carry).
+   deepest-ranked ten, as the T097 class to check by hand:
+       R141 TIC   289404005  eclipse   12.1223 d   DR4 EB    0.7119 d   ranking 0.76  ONEGAUSSIAN    primary depth 0.573 mag
+        A48 TIC    66900858  eclipse   43.1961 d   DR4 EB   27.1934 d   ranking 0.75  TWOGAUSSIANS   primary depth 0.370 mag
+       R819 TIC   382672776  eclipse   32.2145 d   DR4 EB  184.1847 d   ranking 0.74  TWOGAUSSIANS   primary depth 0.369 mag
+      R1772 TIC   275251270  eclipse   26.9104 d   DR4 EB   18.6742 d   ranking 0.73  TWOGAUSSIANS   primary depth 0.731 mag
+       R174 TIC   313274300  eclipse   14.3222 d   DR4 EB   17.9031 d   ranking 0.73  TWOGAUSSIANS   primary depth 0.254 mag
+       R597 TIC   314040568  eclipse    9.1805 d   DR4 EB    6.8853 d   ranking 0.71  TWOGAUSSIANS   primary depth 0.385 mag
+      R1420 TIC    95697669  eclipse    9.6835 d   DR4 EB    0.7905 d   ranking 0.70  TWOGAUSSIANS   primary depth 0.452 mag
+       R537 TIC   470627360  eclipse   14.4695 d   DR4 EB   12.1306 d   ranking 0.70  TWOGAUSSIANS   primary depth 0.426 mag
+       R334 TIC   365325928  eclipse   13.7835 d   DR4 EB   17.6872 d   ranking 0.68  TWOGAUSSIANS   primary depth 0.198 mag
+      R1779 TIC   353127280  eclipse    3.8699 d   DR4 EB    0.2484 d   ranking 0.68  TWOGAUSSIANS   primary depth 0.401 mag
+
+
+# Ask 2: do the astrometric inclinations pile up at 90 degrees?
+
+catalogue eclipsers with a DR4 inclination: 545
+control orbits (P < 100 d, inclination present): 2934
+  median folded inclination: catalogue 85.9 deg, control 76.2 deg
+  i >=  0 deg: catalogue 100.0%   control 100.0%   ratio 1.00
+  i >= 30 deg: catalogue  99.1%   control  99.0%   ratio 1.00
+  i >= 50 deg: catalogue  97.1%   control  93.7%   ratio 1.04
+  i >= 60 deg: catalogue  94.3%   control  85.4%   ratio 1.10
+  i >= 70 deg: catalogue  90.6%   control  68.1%   ratio 1.33
+  i >= 80 deg: catalogue  76.7%   control  38.0%   ratio 2.02
+  i >= 85 deg: catalogue  56.9%   control  19.4%   ratio 2.93
+  i >= 70 deg under exactly isotropic poles:  34.2%
+  i >= 80 deg under exactly isotropic poles:  17.4%
+  i >= 85 deg under exactly isotropic poles:   8.7%
+
+  two-sample KS: D = 0.4081, approximate p = 1.05e-67

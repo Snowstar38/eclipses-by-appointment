@@ -1,0 +1,84 @@
+R1627 (TIC 12157630); table ephemeris P = 20.783596 d, epoch 3659.57797
+  deep    QLP s6    BTJD 1468.9665   268.2 ppt  phase on the table ephemeris 0.599
+  shallow QLP s33   BTJD 2204.7465   207.4 ppt  phase on the table ephemeris 0.001
+  deep    QLP s33   BTJD 2225.4975   281.1 ppt  phase on the table ephemeris 0.999
+  deep    QLP s87   BTJD 3680.3650   275.4 ppt  phase on the table ephemeris 0.000
+  deep    cube s110 BTJD 4349.6035   251.2 ppt  phase on the table ephemeris 0.200
+  shallow cube s110 BTJD 4357.9490   187.1 ppt  phase on the table ephemeris 0.602
+  clocks through the deep eclipses with no missed eclipse (2-120 d): [np.float64(29.0972)]
+  fit: T0 = BTJD 1468.96655 +- 0.00081, P = 29.0973448 +- 0.0000127 d; cycles [0, 26, 76, 99]; residuals [-0.1, -0.0, 0.4, -0.3] min
+  shallow eclipses at phase [0.28684, 0.28681]; e cos w ~ pi/2 (phase - 0.5) = -0.335
+
+R1032 (TIC 273356904); table ephemeris P = 13.467878 d, epoch 3286.32825
+  eclipse QLP s19   BTJD 1830.4730    46.3 ppt  phase on the table ephemeris 0.902
+  eclipse QLP s59   BTJD 2917.9660    44.7 ppt  phase on the table ephemeris 0.649
+  eclipse QLP s73   BTJD 3306.3570    43.9 ppt  phase on the table ephemeris 0.487
+  clocks with no missed eclipse (2-120 d): [np.float64(19.4193), np.float64(25.8924), np.float64(38.8387), np.float64(77.6773)]
+  fit: T0 = BTJD 1830.4729 +- 0.0010, P = 19.41952 +- 0.00002 d; residuals [0.1, -0.4, 0.3] min
+  table ephemeris, QLP s19 BTJD 1818.330: 0.3 ppt
+  table ephemeris, QLP s19 BTJD 1831.797: 0.3 ppt
+  new clock,       QLP s19 BTJD 1830.473: 46.3 ppt
+  table ephemeris, QLP s59 BTJD 2936.163: -0.1 ppt
+  new clock,       QLP s59 BTJD 2917.966: 42.3 ppt
+  table ephemeris, QLP s73 BTJD 3286.328: 0.8 ppt
+  new clock,       QLP s73 BTJD 3306.357: 41.6 ppt
+  table ephemeris, QLP s86 BTJD 3636.493: 37.2 ppt
+  new clock,       QLP s86 BTJD 3636.489: 39.1 ppt
+
+R360 (TIC 178199444): 18 eclipses (1 beyond 10 min dropped) in ['QLP s31', 'QLP s5', 'cube s106', 'cube s108', 'cube s109']; P = 6.547784 +- 0.000002 d (table 6.548502), T0 = BTJD 1442.0601; rms 1.9 min; the table period puts the 2026 eclipses -5.7 h off
+R552 (TIC 246857844): 4 eclipses (0 beyond 10 min dropped) in ['QLP s2', 'cube s107']; P = 14.170244 +- 0.000005 d (table 14.17242), T0 = BTJD 1365.8341; rms 1.1 min; the table period puts the 2026 eclipses -10.7 h off
+
+R1728 sector 107: 40 eclipses; target pixel (row 5, col 5) of the 11 x 11 cutout, at (4.65, 4.84); rows 2..8, cols 2..8
+  out-of-eclipse image (e/s):
+       -4     24    172    202     66     23     46
+       -1     41    243    370    311     61      3
+        3     55    214    491    143     38     -2
+        2     49    253    853    109     12     -5
+       -5     20     59    114     45      3     -8
+       -7     -2      9     21      6     -5     -7
+       12     -1     -2     10     -2     -6     -6
+  difference image (e/s, out minus in):
+      2.2   10.4   55.5   59.5    4.6    0.7   -0.3
+      2.2   10.8   67.2   93.2    6.8    0.9   -0.1
+      1.2    4.5   10.7   14.1    4.4    0.8   -0.2
+      0.3    1.3    2.6    3.4    1.4    0.1   -0.5
+     -0.2    0.1    0.4    0.4    0.2   -0.3   -0.5
+     -0.4   -0.3   -0.3   -0.3   -0.4   -0.5   -0.6
+     -0.6   -0.5   -0.4   -0.5   -0.5   -0.5   -0.5
+  peak of the difference image at (row 3, col 5), 1.66 px from the target; there the pixel dims by 252 ppt, the target pixel by 4.0 ppt
+R1728 sector 108: 37 eclipses; target pixel (row 5, col 5) of the 11 x 11 cutout, at (4.73, 5.21); rows 2..8, cols 2..8
+  out-of-eclipse image (e/s):
+       -9     -8      3    141    208     80     15
+       -3     -1     33    212    308    215     63
+       -3      4     85    423    311    234     71
+       -5      9    138    622    352    105     26
+       -3      7     55    169     98     39      8
+        7      2     14     35     21     11     -1
+       50      4      9      8     -0     -2     -5
+  difference image (e/s, out minus in):
+     -0.0    0.5    3.5   47.3   65.7   19.7    3.0
+      0.1    0.9    7.0   54.4   74.2   21.0    3.4
+      0.1    0.9    3.7   15.0   17.8    8.1    2.5
+     -0.1    0.3    1.0    3.4    3.3    2.3    1.1
+     -0.2    0.0    0.4    1.0    0.8    0.5    0.3
+     -0.2   -0.1    0.0    0.2    0.2    0.1   -0.1
+     -0.3   -0.2   -0.2   -0.1   -0.1   -0.2   -0.2
+  peak of the difference image at (row 3, col 6), 1.90 px from the target; there the pixel dims by 241 ppt, the target pixel by 5.5 ppt
+R1728 sector 110: 35 eclipses; target pixel (row 5, col 5) of the 11 x 11 cutout, at (4.83, 4.82); rows 2..8, cols 2..8
+  out-of-eclipse image (e/s):
+       -7     -4      0     13     32     19      7
+       -4     12     43     70    213    188     34
+        2     32    180    346    283    247     54
+        8     44    319    700    277    269     77
+       10     32    103    143     86     84     33
+        5      5      9     15     12     11      8
+        3     -4     -5     -5     -7     -5     -4
+  difference image (e/s, out minus in):
+     -0.2    0.0    1.8    6.1   12.9    8.5    3.0
+     -0.2    0.5    2.7   12.0   66.3   62.7   11.2
+     -0.1    0.4    2.9   11.0   60.9   61.1   13.1
+     -0.2   -0.0    1.5    5.7   11.3    9.2    4.1
+     -0.2   -0.1    0.3    1.1    1.6    1.9    1.0
+     -0.3   -0.2   -0.1    0.1    0.2    0.4    0.2
+     -0.2   -0.3   -0.2   -0.1   -0.1    0.0   -0.1
+  peak of the difference image at (row 3, col 6), 2.18 px from the target; there the pixel dims by 311 ppt, the target pixel by 8.2 ppt

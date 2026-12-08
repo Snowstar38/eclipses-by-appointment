@@ -1,0 +1,38 @@
+rows: catalogue 545 (494 sources), control 2934
+EclipsingBinary-kind share: catalogue 8%, control 88%
+i >= 85 by kind, control:
+  AstroSpectroSB1        n   68    5.9%
+  AstroSpectroSB2        n    1    0.0%
+  EclipsingBinary        n 2558   21.3%
+  EclipsingSpectroSB1    n   12    8.3%
+  EclipsingSpectroSB2    n    2  100.0%
+  Orbital                n  230    6.1%
+  OrbitalAlternative     n   63    4.8%
+
+astrometric only, one row per source: catalogue 453, control 335
+
+astrometric, period-matched (5-100 d; few astrometric control orbits below 5 d)
+  bin (d)        cat n  cat i>=85   ctl n  ctl rate
+    5.00-10.00      16  (control 4 rows, bin dropped)
+   10.00-20.00     125    74          53    7.5%
+   20.00-40.00      97    75          74    5.4%
+   40.00-100.00     66    51         187    6.4%
+  total: 200 of 288 at i >= 85 (69%) against 18.9 +- 6.8 expected (7%); ratio 10.6
+
+same, only catalogue rows at the eclipse period (within 2%)
+  bin (d)        cat n  cat i>=85   ctl n  ctl rate
+    5.00-10.00      14  (control 4 rows, bin dropped)
+   10.00-20.00     117    72          53    7.5%
+   20.00-40.00      91    74          74    5.4%
+   40.00-100.00     58    46         187    6.4%
+  total: 192 of 266 at i >= 85 (72%) against 17.5 +- 6.4 expected (7%); ratio 11.0
+
+same, catalogue rows at another period (outer orbits or wrong period)
+  bin (d)        cat n  cat i>=85   ctl n  ctl rate
+    5.00-10.00       2  (control 4 rows, bin dropped)
+   10.00-20.00       8     2          53    7.5%
+   20.00-40.00       6     1          74    5.4%
+   40.00-100.00      5     3         187    6.4%
+  total: 6 of 19 at i >= 85 (32%) against 1.2 +- 1.1 expected (7%); ratio 4.8
+
+isotropic poles: i >= 85 deg is 8.7%

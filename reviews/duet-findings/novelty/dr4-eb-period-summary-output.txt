@@ -1,0 +1,28 @@
+155 rows; 154 with a TESS light curve on the bucket
+z at the eclipse period above z at DR4's: 151 of 154; median z_DR4 / z_ecl 0.20
+every covered event at least half the deepest: eclipse period 134, DR4 period 7 (with two or more covered events)
+rows where DR4's period scores higher:
+   R126: P_ecl 17.8948 d (z 704, 2.0/2.0 events, 149 ppt), P_DR4 46.9597 d (z 904, 1.0/1.0, 148 ppt)
+   R1361: P_ecl 3.9249 d (z 38, 33.0/33.0 events, 54 ppt), P_DR4 382.1148 d (z 53, 1.0/1.0, 97 ppt)
+   R1849: P_ecl 1.7174 d (z 41, 67.0/67.0 events, 183 ppt), P_DR4 0.4294 d (z 483, 57.0/233.0, 69 ppt)
+
+Gaia sampling aliases (f_DR4 = m f_ecl + k f_a):
+   tolerance 0.002: 6 of 154, against 3.5 +- 1.9 with DR4 periods shuffled across rows
+      A180 0.5 f_ecl +2 f(precession 62.97 d); R239 1 f_ecl -2 f(year); R287 0.5 f_ecl +1 f(precession 62.97 d); R331 1 f_ecl +2 f(precession 62.97 d); R498 1 f_ecl -1 f(precession 62.97 d); R616 0.5 f_ecl +2 f(year)
+   tolerance 0.005: 9 of 154, against 8.7 +- 2.8 with DR4 periods shuffled across rows
+
+All 381 DR4 rows: 224 at the eclipse period or a 2x, 1/2x, 3x, 1/3x alias. By eclipse period:
+   P (0.0, 2.0]:   36 rows,  92% agree
+   P (2.0, 5.0]:  127 rows,  75% agree
+   P (5.0, 10.0]:  126 rows,  57% agree
+   P (10.0, 20.0]:   65 rows,  29% agree
+   P (20.0, 10000.0]:   25 rows,  20% agree
+   by DR4 global_ranking quartile: 61%, 61%, 53%, 60%
+
+The 2050 catalogue rows (catalogue/systems-table.csv) by tier:
+confidence                                confirmed  probable   All
+row_0                                                              
+DR4 EB at another period                        129        28   157
+DR4 EB at the eclipse period or an alias        175        49   224
+no DR4 EB row with a period                    1197       472  1669
+All                                            1501       549  2050
