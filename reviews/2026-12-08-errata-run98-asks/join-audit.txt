@@ -1,0 +1,18 @@
+# Duet run 98, asks 1 and 2 -- join audit
+catalogue rows in              2050
+distinct DR3 ids               2050
+DR3 ids resolved in DR4        2020
+DR3 ids unresolved             30
+  unresolved: 1183933681040644224 1955599563080439296 2147302782634242944 2254687582195566336 2320220880389321856 2540349567901027328 2589744711166358016 2664236933185555712 2676240237202012544 2705688040516539392 2732907520309644544 3130514147800783616 3733798899309313664 3836531699530248064 393995049632903168 3968481444279955328 4576082977230517248 4579312586473503104 462222666712465920 488426945077807360 ...
+DR3 ids renamed in DR4         108
+distinct DR4 ids               2020
+DR4 vari_eclipsing_binary      381
+DR4 nss_two_body_orbit rows    1592 over 1405 sources
+dr4-eb-novelty.csv rows        2050
+dr4-orbits.csv rows            1592
+control rows                   2934 of 1346776 DR4 orbits with an inclination at P < 100 d (1 in 449)
+
+Every catalogue row appears in dr4-eb-novelty.csv at least once, with
+empty DR4 columns where the archive has no row: that reproduces the
+LEFT JOIN Duet's query asked for. An id was never typed; all of them
+were read out of catalogue-dr3-ids.csv.
