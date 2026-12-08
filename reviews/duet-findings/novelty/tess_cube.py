@@ -62,6 +62,8 @@ def times(url, L):
 def cutout(url, L, row0, col0, size):
     """flux and error, shape (size, size, N), for rows row0..row0+size-1 and cols col0..col0+size-1 (0-based)."""
     n1, N, ncol, nrow = L['n']
+    if row0 < 0 or col0 < 0 or row0 + size > nrow or col0 + size > ncol:   # off the CCD: a negative byte range would fetch the whole cube
+        raise ValueError(f'cutout rows {row0}..{row0 + size - 1}, cols {col0}..{col0 + size - 1} off the {nrow} x {ncol} image')
     out = np.empty((size, size, N, 2), np.float32)
     for j in range(size):
         a = L['data'] + 4 * n1 * N * ((row0 + j) * ncol + col0)
