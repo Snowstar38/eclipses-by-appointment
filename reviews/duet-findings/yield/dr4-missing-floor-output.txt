@@ -1,0 +1,21 @@
+Yield targets with no DR4 nss_two_body_orbit row (joined on DR3 source_id), by DR3 significance
+  sig        n  noNSS  share   noNSS and no DR4 RV statistics
+    0-10     352    48   0.136     38
+   10-15     369    13   0.035      5
+   15-20     303    17   0.056     15
+   20-30     474    25   0.053     21
+   30-50     460    23   0.050     21
+   50-100    204     9   0.044      5
+  100-        11     0   0.000      0
+
+At significance >= 10: 87 of 1821 (0.048 +- 0.005) have no row; constancy chi2 2.66 on 5 dof
+Below 10: 48 of 352 (0.136); the floor predicts 16.8, so about 31 are orbits DR4 dropped
+Floor over all 2173 targets: 104 expected without a row from the identifier alone
+
+Found eclipsers: 61, with no row 5 (floor predicts 2.9)
+  TIC 259614821  DR3 5800475623873553024  sig  37.3  DR4 types ''  DR4 RV epochs ''
+  TIC 170402154  DR3 5562108100023118080  sig  40.4  DR4 types ''  DR4 RV epochs ''
+  TIC 332915881  DR3 3010307599552752512  sig  42.4  DR4 types ''  DR4 RV epochs ''
+  TIC 55662895   DR3 4665283533789578496  sig  55.4  DR4 types 'Orbital'  DR4 RV epochs '36'
+  TIC 98160330   DR3 5603463584206598784  sig  34.6  DR4 types ''  DR4 RV epochs '48'
+  TIC 167461087  DR3 1968869706364127616  sig  40.4  DR4 types ''  DR4 RV epochs ''
