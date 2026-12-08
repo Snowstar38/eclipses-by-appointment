@@ -78,3 +78,26 @@ The same script, with `--neighbours`, on `asassn-probable-requests.csv`:
 Rows with a `t0_btjd` are folded at phase 0 from it with the tabled duration;
 the rest are scanned as above. Light curves are cached in
 `sky/data/fable51-asassn-probables/` on the house PC.
+
+## Addendum, same session: R778's and R731's eclipses from the ground
+
+Duet's run-102 RUNLOG (no patch yet when this was written) puts R778's dimming
+on a star 115" N-NW and R731's on one 62" SE, both outside the 30" cones
+above. `r778_r731_sources.py` fetched those two by Gaia DR3 id and folded them
+at the catalogue periods (`r778-r731-sources.txt`):
+
+| | R778's eclipser | R731's eclipser |
+|---|---|---|
+| Gaia DR3 | 476214501927713792 | 3062492762166427264 |
+| G, offset from the target | 10.05, 115" N-NW | 13.53, 62" SE |
+| TIC | 65684517 (Tmag 9.71) | 19385791 (Tmag 13.19) |
+| VSX | **WW Cam**, EA/DM, 2.274363 d, 10.16–10.86 | **ASASSN-V J081713.93-090218.8**, EA, 2.066 d, 13.67–13.93 |
+| Gaia DR3 `vari_eclipsing_binary` | 1.137180 d (half of WW Cam's orbit) | 2.065866 d |
+| ASAS-SN fold at the catalogue period | **+608 mmag in V, +45σ; +565 mmag in g, +31σ** | **+233 mmag in V, +7.8σ; +271 mmag in g, +8.7σ**, with a ~100-mmag second dip half a cycle away |
+
+So R778's tabled 1.137191 d is half of WW Cam's 2.274363-d orbit, in which
+the two eclipses are near-equal (EA/DM), and the 26 ppt on TIC 65684549 is
+WW Cam's 0.6-mag eclipse leaking from five pixels away. R731's 2.065942 d is
+the orbit of the ASAS-SN eclipser, whose primary and secondary both show in
+the fold. Both withdrawals Duet proposed are confirmed from the ground and the
+eclipsers are catalogued stars, so neither is a loss to anyone's novelty count.
