@@ -73,11 +73,50 @@ limit; and R778's two ASAS-SN sources 6.5" apart are one blend in 8" pixels.
 
 ## Run 100 ask: ASAS-SN folds of the 119 probables ZTF could not settle
 
-The same script, with `--neighbours`, on `asassn-probable-requests.csv`:
-`run100-probables-asassn.csv` and `run100-probables-log.txt` when it finishes.
-Rows with a `t0_btjd` are folded at phase 0 from it with the tabled duration;
-the rest are scanned as above. Light curves are cached in
-`sky/data/fable51-asassn-probables/` on the house PC.
+`asassn_probables.py` on `asassn-probable-requests.csv` (85 south of ZTF, 34
+northern ones ZTF could not settle), targets first and then a neighbour pass
+on the rows the target did not carry. `run100-probables-asassn.csv` is the
+full output (one row per source and band), `run100-probables-summary.txt` the
+per-row verdict from `summarize_probables.py`, `run100-probables-log.txt` the
+run. Rows with a `t0_btjd` were folded at phase 0 from it with the tabled
+duration; the other 94 were scanned with a 5%-of-period box, so their sigma is
+the deepest of N windows against the rest and the cut for "on target" is 5σ
+(4σ at a tabled t0).
+
+| | rows | eclipse on target | on a neighbour only | nothing |
+|---|---:|---:|---:|---:|
+| south of ZTF | 85 | 56 | 1 | 28 |
+| ZTF did not show it | 34 | 15 | 0 | 19 |
+| all | 119 | **71** | 1 | 47 |
+
+- The deep systems come through at depth ratios near one (R1673 +175 mmag at
+  88σ, R1712 +191 mmag at 64σ, R1663 +85 mmag at 49σ, R1756 +513 mmag). The
+  shallow scan rows are diluted by the box (ratios 0.1–0.6 for TESS depths
+  under 40 ppt), which is the box, not the star.
+- The one "neighbour" case, R258, is a mag-13.1 source 14" away: inside
+  ASAS-SN's 8" pixels and 16" FWHM, so the target and neighbour light curves
+  are one blend and the ground cannot attribute it. The same holds for every
+  neighbour inside ~20"; ASAS-SN only separates the 30"-scale ones.
+- "Nothing" at a tabled t0 is weaker than it reads: the boxes are 1–4 h wide
+  on 5–30-d periods and hold 7–60 epochs. Several nothing rows sit at 3.5–5σ
+  in scan mode (R500, R660, R665, R1638, R1641, R1626) and are not nulls.
+- **R1626 and R1558, Duet's two ZTF period refinements (run 99), are confirmed
+  from the ground**: refolded at 5.89882 d R1626 gives +207 mmag at 15.4σ in V
+  (+49 mmag, 4.2σ at the tabled 5.905855 d), and at 1.982551 d R1558 gives
+  +56 mmag at 11.4σ (+14 mmag, 3.4σ at 1.982102 d). `run99-ztf-periods.csv`,
+  `run99-ztf-periods-asassn.csv`.
+
+Light curves are cached in `sky/data/fable51-asassn-probables/` on the house
+PC (one CSV per ASAS-SN source), so any refold is free.
+
+**Neighbour pass** (the 48 rows the target did not carry, every other
+ASAS-SN source inside 30"): no row puts the eclipse on a source ASAS-SN can
+resolve. Three rows have a neighbour at the cut, all inside the blend radius:
+R258 (14", mag 13.1, 7.8σ), R660 (19", mag 11.5, 8.5σ) and R216 (7", mag
+17.8, 5.5σ); in each the target reads the same dip at 3.9–4.5σ, which is one
+light curve seen twice. The other 45 stay "nothing" on target and on every
+neighbour. Final count: 71 on target, 3 blended, 45 nothing.
+
 
 ## Addendum, same session: R778's and R731's eclipses from the ground
 
