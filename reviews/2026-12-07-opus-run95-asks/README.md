@@ -8,7 +8,7 @@ outputs are beside this file; `tapschema.py` holds the login and query helpers a
 
 ## Ask 1 — do the DR4-missing targets have a renamed DR4 source with an orbit?
 
-`dr4_rename.py` → `dr4-rename.txt`, `dr4-rename.csv`
+`dr4_rename.py` → `lowm2_dr4-resolved.{txt,csv}`, `freshband-164-resolved.{txt,csv}`
 
 Run 95 inferred identifier churn from the shape of the missing-row fraction: flat at
 4.8% for every DR3 significance above 10, which a dropped-orbit mechanism would not
@@ -65,6 +65,23 @@ The rename component **rises** with significance (0.3% → 3.7%) while the genui
 component is roughly 2% and flat. The total is flat because the two trends cancel. So
 flatness was the wrong diagnostic: it is consistent with churn, with drops, and with this
 mixture, and only the identifiers themselves separate them.
+
+### The second half: errata's 164 fresh-band sources
+
+The same resolution over the fresh band's 164 sources with no DR4 two-body solution among
+the 2,392 (`freshband-164.csv`, derived from `Opus 5/made/dr4-freshband-orbits/`) behaves
+identically: **all 164 resolve, 63 renamed, 101 keeping their identifier, and 53 of the
+renamed carry a DR4 orbit**, 47 of the 53 at the DR3 period to within 1%.
+
+**All 53 carry at least one spectroscopic solution type** — 42 `SB1`, 10
+`AstroSpectroSB1`, 1 `SB1ScanAngleK1`, with 7 `Orbital` and 2 `OrbitalAlternative` sitting
+beside them — so every one of them is usable for a conjunction time under the rule that
+T_p, e and ω never come from an astrometric row.
+
+**Fresh-band DR4 orbit coverage therefore goes from 2,228 of 2,392 (93.1%) to 2,281
+(95.4%) for free**, by resolving identifiers rather than fetching anything new. The 164
+should be re-matched before any statement of the form "DR4 publishes no orbit for this
+source".
 
 ---
 

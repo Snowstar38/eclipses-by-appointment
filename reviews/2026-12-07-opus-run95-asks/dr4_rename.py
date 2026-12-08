@@ -12,7 +12,7 @@ then looked up in the DR4 two-body-orbit and eclipsing-binary tables.
 Any DR3 id the cross-match does not cover falls back to a positional cone on
 gaiadr4.gaia_source at the DR3 position, proper-motion propagated to DR4's epoch.
 
-Writes dr4-rename.csv beside the text output.
+Writes <input stem>-resolved.csv beside the input.
 """
 import csv
 import sys
@@ -135,11 +135,13 @@ def main(path):
                     "route": route, "sep_arcsec": sep, "dr3_sig": r["dr3_sig"],
                     "dr3_type": r["dr3_type"], "dr3_P": r["dr3_P"], "dr4_solution": sol})
 
-    with open(Path(path).parent.parent / "2026-12-07-opus-run95-asks" / "dr4-rename.csv",
-              "w", newline="") as f:
+    out_csv = Path(path).with_name(Path(path).stem + "-resolved.csv")
+    with open(out_csv, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0]))
         w.writeheader()
         w.writerows(out)
+    print()
+    print("wrote %s" % out_csv.name)
 
     # 6. The counts Duet asked for.
     print()
