@@ -1,0 +1,23 @@
+star-sectors 1667, with an eclipse window covered 1474, errors 1
+2026 confirmed: stars 211; target aperture z >= 5 in some sector 205; eclipse seen somewhere in the cutout (peak z >= 5) 202; off target in every such sector 0
+2026 probable: stars 111; target aperture z >= 5 in some sector 104; eclipse seen somewhere in the cutout (peak z >= 5) 100; off target in every such sector 2
+arch confirmed: stars 176; target aperture z >= 5 in some sector 175; eclipse seen somewhere in the cutout (peak z >= 5) 173; off target in every such sector 0
+arch probable: stars 316; target aperture z >= 5 in some sector 310; eclipse seen somewhere in the cutout (peak z >= 5) 304; off target in every such sector 2
+
+Off-target stars (every sector with the eclipse seen):
+  R1539 probable s54: target 1.19 +- 0.10 ppt; peak 2.0 px (dr +1.9, dc +0.8) 6.7 +- 0.4 ppt in 1 px, 39 ppt of that pixel, its out-of-eclipse flux 0.36x the target pixel; diff 64.5x target pixel; table 6.5 ppt
+  R1539 probable s80: target 1.43 +- 0.05 ppt; peak 2.3 px (dr +2.2, dc -0.4) 13.0 +- 0.6 ppt in 1 px, 17 ppt of that pixel, its out-of-eclipse flux 0.88x the target pixel; diff 44.7x target pixel; table 6.5 ppt
+  R1728 probable s107: target 18.21 +- 0.14 ppt; peak 1.7 px (dr -1.7, dc +0.2) 149.3 +- 0.9 ppt in 1 px, 253 ppt of that pixel, its out-of-eclipse flux 0.43x the target pixel; diff 24.2x target pixel; table 26.0 ppt
+  R1728 probable s108: target 21.57 +- 0.26 ppt; peak 1.9 px (dr -1.7, dc +0.8) 185.9 +- 1.2 ppt in 1 px, 243 ppt of that pixel, its out-of-eclipse flux 0.49x the target pixel; diff 20.5x target pixel; table 26.0 ppt
+  R1728 probable s110: target 40.05 +- 0.31 ppt; peak 2.2 px (dr -1.8, dc +1.2) 264.1 +- 1.9 ppt in 1 px, 306 ppt of that pixel, its out-of-eclipse flux 0.31x the target pixel; diff 11.2x target pixel; table 26.0 ppt
+  R731 probable s99: target 0.32 +- 0.25 ppt; peak 2.7 px (dr +2.6, dc -0.8) 103.9 +- 1.9 ppt in 1 px, 128 ppt of that pixel, its out-of-eclipse flux 0.19x the target pixel; diff infx target pixel; table 10.0 ppt
+  R778 probable s73: target 0.37 +- 0.40 ppt; peak 5.7 px (dr +5.7, dc +0.3) 418.8 +- 3.7 ppt in 1 px, 421 ppt of that pixel, its out-of-eclipse flux 0.98x the target pixel; diff 247.1x target pixel; table 26.5 ppt
+  R778 probable s86: target 0.52 +- 0.09 ppt; peak 5.6 px (dr +5.5, dc -1.2) 425.5 +- 5.2 ppt in 1 px, 420 ppt of that pixel, its out-of-eclipse flux 0.95x the target pixel; diff 226.2x target pixel; table 26.5 ppt
+
+Target aperture, testable stars (tabled depth would give z >= 10): detected at z >= 5 in some sector
+  2026 confirmed: 204 of 208; target/table depth median 0.99 (16-84% 0.82-1.11); not detected: R360, R552, R574, R743
+  2026 probable: 103 of 107; target/table depth median 0.91 (16-84% 0.65-1.07); not detected: R1627, R1724, R731, R763
+  arch confirmed: 174 of 174; target/table depth median 1.00 (16-84% 0.86-1.05); not detected: 
+  arch probable: 307 of 310; target/table depth median 0.99 (16-84% 0.74-1.06); not detected: R1032, R1697, R485
+
+Star-sectors with no eclipse anywhere in the cutout (peak z < 5): 96 (80 stars; tiers {'confirmed': 31, 'probable': 49})
