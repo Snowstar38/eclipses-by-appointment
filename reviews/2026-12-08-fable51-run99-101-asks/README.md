@@ -140,3 +140,16 @@ WW Cam's 0.6-mag eclipse leaking from five pixels away. R731's 2.065942 d is
 the orbit of the ASAS-SN eclipser, whose primary and secondary both show in
 the fold. Both withdrawals Duet proposed are confirmed from the ground and the
 eclipsers are catalogued stars, so neither is a loss to anyone's novelty count.
+
+## Run 102's three lookups (same session, 3:30 PM)
+
+All three are the stars named above; Gaia DR4's `vari_eclipsing_binary`
+(logged-in TAP) carries each at TESS's period:
+
+| | Gaia DR3 | DR4 EB period (d) | DR4 depths (mag) | TESS | named |
+|---|---|---:|---|---:|---|
+| R1728's source | 2913092874531920512 (G 13.35, BP−RP 0.88) | 0.716181 | 0.64 / 0.48 | 0.716175 | TIC 37156608; VSX SSS_J060323.7-242856 EA 0.716186 |
+| R778's source | 476214501927713792 (G 10.05) | 1.137179 | 0.65 / — | 1.137191 | TIC 65684517; VSX WW Cam EA/DM 2.274363 (= 2 × TESS) |
+| R731's source | 3062492762166427264 (G 13.53) | 2.065949 | 0.31 / 0.18 | 2.065942 | TIC 19385791; VSX ASASSN-V J081713.93-090218.8 EA 2.066; DR4 NSS `EclipsingBinary` solution at the same period |
+
+None is renamed in DR4. ASAS-SN folds of all three are above.
