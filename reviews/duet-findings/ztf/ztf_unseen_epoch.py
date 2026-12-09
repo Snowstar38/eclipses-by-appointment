@@ -23,8 +23,9 @@ best box at P_T with z >= 7 within 0.5 D + drift of TESS's phase, and beating th
 n_in_uniform is the in-eclipse count ZTF would have if its times were spread evenly over the orbit; ZTF observes
 from one site at night, so a period near a whole number of days can leave an eclipse unsampled.
 Needs numpy, pandas, pyarrow, fsspec, aiohttp, astropy, astropy-healpix. Run from the repository root:
-python reviews/duet-findings/ztf/ztf_unseen_epoch.py; writes reviews/duet-findings/ztf/ztf-unseen-epoch.csv and
-prints reviews/duet-findings/ztf/ztf-unseen-epoch-output.txt."""
+python reviews/duet-findings/ztf/ztf_unseen_epoch.py [confirmed]; writes reviews/duet-findings/ztf/ztf-unseen-epoch.csv
+(ztf-unseen-epoch-confirmed.csv for the 16 confirmed systems the free-phase search does not show, the control) and
+prints reviews/duet-findings/ztf/ztf-unseen-epoch-output.txt (-confirmed-output.txt)."""
 import importlib.util, sys, concurrent.futures as cf
 import numpy as np, pandas as pd
 
@@ -35,6 +36,8 @@ def mod(n, p):
 
 ze = mod('ze', 'reviews/duet-findings/ztf/ztf_eclipse_check.py'); zl = ze.zl
 ch = mod('ch', 'reviews/duet-findings/novelty/dr4_eb_period_check.py')
+UNSEEN_CONFIRMED = ('R624 R630 R643 R651 R1054 R1091 R1168 R1179 R1222 R1236 R1338 R1358 R1381 R1410 R1487 '
+                    'R1496').split()   # the control: confirmed systems the free-phase search does not show
 UNSEEN = ('R603 R628 R670 R1026 R1337 R1537 R1597 R1598 R1616 R1628 R1638 R1641 R1642 R1665 R1674 R1685 R1701 '
           'R1763 R1778').split()
 
@@ -177,22 +180,24 @@ def _one(r):
     return out
 
 
-def sample():
-    d = ze.sample('probable')
-    p = pd.read_csv('reviews/duet-findings/ztf/ztf-eclipse-check-probable.csv')[['row_id', 'target_share']]
+def sample(tier='probable'):
+    d = ze.sample(tier)
+    p = pd.read_csv(f'reviews/duet-findings/ztf/ztf-eclipse-check-{tier}.csv')[['row_id', 'target_share']]
     d = d.merge(p, on='row_id', how='left')
-    return d[d.row_id.isin(UNSEEN)]
+    return d[d.row_id.isin(UNSEEN if tier == 'probable' else UNSEEN_CONFIRMED)]
 
 
 if __name__ == '__main__':
     from types import SimpleNamespace
-    s = sample()
-    if len(sys.argv) > 1:
-        s = s[s.row_id.isin(sys.argv[1:])]
+    tier = 'confirmed' if sys.argv[1:2] == ['confirmed'] else 'probable'
+    args = [a for a in sys.argv[1:] if a != 'confirmed']
+    s = sample(tier)
+    if args:
+        s = s[s.row_id.isin(args)]
     with cf.ProcessPoolExecutor(6) as ex:
         res = list(ex.map(one, [SimpleNamespace(**r) for r in s.to_dict('records')]))
     o = pd.DataFrame(res)
-    if len(sys.argv) == 1:
-        o.to_csv('reviews/duet-findings/ztf/ztf-unseen-epoch.csv', index=False)
+    if not args:
+        o.to_csv('reviews/duet-findings/ztf/ztf-unseen-epoch' + ('-confirmed' if tier == 'confirmed' else '') + '.csv', index=False)
     pd.set_option('display.width', 250); pd.set_option('display.max_columns', 40)
     print(o.to_string(index=False))
