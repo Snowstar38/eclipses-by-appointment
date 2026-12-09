@@ -1,0 +1,33 @@
+1. QLP primary eclipses, sectors 22 (2 events), 45-46 (5 events); out-of-eclipse rms 0.30, 0.34, 0.61, 0.63, 0.57, 0.63, 0.54 ppt
+   k = R2/R1          0.549 +- 0.006
+   a/R1               19.356 +- 0.099
+   |b| 2020 (s22)     0.866 +- 0.003
+   |b| 2021 (s45-46)  0.223 +- 0.024
+   third light l3     0.647 +- 0.008
+   chi2 1125 for 883 points
+   with l3 held:
+     l3 0.0: k 0.343 a/R1 15.44 |b| 2020 0.935 2021 0.647 chi2 2447
+     l3 0.3: k 0.403 a/R1 16.71 |b| 2020 0.917 2021 0.555 chi2 1823
+     l3 0.5: k 0.469 a/R1 17.98 |b| 2020 0.895 2021 0.436 chi2 1345
+     l3 0.6: k 0.519 a/R1 18.85 |b| 2020 0.877 2021 0.320 chi2 1158
+     l3 0.7: k 0.595 a/R1 19.86 |b| 2020 0.857 2021 0.000 chi2 1329
+     l3 0.8: k 1.500 a/R1 27.68 |b| 2020 1.703 2021 1.201 chi2 4442
+   rho1 (1 + q) = 1.08 rho_sun; with m1 1.15, m2 0.72 Msun: R1 1.20, R2 0.66 Rsun
+   model depth at |b| = 1.30: 12.8 ppt
+   model depth at |b| = 1.40: 5.6 ppt
+   model depth at |b| = 1.45: 2.9 ppt
+   model depth at |b| = 1.50: 0.9 ppt
+   sector 72 spans BTJD 3260.2-3285.6; its covered windows hold 0.3 +- 0.2 ppt (switch_search.py)
+
+2. Gaia DR4 outer orbit (Orbital, significance 71.7): P 259.12 d, e 0.171, i 84.56 +- 0.97 deg; SB1 row 260.71 d
+   2932 solutions over m3 0.8-1.6, i_out +-2 sigma, j, phi0
+   m3   smallest j (prograde)   largest j (retrograde)   T_node (yr)
+   0.8   29.25                   150.75                   94-172
+   1.0   23.50                   156.50                   77-179
+   1.3   19.25                   160.75                   64-182
+   1.6   17.00                   163.00                   56-186
+
+3. solutions whose b changes sign between 2020 and 2021: 2932 of 2932
+   eclipses switched on (|b| fell below 1.45): 2019.3 (5-95%: 2019.2-2019.4)
+   eclipses switched off:                      2023.7 (5-95%: 2023.5-2023.9)
+   eclipses next return:                       2065.1 (5-95%: 2045.0-2107.3); earliest 2040
