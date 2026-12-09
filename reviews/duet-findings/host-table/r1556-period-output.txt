@@ -1,0 +1,17 @@
+R1556 Gaia DR3 962498700700346624: G 11.87, G_RVS 11.20, RUWE 22.9, astrometric excess noise 2.73 mas (significance 10693); RV -9.2 +- 3.2 km/s over 20 transits (976 d), amplitude (max - min) 50.1 km/s, chi2 p-value 0, renormalised gof 14.7, vbroad 65 +- 39 km/s, template 5250 K
+eclipse: P 1.954 d, depth 12.6 ppt, T14 2.45 h, T23/T14 0.21; TIC Teff 6793 K, R 1.61 Rsun
+
+primary mass from the main-sequence table at 6793 K: 1.45 Msun; minimum companion radius sqrt(depth) R1 = 0.18 Rsun
+simulated max - min of 20 velocities (5 km/s noise), median and 5-95% range, against DR3's 50.1 km/s:
+  at P, companion 0.15 Msun: K1  18.7 km/s, max - min  45.5 (37-54)
+  at P, companion 0.20 Msun: K1  24.4 km/s, max - min  55.9 (48-65)
+  at P, companion 0.25 Msun: K1  29.9 km/s, max - min  66.1 (57-76)
+  at P, companion 0.30 Msun: K1  35.2 km/s, max - min  76.3 (66-86)
+  at P, companion 0.40 Msun: K1  45.2 km/s, max - min  95.4 (85-105)
+  at P, companion 0.60 Msun: K1  63.3 km/s, max - min 130.0 (117-140)
+  twins at 2P (1.45 + 1.45 Msun, K 96 km/s each), lines resolved beyond 30 km/s: max - min 194.4 (180-205)
+  twins at 2P (1.45 + 1.45 Msun, K 96 km/s each), lines resolved beyond 40 km/s: max - min 193.9 (178-205)
+  twins at 2P (1.45 + 1.45 Msun, K 96 km/s each), lines resolved beyond 60 km/s: max - min 194.7 (178-206)
+  twins at 2P read as a blend pulled to 0.35 of K at every epoch (an extreme case): max - min  73.6 (64-83)
+
+at P, DR3's amplitude as 2 x 0.95 K1 gives K1 26.4 km/s and M2 0.22 Msun
