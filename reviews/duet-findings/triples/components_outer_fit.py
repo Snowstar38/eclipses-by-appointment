@@ -68,6 +68,18 @@ SYS = {
         iout=103.34918066236789, a0_mas=1.6555388776878095,
         plx=4.109176817538686,
         note='timing (run 65): LTTE amplitude 3.48+-0.25 min, sign -, on this orbit'),
+    'A119': dict(
+        comp=RVDIR + '/A119-components.csv',
+        P_in=6.348792,            # eclipse period (catalogue)
+        P_in_alt=None,
+        e_in_grid=np.arange(0.0, 0.30, 0.005),
+        # DR4 astrometric Orbital; DR4 also holds an outer SB1
+        # (602.45 d, K 11.2 +- 1.6, run 66), measured independently here
+        Pout=596.0168413471574, eout=0.34950985959474656,
+        tp_out=-176.1299834058202, w_out=145.428549151101,
+        iout=102.9250061314547, a0_mas=0.617210684567192,
+        plx=1.37493747900256,
+        note='run 66: solid triple, timing open; DR4 outer SB1 K 11.2 +- 1.6'),
     'R1571': dict(
         comp=RVDIR + '/R1571-components.csv',
         P_in=9.0065872,           # eclipse period (catalogue)
@@ -335,5 +347,5 @@ def report(name, cfg):
 
 if __name__ == '__main__':
     np.seterr(all='ignore')
-    for name in (sys.argv[1:] or ['A82', 'A95']):
+    for name in (sys.argv[1:] or ['A82', 'A95', 'A119']):
         report(name, SYS[name])

@@ -89,3 +89,62 @@ A95: 28 transits with both components valid; BTJD -117.0 to 1846.4 (3.62 outer c
      1811.08    +2.90    +0.00  .
      1811.16    -0.85    +1.95  .
      1846.41    +1.56    -1.91  .
+========================================================================
+A119: 36 transits with both components valid; BTJD -11.5 to 1848.5 (3.12 outer cycles)
+  outer (DR4 Orbital): P 596.0 d, e 0.350, i 102.9, w_phot 145.4, t_peri BTJD 760.7
+  [run 66: solid triple, timing open; DR4 outer SB1 K 11.2 +- 1.6]
+
+  flat (no outer term):  chi2     1141.2  (67 RV dof before swaps; 1 transits swapped)
+  DR4 outer, signed K:   chi2      243.6  (1 swapped)
+  outer phase free:      chi2      239.7  (gain over DR4-fixed: 3.9 for 1 more parameter)
+  Delta chi2 (flat - DR4) = 897.5 for 1 parameter, swap freedom in both
+
+  inner SB2 at the joint best: K1 82.89 +- 0.56, K2 80.59 +- 0.60 km/s, q = K1/K2 = 1.029, e 0.009, w 198.9 deg, gamma0 -7.21 km/s
+  masses (i_in = 90): M1 1.417, M2 1.457 Msun (M12 2.874)
+
+  Kout = +9.77 +- 0.63 km/s (15.6 sigma from 0; errors x1.92 for chi2/dof 3.69)
+  jackknife: Kout spread 0.65 km/s (range +9.54 to +10.09)
+
+  a12 sin i = 0.502 +- 0.032 au (LTTE amplitude 250 +- 16 s = 4.17 min)
+  photocentre a0 = 0.449 au; a12 > a0 means the tertiary is not dark
+  m3 (from Kout, i_out 102.9, M12 2.87): 0.901 Msun
+  sign: the pair moves WITH the photocentre orbit as published (omega as given)
+
+  assignment: 1 of 36 transits swapped relative to the is_reordered-corrected archive labels
+  per-transit residuals (km/s), DR4 fit: BTJD, r1, r2, swapped
+      -11.53    -2.32    -0.47  .
+       30.83    -1.11    +0.25  .
+       48.91    -2.48    -0.38  .
+      195.35    +4.28    -3.60  .
+      256.59    -3.91    +3.22  .
+      354.75    +3.09    +2.39  .
+      364.93    -0.17    -9.43  .
+      427.20    -2.71    -0.91  .
+      573.40    -1.55    +1.85  .
+      687.61    +1.20    +3.48  .
+      741.80    -2.26    -2.85  .
+      781.99    -3.23    +0.56  S
+      880.93    +0.01    -2.50  .
+      900.76    +5.63    +2.25  .
+      951.18    -5.95    -1.76  .
+      980.68    +4.72    -0.83  .
+      980.75    +2.56    +0.92  .
+     1049.13    -2.75    -3.22  .
+     1049.20    +6.63    +2.69  .
+     1106.31    -1.44    -4.17  .
+     1119.32    +0.24    +0.80  .
+     1281.99    +1.62    +3.15  .
+     1282.07    +4.36    +1.59  .
+     1328.55    +4.70    +0.06  .
+     1426.92    +0.84    +1.64  .
+     1426.99    -2.49    -1.26  .
+     1481.68    -0.58    +2.21  .
+     1497.11    +0.06    +0.66  .
+     1564.30    +1.21    +1.96  .
+     1591.30    +0.56    +3.08  .
+     1591.37    +0.47    +3.96  .
+     1642.61    +2.44    -3.75  .
+     1642.78    +0.99    +2.28  .
+     1827.86    +1.15    +1.08  .
+     1827.93    -1.29    -1.57  .
+     1848.45    -1.66    -1.84  .
