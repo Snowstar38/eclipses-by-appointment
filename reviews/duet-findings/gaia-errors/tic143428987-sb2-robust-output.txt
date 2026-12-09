@@ -1,0 +1,33 @@
+32 double-lined epochs; circular orbit on the TESS ephemeris; 18 starts per fit
+  Gaussian, free scale per star: gamma 31.68 +- 1.22, K_A 102.7 +- 3.2, K_B 118.5 +- 1.7 km/s, phase -0.0041 +- 0.0025; error scales 5.8 (A), 5.6 (B); q = K_A/K_B 0.866, M sin^3 i 4.29 Msun; -lnL 194.5
+  Student-t (nu 4), free scale per star: gamma 31.30 +- 0.99, K_A 97.8 +- 7.5, K_B 119.1 +- 1.3 km/s, phase -0.0038 +- 0.0021; error scales 5.1 (A), 4.1 (B); q = K_A/K_B 0.821, M sin^3 i 4.04 Msun; -lnL 254.2
+  good/bad mixture, free scale per star: gamma 31.68 +- 1.22, K_A 102.7 +- 2.9, K_B 118.5 +- 1.7 km/s, phase -0.0041 +- 0.0025; error scales 5.8 (A), 5.6 (B), bad fraction 0.000; q = K_A/K_B 0.866, M sin^3 i 4.29 Msun; -lnL 253.3
+
+Gaia profiles: narrow vbroad 32.0 km/s (every epoch), broad 107.7; templates 10500 and 10500 K
+per-epoch amplitude read by each profile (|sin| >= 0.9 / 0.5-0.9 / < 0.5): mean, sd, n
+  narrow on A :  112.5   3.0  3 |      -     -  0 |  107.6  15.9  3
+  narrow on B :  119.6   3.2 11 |  120.7   6.5  7 |  115.4  12.5  8
+  broad on A  :   79.2  11.1 11 |   74.8  12.6  7 |   47.7  15.9  8
+  broad on B  :   63.6   3.6  3 |      -     -  0 |   20.3   7.3  3
+
+narrow profile only (32 epochs, 6 on star A), Student-t nu 4: gamma 31.44 +- 0.72, K_A 112.1 +- 2.1, K_B 119.3 +- 0.9 km/s, phase -0.0031 +- 0.0015, scale 2.6; q = K_A/K_B 0.939, M sin^3 i 4.91 Msun
+narrow profile only, Gaussian, 3-sigma clip (32/32 kept, 6 on A, rms 3.6 km/s): K_A 112.4 +- 2.0, K_B 119.7 +- 1.0 km/s; q 0.939
+
+light curve: 20813 points (sectors 61, 88), 1000 phase bins of 0.001
+  q = M_B/M_A: r_A, r_B (fractions of a), i, surface-brightness ratio B/A, chi2 over bins; R_B/R_A, TESS light ratio B/A
+  q 0.700: r_A 0.1640, r_B 0.1370, i 87.29, J 0.986; chi2 19635; k 0.836, light ratio 0.689
+  q 0.800: r_A 0.1604, r_B 0.1412, i 87.06, J 0.984; chi2 19809; k 0.880, light ratio 0.763
+  q 0.865: r_A 0.1576, r_B 0.1443, i 86.94, J 0.982; chi2 19913; k 0.916, light ratio 0.824
+  q 0.930: r_A 0.1548, r_B 0.1473, i 86.87, J 0.981; chi2 19984; k 0.952, light ratio 0.889
+  q 0.960: r_A 0.1535, r_B 0.1486, i 86.85, J 0.981; chi2 20007; k 0.968, light ratio 0.919
+  q 1.000: r_A 0.1519, r_B 0.1503, i 86.84, J 0.980; chi2 20028; k 0.989, light ratio 0.960
+  out-of-eclipse chi2 only (quadrature bins, |phase - 0.25 or 0.75| < 0.1):
+    q 0.700: 328 over 400 bins
+    q 0.800: 435 over 400 bins
+    q 0.865: 489 over 400 bins
+    q 0.930: 523 over 400 bins
+    q 0.960: 532 over 400 bins
+    q 1.000: 539 over 400 bins
+
+narrow-profile velocities with the q 0.93 light curve (i 86.87): a 17.51 Rsun, M_A 2.54, M_B 2.39 Msun, R_A 2.71, R_B 2.58 Rsun
+mixture velocities with the q 0.865 light curve (i 86.94): M_A 2.31, M_B 2.00 Msun, R_A 2.64, R_B 2.42 Rsun
