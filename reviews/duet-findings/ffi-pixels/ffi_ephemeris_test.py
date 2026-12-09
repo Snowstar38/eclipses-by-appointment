@@ -10,7 +10,8 @@ Two samples:
   arch  probable systems not in the 2026 sample, and 200 confirmed ones drawn with seed 7, in the two sectors of 1-98
         with the most predicted primaries (earliest first): a pixel test.
 Positions in the cubes from ffi_wcs.py. Light: 11 x 11 cutouts (novelty/tess_cube.py), aperture r <= 1.6 px,
-background the median of pixels r >= 3.5 px, quality 0, 30-min bins, upward outliers clipped. Box of the tabled
+background the median of pixels r >= 3.5 px, quality 0 (and sector 110's frames at BTJD 4360.24-4360.31 dropped:
+they carry quality 0 but dim every star on every camera), 30-min bins, upward outliers clipped. Box of the tabled
 duration D (missing: 0.1 P^(1/3) d; clipped to 1 h-1.5 d) over 0.8 D, linear baseline over D/2 + 0.05 to
 D/2 + min(1, 0.2 P) + 0.1 d; noise from the same box at every 0.1 d away from the primary phase (robust sd). Per star
 the inverse-variance mean depth over its events and z; detected at z >= 5 (testable where the tabled depth would give
@@ -42,6 +43,7 @@ def _cached_times(url, L):          # a cube's per-cadence table is read once, n
 TC.times = _cached_times
 WORK = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'ffi-ephem')
 H = 5; SZ = 2 * H + 1
+BAD = {110: [(4360.24, 4360.31)]}   # frames with quality 0 that dim every star (15-70 ppt per camera in 30-min bins)
 OUT = []
 def P_(s=''): print(s, flush=True); OUT.append(s)
 
@@ -106,6 +108,7 @@ def cutout(rid, s, cam, ccd, col, row):
     t = (d['TSTART'] + d['TSTOP']) / 2; q = d.get('DQUALITY', d.get('QUALITY'))
     f = d['flux'].astype(float)
     ok = (q == 0) & np.isfinite(f).all(axis=(0, 1))
+    for a, b in BAD.get(int(s), []): ok &= ~((t >= a) & (t <= b))
     f, t = f[:, :, ok], t[ok]
     yy, xx = np.mgrid[:SZ, :SZ]; r = np.hypot(yy - (row - r0), xx - (col - c0))
     return t, f - np.nanmedian(f[r >= 3.5], axis=0), r, (row - r0, col - c0)

@@ -1,7 +1,7 @@
 """Which star dims? A wider, local-baseline pixel test of every star-sector in ffi-coverage.csv.
 
 For each star-sector of ffi_ephemeris_test.py's two samples (2026 and arch): a 21 x 21-pixel cutout of the TESS FFI
-cube (novelty/tess_cube.py), position from ffi_wcs.py, quality 0, background each frame's 10th-percentile pixel.
+cube (novelty/tess_cube.py), position from ffi_wcs.py, quality 0 (less ffi_ephemeris_test.BAD's frames), background each frame's 10th-percentile pixel.
 At every predicted primary (the review ephemerides of ffi_ephemeris_test.py) the in-eclipse frames are those within
 w of the predicted time, w = 0.3 D for a tabled duration D (at least 0.015 d) and 0.02 d where none is tabled (all the
 accepted systems' eclipses last longer than an hour); the out-of-eclipse frames lie D/2 + 0.03 to D/2 + 0.3 d away on
@@ -43,7 +43,9 @@ def cube(x):
     url = f'{TC.B}tess-s{int(x.sector):04d}-{int(x.cam)}-{int(x.ccd)}-cube.fits'; L = TC.layout(url)
     fl, _ = TC.cutout(url, L, r0, c0, SZ); d = dict(flux=fl, **TC.times(url, L))   # not cached: 21 x 21 cutouts fill a disk
     t = (d['TSTART'] + d['TSTOP']) / 2; q = d.get('DQUALITY', d.get('QUALITY')); f = d['flux'].astype(float)
-    ok = (q == 0) & np.isfinite(f).all(axis=(0, 1)); f, t = f[:, :, ok], t[ok]
+    ok = (q == 0) & np.isfinite(f).all(axis=(0, 1))
+    for a, b in T.BAD.get(int(x.sector), []): ok &= ~((t >= a) & (t <= b))
+    f, t = f[:, :, ok], t[ok]
     return t, f - np.nanpercentile(f, 10, axis=(0, 1)), (x.row - r0, x.col - c0)
 
 
