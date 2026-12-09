@@ -1,0 +1,41 @@
+tertiaries (P_out > 10 P_in, one per system): 129   isotropic: >=80 17%, <60 50%
+
+by solution quality
+AstroSpectroSB1                    n  12  median  86.7  >=80  75%  <60   8%  KS vs isotropic p 2.2e-05
+Orbital                            n  84  median  81.2  >=80  52%  <60  20%  KS vs isotropic p 1.1e-13
+OrbitalAlternative                 n  15  median  77.9  >=80  47%  <60  27%  KS vs isotropic p 1.4e-02
+OrbitalPoorlyConstrained           n  18  median  76.4  >=80  39%  <60  22%  KS vs isotropic p 1.5e-04
+significance 0-10                  n  48  median  76.9  >=80  44%  <60  25%  KS vs isotropic p 1.5e-07
+significance 10-20                 n  17  median  77.9  >=80  47%  <60   6%  KS vs isotropic p 2.4e-04
+significance 20-1e+09              n  64  median  84.2  >=80  59%  <60  20%  KS vs isotropic p 1.3e-13
+inclination error 0-3 deg          n  95  median  82.6  >=80  59%  <60  14%  KS vs isotropic p 5.0e-22
+inclination error 3-8 deg          n  24  median  73.7  >=80  33%  <60  33%  KS vs isotropic p 5.3e-02
+inclination error 8-1e+09 deg      n  10  median  54.9  >=80  30%  <60  50%  KS vs isotropic p 3.8e-01
+
+by inner (eclipse) period, d
+P_in 0-1.5                         n  17  median  80.5  >=80  53%  <60  24%  KS vs isotropic p 5.9e-03
+P_in 1.5-3                         n  33  median  78.9  >=80  42%  <60  30%  KS vs isotropic p 1.0e-03
+P_in 3-7                           n  48  median  79.2  >=80  50%  <60  21%  KS vs isotropic p 5.7e-11
+P_in 7-1e+09                       n  31  median  83.1  >=80  65%  <60   6%  KS vs isotropic p 5.4e-09
+
+by outer period, d
+P_out 0-300                        n  21  median  84.1  >=80  67%  <60  10%  KS vs isotropic p 1.0e-06
+P_out 300-1000                     n  31  median  84.9  >=80  58%  <60  16%  KS vs isotropic p 4.9e-08
+P_out 1000-1e+09                   n  77  median  77.3  >=80  45%  <60  25%  KS vs isotropic p 5.1e-09
+
+by period ratio P_out / P_in
+ratio 10-100                       n  38  median  84.7  >=80  66%  <60   8%  KS vs isotropic p 7.3e-11
+ratio 100-300                      n  27  median  82.6  >=80  59%  <60  11%  KS vs isotropic p 6.7e-08
+ratio 300-1e+09                    n  64  median  76.1  >=80  41%  <60  31%  KS vs isotropic p 1.1e-05
+
+within significance >= 20 (P_out > 1000 d solutions are weaker: median significance 10.5 against 34.2)
+sig>=20, P_in 0-3                  n  27  median  79.0  >=80  44%  <60  37%  KS vs isotropic p 2.6e-03
+sig>=20, P_in 3-1e+09              n  37  median  85.4  >=80  70%  <60   8%  KS vs isotropic p 9.3e-13
+sig>=20, P_out 0-1000              n  36  median  85.4  >=80  64%  <60  14%  KS vs isotropic p 1.3e-10
+sig>=20, P_out 1000-1e+09          n  28  median  83.3  >=80  54%  <60  29%  KS vs isotropic p 6.5e-05
+
+logistic P(i >= 80) = 1/(1+exp(-(b0 + b1 (log P_in - 0.6) + b2 (log P_out - 2.7))))
+  b0                     +0.35 +- 0.22   bootstrap 95% -0.04 .. +0.85
+  b1 per dex of P_in     +0.81 +- 0.42   bootstrap 95% +0.08 .. +1.70
+  b2 per dex of P_out    -0.89 +- 0.40   bootstrap 95% -1.86 .. -0.16
+  correlation of log P_in with log P_out: +0.01
