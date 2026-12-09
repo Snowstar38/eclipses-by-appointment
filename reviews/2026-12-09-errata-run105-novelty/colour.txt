@@ -1,0 +1,24 @@
+measured depths   g 65.3 +- 3.2 mmag,  V 52.6 +- 4.6 mmag
+depth ratio g/V   1.241 +- 0.124   (1.000 if the companion were as cool as the giant)
+
+  T2 (K)   g (mmag)  V (mmag)  g/V     sigma off
+  6000     32.2      28.7      1.121   -1.0
+  7000     65.2      53.4      1.219   -0.2
+  7400     81.8      65.4      1.251   +0.1
+  8000     110.1     85.2      1.292   +0.4
+  9000     164.7     122.4     1.346   +0.8
+  10000    226.5     163.7     1.384   +1.1
+  11000    293.0     207.7     1.411   +1.4
+  12000    362.1     253.4     1.429   +1.5
+
+  the ratio is matched within 1 sigma for T2 = 6000 to 9400 K
+  best fit T2 = 7300 K; the TESS-band depth it predicts is 36 ppt (measured 37)
+  the two-disc fit's own 3.8% of the light in the TESS band wants T2 = 7445 K, which sits inside that range
+
+  absolute depths, against the prediction at each T2:
+    T2 = 7000 K  ->  g  65.2 (measured 65.3), V  53.4 (measured 52.6), TESS 32 ppt (measured 37)
+    T2 = 7300 K  ->  g  77.5 (measured 65.3), V  62.3 (measured 52.6), TESS 36 ppt (measured 37)
+    T2 = 7445 K  ->  g  83.8 (measured 65.3), V  66.8 (measured 52.6), TESS 38 ppt (measured 37)
+  no grey dilution is needed at the cool end of that range; ASAS-SN's aperture is
+  about 16 arcsec with a G = 14.3 star 18.8 arcsec away, so some is expected, and
+  it cancels in the ratio either way

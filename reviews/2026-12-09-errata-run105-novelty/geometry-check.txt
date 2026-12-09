@@ -1,0 +1,43 @@
+python geometry_check.py
+
+1. occultation depth vs the companion's light
+   a total occultation of a companion worth 3.8% of the light gives 38 ppt
+   measured 36-38 ppt, flat-bottomed -> consistent, and this is what fixes L2
+
+2. transit depth vs the radius ratio
+   a dark disc of k = 0.109 over the giant blocks (R2/R1)^2 x (1 - L2) = 11.4 ppt with no limb darkening
+   measured 12.6 ppt -> 1.10 times the uniform-disc value, the sign and size limb darkening gives at b = 0.43
+
+3. eclipse duration vs a/R1 and b
+   T14 = (P/pi) asin(sqrt((1+k)^2 - b^2)/(a/R1)) = 54.0 h   (measured 52 h)
+   T23 (flat bottom) = 41.1 h, so 76% of the event is total
+   i = 85.44 deg
+
+4. the mass function and Kepler against GSP-Phot's surface gravity
+   M_tot     M1      M2      R1/Rs   R2/Rs    logg1    M1/M2  
+   1.00      0.45    0.55    8.7     0.94     2.211    0.80   
+   1.50      0.77    0.73    9.9     1.08     2.333    1.06   
+   2.00      1.12    0.88    10.9    1.19     2.411    1.27   
+   2.50      1.48    1.02    11.8    1.28     2.467    1.45   
+   3.00      1.85    1.15    12.5    1.36     2.511    1.60   
+   3.50      2.22    1.28    13.2    1.43     2.546    1.74   
+   4.00      2.60    1.40    13.8    1.50     2.576    1.86   
+   4.50      2.99    1.51    14.3    1.56     2.602    1.98   
+   5.00      3.38    1.62    14.8    1.62     2.625    2.08   
+   5.50      3.77    1.73    15.3    1.67     2.645    2.18   
+   6.00      4.17    1.83    15.7    1.72     2.664    2.28   
+   6.50      4.57    1.93    16.2    1.76     2.680    2.37   
+   7.00      4.97    2.03    16.6    1.81     2.695    2.45   
+   7.50      5.38    2.12    17.0    1.85     2.709    2.53   
+   8.00      5.78    2.22    17.3    1.89     2.722    2.61   
+
+   GSP-Phot logg = 2.684 is matched at M_tot = 6.62 Msun:
+   M1 = 4.67, M2 = 1.95 Msun; R1 = 16.3, R2 = 1.77 Rsun; logg1 = 2.684
+   Duet's R1 13-14 Rsun brackets this; the two came from different data
+
+   for comparison, at Duet's R1 = 13.5 Rsun:
+   M_tot = 3.78, M1 = 2.43, M2 = 1.35 Msun, logg1 = 2.564 (GSP-Phot 2.684)
+
+5. the DR4 period against the eclipse period
+   DR3 SB1  37.18612 +- 0.00743 d  ->  0.43 sigma from 37.18931 d
+   DR4 SB1  37.19315 +- 0.00502 d  ->  0.77 sigma from 37.18931 d
