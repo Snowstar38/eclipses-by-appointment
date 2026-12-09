@@ -68,6 +68,20 @@ SYS = {
         iout=103.34918066236789, a0_mas=1.6555388776878095,
         plx=4.109176817538686,
         note='timing (run 65): LTTE amplitude 3.48+-0.25 min, sign -, on this orbit'),
+    'R1571': dict(
+        comp=RVDIR + '/R1571-components.csv',
+        P_in=9.0065872,           # eclipse period (catalogue)
+        P_in_alt=None,
+        e_in_grid=np.arange(0.0, 0.35, 0.005),
+        # DR4 Orbital (Campbell elements published directly; batch-3 NSS pull);
+        # matches the run-74 three-body sawtooth period. NOTE: for R1571 the
+        # two CCF components are the TERTIARY and one pair star, so this
+        # script's pair model does not apply — use r1571_tertiary_fit.py.
+        Pout=471.63104461489866, eout=0.48827471484859003,
+        tp_out=-200.7655075174706, w_out=316.720774934282,
+        iout=87.16587311972219, a0_mas=0.9013765883705425,
+        plx=2.6395948065027697,
+        note='DR4 Orbital 471.6 d = run-74 sawtooth 474 d; NssMasses m1 1.65'),
 }
 
 
