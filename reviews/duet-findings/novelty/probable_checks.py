@@ -7,7 +7,8 @@ Joins, for every probable row of overview/systems.csv, the four independent plac
         period-free rows with one reviewed epoch (ffi-pixels/single-events*.csv: target aperture at >= 5 sigma, difference
         peak within 1.5 px), and the
         per-system pixel checks of neighbour_check.py (target aperture z >= 5 in some sector)
-  ztf   ZTF eclipse on the target (ztf/ztf-eclipse-check-probable.csv, verdict 'eclipse on target')
+  ztf   ZTF eclipse on the target (ztf/ztf-eclipse-check-probable.csv, verdict 'eclipse on target'; and the same test
+        on the rows nothing else placed, ztf/ztf-unplaced.csv, where the fold reaches z >= 6 at the catalogue period)
   dr4   Gaia DR4 vari_eclipsing_binary row on the target's own source at the period or an alias
         (novelty/dr4-eb-on-target.csv)
   asassn  ASAS-SN fold on the target at >= 4 sigma (t0) or >= 5 sigma (scan) in the house's pass over the 119
@@ -40,6 +41,8 @@ for f in ('single-events.csv', 'single-events-r761.csv'):   # period-free rows w
         ffi_on |= set(se[(se.tgt_ppt / se.tgt_err >= 5) & (se.peak_dist < 1.5)].review_id) - off; ffi_tested |= set(se.review_id)
 ztf = pd.read_csv(D + 'ztf/ztf-eclipse-check-probable.csv')
 ztf_on = set(ztf[ztf.verdict == 'eclipse on target'].row_id); ztf_tested = set(ztf.row_id)
+zu = pd.read_csv(D + 'ztf/ztf-unplaced.csv'); zr = pd.read_csv(D + 'ztf/ztf-unplaced-refine.csv')
+ztf_on |= set(zr[zr.z_cat >= 6].row_id); ztf_tested |= set(zu[zu.verdict.isin(['eclipse on target', 'not seen'])].row_id)
 dr4 = pd.read_csv(D + 'novelty/dr4-eb-on-target.csv'); dr4_on = set(dr4.row_id)
 asn_on, asn_tested = set(), set()
 sec = None

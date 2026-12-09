@@ -73,9 +73,9 @@ def lightcurves(ra, dec, radius=3.0):
                     continue
                 tb = pf.read_row_group(g, columns=['objectid', 'filterid', 'objra', 'objdec', 'lightcurve']).take(m).to_pylist()
                 for r in tb:
-                    lc = r['lightcurve']; t = np.array(lc['hmjd']); mag = np.array(lc['mag'], float)
+                    lc = r['lightcurve']; t = np.array(lc['hmjd'], float); mag = np.array(lc['mag'], float)
                     err = np.array(lc['magerr'], float); fl = np.array(lc['catflags'])
-                    good = (fl == 0) & np.isfinite(mag) & np.isfinite(err)
+                    good = (fl == 0) & np.isfinite(t) & np.isfinite(mag) & np.isfinite(err)
                     sep = 3600 * np.hypot((r['objra'] - ra) * np.cos(np.radians(dec)), r['objdec'] - dec)
                     if sep <= radius:
                         rows.append(dict(objectid=r['objectid'], filter='xgri'[r['filterid']], ra=r['objra'], dec=r['objdec'],
