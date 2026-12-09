@@ -1,0 +1,63 @@
+121 equal-dip rows; 41 have a Gaia DR3 velocity span (G_RVS <= 12); 16 of them RUWE > 1.4
+reading
+open    24
+P       12
+2P       5
+
+against the invisible-secondary test (P excluded strict / default only / not excluded):
+col_0    default only  not excluded  strict
+reading                                    
+2P                  0             5       0
+P                   1             8       3
+open                1             9      14
+
+against Earthshine's parity test:
+parity   2P  none  not shown
+reading                     
+2P        0     0          5
+P         1     1         10
+open      1    13         10
+
+all rows:
+review_id     P_d    teff   M1  n_transits  span_kms  K_twins_2P  twins_p01  twins_med  K1_P_min  P_3x_p95  ruwe reading invisible_secondary    parity  P_excluded_strict
+    R1011  3.2762 5785.19 1.04          19     137.2        72.6      125.0      148.0      21.0     121.0  1.00      2P                fits not shown              False
+    R1015  3.2043 5849.19 1.06          43     226.1        73.6      144.0      155.0      32.6     172.0  1.17      2P                fits not shown              False
+    R1031  1.2656 3471.00 0.43          32     126.7        74.0      140.0      154.0      24.8     140.0  1.27    open                fits not shown              False
+    R1036 28.5405 5453.00 0.92          39      99.6        33.9       67.0       78.0      36.6     160.0  0.89    open             no host       NaN               True
+    R1042 14.0838 4401.70 0.68          25      89.3        38.8       71.0       85.0      42.5     181.0  4.94    open             no host       NaN               True
+    R1075  3.8808 6072.00 1.13          18     124.2        70.6      119.0      143.0      56.0     248.0  1.50    open                fits       NaN               True
+    R1080  0.7824 6441.00 1.30          11       5.7       126.1      161.0      244.0      38.8     205.0  1.55       P                fits not shown              False
+    R1098  0.6589 5368.40 0.90           7      13.1       118.3       96.0      216.0      20.2     117.0 14.77       P             no host not shown              False
+    R1127 19.8230 5659.00 1.00          75      98.7        39.4       84.0       92.0      36.1     167.0  1.61    open               short       NaN               True
+    R1142  6.5699 6391.00 1.28          11      27.1        61.7       83.0      121.0      18.3     105.0  1.02       P                fits       NaN              False
+    R1153  4.4613 5858.33 1.06          22       8.9        65.9      117.0      136.0      39.4     190.0  2.39       P                fits        2P               True
+    R1182  4.7468 5918.00 1.08          12     108.9        65.0       88.0      128.0      47.7     215.0  0.91    open                fits       NaN               True
+    R1202  1.9680 6054.00 1.13          23     150.9        88.5      158.0      180.0      32.9     176.0  0.90    open                fits not shown              False
+    R1208  3.7389 6111.00 1.15          25      58.5        71.9      132.0      149.0      31.2     163.0  2.03       P                fits not shown              False
+    R1237  5.6722 8887.00 2.24          19     115.7        78.1      136.0      158.0      31.2     165.0  1.01    open               short       NaN               True
+    R1263  3.3137 5477.00 0.96          11     139.1        70.4       90.0      138.0      45.5     211.0  1.06    open                fits not shown               True
+    R1267 10.8808 5871.91 1.06          13     110.1        49.0       72.0       99.0      21.7     116.0  0.89    open               short       NaN              False
+    R1279  1.5494 6284.00 1.23          13      50.8        98.6      145.0      194.0      47.0     231.0  1.05       P                fits not shown              False
+    R1289  1.3744 6194.79 1.19          13     173.8       101.5      148.0      199.0      60.6     282.0  0.89    open                fits not shown               True
+    R1344  1.7145 6147.00 1.17          19     180.8        93.7      163.0      188.0      60.4     280.0  1.20    open                fits not shown               True
+    R1345  2.8061 5748.00 1.03          26     184.6        76.2      141.0      157.0      51.6     240.0  0.86    open                fits not shown               True
+    R1363  1.6535 6347.68 1.26          13     101.1        97.2      149.0      191.0      34.3     181.0  2.34    open                fits not shown              False
+    R1405  2.3471 4734.37 0.76          13      14.3        73.0      111.0      145.0      39.3     190.0  6.54       P             no host not shown               True
+    R1411  2.5443 5865.00 1.06          32     172.0        79.5      151.0      165.0      24.3     139.0  1.18      2P                fits not shown              False
+    R1414 11.5060 6096.00 1.14          11      85.1        49.3       62.0       97.0      30.2     145.0  1.32    open               short       NaN               True
+    R1420  9.6835 5622.00 1.00          13      74.8        49.9       74.0      100.0      38.6     175.0  1.09    open                fits       NaN               True
+    R1423 13.0156 6098.55 1.15          22     111.7        47.4       86.0      100.0      35.8     167.0  0.86    open               short       NaN              False
+    R1429 18.6266 6061.80 1.13          20      91.6        41.8       73.0       89.0      17.7      99.0  2.37    open               short       NaN              False
+    R1518  3.6288 5745.38 1.03          30     103.9        69.9      131.0      146.0      22.7     130.0  1.98    open                fits       NaN              False
+    R1556  1.9540 6793.00 1.45          20      50.1        96.4      168.0      194.0      19.7     119.0 22.91       P             no host not shown              False
+    R1576  2.2815 7193.00 1.61          26     181.3        94.8      175.0      194.0      50.7     247.0  1.98    open                fits        2P               True
+    R1577  5.6661 5778.00 1.04          19      81.0        60.5      102.0      124.0      24.7     133.0  0.99    open                fits       NaN              False
+    R1594  1.6028 6247.00 1.21          24     154.4        96.9      177.0      197.0      26.3     150.0  0.91      2P                fits not shown              False
+    R1601  0.5671 5692.00 1.01          35     112.2       129.0      247.0      263.0      67.5     326.0  1.10       P                fits not shown               True
+    R1602  1.9957 9099.00 2.14          17     115.4       109.0      179.0      217.0      60.1     286.0  1.11    open             no host not shown               True
+    R1605  0.7972 5748.00 0.99          31      52.9       114.6      217.0      234.0      35.4     194.0 20.95       P             no host not shown              False
+    R1610  2.1882 5973.00 1.10          27     144.2        84.6      157.0      174.0      34.1     180.0  1.04    open                fits not shown              False
+    R1629  2.4203 5917.00 1.08          28     187.8        81.4      151.0      168.0      37.4     192.0  0.94    open                fits not shown              False
+    R1658  1.6565 6016.00 1.11          19     176.3        93.2      159.0      188.0      20.9     123.0  0.87      2P                fits not shown              False
+     R962  3.9510 6524.00 1.34          19      46.6        74.2      127.0      151.0      16.2      99.0  1.48       P                fits not shown              False
+     R987  3.6185 5908.44 1.07          20      53.0        71.0      124.0      145.0      10.6      74.0  3.13       P                fits not shown              False
