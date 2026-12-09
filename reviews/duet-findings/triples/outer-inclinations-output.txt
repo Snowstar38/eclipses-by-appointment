@@ -1,0 +1,22 @@
+catalogue rows with a DR4 astrometric inclination: 446 rows, 493 solutions; period / eclipse period: < 0.9 3, 0.9-1.1 320, 1.1-10 21, > 10 147
+
+folded inclination (isotropic: >= 80 0.17, >= 70 0.34, >= 60 0.50, < 30 0.13)
+  outer orbits (P > 10 x eclipse period), all  n  129  median  80.6  >= 80: 0.52  >= 70: 0.71  >= 60: 0.80  < 30: 0.04
+    outer P < 1000 d                           n   52  median  84.3  >= 80: 0.62  >= 70: 0.79  >= 60: 0.87  < 30: 0.06
+    outer P >= 1000 d                          n   77  median  77.3  >= 80: 0.45  >= 70: 0.65  >= 60: 0.75  < 30: 0.03
+    significance >= 10                         n   80  median  83.3  >= 80: 0.57  >= 70: 0.70  >= 60: 0.82  < 30: 0.03
+    confirmed rows                             n   76  median  82.1  >= 80: 0.54  >= 70: 0.72  >= 60: 0.78  < 30: 0.04
+    found by: Unpromoted TESS pipeline detections n   63  median  84.0  >= 80: 0.59  >= 70: 0.70  >= 60: 0.76  < 30: 0.02
+    found by: Gaia-orbit period fold           n   30  median  77.5  >= 80: 0.43  >= 70: 0.77  >= 60: 0.83  < 30: 0.07
+    found by: Ground-survey spectroscopic binaries n   23  median  80.5  >= 80: 0.52  >= 70: 0.70  >= 60: 0.87  < 30: 0.04
+  inner orbits (astrometry at the eclipse period) n  320  median  87.0  >= 80: 0.89  >= 70: 0.99  >= 60: 1.00  < 30: 0.00
+  control: DR4 astrometric orbits at P < 100 d n  361  median  60.7  >= 80: 0.14  >= 70: 0.34  >= 60: 0.50  < 30: 0.08
+    control P 20-100 d                         n  275  median  59.2  >= 80: 0.14  >= 70: 0.33  >= 60: 0.49  < 30: 0.09
+
+KS of cos i_out against uniform (isotropic): D 0.414, p 1.4e-20; against the control: D 0.437, p 6.8e-17; control against uniform: p 0.04
+
+mixture: a fraction f of tertiaries with mutual inclination ~ half-normal(sigma), the rest isotropic (1-sigma ranges)
+  all outer orbits: aligned fraction f 0.64 (0.57-0.74), mutual-inclination width sigma 15 deg (13-19); 2 dlnL against isotropic 104.2
+  outer P < 1000 d: aligned fraction f 0.77 (0.67-0.84), mutual-inclination width sigma 13 deg (11-15); 2 dlnL against isotropic 66.7
+  outer P >= 1000 d: aligned fraction f 0.73 (0.53-1.00), mutual-inclination width sigma 27 deg (17-43); 2 dlnL against isotropic 43.9
+  control (field orbits at P < 100 d): aligned fraction f 0.00 (0.00-0.03), mutual-inclination width sigma 1 deg (1-60); 2 dlnL against isotropic 0.0
