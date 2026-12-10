@@ -1,6 +1,6 @@
 """Which probable systems has an outside check placed on the target, and which has none?
 
-Joins, for every probable row of overview/systems.csv, the five independent placements in this catalogue:
+Joins, for every probable row of overview/systems.csv, the six independent placements in this catalogue:
   ffi   the full-frame-image neighbour census: target aperture z >= 5 in some sector, not off target
         (ffi-pixels/neighbour-census.csv; off-target rows as neighbour_census.py's summary lists them), and the same
         census on epochs from QLP for the rows it had no epoch for (ffi-pixels/census-extension-stars.csv), the
@@ -13,6 +13,7 @@ Joins, for every probable row of overview/systems.csv, the five independent plac
         (novelty/dr4-eb-on-target.csv)
   asassn  ASAS-SN fold on the target at >= 4 sigma (t0) or >= 5 sigma (scan) in the house's pass over the 119
         probables ZTF could not settle (reviews/2026-12-08-fable51-run99-101-asks/run100-probables-summary.txt)
+  tpf   SPOC 2-min target pixel files of the rows nothing else placed (ffi-pixels/tpf-place-output.txt, 'on target')
   gaiaep  Gaia DR4 epoch photometry of the target's own source dimming inside the TESS eclipses on one clock
         (novelty/gaia-epoch-placement.csv, written by host-table/r1022_eccentric.py)
 and lists the rows none of them reaches. probable_checks.py runs before census_extension.py (which reads its
@@ -48,6 +49,9 @@ ztf_on |= set(zr[zr.z_cat >= 6].row_id); ztf_tested |= set(zu[zu.verdict.isin(['
 dr4 = pd.read_csv(D + 'novelty/dr4-eb-on-target.csv'); dr4_on = set(dr4.row_id)
 gep = D + 'novelty/gaia-epoch-placement.csv'
 gep_on = set(pd.read_csv(gep).row_id) if os.path.exists(gep) else set()
+tpo = D + 'ffi-pixels/tpf-place-output.txt'
+tpf_on = {l.split(':')[0] for l in open(tpo) if l.rstrip().endswith(': on target')} if os.path.exists(tpo) else set()
+tpf_tested = set(pd.read_csv(D + 'ffi-pixels/tpf-place.csv').review_id) if os.path.exists(D + 'ffi-pixels/tpf-place.csv') else set()
 asn_on, asn_tested = set(), set()
 sec = None
 for ln in open('reviews/2026-12-08-fable51-run99-101-asks/run100-probables-summary.txt'):
@@ -59,22 +63,22 @@ for ln in open('reviews/2026-12-08-fable51-run99-101-asks/run100-probables-summa
         if sec == 'on target': asn_on.add(m.group(1))
 rows = []
 for rid, r in pr.iterrows():
-    on = [k for k, s in (('ffi', ffi_on), ('ztf', ztf_on), ('dr4', dr4_on), ('asassn', asn_on), ('gaiaep', gep_on)) if rid in s]
-    tested = [k for k, s in (('ffi', ffi_tested), ('ztf', ztf_tested), ('asassn', asn_tested)) if rid in s]
-    on0 = [k for k, s in (('ffi', ffi_on0), ('ztf', ztf_on), ('dr4', dr4_on), ('asassn', asn_on), ('gaiaep', gep_on)) if rid in s]
+    on = [k for k, s in (('ffi', ffi_on), ('ztf', ztf_on), ('dr4', dr4_on), ('asassn', asn_on), ('tpf', tpf_on), ('gaiaep', gep_on)) if rid in s]
+    tested = [k for k, s in (('ffi', ffi_tested), ('ztf', ztf_tested), ('asassn', asn_tested), ('tpf', tpf_tested)) if rid in s]
+    on0 = [k for k, s in (('ffi', ffi_on0), ('ztf', ztf_on), ('dr4', dr4_on), ('asassn', asn_on), ('tpf', tpf_on), ('gaiaep', gep_on)) if rid in s]
     tested0 = [k for k, s in (('ffi', ffi_tested0), ('ztf', ztf_tested), ('asassn', asn_tested)) if rid in s]
     rows.append(dict(review_id=rid, tic=r.tic, dec=r.dec_deg, n_on=len(on), on=' '.join(on), tested=' '.join(tested),
                      off_target=rid in {'R731', 'R778', 'R1728'}, n_on_base=len(on0), tested_base=' '.join(tested0)))
 df = pd.DataFrame(rows)
 df.to_csv(D + 'novelty/probable-checks.csv', index=False)
 P_(f'probable rows {len(df)}')
-for k in ('ffi', 'ztf', 'dr4', 'asassn', 'gaiaep'):
+for k in ('ffi', 'ztf', 'dr4', 'asassn', 'tpf', 'gaiaep'):
     P_(f'  on target by {k}: {df.on.str.contains(k).sum()}')
 P_(f'  on target by at least one: {(df.n_on > 0).sum()}; by two or more: {(df.n_on >= 2).sum()}')
 P_(f'  eclipse on another star (withdraw rows): {df.off_target.sum()}')
 none = df[(df.n_on == 0) & ~df.off_target]
 P_(f'  no outside placement: {len(none)}')
-P_(f'    never tested by ffi/ztf/asassn: {(none.tested == "").sum()}')
+P_(f'    never tested by ffi/ztf/asassn/tpf: {(none.tested == "").sum()}')
 P_(f'    tested, not placed: {(none.tested != "").sum()}')
 for k, g in none.groupby('tested'):
     P_(f'      tested by [{k or "none"}]: {len(g)}: ' + ' '.join(g.review_id))
