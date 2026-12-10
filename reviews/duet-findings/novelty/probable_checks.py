@@ -3,7 +3,8 @@
 Joins, for every probable row of overview/systems.csv, the six independent placements in this catalogue:
   ffi   the full-frame-image neighbour census: target aperture z >= 5 in some sector, not off target
         (ffi-pixels/neighbour-census.csv; off-target rows as neighbour_census.py's summary lists them), and the same
-        census on epochs from QLP for the rows it had no epoch for (ffi-pixels/census-extension-stars.csv), the
+        census on epochs from QLP for the rows it had no epoch for (ffi-pixels/census-extension-stars.csv) and, on the QLP
+        clocks of novelty/gaia_epoch_unplaced.py, for the rows still unplaced (ffi-pixels/census-unplaced-stars.csv), the
         period-free rows with one reviewed epoch (ffi-pixels/single-events*.csv, and A40's two sector-79 eclipses from a40_s79.py: target aperture at >= 5 sigma, difference
         peak within 1.5 px), and the
         per-system pixel checks of neighbour_check.py (target aperture z >= 5 in some sector)
@@ -39,6 +40,9 @@ nc = pd.read_csv(D + 'ffi-pixels/neighbour-check.csv')          # the narrow-win
 ffi_on |= set(nc[nc.tgt_ppt/nc.tgt_err >= 5].review_id) - off; ffi_tested |= set(nc.review_id)
 ffi_on0, ffi_tested0 = set(ffi_on), set(ffi_tested)              # before the extension (census_extension.py's input)
 ffi_on |= set(ext[ext.verdict == 'on target'].review_id); ffi_tested |= set(ext.review_id)
+cu = D + 'ffi-pixels/census-unplaced-stars.csv'      # the census on TESS's own clocks for the rows still unplaced (census_unplaced.py)
+if os.path.exists(cu):
+    cu = pd.read_csv(cu); ffi_on |= set(cu[cu.verdict == 'on target'].review_id); ffi_tested |= set(cu.review_id)
 for f in ('single-events.csv', 'single-events-r761.csv', 'single-events-a40.csv'):   # period-free rows with one reviewed epoch (single_events.py)
     if os.path.exists(D + 'ffi-pixels/' + f):
         se = pd.read_csv(D + 'ffi-pixels/' + f)
