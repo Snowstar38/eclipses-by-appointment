@@ -15,7 +15,8 @@ Joins, for every probable row of overview/systems.csv, the six independent place
         probables ZTF could not settle (reviews/2026-12-08-fable51-run99-101-asks/run100-probables-summary.txt)
   tpf   SPOC 2-min target pixel files of the rows nothing else placed (ffi-pixels/tpf-place-output.txt, 'on target')
   gaiaep  Gaia DR4 epoch photometry of the target's own source dimming inside the TESS eclipses on one clock
-        (novelty/gaia-epoch-placement.csv, written by host-table/r1022_eccentric.py)
+        (novelty/gaia-epoch-placement.csv, written by host-table/r1022_eccentric.py; and novelty/gaia-epoch-unplaced.csv,
+        written by novelty/gaia_epoch_unplaced.py, verdict 'on target')
 and lists the rows none of them reaches. probable_checks.py runs before census_extension.py (which reads its
 list of untested rows) and again after it.
 
@@ -49,6 +50,9 @@ ztf_on |= set(zr[zr.z_cat >= 6].row_id); ztf_tested |= set(zu[zu.verdict.isin(['
 dr4 = pd.read_csv(D + 'novelty/dr4-eb-on-target.csv'); dr4_on = set(dr4.row_id)
 gep = D + 'novelty/gaia-epoch-placement.csv'
 gep_on = set(pd.read_csv(gep).row_id) if os.path.exists(gep) else set()
+geu = D + 'novelty/gaia-epoch-unplaced.csv'
+if os.path.exists(geu):
+    g = pd.read_csv(geu); gep_on |= set(g[g.verdict.fillna('').str.startswith('on target')].row_id)
 tpo = D + 'ffi-pixels/tpf-place-output.txt'
 tpf_on = {l.split(':')[0] for l in open(tpo) if l.rstrip().endswith(': on target')} if os.path.exists(tpo) else set()
 tpf_tested = set(pd.read_csv(D + 'ffi-pixels/tpf-place.csv').review_id) if os.path.exists(D + 'ffi-pixels/tpf-place.csv') else set()
