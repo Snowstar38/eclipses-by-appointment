@@ -1,0 +1,40 @@
+54 single-sector rows timed; 29 with the tabled period beyond 3 sigma of the sector's own
+fold scatter lower at the sector's period in 17 of 29; equal within 3% in 12: ['R1559', 'R1594', 'R1689', 'R1526', 'R993', 'R1031', 'R1024', 'R1028', 'R1021', 'R1016', 'R1564', 'R1023']
+DR4 velocity period on the same scale: 3; sector minus DR4: R1683 +0.8 sigma, R1609 +0.6 sigma, R1622 +1.5 sigma
+ZTF period: 8; sector minus ZTF: R1626 -0.9, R1034 -3.6, R1586 +0.5, R1558 -2.3, R1594 +0.9, R1689 +1.0, R1021 +2.4, R1564 +1.6; tabled minus ZTF: R1626 +57, R1034 +271, R1586 -14, R1558 -45, R1594 +6, R1689 +10, R1021 -8, R1564 -6
+tabled period misplaces the 2026-12-10 primary by more than its duration (and 3x the best period's carried error): 22
+review_id  sector  n_primaries    P_tab   P_best  eP_best   best_from  z_tab  scatter_tab_ppt  scatter_sector_ppt  miss_h_2026  best_err_h_2026  dur_h
+    R1626      22            3 5.905855 5.898504 0.000130         ZTF   31.3            16.45                4.59         73.8              1.3    3.4
+    R1563      70            7 3.023616 3.031156 0.000033 TESS sector -231.3             8.04                2.53        -69.7              0.3    5.2
+    R1683      20            4 6.292617 6.286329 0.000063  TESS + DR4    7.3            10.02                7.21         60.5              0.6    5.8
+    R1034      82            4 7.446961 7.438080 0.000033         ZTF  127.4            13.49                4.24         23.7              0.1    3.9
+    R1033      87            8 2.635855 2.637843 0.000109 TESS sector  -18.2             2.90                2.67        -12.7              0.7   10.1
+    R1527      80            7 2.034723 2.035851 0.000017 TESS sector  -66.3             2.72                1.91        -12.0              0.2    4.0
+    R1586      50            7 2.491982 2.492682 0.000052         ZTF   -8.9             6.76                6.45        -11.5              0.8    4.2
+    R1609      47           11 2.006198 2.006655 0.000009  TESS + DR4  -44.6             2.90                1.97         -9.8              0.2    3.2
+     R996      82            4 6.194101 6.191361 0.000062 TESS sector   44.1             3.25                2.19          8.9              0.2    4.1
+    R1536      73           22 0.777711 0.777957 0.000007 TESS sector  -34.7             0.86                0.81         -8.2              0.2    2.6
+    R1623      51           10 1.006198 1.006366 0.000017 TESS sector  -10.1             3.66                3.45         -6.7              0.7    2.7
+    R1027      91            5 3.909975 3.908270 0.000134 TESS sector   12.7            11.33                9.23          6.2              0.5    4.1
+    R1622      50            7 2.068560 2.068864 0.000014  TESS + DR4  -13.2             1.40                1.29         -6.0              0.3    2.6
+    R1558      75            9 1.982102 1.982553 0.000010         ZTF  -20.1             5.35                5.04         -5.7              0.1    2.3
+    R1559      80            4 3.669826 3.668942 0.000068 TESS sector   13.1             6.08                6.02          5.2              0.4    3.8
+    R1594      55           16 1.602827 1.602605 0.000039         ZTF    3.6             2.29                2.25          5.2              0.9    1.8
+    R1689      50            6 2.394580 2.394320 0.000027         ZTF   12.5            10.07               10.14          4.4              0.5    2.7
+    R1534      80           17 0.953868 0.954037 0.000004 TESS sector  -44.5             1.70                1.47         -3.7              0.1    2.2
+    R1526      80            4 5.386354 5.387291 0.000097 TESS sector   -9.7             6.34                6.35         -3.7              0.4    3.6
+     R986      91            5 3.748693 3.747771 0.000088 TESS sector   10.5             6.90                6.51          3.6              0.3    3.2
+     R993      83           15 1.696899 1.696634 0.000025 TESS sector   10.7             3.36                3.31          3.1              0.3    2.0
+    R1031      79           12 1.265638 1.265531 0.000029 TESS sector    3.7             3.89                3.80          1.9              0.5    0.9
+    R1024      92            7 3.264070 3.263655 0.000115 TESS sector    3.6             3.80                3.77          1.7              0.5    3.4
+    R1001      91            3 6.827161 6.827990 0.000074 TESS sector  -11.2             4.50                4.21         -1.7              0.2    3.9
+    R1028      91            3 5.578611 5.579242 0.000121 TESS sector   -5.2             4.00                3.97         -1.7              0.3    3.0
+    R1021      91            3 7.089024 7.089830 0.000098         ZTF   -8.1            12.72               12.35         -1.6              0.2    8.4
+    R1016      92            5 4.167905 4.167579 0.000055 TESS sector    5.9             1.54                1.54          1.1              0.2    3.3
+    R1564      79            3 5.764347 5.764568 0.000037         ZTF   -3.4             4.55                4.47         -0.8              0.1    4.6
+    R1023      92            5 4.315337 4.315522 0.000047 TESS sector   -4.0             2.61                2.59         -0.6              0.1    4.3
+
+control: 322 host rows with a sweep-fitted period; the tabled ephemeris strays by more than half the eclipse's duration by 2026-12-10 for 2: R1132 (+3.7 h, T14 5.99 h, 6 sectors), R1531 (+17.6 h, T14 3.28 h, 2 sectors)
+
+inside the sector, the tabled period moves the eclipse across the timed cycles by 1-76 min (median 6) for the 29 rows beyond 3 sigma, against eclipses of 0.9-10.1 h; R1023 1, R1564 2, R1016 2, R1689 3, R1028 3, R1031 3, R1001 4, R1594 4, R1024 4, R1622 5, R1021 5, R993 5, R1526 5, R1623 6, R1559 6, R1534 7, R986 7, R1558 7, R1609 8, R1536 11, R1586 11, R996 12, R1027 15, R1527 16, R1033 23, R1683 24, R1626 33, R1034 40, R1563 76
+catalogue rows outside the host table in one sector (one_sector_catalogue.py): 22 timed, 1 beyond 3 sigma (R1878 +7.8 sigma, +0.8 h by 2026-12-10)

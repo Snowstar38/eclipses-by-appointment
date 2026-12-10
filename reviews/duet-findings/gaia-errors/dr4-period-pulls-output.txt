@@ -1,0 +1,13 @@
+113 host rows with a DR4 velocity orbit; 92 at P, 2P or P/2 of a TESS period ({1: 89, 2: 3}); TESS sources {'sweep': 49, 'timed': 22, 'tabled, 4+ sectors': 15, 'one sector': 6}; 3 more have no DR4 period error
+all: n 92, median pull +0.09, robust width 1.21, |pull| > 3: 0 (0.000), > 5: 0
+SB1: n 85, median pull +0.05, robust width 1.07, |pull| > 3: 0 (0.000), > 5: 0
+other types: n 7, median pull +0.48, robust width 0.99, |pull| > 3: 0 (0.000), > 5: 0
+  goodness of fit low (-1.7 to 2.1): n 31, robust width 1.03, |pull| > 3: 0
+  goodness of fit mid (2.2 to 6.3): n 30, robust width 1.29, |pull| > 3: 0
+  goodness of fit high (6.3 to 17.4): n 31, robust width 1.23, |pull| > 3: 0
+Spearman |pull| against goodness of fit: rho -0.04, p 0.706
+
+rows beyond 3 sigma:
+Empty DataFrame
+Columns: [review_id, solution_type, mult, P_tess, tess_source, P_dr4, eP_dr4, gof, pull]
+Index: []

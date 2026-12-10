@@ -1,0 +1,20 @@
+
+R1683: first pass on the tabled 6.292617 d gives 6.287738 d; the template is refolded there
+R1683 TIC 321414434: template period 6.287738 d, tabled 6.292617 d, DR4 6.286325 +- 0.000063 d; T0 BTJD 1865.82213 (template tess-spoc s20); sectors with primaries: [20]
+  in-sector primaries (tess-spoc): n 4, P 6.287004 +- 0.000388 d (chi2 6.3 for 2, error scaled x1.78); tabled +14.5 sigma, DR4 -1.7 sigma from it; DR4 vs tabled moves the sector's last eclipse -27.2 min from its first
+  in-sector both eclipses (tess-spoc): n 7, P 6.286900 +- 0.000393 d (chi2 18.2 for 4, error scaled x2.14); tabled +14.6 sigma, DR4 -1.4 sigma from it; DR4 vs tabled moves the sector's last eclipse -31.7 min from its first
+
+R1609: first pass on the tabled 2.006198 d gives 2.006653 d; the template is refolded there
+R1609 TIC 361921855: template period 2.006653 d, tabled 2.006198 d, DR4 2.006642 +- 0.000023 d; T0 BTJD 2583.44794 (template tess-spoc s47); sectors with primaries: [47]
+  in-sector primaries (tess-spoc): n 11, P 2.006647 +- 0.000011 d (chi2 10.1 for 9, error scaled x1.06); tabled -40.4 sigma, DR4 -0.2 sigma from it; DR4 vs tabled moves the sector's last eclipse +7.7 min from its first
+  in-sector both eclipses (tess-spoc): n 23, P 2.006629 +- 0.000026 d (chi2 140.2 for 20, error scaled x2.65); tabled -16.6 sigma, DR4 +0.4 sigma from it; DR4 vs tabled moves the sector's last eclipse +8.0 min from its first
+
+R1622: first pass on the tabled 2.06856 d gives 2.068873 d; the template is refolded there
+R1622 TIC 457896311: template period 2.068873 d, tabled 2.06856 d, DR4 2.068849 +- 0.000017 d; T0 BTJD 2672.74490 (template tess-spoc s50); sectors with primaries: [50]
+  in-sector primaries (tess-spoc): n 7, P 2.068905 +- 0.000025 d (chi2 3.5 for 5, error scaled x1.00); tabled -13.8 sigma, DR4 -1.9 sigma from it; DR4 vs tabled moves the sector's last eclipse +4.2 min from its first
+  in-sector both eclipses (tess-spoc): n 15, P 2.068927 +- 0.000026 d (chi2 22.3 for 12, error scaled x1.36); tabled -13.9 sigma, DR4 -2.5 sigma from it; DR4 vs tabled moves the sector's last eclipse +5.2 min from its first
+
+Periods side by side, and how far the tabled period puts each eclipse from where it is on 2026-12-10:
+  R1683: TESS sector 6.287004 +- 0.000388, DR4 velocities 6.286325 +- 0.000063, DR4 photometry 6.286758 d (-0.6 sigma); tabled 6.292617. Weighted TESS + DR4 velocities 6.286342 +- 0.000062 d. After 401 cycles the tabled period is +54.0 h off (new period's own error 3.7 h with TESS alone, 0.6 h combined)
+  R1609: TESS sector 2.006647 +- 0.000011, DR4 velocities 2.006642 +- 0.000023; tabled 2.006198. Weighted TESS + DR4 velocities 2.006646 +- 0.000010 d. After 898 cycles the tabled period is -9.7 h off (new period's own error 0.2 h with TESS alone, 0.2 h combined)
+  R1622: TESS sector 2.068905 +- 0.000025, DR4 velocities 2.068849 +- 0.000017; tabled 2.06856. Weighted TESS + DR4 velocities 2.068867 +- 0.000014 d. After 827 cycles the tabled period is -6.9 h off (new period's own error 0.5 h with TESS alone, 0.3 h combined)
