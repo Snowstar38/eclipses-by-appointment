@@ -4,7 +4,7 @@ Joins, for every probable row of overview/systems.csv, the six independent place
   ffi   the full-frame-image neighbour census: target aperture z >= 5 in some sector, not off target
         (ffi-pixels/neighbour-census.csv; off-target rows as neighbour_census.py's summary lists them), and the same
         census on epochs from QLP for the rows it had no epoch for (ffi-pixels/census-extension-stars.csv), the
-        period-free rows with one reviewed epoch (ffi-pixels/single-events*.csv: target aperture at >= 5 sigma, difference
+        period-free rows with one reviewed epoch (ffi-pixels/single-events*.csv, and A40's two sector-79 eclipses from a40_s79.py: target aperture at >= 5 sigma, difference
         peak within 1.5 px), and the
         per-system pixel checks of neighbour_check.py (target aperture z >= 5 in some sector)
   ztf   ZTF eclipse on the target (ztf/ztf-eclipse-check-probable.csv, verdict 'eclipse on target'; and the same test
@@ -39,7 +39,7 @@ nc = pd.read_csv(D + 'ffi-pixels/neighbour-check.csv')          # the narrow-win
 ffi_on |= set(nc[nc.tgt_ppt/nc.tgt_err >= 5].review_id) - off; ffi_tested |= set(nc.review_id)
 ffi_on0, ffi_tested0 = set(ffi_on), set(ffi_tested)              # before the extension (census_extension.py's input)
 ffi_on |= set(ext[ext.verdict == 'on target'].review_id); ffi_tested |= set(ext.review_id)
-for f in ('single-events.csv', 'single-events-r761.csv'):   # period-free rows with one reviewed epoch (single_events.py)
+for f in ('single-events.csv', 'single-events-r761.csv', 'single-events-a40.csv'):   # period-free rows with one reviewed epoch (single_events.py)
     if os.path.exists(D + 'ffi-pixels/' + f):
         se = pd.read_csv(D + 'ffi-pixels/' + f)
         ffi_on |= set(se[(se.tgt_ppt / se.tgt_err >= 5) & (se.peak_dist < 1.5)].review_id) - off; ffi_tested |= set(se.review_id)
