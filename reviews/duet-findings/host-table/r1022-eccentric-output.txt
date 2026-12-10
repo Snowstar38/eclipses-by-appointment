@@ -1,0 +1,31 @@
+R1022 (TIC 100840080): TESS sector 91 SPOC SAP, 12440 points, BTJD 3775.29-3799.63
+1. trapezoids (width = mid-ingress to mid-egress)
+   BTJD 3779.61106 +- 0.00007  depth 330.5 +- 0.6 ppt  width 2.719 +- 0.005 h  ingress 2.05 h
+   BTJD 3781.60176 +- 0.00010  depth 204.3 +- 0.4 ppt  width 3.460 +- 0.007 h  ingress 2.44 h
+   BTJD 3793.24454 +- 0.00007  depth 332.5 +- 0.6 ppt  width 2.725 +- 0.005 h  ingress 2.05 h
+   BTJD 3795.23537 +- 0.00010  depth 205.3 +- 0.4 ppt  width 3.498 +- 0.007 h  ingress 2.45 h
+   spacings: primary 13.63348 d, secondary 13.63360 d -> P 13.63354 d; primary to secondary 1.99070 and 1.99083 d (phase 0.14602)
+   Gaia DR4 SB1: P 13.63181 +- 0.001 d (+1.7 sigma); the host table holds 6.82187 d (2P = 13.64374)
+2. eclipse model, u 0.5: rms 1.51 ppt per 4-min bin over 1296 bins; star 1 occulted at the deeper eclipse
+   e cos w  -0.58927 +- 0.00006 (formal)
+   e sin w  +0.10798 +- 0.00081 (formal)
+   cos i    +0.03259 +- 0.00048 (formal)
+   R1/a     +0.04431 +- 0.00005 (formal)
+   R2/R1    +0.65455 +- 0.00428 (formal)
+   J        +0.70407 +- 0.00171 (formal)
+   u 0.3: e 0.5997  w 169.15  i 88.19  R1/a 0.0435  R2/R1 0.664  J 0.699  rms 1.499
+   u 0.4: e 0.5994  w 169.38  i 88.17  R1/a 0.0439  R2/R1 0.658  J 0.701  rms 1.499
+   u 0.5: e 0.5991  w 169.62  i 88.13  R1/a 0.0443  R2/R1 0.655  J 0.704  rms 1.514
+   u 0.6: e 0.5988  w 169.84  i 88.08  R1/a 0.0447  R2/R1 0.653  J 0.708  rms 1.545
+   u 0.7: e 0.5986  w 170.03  i 88.00  R1/a 0.0451  R2/R1 0.655  J 0.713  rms 1.589
+   e 0.5991 (0.5986-0.5997 over u), w 169.62 deg (169.15-170.03)
+   Gaia DR4 SB1: e 0.63 +- 0.0102 (-3.0 sigma), w 163.63 +- 2.17 (+2.8 sigma); e cos w -0.5893 against -0.6045, e sin w +0.1080 against +0.1776
+   periastron BTJD 3766.769; star 1 occulted 12.842 d and in front 1.199 d after it (Gaia DR4: 13.010 and 1.221 d); carried back 208 cycles on P it is BTJD 930.992 against DR4's 930.83 +- 0.0694
+   mass function with DR4 K1 61.78 km/s and this e: 0.171 Msun; a1 sin i 13.33 Rsun
+3. Gaia DR4 G epochs: 54 transits, BTJD -55.4-1765.5
+   period scan +-0.0006 d with the TESS shape: best P 13.633594 d (13.633584-13.633604 at chi2 + 1), chi2 29.2 for 54; at the TESS-only P 13.63354: chi2 67.8; at P +-0.0002 d: 728, 195
+   BTJD  302.9696  G +100.7 mmag  model  +97.7  primary (phase 0.9945)
+   BTJD 1202.9152  G +217.8 mmag  model +215.5  primary (phase 0.0039)
+   BTJD 1368.3803  G  +97.9 mmag  model +109.2  secondary (phase 0.1405)
+   BTJD 1368.4543  G +242.3 mmag  model +252.6  secondary (phase 0.1459)
+   Gaia points the model puts in eclipse while the star reads within 50 mmag of median: 0; points fainter than 50 mmag outside the model eclipses: 0

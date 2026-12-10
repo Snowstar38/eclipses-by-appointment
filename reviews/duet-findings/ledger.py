@@ -747,6 +747,14 @@ put('R1253', 'host', 'limitation', 'add: a triple: light travel on Gaia DR4\'s e
 put('R1125', 'host', 'limitation', 'add: a triple on Gaia DR4\'s 6.9-yr orbit with a dark tertiary of about 0.6 Msun; the eclipse times also need a slow period change of -0.74 min per yr^2', 'favoured',
     'DR4 epoch velocities give K3 3.4 +- 0.6 km/s on the astrometric orbit (light travel 372 s); sixteen sector means on that fixed orbit chi2 251 -> 11.4 for 12 with the quadratic term',
     'reviews/duet-findings/triples/dr4-batch2-timing-output.txt')
+R22 = 'reviews/duet-findings/host-table/r1022-eccentric-output.txt'
+put('R1022', 'period', 'adopted_period_days', 13.633594, 'proposed',
+    'two conjunctions of one eccentric orbit (e 0.599, w 169.6): TESS s91 times give 13.6335 d and Gaia DR4 G epochs at both eclipses fix 13.633594 (+-0.00001) over 3,500 d; DR4 SB1 13.63181 +- 0.0010', R22)
+put('R1022', 'secondary', 'adopted_epoch_btjd, secondary_phase, depth_ppt, secondary_depth_ppt',
+    'T0 3779.61106 (331 ppt); secondary at phase 0.14602 of 13.633594 d, 205 ppt; eccentric (e 0.599, w 169.6 from the eclipses)',
+    'proposed', 'trapezoid and eccentric two-sphere fits to the four s91 eclipses', R22)
+put('R1022', 'host', 'limitation', 'add: eccentric orbit; the secondary sits 1.991 d after the primary, so a P/2 fold shows it at phase 0.292',
+    'proposed', 'eclipse model and Gaia DR4 SB1 agree on the eccentricity (0.599 against 0.630 +- 0.010)', R22)
 # a period decision replaces the general rewording of the same row
 for rid, field in list(rows):
     if field == 'text' and (rid, 'period') in rows:
