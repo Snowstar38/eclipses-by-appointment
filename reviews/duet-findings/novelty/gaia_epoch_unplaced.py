@@ -92,12 +92,14 @@ def fit(m, w, pred):
     c, a = np.linalg.lstsq(A*s[:, None], m*s, rcond=None)[0]
     return a, np.sum(w*(m - c - a*pred)**2), np.sum(w*(m - np.average(m, weights=w))**2)
 
-def narrow(T, F, P, t0):
-    """Narrow dips at conjunction under a four-harmonic (plus quadratic) fit per sector; 1.5-h boxes."""
+def narrow(T, F, P, t0, K=4):
+    """Narrow dips at conjunction under a K-harmonic (plus quadratic) fit per sector; 1.5-h boxes. Harmonics to 12 model
+    any feature wider than about P/12 at its phase, so a dip that survives them is narrower than a smooth ellipsoidal
+    light curve can make."""
     t = np.concatenate(T); res = []
     for tt, ff in zip(T, F):
         ph = 2*np.pi*(tt - t0)/P; tc = (tt - tt.mean())/np.ptp(tt)
-        A = np.column_stack([np.ones_like(tt), tc, tc**2] + [fn(k*ph) for k in range(1, 5) for fn in (np.cos, np.sin)])
+        A = np.column_stack([np.ones_like(tt), tc, tc**2] + [fn(k*ph) for k in range(1, K + 1) for fn in (np.cos, np.sin)])
         res.append(ff - A @ np.linalg.lstsq(A, ff, rcond=None)[0])
     res = np.concatenate(res); sig = 1.4826*np.median(np.abs(res)); ph = ((t - t0)/P) % 1; out = []
     for c0 in (0, 0.5):
@@ -152,8 +154,10 @@ def main():
             p_(f'      BTJD {tg[j]:8.3f}: Gaia {mg[j]*1e3:+7.1f} mmag, TESS template {p[j]*1e3:+7.1f}')
         if r in ('R678', 'R1863', 'R1875'):
             (d0, e0), (d5, e5) = narrow(T, F, P, t0)
-            rec |= dict(narrow_ppt_0=round(d0, 2), narrow_ppt_05=round(d5, 2))
-            p_(f'   double wave; narrow 1.5-h dips under four harmonics: {d0:.2f} +- {e0:.2f} ppt at phase 0, {d5:.2f} +- {e5:.2f} at 0.5')
+            (c0, f0), (c5, f5) = narrow(T, F, P, t0, 12)
+            rec |= dict(narrow_ppt_0=round(d0, 2), narrow_ppt_05=round(d5, 2), narrow12_ppt_0=round(c0, 2), narrow12_ppt_05=round(c5, 2))
+            p_(f'   double wave; narrow 1.5-h dips under four harmonics: {d0:.2f} +- {e0:.2f} ppt at phase 0, {d5:.2f} +- {e5:.2f} at 0.5; '
+               f'under twelve: {c0:.2f} +- {f0:.2f} and {c5:.2f} +- {f5:.2f}')
         rec['verdict'] = verdict(rec, jit)
         p_(f"   verdict: {rec['verdict']}")
         rows.append(rec)
