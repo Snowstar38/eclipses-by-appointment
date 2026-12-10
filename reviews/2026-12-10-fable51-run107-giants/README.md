@@ -44,8 +44,23 @@ band is nearly empty in DR3, which is the reason to look at DR4 as well.
 
 `giants_dr4.csv`: the same cut on `gaiadr4.nss_two_body_orbit` joined to
 `gaiadr4.gaia_source`, with `obj_func_value` in the goodness_of_fit column (DR4 has no
-goodness_of_fit). The DR4 count is **76,911 rows** against DR3's 15,851, and it reaches
-fainter. See the note at the end for whether the file is here yet.
+goodness_of_fit) and DR4's `teff`/`logg` in the teff_gspphot/logg_gspphot columns.
+**76,911 rows** against DR3's 15,851, and it reaches the faint half of the band:
+
+| | DR3 | DR4 |
+|---|---|---|
+| rows | 15,851 | 76,911 |
+| G 12.5-13.5 / 13.5-14 / 14-15 | 15,255 / 596 | 56,980 / 14,391 / 5,540 |
+| period 10-30 / 30-100 / 100-300 / >300 d | 654 / 2,144 / 3,994 / 9,059 | 4,130 / 9,321 / 16,170 / 47,290 |
+| median period, K1, significance | 378 d, 10.2, 12.1 | 521 d, 10.3, 14.1 |
+| logg < 3.5 where known | 98% | 95% |
+
+DR4 solution types: SB1 42,736, AstroSpectroSB1 33,003, SB1ScanAngleK1 768,
+**Pulsation 322** (a radial-velocity pulsation model, not an orbit, though it carries a
+`semi_amplitude_primary`: drop these for an eclipse search), EclipsingSpectroSB1 41
+(Gaia already has their eclipses), SB1ScanAngleK12 39, PulsationScanAngleK1 2. 13,297
+of DR3's 15,851 source_ids reappear in the DR4 file; the rest fail a cut in DR4 or were
+renumbered.
 
 Eclipse windows: for a circular orbit the conjunctions are at phases 0.25 and 0.75 from
 periastron in mean anomaly only when omega = 0; the general case needs e and omega, and

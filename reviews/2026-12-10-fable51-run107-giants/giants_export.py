@@ -34,7 +34,7 @@ CUT = """
 
 COLS = """
     n.source_id, s.ra, s.dec, s.phot_g_mean_mag AS g, s.bp_rp, s.parallax, s.parallax_over_error,
-    s.ruwe, s.teff_gspphot, s.logg_gspphot, s.radial_velocity, s.rv_nb_transits,
+    s.ruwe, s.{teff} AS teff_gspphot, s.{logg} AS logg_gspphot, s.radial_velocity, s.rv_nb_transits,
     n.{soltype} AS solution_type, n.period, n.period_error, n.t_periastron, n.t_periastron_error,
     n.eccentricity, n.eccentricity_error, n.arg_periastron, n.arg_periastron_error,
     n.semi_amplitude_primary AS k1, n.semi_amplitude_primary_error AS k1_error,
@@ -42,11 +42,14 @@ COLS = """
     n.center_of_mass_velocity AS gamma, n.rv_n_good_obs_primary, n.rv_n_good_obs_secondary,
     n.significance, n.{gof} AS goodness_of_fit, n.efficiency, n.flags
 """
-# DR4's orbit table has no goodness_of_fit; obj_func_value is its fit statistic.
+# DR4's orbit table has no goodness_of_fit (obj_func_value is its fit statistic), and its
+# source table carries the astrophysical parameters as teff and logg, not *_gspphot.
 
 RELEASES = {
-    "dr3": dict(src="gaiadr3.gaia_source", nss="gaiadr3.nss_two_body_orbit", soltype="nss_solution_type", gof="goodness_of_fit"),
-    "dr4": dict(src="gaiadr4.gaia_source", nss="gaiadr4.nss_two_body_orbit", soltype="solution_type", gof="obj_func_value"),
+    "dr3": dict(src="gaiadr3.gaia_source", nss="gaiadr3.nss_two_body_orbit", soltype="nss_solution_type",
+                gof="goodness_of_fit", teff="teff_gspphot", logg="logg_gspphot"),
+    "dr4": dict(src="gaiadr4.gaia_source", nss="gaiadr4.nss_two_body_orbit", soltype="solution_type",
+                gof="obj_func_value", teff="teff", logg="logg"),
 }
 ONLY = [x for x in sys.argv[1:] if x in RELEASES] or list(RELEASES)
 
@@ -86,7 +89,7 @@ def main():
         t0 = time.time()
         n = int(list(csv.DictReader(query(op, f"SELECT COUNT(*) AS n {join}").splitlines()))[0]["n"])
         print(f"{rel}: {n} rows match ({time.time() - t0:.0f} s for the count)", flush=True)
-        text = query(op, f"SELECT {COLS.format(soltype=t['soltype'], gof=t['gof'])} {join} ORDER BY n.source_id", maxrec=n + 10)
+        text = query(op, f"SELECT {COLS.format(soltype=t['soltype'], gof=t['gof'], teff=t['teff'], logg=t['logg'])} {join} ORDER BY n.source_id", maxrec=n + 10)
         rows = list(csv.DictReader(text.splitlines()))
         path = os.path.join(OUT, f"giants_{rel}.csv")
         with open(path, "w", newline="", encoding="utf-8") as f:
