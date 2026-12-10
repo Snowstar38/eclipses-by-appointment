@@ -1,0 +1,98 @@
+== TIC 412108761 event at phase 0.0
+   ephemeris T0 3086.2297 + 59.68953 E, phase0 0.0, window +-1.0 d (+-0.0168 in phase)
+   110 transits, 2 inside the window
+   in-window transits (BTJD, phase, cycle):
+      1652.7531  phase -0.0155  E=  -24
+      1653.0033  phase -0.0114  E=  -24
+   G :  +25.928 ppt  ( +28.52 mmag)  +-4.460 ppt   n_in 2  out-of-eclipse scatter 6.308 ppt
+   BP:  +30.417 ppt  ( +33.54 mmag)  +-8.036 ppt   n_in 2  out-of-eclipse scatter 11.364 ppt
+   RP:  +24.039 ppt  ( +26.42 mmag)  +-8.722 ppt   n_in 2  out-of-eclipse scatter 12.335 ppt
+   null: the same window at 400 phase centres outside the eclipse
+     G : 0 of 304 null windows as deep; null rms 4.095 ppt -> 6.3 sigma against it
+     BP: 0 of 294 null windows as deep; null rms 8.294 ppt -> 3.7 sigma against it
+     RP: 0 of 295 null windows as deep; null rms 3.862 ppt -> 6.2 sigma against it
+   BP/RP depth ratio: 1.265 +- 0.568
+
+== TIC 412108761 event at phase 0.4998
+   ephemeris T0 3086.2297 + 59.68953 E, phase0 0.4998, window +-1.0 d (+-0.0168 in phase)
+   110 transits, 10 inside the window
+   in-window transits (BTJD, phase, cycle):
+       130.6606  phase -0.0155  E=  -50
+       130.7346  phase -0.0143  E=  -50
+       130.9107  phase -0.0113  E=  -50
+       130.9848  phase -0.0101  E=  -50
+       131.1609  phase -0.0071  E=  -50
+       131.1609  phase -0.0071  E=  -50
+       131.2349  phase -0.0059  E=  -50
+       131.4111  phase -0.0029  E=  -50
+      1385.5940  phase +0.0088  E=  -29
+      1385.6680  phase +0.0101  E=  -29
+   G :   +5.563 ppt  (  +6.06 mmag)  +-2.311 ppt   n_in 10  out-of-eclipse scatter 7.310 ppt
+   BP:   +5.970 ppt  (  +6.50 mmag)  +-4.428 ppt   n_in 8  out-of-eclipse scatter 12.525 ppt
+   RP:   +5.846 ppt  (  +6.37 mmag)  +-4.667 ppt   n_in 8  out-of-eclipse scatter 13.200 ppt
+   null: the same window at 400 phase centres outside the eclipse
+     G : 12 of 115 null windows as deep; null rms 4.434 ppt -> 1.3 sigma against it
+     BP: 12 of 137 null windows as deep; null rms 6.635 ppt -> 0.9 sigma against it
+     RP: 0 of 133 null windows as deep; null rms 2.998 ppt -> 2.0 sigma against it
+   BP/RP depth ratio: 1.021 +- 1.113
+
+110 transits in 43 nights; median G 11.4657
+faintest nights first (positive = fainter than median):
+  BTJD       n     mean mmag max mmag  phase    in eclipse?
+  1652.674   5         +22.3     +29.2 -0.0169  
+  1494.001   2          +9.9     +10.5 +0.3248  
+  984.807    1          +9.9      +9.9 -0.2059  
+  1114.712   2          +8.4     +10.5 -0.0295  
+  1565.205   2          +7.7      +7.8 -0.4823  
+  1385.631   2          +6.9      +8.3 -0.4907  
+  1184.374   1          +5.8      +5.8 +0.1375  
+  804.618    2          +5.1      +5.9 -0.2247  
+  1837.012   4          +4.9      +7.4 +0.0714  
+  1583.891   3          +4.7      +8.6 -0.1692  
+  1667.294   3          +4.6      +5.9 +0.2281  
+  130.898    10         +4.1      +8.0 +0.4883  
+  223.706    2          +4.1      +4.9 +0.0431  
+  1364.508   2          +4.0      +4.5 +0.1554  
+
+  0 night(s) in the predicted window, 43 outside
+
+DR4 AstroSpectroSB1 for 5894224383331875456
+  P = 59.70291 +- 0.00996 d   e = 0.0229 +- 0.0151
+  omega = 92.10 +- 28.73 deg
+  t_periastron = BTJD 907.9906 +- 4.8202
+  K1 = 20.96 km/s, significance 9.3
+  superior (primary occulted): 59.3695 d after periastron
+  inferior (primary in front): 29.4862 d after periastron
+
+  conjunctions nearest BTJD 1652.75:
+    superior (primary occulted)    BTJD  1624.0921  (E =  +11, -28.658 d from it; period error alone carries it 0.110 d)
+    inferior (primary in front)    BTJD  1653.9116  (E =  +12,  +1.162 d from it; period error alone carries it 0.120 d)
+
+  conjunctions nearest BTJD 3086.2297:
+    superior (primary occulted)    BTJD  3056.9618  (E =  +35, -29.268 d from it; period error alone carries it 0.349 d)
+    inferior (primary in front)    BTJD  3086.7814  (E =  +36,  +0.552 d from it; period error alone carries it 0.359 d)
+
+  vizier.cds.unistra.fr: HTTP Error 404: Not Found
+Gaia DR3 within 42.0" of 219.207120 -54.464833: 126 sources
+  sep (")   source_id              G        BP-RP    
+  0.00      5894224383331875456    11.443   1.509595 <= TARGET
+  3.81      5894224383331995264    20.848   2.115723 
+  6.31      5894224383323772288    21.009   0.489405 
+  7.30      5894224378998915584    20.614   2.142361 
+  9.77      5894412056205173504    19.907   1.234199 
+  10.82     5894224383323036160    19.982   2.101168 
+  12.02     5894412056205175296    17.931   1.990900 
+  12.18     5894412056182881536    20.307   1.778784 
+  13.14     5894412056182873600    18.849   1.724792 
+  13.30     5894224383323026816    19.409   1.554287 
+  13.97     5894224383323773184    21.003   1.547535 
+  14.88     5894224378999327232    18.447   2.543377 
+
+  target G 11.443
+  aperture     sources    target share f a 29 mmag Gaia depth reads
+  1"           1          1.0000       29.0 mmag
+  8"           4          0.9995       29.0 mmag
+  16"          14         0.9914       28.8 mmag
+  21"          29         0.9621       27.9 mmag
+  30"          56         0.8848       25.7 mmag
+  40"          110        0.6166       17.9 mmag

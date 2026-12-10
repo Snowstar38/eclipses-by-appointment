@@ -1,0 +1,99 @@
+DR4 AstroSpectroSB1: P = 13.63181 +- 0.00100 d, e = 0.6300 +- 0.0102,
+  omega = 163.63 +- 2.17 deg, K1 = 61.78 km/s,
+  significance 5.9, 23 good RV epochs
+
+1. the period, read straight off the velocities
+   light curve      P   = 6.82187 d      2P = 13.64374 d
+   DR4 orbit        13.63181 d
+   DR4 / P   = 1.99825      DR4 / 2P = 0.99913
+   so the orbital period is 2P: DR4 sits 0.29 h from exactly 2P
+   and 6.810 d (100%) from P, which no error covers
+
+2. the conjunction spacing, which the eccentricity predicts
+   tabled secondary at phase 0.292 of 6.82187 d  ->  1.992 d after the primary
+   DR4's e and omega predict                           1.843 d  (1.770 to 1.921, 1 sigma)
+   difference +0.149 d = +2.0 sigma
+   in phase at 2P: tabled 0.1460, predicted 0.1352
+
+   A circular orbit would put the secondary at phase 0.5 of the orbit, i.e. 0.500
+   of 2P; it is at 0.146, and e = 0.63 is why.
+
+DR4 AstroSpectroSB1 for 4128616684277885696
+  P = 13.63181 +- 0.00100 d   e = 0.6300 +- 0.0102
+  omega = 163.63 +- 2.17 deg
+  t_periastron = BTJD 930.8300 +- 0.0694
+  K1 = 61.78 km/s, significance 5.9
+  superior (primary occulted): 13.0103 d after periastron
+  inferior (primary in front): 1.2213 d after periastron
+
+  conjunctions nearest BTJD 3793.24837:
+    superior (primary occulted)    BTJD  3792.8890  (E = +209,  -0.359 d from it; period error alone carries it 0.209 d)
+    inferior (primary in front)    BTJD  3794.7318  (E = +210,  +1.483 d from it; period error alone carries it 0.210 d)
+
+54 transits in 29 nights; median G 11.3151
+faintest nights first (positive = fainter than median):
+  BTJD       n     mean mmag max mmag  phase    in eclipse?
+  1202.915   1        +217.8    +217.8 +0.2899  
+  1368.417   2        +170.1    +242.3 -0.4496  
+  302.970    1        +100.7    +100.7 +0.3692  
+  107.159    2          +5.4      +5.5 -0.3342  
+  126.537    2          +3.5      +3.7 -0.4935  
+  76.386     1          +2.6      +2.6 +0.1549  
+  1740.707   1          +2.4      +2.4 +0.1234  
+  1713.342   1          +1.7      +1.7 +0.1120  
+  988.004    2          +1.5      +2.1 -0.2134  
+  606.407    2          +1.0      +2.6 -0.1507  
+  793.347    2          +0.5      +0.9 +0.2524  
+  318.436    2          +0.4      +0.7 -0.3636  
+  -55.359    2          +0.4      +4.1 -0.1572  
+  268.706    2          +0.1      +0.2 +0.3466  
+
+  1 night(s) in the predicted window, 28 outside
+    night 968.878 at -1.5 mmag: 20 of 28 out-of-eclipse nights are as faint
+    out-of-eclipse night-to-night sd 54.1 mmag; faintest +217.8
+
+54 transits, median G 11.3151; 4 fainter than 50 mmag
+   BTJD   302.9696    +100.7 mmag
+   BTJD  1202.9152    +217.8 mmag
+   BTJD  1368.3803     +97.9 mmag
+   BTJD  1368.4543    +242.3 mmag
+
+  P = 6.82187 d
+    BTJD  1368.3803  phase -0.4550    +97.9 mmag
+    BTJD  1368.4543  phase -0.4442   +242.3 mmag
+    BTJD  1202.9152  phase +0.2899   +217.8 mmag
+    BTJD   302.9696  phase +0.3692   +100.7 mmag
+    deep points span 0.8242 in phase; tightest arc holding all of them 0.2659  (43.5 h)
+    bright transits inside that phase arc: 40  <- the period is excluded unless the eclipse is partial
+      BTJD   -55.3959     +4.1 mmag
+      BTJD   -55.3218     -3.3 mmag
+      BTJD    76.3856     +2.6 mmag
+      BTJD   107.1218     +5.2 mmag
+      BTJD   107.1958     +5.5 mmag
+      BTJD   268.6690     -0.0 mmag
+
+  P = 13.64374 d
+    BTJD  1202.9152  phase +0.1449   +217.8 mmag
+    BTJD   302.9696  phase +0.1846   +100.7 mmag
+    BTJD  1368.3803  phase +0.2725    +97.9 mmag
+    BTJD  1368.4543  phase +0.2779   +242.3 mmag
+    deep points span 0.1330 in phase; tightest arc holding all of them 0.1330  (43.5 h)
+    bright transits inside that phase arc: 4  <- the period is excluded unless the eclipse is partial
+      BTJD   126.4494     +3.4 mmag
+      BTJD   126.6256     +3.7 mmag
+      BTJD   644.4666     -4.9 mmag
+      BTJD   644.5407     -5.8 mmag
+
+  P = 13.63181 d
+    BTJD   302.9696  phase -0.0393   +100.7 mmag
+    BTJD  1202.9152  phase -0.0212   +217.8 mmag
+    BTJD  1368.3803  phase +0.1169    +97.9 mmag
+    BTJD  1368.4543  phase +0.1224   +242.3 mmag
+    deep points span 0.1616 in phase; tightest arc holding all of them 0.1616  (52.9 h)
+    bright transits inside that phase arc: 6  <- the period is excluded unless the eclipse is partial
+      BTJD   126.4494     +3.4 mmag
+      BTJD   126.6256     +3.7 mmag
+      BTJD   318.3991     +0.7 mmag
+      BTJD   318.4731     +0.1 mmag
+      BTJD   644.4666     -4.9 mmag
+      BTJD   644.5407     -5.8 mmag
