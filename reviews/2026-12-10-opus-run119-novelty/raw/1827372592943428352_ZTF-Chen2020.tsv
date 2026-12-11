@@ -1,0 +1,70 @@
+#
+#   VizieR Astronomical Server vizier.idia.ac.za
+#    Date: 2026-12-11T01:57:32 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-11T01:57:33	  Query execution date
+#INFO	request=https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J%2FApJS%2F249%2F18&-c=297.0879096+%2B21.1835152&-c.rs=10.0&-out.max=50&-out.all=&-out.add=_r&-sort=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=297.087910+21.183515,rs=10.	
+#Constraint -sort=_r
+
+#RESOURCE=yCat_22490018
+#Name: J/ApJS/249/18
+#Title: The ZTF catalog of periodic variable stars (Chen+, 2020)
+#INFO	ivoid=ivo://cds.vizier/j/apjs/249/18	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apjs/249/18	    IVOID of underlying data collection
+#INFO	creator=Chen X.	    First author or institution
+#INFO	cites=bibcode:2020ApJS..249...18C	    Article or Data origin sources
+#INFO	journal=ApJS	    Journal name
+#INFO	original_date=2020	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/249/18	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.22490018	    Dataset identifier that can be used for citation
+#INFO	publication_date=2024-06-07	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJS_249_18_table2:
+#Name: J/ApJS/249/18/table2
+#Title: ZTF variables catalog
+#Column	_r	(F5.2)	Distance from center (297.08791+21.18352)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ID	(A22)	ZTF variables catalog identifier	[ucd=meta.id;meta.main]
+#Column	Seq	(I6)	[1/781604] Internal source identifier	[ucd=meta.id]
+#Column	RAJ2000	(F9.5)	Right Ascension in decimal degrees (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F9.5)	Declination in decimal degrees (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Per	(F11.7)	[0.03/973.5] Period	[ucd=time.period]
+#Column	R21	(F6.3)	[0/71] Amplitude ratio (a_2_/a_1_)	[ucd=phot.mag;arith.ratio]
+#Column	phi21	(F6.3)	[3.14/9.5] Phase difference ({phi}_2_-2*{phi}_1_)	[ucd=time;arith.diff]
+#Column	T0	(F13.7)	HJD of minimum; HJD-2400000.5	[ucd=time.epoch]
+#Column	gmag	(F6.3)	[11.7/22]? Mean Palomar/ZTF g band magnitude	[ucd=phot.mag;em.opt.B]
+#Column	rmag	(F6.3)	[11.2/21.4]? Mean Palomar/ZTF r band magnitude	[ucd=phot.mag;em.opt.R]
+#Column	Per-g	(F13.7)	[0.02/18340]? Period determined in g band	[ucd=time.period]
+#Column	Per-r	(F13.7)	[0.02/13242]? Period determined in r band	[ucd=time.period]
+#Column	Ng	(I4)	[0/2084] Number of detections in g band	[ucd=meta.number]
+#Column	Nr	(I4)	[0/3300] Number of detections in r band	[ucd=meta.number]
+#Column	gAmp	(F6.3)	[0.006/8.11]? Amplitude in g band	[ucd=phot.mag;arith.ratio]
+#Column	rAmp	(F6.3)	[0.01/7]? Amplitude in r band	[ucd=phot.mag;arith.ratio]
+#Column	log(FAP-g)	(F8.3)	[-226.2/0] False alarm probability in g band	[ucd=stat.fit.goodness]
+#Column	log(FAP-r)	(F8.3)	[-223.2/0] False alarm probability in r band	[ucd=stat.fit.goodness]
+#Column	Type	(a5)	Variable type (1)	[ucd=src.class]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Table	J_ApJS_249_18_table3:
+#Name: J/ApJS/249/18/table3
+#Title: ZTF suspected variables catalog
+#Column	_r	(F5.2)	Distance from center (297.08791+21.18352)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ID	(A22)	ZTF variables catalog identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F9.5)	Right Ascension in decimal degrees (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F9.5)	Declination in decimal degrees (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	gmag	(F6.3)	[11.1/22.1]? Mean Palomar/ZTF g band magnitude	[ucd=phot.mag;em.opt.B]
+#Column	rmag	(F6.3)	[11.2/21.6]? Mean Palomar/ZTF r band magnitude	[ucd=phot.mag;em.opt.R]
+#Column	Per-g	(F11.7)	[0.02/969]? Period determined in g band	[ucd=time.period]
+#Column	Per-r	(F11.7)	[0.02/956]? Period determined in r band	[ucd=time.period]
+#Column	gAmp	(F6.3)	[0.01/6]? Amplitude in g band	[ucd=phot.mag;arith.ratio]
+#Column	rAmp	(F6.3)	[0.008/5.7]? Amplitude in r band	[ucd=phot.mag;arith.ratio]
+#Column	Ng	(I4)	[0/1220] Number of detections in g band	[ucd=meta.number]
+#Column	Nr	(I4)	[0/1668] Number of detections in r band	[ucd=meta.number]
+#Column	log(FAP-g)	(F8.3)	[-124.4/0] False alarm probability in g band	[ucd=stat.fit.goodness]
+#Column	log(FAP-r)	(F8.3)	[-115.5/0] False alarm probability in r band	[ucd=stat.fit.goodness]
