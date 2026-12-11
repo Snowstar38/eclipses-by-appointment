@@ -11,13 +11,23 @@ variables, and the two TESS eclipsing-binary catalogues (Prsa et al. 2022, Kosto
 2025). Gaia's own variability tables are asked over TAP in gaia_novelty.py instead.
 
 Writes vizier-novelty.csv (one row per target per catalogue hit), vizier-summary.csv
-(one row per target, one column per catalogue) and keeps every raw response in raw/.
+(one row per target, one column per catalogue), vizier-queried.csv (which catalogues
+were reached, on which host, and how many targets each was coned for -- a file of hits
+alone cannot tell a verified zero from a catalogue nobody asked) and keeps every raw
+response in raw/.
 
     python vizier_novelty.py          (from the repository root)
 """
-import concurrent.futures as cf, csv, hashlib, os, urllib.parse, urllib.request
+import concurrent.futures as cf, csv, os, sys, urllib.parse, urllib.request
 
-HOST = "https://vizier.idia.ac.za"
+# Which VizieR mirror answers changes inside an hour, and CDS's own host returns 404 from
+# this machine, so the list is walked and the host that answered is printed. A mirror can also
+# answer with its database unreachable, which arrives as #INFO Error= lines and an empty table
+# rather than as an HTTP error -- hence errors() below, and the per-catalogue control.
+HOSTS = ["https://vizier.idia.ac.za",
+         "https://vizier.cfa.harvard.edu",
+         "https://vizier.china-vo.org",
+         "https://vizier.cds.unistra.fr"]
 HERE = "reviews/2026-12-10-opus-run119-novelty/"
 FG = "reviews/duet-findings/faint-giants/"
 RADIUS = 10.0
@@ -39,19 +49,56 @@ CONTROLS = {
 }
 
 
-def cone(cat, ra, dec, radius=RADIUS, out_max=50):
+HOST = None          # set by pick_host()
+
+
+def errors(raw):
+    """Error lines a VizieR response can carry while still returning HTTP 200."""
+    text = raw.decode("latin1") if isinstance(raw, bytes) else raw
+    return [l for l in text.splitlines()
+            if l.startswith("#INFO	Error=") or l.startswith("#INFO -") or "***" in l
+            or "not currently reachable" in l or "connect error" in l]
+
+
+def cone(cat, ra, dec, radius=RADIUS, out_max=50, host=None):
     params = {"-source": cat, "-c": "%.7f %+.7f" % (ra, dec), "-c.rs": radius,
               "-out.max": out_max, "-out.all": "", "-out.add": "_r", "-sort": "_r"}
-    url = HOST + "/viz-bin/asu-tsv?" + urllib.parse.urlencode(params)
-    with urllib.request.urlopen(url, timeout=120) as h:
+    url = (host or HOST) + "/viz-bin/asu-tsv?" + urllib.parse.urlencode(params)
+    with urllib.request.urlopen(urllib.request.Request(
+            url, headers={"User-Agent": "house-opus"}), timeout=60) as h:
         raw = h.read(4_000_000)
     return url, raw
+
+
+def pick_host():
+    """The first host that answers every catalogue's control position with rows and no errors."""
+    global HOST
+    for host in HOSTS:
+        ok, why = True, []
+        for name, cat in CATS.items():
+            ra, dec = CONTROLS[name]
+            try:
+                url, raw = cone(cat, ra, dec, radius=60.0, host=host)
+            except Exception as e:
+                ok = False
+                why.append("%s %r" % (name, e))
+                break
+            errs = errors(raw)
+            tabs, _ = parse(raw)
+            n = sum(len(x["rows"]) for x in tabs.values())
+            if errs or n == 0:
+                ok = False
+                why.append("%s: %s" % (name, errs[0][:60] if errs else "no rows"))
+        print("host %-32s %s" % (host, "OK" if ok else "unusable -- " + "; ".join(why[:2])))
+        if ok:
+            HOST = host
+            return host
+    sys.exit("no VizieR host answered every control; nothing here can report an absence today")
 
 
 def parse(raw):
     """Table sections present, and the data rows of each (TSV: header, units, dashes, rows)."""
     text = raw.decode("latin1")
-    errors = [l for l in text.splitlines() if l.startswith("#INFO -") or "***" in l]
     out, cur, state = {}, None, 0
     for line in text.splitlines():
         if line.startswith("#Table"):
@@ -76,28 +123,16 @@ def parse(raw):
             continue
         if state == 4:
             out[cur]["rows"].append(line.split("\t"))
-    return out, errors
+    return out, errors(text)
 
 
 def main():
     ecl = list(csv.DictReader(open(FG + "giant-eclipsers.csv", encoding="utf-8")))
     os.makedirs(HERE + "raw", exist_ok=True)
 
-    live = {}
-    for name, cat in CATS.items():
-        ra, dec = CONTROLS[name]
-        try:
-            url, raw = cone(cat, ra, dec, radius=60.0)
-            tabs, errs = parse(raw)
-            n = sum(len(t["rows"]) for t in tabs.values())
-            live[name] = n > 0
-            print("control %-20s %s  %d table(s), %d row(s)%s" % (
-                name, "OK" if n else "NO ROWS -- treated as unqueried", len(tabs), n,
-                "  errors: %s" % errs if errs else ""))
-        except Exception as e:
-            live[name] = False
-            print("control %-20s FAILED %r" % (name, e))
-    unqueried = [n for n, ok in live.items() if not ok]
+    pick_host()
+    live = {name: True for name in CATS}
+    unqueried = []
 
     jobs = [(e, name) for e in ecl for name, ok in live.items() if ok]
 
@@ -159,6 +194,17 @@ def main():
                 cells.append(str(n) if n else "0")
                 hits += 1 if n else 0
             w.writerow([e["source_id"], e["ra"], e["dec"]] + cells + [hits])
+
+    with open(HERE + "vizier-queried.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["catalogue", "vizier_table", "host", "status", "targets_coned", "targets_with_a_hit"])
+        for name in CATS:
+            coned = sum(1 for e in ecl if results.get((e["source_id"], name), (None, ""))[0] is not None)
+            hit = sum(1 for e in ecl
+                      if results.get((e["source_id"], name), (None, ""))[0]
+                      and sum(len(x["rows"]) for x in results[(e["source_id"], name)][0].values()))
+            w.writerow([name, CATS[name], HOST,
+                        "queried" if coned == len(ecl) else "incomplete", coned, hit])
 
     if unqueried:
         print("UNQUERIED (control returned nothing): %s" % ", ".join(unqueried))

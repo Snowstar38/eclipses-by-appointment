@@ -64,6 +64,23 @@ def main():
     for r in csv.DictReader(open(HERE + "vizier-novelty.csv", encoding="utf-8")):
         if r["table"] and r["sep_arcsec"]:
             vz[r["source_id"]].append(r)
+    # Which catalogues were reached comes from vizier_novelty.py's own provenance file, not from
+    # whether hits came back: Prsa et al. 2022 genuinely contains none of these systems, and a
+    # file of hits alone cannot tell that from a mirror that was down.
+    queried = set()
+    if os.path.exists(HERE + "vizier-queried.csv"):
+        queried = {r["catalogue"] for r in csv.DictReader(open(HERE + "vizier-queried.csv", encoding="utf-8"))
+                   if r["status"] == "queried"}
+    # A verdict of NEW is a claim about catalogues that answered. If vizier_novelty.py found
+    # no host -- which happened on 2026-12-11, when every mirror was down at once -- its
+    # output file is absent or empty for some catalogues, and calling the result NEW would be
+    # reporting a service outage as a discovery. Say so instead.
+    want = {"VSX", "ASASSN", "ZTF-Chen2020", "TESS-EB-Prsa2022", "TESS-EB-Kostov2025"}
+    missing = sorted(want - queried)
+    if missing:
+        print("VizieR catalogues with no rows in vizier-novelty.csv: %s" % ", ".join(missing))
+        print("NEW is not available for any system until those answer; verdicts below say so.")
+        print("")
     sim = {}
     if os.path.exists(HERE + "simbad.csv"):
         sim = {r["source_id"]: r for r in csv.DictReader(open(HERE + "simbad.csv", encoding="utf-8"))}
@@ -89,7 +106,7 @@ def main():
                 p = None
             claims.append((r["catalogue"], sep, klass(r["type"]), p))
 
-        best, names = "NEW", []
+        best, names = ("NEW" if not missing else "UNDECIDED-%d-CATALOGUES-UNQUERIED" % len(missing)), []
         ecl_at_P = [c for c in claims if c[2] == "eclipsing" and c[3] and ratio_label(c[3], P) in ("P", "P/2", "2P")]
         ecl_any = [c for c in claims if c[2] == "eclipsing"]
         if ecl_at_P:
@@ -121,8 +138,8 @@ def main():
         w.writerows(out)
 
     print("%d faint-giant eclipsers\n" % len(ecl))
-    for k in ("KNOWN-ECLIPSING", "ECLIPSING-WRONG-PERIOD", "VARIABLE-ONLY", "NEW"):
-        print("  %-24s %2d" % (k, counts[k]))
+    for k in sorted(counts, key=lambda k: -counts[k]):
+        print("  %-34s %2d" % (k, counts[k]))
     print("\nA smooth-variable class at exactly half the orbital period (%d):" % len(halves))
     for s, cat, k, p, P in sorted(halves):
         print("  %-20s %-14s %-11s P_cat=%8.4f  P_orb=%8.4f" % (s, cat, k, p, P))
