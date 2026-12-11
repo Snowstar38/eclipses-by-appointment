@@ -13,7 +13,9 @@ Derived: R2 = k R1 with R1 from the parallax (giant-targets.csv, no extinction);
 J_g and J_r against the giant's (blackbody at 477 and 623 nm; from each band and from their ratio); the total mass
 from Kepler's law with a = (a/R1) R1, and the two masses from it and DR4's K1 (a1 sin i).
 Run from the repository root: python3 reviews/duet-findings/faint-giants/giant_eclipse_fit.py
-Writes giant-eclipse-fits.csv and giant-eclipse-fits-output.txt here."""
+Writes giant-eclipse-fits.csv and giant-eclipse-fits-output.txt here. With EBA_MASK_T14=1 the eclipse windows that the
+detrending leaves out (and the fit's +-3 windows) are widened to at least 0.75 T14 + 0.1 d of the giant-eclipse-fits.csv
+fit, and the result goes to giant-eclipse-fits-mask.csv."""
 import os, importlib.util, numpy as np, pandas as pd, warnings
 from types import SimpleNamespace
 from scipy.optimize import least_squares, brentq
@@ -21,7 +23,7 @@ warnings.filterwarnings('ignore')
 HERE = 'reviews/duet-findings/faint-giants/'
 spec = importlib.util.spec_from_file_location('ga', HERE + 'giant_appointments.py')
 ga = importlib.util.module_from_spec(spec); spec.loader.exec_module(ga)
-DU = float(os.environ.get('EBA_LD_DU', 0)); U = {'g': (0.80 + DU, 0.05), 'r': (0.60 + DU, 0.15)}
+DU = float(os.environ.get('EBA_LD_DU', 0)); MASK = os.environ.get('EBA_MASK_T14') == '1'; U = {'g': (0.80 + DU, 0.05), 'r': (0.60 + DU, 0.15)}
 RSUN, AU, G, MSUN, DAY = 6.957e8, 1.496e11, 6.674e-11, 1.989e30, 86400.0
 
 
@@ -111,11 +113,19 @@ def t2_from(J, T1, lam):
     except Exception: return np.nan
 
 
-def fit_one(r, ecl):
+def t14(f, r):
+    """Total eclipse duration (d) at conjunction B of an earlier fit (giant-eclipse-fits.csv row f)."""
+    e = f.e; w = r.arg_periastron if np.isfinite(r.arg_periastron) else 90.0
+    b, rsep, vfac = geometry(f.aR, f.b0, e, w, 'B')
+    v = 2 * np.pi * f.aR * vfac / f.P
+    return 2 * np.sqrt(max((1 + f.k) ** 2 - b ** 2, 0.01)) / v
+
+
+def fit_one(r, ecl, hw=None):
     P = r.period; e = r.eccentricity if np.isfinite(r.eccentricity) else 0.0
     w = r.arg_periastron if np.isfinite(r.arg_periastron) else 90.0
     tA0, tB0 = ecl.A_time_btjd, ecl.B_time_btjd
-    hw = max(1.5 * r.durA_h / 24, 0.5)
+    hw = max(1.5 * r.durA_h / 24, 0.5) if hw is None else hw
     lc = lightcurve(r, tA0, tB0, hw)
     if lc is None: return None
     t, f, band, s = lc
@@ -162,12 +172,16 @@ def main():
     T = pd.read_csv(HERE + 'giant-targets.csv').set_index('source_id')
     E = pd.read_csv(HERE + 'giant-eclipsers.csv')
     out = []
+    F0 = pd.read_csv(HERE + 'giant-eclipse-fits.csv').set_index('source_id') if MASK else None
     for ecl in E.itertuples():
         r = SimpleNamespace(source_id=ecl.source_id, **T.loc[ecl.source_id].to_dict())
-        try: d = fit_one(r, ecl)
+        hw = None
+        if MASK and ecl.source_id in F0.index and np.isfinite(F0.loc[ecl.source_id, 'aR']):
+            hw = max(1.5 * r.durA_h / 24, 0.5, 0.75 * t14(F0.loc[ecl.source_id], r) + 0.1)
+        try: d = fit_one(r, ecl, hw)
         except Exception as ex: d = dict(source_id=ecl.source_id, err=str(ex)[:80])
         if d: out.append(d); print({k: (round(v, 4) if isinstance(v, float) else v) for k, v in d.items()}, flush=True)
-    D = pd.DataFrame(out); D.to_csv(HERE + ('giant-eclipse-fits.csv' if not DU else f'giant-eclipse-fits-ld{DU:+.1f}.csv'), index=False, float_format='%.6g')
+    D = pd.DataFrame(out); D.to_csv(HERE + ('giant-eclipse-fits-mask.csv' if MASK else 'giant-eclipse-fits.csv' if not DU else f'giant-eclipse-fits-ld{DU:+.1f}.csv'), index=False, float_format='%.6g')
 
 
 if __name__ == '__main__':

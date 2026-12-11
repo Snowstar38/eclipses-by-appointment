@@ -15,7 +15,9 @@ A sector fit is kept where it spans at least 0.6 P outside the windows.
 
 Run from the repository root (numpy, pandas, scipy, network for uncached QLP):
   python3 reviews/duet-findings/faint-giants/giant_tess_harmonics.py
-Writes giant-tess-harmonics-events.csv, giant-tess-harmonics.csv and giant-tess-harmonics-output.txt here."""
+Writes giant-tess-harmonics-events.csv, giant-tess-harmonics.csv and giant-tess-harmonics-output.txt here.
+With EBA_FITS=giant-eclipse-fits-mask.csv (giant_eclipse_fit.py with EBA_MASK_T14=1) the predicted depths come from
+that fit and the files end in -mask."""
 import os, importlib.util, warnings
 import numpy as np, pandas as pd
 from scipy.optimize import least_squares
@@ -24,6 +26,7 @@ HERE = 'reviews/duet-findings/faint-giants/'
 spec = importlib.util.spec_from_file_location('gt', HERE + 'giant_tess.py')
 GT = importlib.util.module_from_spec(spec); spec.loader.exec_module(GT); gf = GT.gf
 ALPHA = 1.15
+FITS = os.environ.get('EBA_FITS', 'giant-eclipse-fits.csv'); SUF = '' if FITS == 'giant-eclipse-fits.csv' else '-' + FITS[len('giant-eclipse-fits-'):-4]
 OUT = []
 def P_(s=''): print(s, flush=True); OUT.append(str(s))
 
@@ -59,7 +62,7 @@ def harmonics(t, f, tA, P, mask):
 
 def main():
     T = pd.read_csv(HERE + 'giant-targets.csv').set_index('source_id')
-    F = pd.read_csv(HERE + 'giant-eclipse-fits.csv').set_index('source_id')
+    F = pd.read_csv(HERE + FITS).set_index('source_id')
     tic = pd.read_csv(HERE + 'giant-tess-tic.csv').set_index('source_id')
     EV0 = pd.read_csv(HERE + 'giant-tess-events.csv')
     EV, HS = [], []
@@ -98,8 +101,8 @@ def main():
                 EV.append(dict(source_id=sid, sector=s, kind=r.kind, cycle=r.cycle, scale_lin=r.scale, scale_lin_err=r.scale_err,
                                scale=sc, scale_err=se, clean=r.clean, ell_pred=ell_pred))
     EV = pd.DataFrame(EV); HS = pd.DataFrame(HS)
-    EV.to_csv(HERE + 'giant-tess-harmonics-events.csv', index=False, float_format='%.6g')
-    HS.to_csv(HERE + 'giant-tess-harmonics.csv', index=False, float_format='%.6g')
+    EV.to_csv(HERE + 'giant-tess-harmonics-events' + SUF + '.csv', index=False, float_format='%.6g')
+    HS.to_csv(HERE + 'giant-tess-harmonics' + SUF + '.csv', index=False, float_format='%.6g')
     P_(f'QLP sectors with a harmonic fit: {len(HS)} on {HS.source_id.nunique()} stars; events refitted {len(EV)}')
     # ellipsoidal amplitude: -a2 is the cos 2phi term's depth at conjunction (minimum at phi = 0, pi)
     hs = HS.groupby('source_id').apply(lambda h: pd.Series(dict(a2=np.average(h.a2, weights=h.a2_err ** -2),
@@ -133,7 +136,7 @@ def main():
            f'(16-84% {h.harm.quantile(.16):.2f}-{h.harm.quantile(.84):.2f})')
     cl = F[(F.k_err / F.k < 0.2) & (F.aR_err / F.aR < 0.2)]
     P_(f'ZTF fits\' depth error (2 k_err / k): median {(2 * F.k_err / F.k).median():.2f}, clean fits {(2 * cl.k_err / cl.k).median():.2f}')
-    open(HERE + 'giant-tess-harmonics-output.txt', 'w').write('\n'.join(OUT) + '\n')
+    open(HERE + 'giant-tess-harmonics-output' + SUF + '.txt', 'w').write('\n'.join(OUT) + '\n')
 
 
 if __name__ == '__main__':
