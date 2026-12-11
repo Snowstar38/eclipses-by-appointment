@@ -1,10 +1,10 @@
 """Table A1b's ephemerides against the first eclipses TESS took after the paper's next-eclipse lists: the primaries
-that fall in sector 111's first week of full-frame images (BTJD 4370.88-4377.69, 2026 November 26 to December 3,
-cameras 3 and 4; single calibrated frames on MAST's public bucket, which carry no WCS yet).
+that fall in sector 111's full-frame images public so far (cameras 3 and 4 BTJD 4370.88-4377.69, 2026 November 26 to
+December 3; camera 2 to 4374.86, November 30; single calibrated frames on MAST's public bucket, which carry no WCS yet).
 Table A1b's P, T0 and their errors are read from paper.html as in next_eclipses.py. For every A system that
 tess-point puts on a CCD with frames, each predicted primary T0 + nP inside the frames is timed with
 timing/ffi_times.py's photometry (tess-point position refined by a centroid, 1.5-px aperture, times at the star's
-barycentre, BJD TDB) and its symmetric profile, in a window of +-max(0.35 d, 0.9 T14) around the prediction
+barycentre, BJD TDB) and its symmetric profile, in a window of +-max(0.35 d, 0.9 T14) around the prediction, clipped to the frames (at least 10 frames on each side)
 (T14 from CHECKCARD.csv or the release table). Printed: measured minus predicted, and that over the prediction's
 own error sqrt(sT0^2 + (n sP)^2).
 Run from the repository root (network; numpy, scipy, pandas, astropy, tess-point). Writes s111-table-a1b.csv."""
@@ -39,13 +39,13 @@ for k, cam, ccd, col, row in zip(tp[0], tp[4], tp[5], tp[6], tp[7]):
     if not L: continue
     lo, hi = F.ftime(L[0]), F.ftime(L[-1])
     hw = max(0.35, 0.9 * r.T14_h / 24) if r.T14_h == r.T14_h else 0.35
-    n = np.arange(np.ceil((lo + hw - r.T0) / r.P), np.floor((hi - hw - r.T0) / r.P) + 1)
+    n = np.arange(np.ceil((lo + 0.1 - r.T0) / r.P), np.floor((hi - 0.1 - r.T0) / r.P) + 1)
     if not len(n): continue
     pred = r.T0 + n * r.P
-    d = F.cutout(r.label, 111, int(cam), int(ccd), col, row, [(x - hw - 0.05, x + hw + 0.05) for x in pred], ra=r.ra, dec=r.dec)
+    d = F.cutout(r.label, 111, int(cam), int(ccd), col, row, [(max(lo, x - hw) - 0.05, min(hi, x + hw) + 0.05) for x in pred], ra=r.ra, dec=r.dec)
     tt, bc, fl = F.photometry(d); tsc = tt - bc; tb = tsc + F.bary(tsc, r.ra, r.dec)
     ev = [(tb[np.abs(tb - x) < hw], fl[np.abs(tb - x) < hw]) for x in pred]
-    keep = [m for m, (u, _) in enumerate(ev) if np.sum(u < pred[m] - 0.05) > 10 and np.sum(u > pred[m] + 0.05) > 10]
+    keep = [m for m, (u, _) in enumerate(ev) if np.sum(u < pred[m] - 0.05) >= 10 and np.sum(u > pred[m] + 0.05) >= 10]
     if not keep:
         print(f'{r.label}: cam {cam} ccd {ccd}, predicted BTJD {", ".join(f"{x:.3f}" for x in pred)}: no frames on both sides'); continue
     ev = [ev[m] for m in keep]; pred = pred[keep]; n = n[keep]
@@ -60,3 +60,4 @@ for k, cam, ccd, col, row in zip(tp[0], tp[4], tp[5], tp[6], tp[7]):
                         both_sides=both, T14_card_h=r.T14_h))
 o = pd.DataFrame(out); o.to_csv(OUT + 's111-table-a1b.csv', index=False)
 print(o.to_string(index=False))
+print(f'{len(o)} primaries of {o.label.nunique()} systems; sum z^2 = {np.nansum(o.z**2):.1f} for {o.z.notna().sum()}; largest |z| {np.nanmax(np.abs(o.z)):.2f}')
