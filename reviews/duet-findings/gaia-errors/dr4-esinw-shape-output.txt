@@ -1,0 +1,62 @@
+control all (P < 6 d, secondary at 0.500 +- 0.005, DR4 e < 0.06): 22 rows; profile minimum median +0.062, 12 positive, 4 negative, rms 0.153; dchi2 at e sin w = 0 above 4: 12, above 9: 8
+control flat-bottomed (P < 6 d, secondary at 0.500 +- 0.005, DR4 e < 0.06): 5 rows; profile minimum median +0.000, 2 positive, 0 negative, rms 0.057; dchi2 at e sin w = 0 above 4: 4, above 9: 3
+   R1041 +0.000, R1106 +0.000, R1234 +0.000, R1353 +0.025, R1189 +0.125
+control partial (P < 6 d, secondary at 0.500 +- 0.005, DR4 e < 0.06): 17 rows; profile minimum median +0.100, 10 positive, 4 negative, rms 0.171; dchi2 at e sin w = 0 above 4: 8, above 9: 5
+   R1192 -0.175, R1378 -0.125, R1339 -0.050, R1175 -0.025, R1162 +0.000, R1178 +0.000, R1401 +0.000, R1221 +0.100, R1372 +0.100, R1215 +0.125, R1261 +0.125, R1104 +0.175, R1265 +0.175, R1282 +0.175, R1609 +0.200, R1169 +0.350, R1053 +0.375
+  primary limb darkening free, R1053: minimum +0.375 -> +0.400, dchi2(0) 3.9 -> 1.8 (du +0.40)
+  primary limb darkening free, R1104: minimum +0.175 -> +0.175, dchi2(0) 28.1 -> 21.9 (du -0.13)
+  primary limb darkening free, R1215: minimum +0.125 -> +0.250, dchi2(0) 46.1 -> 10.2 (du -0.28)
+  primary limb darkening free, R1221: minimum +0.100 -> +0.175, dchi2(0) 44.8 -> 6.5 (du -0.39)
+  primary limb darkening free, R1261: minimum +0.125 -> +0.150, dchi2(0) 7.1 -> 8.1 (du -0.28)
+  primary limb darkening free, R1282: minimum +0.175 -> +0.125, dchi2(0) 36.3 -> 16.4 (du +0.06)
+  primary limb darkening free, R1609: minimum +0.200 -> +0.025, dchi2(0) 4.8 -> 5.2 (du -0.15)
+  primary limb darkening free, R1631: minimum +0.500 -> +0.500, dchi2(0) 126.7 -> 134.0 (du -0.10)
+injected e sin w = 0 (partial controls, own noise): 17 rows, minimum rms 0.156, median +0.000, max +0.425; dchi2 at 0 above 4: 2, above 9: 0
+  parabola baseline, R1053: minimum +0.375 -> +0.375, dchi2(0) 3.9 -> 3.6, dchi2(DR4) -> 3.1
+  parabola baseline, R1104: minimum +0.175 -> +0.175, dchi2(0) 28.1 -> 14.5, dchi2(DR4) -> 29.9
+  parabola baseline, R1162: minimum +0.000 -> +0.000, dchi2(0) 10.0 -> 15.6, dchi2(DR4) -> 172.9
+  parabola baseline, R1169: minimum +0.350 -> +0.350, dchi2(0) 2.0 -> 4.9, dchi2(DR4) -> 6.0
+  parabola baseline, R1175: minimum -0.025 -> -0.050, dchi2(0) 0.4 -> 3.3, dchi2(DR4) -> 1.0
+  parabola baseline, R1178: minimum +0.000 -> +0.000, dchi2(0) 0.0 -> 0.0, dchi2(DR4) -> 82.7
+  parabola baseline, R1192: minimum -0.175 -> +0.100, dchi2(0) 8.8 -> 9.6, dchi2(DR4) -> 9.5
+  parabola baseline, R1215: minimum +0.125 -> +0.100, dchi2(0) 46.1 -> 46.2, dchi2(DR4) -> 41.7
+  parabola baseline, R1221: minimum +0.100 -> +0.125, dchi2(0) 44.8 -> 66.3, dchi2(DR4) -> 66.2
+  parabola baseline, R1261: minimum +0.125 -> +0.125, dchi2(0) 7.1 -> 2.6, dchi2(DR4) -> 1.7
+  parabola baseline, R1265: minimum +0.175 -> +0.000, dchi2(0) 1.7 -> 0.0, dchi2(DR4) -> 0.5
+  parabola baseline, R1282: minimum +0.175 -> +0.025, dchi2(0) 36.3 -> 1.1, dchi2(DR4) -> 0.6
+  parabola baseline, R1339: minimum -0.050 -> +0.200, dchi2(0) 1.8 -> 3.6, dchi2(DR4) -> 1.7
+  parabola baseline, R1372: minimum +0.100 -> +0.100, dchi2(0) 3.4 -> 2.3, dchi2(DR4) -> 13.4
+  parabola baseline, R1378: minimum -0.125 -> -0.125, dchi2(0) 1.0 -> 0.9, dchi2(DR4) -> 1.0
+  parabola baseline, R1401: minimum +0.000 -> +0.025, dchi2(0) 0.0 -> 5.7, dchi2(DR4) -> 8.4
+  parabola baseline, R1609: minimum +0.200 -> +0.000, dchi2(0) 4.8 -> 0.0, dchi2(DR4) -> 10.4
+  parabola baseline, R1631: minimum +0.500 -> +0.000, dchi2(0) 126.7 -> 0.4, dchi2(DR4) -> 4.4
+  parabola baseline, partial controls: rms 0.156, median +0.100, dchi2(0) above 9: 5
+no speed prior (partial controls): rms 0.206, median +0.000; dchi2(0) above 9: R1104, R1215, R1221, R1282; with the prior, v1/v_host median 1.17 (1.05-1.48) partial, 1.12 (1.06-1.43) flat-bottomed
+
+DR4 against the eclipses, floor added (0.057 where either eclipse is flat-bottomed, flat fraction >= 0.4; 0.171 otherwise): z = (minimum - DR4) / sqrt(half-width^2 + DR4 error^2 + floor^2)
+branch: w + 180 where the secondary phase picks it (|e cos w| > 3 sigma and the phase z worse by > 3 on the other branch), else Gaia's star eclipsed at primary; "either" where DR4 e cos w is under 3 sigma
+R1041  SB1    P   4.653 e 0.050  branch Gaia   DR4 e sin w -0.002 +- 0.013  eclipses +0.000 [+nan, +nan] flat  z +0.03
+R1060  SB1    P  13.609 e 0.575  branch Gaia   DR4 e sin w -0.132 +- 0.025  eclipses -0.125 [-0.125, -0.125] flat  z +0.11
+R1092  AstroS P  34.496 e 0.436  branch Gaia   DR4 e sin w -0.300 +- 0.052  eclipses -0.175 [+nan, +nan] flat  z +1.61
+R1129  SB2    P  17.252 e 0.371  branch w+180  DR4 e sin w +0.360 +- 0.008  eclipses +0.425 [+0.400, +0.475] partial  z +0.37
+R1137  SB1    P   6.012 e 0.131  branch Gaia   DR4 e sin w -0.046 +- 0.003  eclipses -0.150 [-0.150, -0.150] partial  z -0.61
+R1176  SB1    P   6.167 e 0.101  branch Gaia   DR4 e sin w +0.027 +- 0.024  eclipses -0.025 [-0.025, -0.025] partial  z -0.30
+R1179  SB1    P   8.880 e 0.333  branch either DR4 e sin w +0.332 +- 0.062  eclipses +0.200 [+0.025, +0.400] partial  z -0.51
+R1209  SB1    P   9.226 e 0.395  branch Gaia   DR4 e sin w -0.028 +- 0.072  eclipses +0.125 [+0.100, +0.200] partial  z +0.80
+R1213  SB2    P  10.791 e 0.216  branch Gaia   DR4 e sin w +0.012 +- 0.002  eclipses +0.025 [-0.075, +0.025] partial  z +0.07
+R1217  SB1    P   7.057 e 0.178  branch either DR4 e sin w +0.138 +- 0.042  eclipses +0.200 [+0.200, +0.275] partial  z +0.34
+R1250  SB1    P   4.128 e 0.086  branch either DR4 e sin w +0.048 +- 0.032  eclipses +0.000 [+nan, +nan] flat  z -0.72
+R1264  SB1    P   8.461 e 0.168  branch either DR4 e sin w +0.155 +- 0.041  eclipses +0.125 [+0.125, +0.150] partial  z -0.17
+R1268  SB1    P   8.372 e 0.174  branch Gaia   DR4 e sin w +0.017 +- 0.014  eclipses +0.050 [-0.100, +0.175] partial  z +0.15
+R1295  SB1    P   6.760 e 0.262  branch Gaia   DR4 e sin w -0.029 +- 0.059  eclipses +0.000 [+0.000, +0.025] flat  z +0.35
+R1297  SB1    P   5.560 e 0.049  branch either DR4 e sin w -0.010 +- 0.022  eclipses -0.050 [-0.050, -0.050] partial  z -0.23
+R1306  SB1    P   7.666 e 0.280  branch either DR4 e sin w +0.247 +- 0.048  eclipses +0.350 [+0.175, +0.375] partial  z +0.51
+R1387  SB1    P   5.820 e 0.119  branch either DR4 e sin w +0.106 +- 0.028  eclipses +0.175 [+0.175, +0.250] partial  z +0.39
+R1395  Eclips P   3.354 e 0.018  branch Gaia   DR4 e sin w -0.013 +- 0.002  eclipses +0.050 [+0.025, +0.050] partial  z +0.37
+R1416  SB1    P  12.590 e 0.504  branch Gaia   DR4 e sin w -0.418 +- 0.007  eclipses -0.425 [-0.425, -0.425] partial  z -0.04
+R1467  SB1    P   9.854 e 0.141  branch either DR4 e sin w +0.137 +- 0.067  eclipses +0.200 [+0.200, +0.200] partial  z +0.34
+R1612  SB1    P   2.651 e 0.386  branch Gaia   DR4 e sin w +0.053 +- 0.098  eclipses -0.025 [-0.025, +0.000] flat  z -0.68
+R1619  SB1    P   9.253 e 0.488  branch w+180  DR4 e sin w +0.217 +- 0.019  eclipses +0.425 [+0.425, +0.475] partial  z +1.20
+R1631  SB1    P   3.257 e 0.083  branch Gaia   DR4 e sin w +0.011 +- 0.018  eclipses +0.500 [+0.475, +0.500] flat  z +7.99
+R1652  SB1    P  12.770 e 0.502  branch Gaia   DR4 e sin w -0.121 +- 0.050  eclipses +0.150 [+0.050, +0.250] partial  z +1.33
+24 eccentric rows: median |z| 0.37, |z| > 2: 1, |z| > 3: 1
