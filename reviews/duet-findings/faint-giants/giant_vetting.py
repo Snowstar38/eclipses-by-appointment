@@ -10,7 +10,9 @@ above the scatter), P (possible) or N; giant-vetting-verdicts.csv holds the verd
 median relative flux inside the best box, or the predicted box where that conjunction has no detection) and the
 box's offset from DR4's conjunction in units of the window's sigma.
 Run from the repository root: python3 reviews/duet-findings/faint-giants/giant_vetting.py pages <dir> | summary
-Writes giant-eclipsers.csv and giant-vetting-output.txt here."""
+Writes giant-eclipsers.csv and giant-vetting-output.txt here.
+Codes 258-291 are the candidates of the 248 targets whose light curves came later, shuffled with the same seed and
+judged as a second blind set; giant-vetting-second-look.csv holds a second blind verdict on 38 codes of 150-257."""
 import sys, os, importlib.util, numpy as np, pandas as pd
 from types import SimpleNamespace
 HERE = 'reviews/duet-findings/faint-giants/'
