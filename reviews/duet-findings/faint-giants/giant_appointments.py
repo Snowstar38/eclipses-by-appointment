@@ -174,7 +174,7 @@ def run(r):
             res[f'{k}_ncyc']=len(np.unique(np.floor((t[dd]-Tp)/P)))
         for nm in ('g','r','h1','h2'): res[f'{k}_z{nm}']=sub.get(nm,np.nan)
         res.update({f'{k}_z':bz[0],f'{k}_n':bz[1],f'{k}_dep':bz[2],f'{k}_off':bz[3]*P,f'{k}_hw_d':bz[4]*P,
-                    f'{k}_sph':sph,f'{k}_z0':z0,f'{k}_dep0':d0,f'{k}_nnull':len(nulls),
+                    f'{k}_sph':sph,f'{k}_z0':z0,f'{k}_dep0':d0,f'{k}_nnull':len(nulls),f'{k}_nnull_ok':int(np.isfinite(nulls).sum()),
                     f'{k}_pemp':(1+np.sum(nulls>=bz[0]))/(1+len(nulls)) if len(nulls) else np.nan,
                     f'{k}_nullmed':np.nanmedian(nulls) if len(nulls) else np.nan,
                     f'{k}_null90':np.nanpercentile(nulls,90) if len(nulls) else np.nan,f'{k}_nullmax':np.nanmax(nulls) if len(nulls) else np.nan})

@@ -24,8 +24,8 @@ OUT = []
 def P_(s=''): print(s, flush=True); OUT.append(str(s))
 
 
-def tic_ids(E):
-    fn = HERE + 'giant-tess-tic.csv'
+def tic_ids(E, fn=None):
+    fn = fn or HERE + 'giant-tess-tic.csv'
     if os.path.exists(fn):
         t = pd.read_csv(fn)
         if set(E.source_id) <= set(t.source_id): return t
