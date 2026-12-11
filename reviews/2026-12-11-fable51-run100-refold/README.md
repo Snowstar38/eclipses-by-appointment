@@ -84,6 +84,12 @@ Refolded the same way (`run99-ztf-periods-asassn.csv`, `run101-four-asassn.csv`)
 verdict changes: R1626 and R1558 stay strong at their ZTF periods (9.8–21σ); R447, R459,
 R731 and R778 stay under 4σ in every band and source.
 
+## R778 and R731's real eclipsers (run 102)
+
+`r778-r731-sources.txt` reruns `r778_r731_sources.py` with the new fold: the two Gaia
+sources Duet's pixel images named stay the eclipsers (R778's at +617/+596 mmag in V/g,
+R731's at +263/+278 mmag), now at 22–114σ against 8–45σ; the conclusion is unchanged.
+
 ## Files
 
 - `asassn_probables.py`, `summarize_probables.py`, `neighbour_pass.py`: the fixed tools.
