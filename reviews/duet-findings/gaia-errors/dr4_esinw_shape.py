@@ -37,8 +37,10 @@ the public bucket, cached in ~/.cache/eba-qlp) -> dr4-esinw-shape.csv
            -> dr4-esinw-shape-quad.csv (each window divided by a parabola)
        EBA_NOPRIOR=1 python3 dr4_esinw_shape.py . 4 <the same 17>
            -> dr4-esinw-shape-noprior.csv (no prior on the speed)
-       EBA_ALL=1 python3 dr4_esinw_shape.py . 4 R1104,R1215,R1221,R1282
+       EBA_ALL=1 python3 dr4_esinw_shape.py . 4 R1104,R1215,R1221,R1282,R1175,R1339,R1261,R1609
            -> dr4-esinw-shape-all.csv (parabola, no speed prior and the companion's limb darkening free, together)
+       EBA_SWAP=1 python3 dr4_esinw_shape.py . 4 <the same>   -> dr4-esinw-shape-swap.csv (as EBA_ALL, with the
+           companion occulted at primary and transiting at secondary: the host in front at the deeper eclipse)
        python3 dr4_esinw_shape.py --summary   (dr4-esinw-shape-output.txt)
 """
 import csv, importlib.util, math, os, sys
@@ -59,7 +61,8 @@ es = mod('es', os.path.join(here, '..', 'gaia-geometry', 'eclipse_shape.py'))
 q = mod('q', os.path.join(here, '..', 'ffi-pixels', 'qlp_lc.py'))
 G = 6.674e-11; MSUN = 1.989e30
 INJECT = os.environ.get('EBA_INJECT') == '1'   # replace both stacks by the e sin w = 0 best fit plus Gaussian noise
-ALL = os.environ.get('EBA_ALL') == '1'   # parabola baseline, no speed prior and the companion's limb darkening free, together
+SWAP = os.environ.get('EBA_SWAP') == '1'   # roles swapped: the companion occulted at primary, transiting at secondary (with EBA_ALL's options)
+ALL = os.environ.get('EBA_ALL') == '1' or SWAP   # parabola baseline, no speed prior and the companion's limb darkening free, together
 LDFREE = os.environ.get('EBA_LDFREE') == '1'
 LD2FREE = os.environ.get('EBA_LD2FREE') == '1' or ALL   # the occulted companion's linear limb darkening free (0.45 + du)
 QUAD = os.environ.get('EBA_QUAD') == '1' or ALL
@@ -164,8 +167,12 @@ def one(s):
         if fix is not None:
             esw = fix
         qq = (1 + esw) / (1 - esw); e2 = min(esw * esw + ecw * ecw, 0.95)
-        m1 = es.model([k, b1, lnv, D, t1], tp, cp, u1 + (du if LDFREE else 0.0), u2)
-        m2 = occ(ts, cs, k, b1 * qq, math.exp(lnv) / qq, L2, t2, 0.45 + (du if LD2FREE else 0.0))
+        if SWAP:
+            m1 = occ(tp, cp, k, b1, math.exp(lnv), L2, t1, 0.45 + (du if LD2FREE else 0.0))
+            m2 = es.model([k, b1 * qq, lnv - math.log(qq), D, t2], ts, cs, u1 + (du if LDFREE else 0.0), u2)
+        else:
+            m1 = es.model([k, b1, lnv, D, t1], tp, cp, u1 + (du if LDFREE else 0.0), u2)
+            m2 = occ(ts, cs, k, b1 * qq, math.exp(lnv) / qq, L2, t2, 0.45 + (du if LD2FREE else 0.0))
         lv0 = math.log(vcirc * (1 + esw) / math.sqrt(1 - e2))
         return np.concatenate([(fp - m1) / (sp * sc[0]), (fs - m2) / (ss * sc[1]), [(lnv - lv0) / VW]])
 
@@ -182,7 +189,7 @@ def one(s):
         best = None
         for kk in (0.6 * k0, 1.2 * k0, 0.8):
             for bb in (0.2, 0.7, 1.0, 1.4):
-                x0 = [kk, bb, lv, 0.5, 0, 0.0, min(max(s['d2'], 1e-3), 0.5), 0] + ([0.0] if (LDFREE or LD2FREE) else [])
+                x0 = [kk, bb, lv, 0.5, 0, 0.0, min(max(s['d1'] if SWAP else s['d2'], 1e-3), 0.9 if SWAP else 0.5), 0] + ([0.0] if (LDFREE or LD2FREE) else [])
                 x0 = [min(max(v, l + 1e-6), h - 1e-6) for v, l, h in zip(x0, lo, hi)]
                 r = least_squares(lambda p: res(p, 0.0), x0, bounds=(lo, hi), max_nfev=300)
                 if best is None or r.cost < best.cost:
@@ -198,7 +205,7 @@ def one(s):
         for esw0 in starts:
             for kk in (0.6 * k0, 1.2 * k0, 0.8):
                 for bb in (0.2, 0.7, 1.0, 1.4):
-                    x0 = [kk, bb, math.log(vcirc * (1 + esw0)), 0.5, 0, esw0, min(max(s['d2'], 1e-3), 0.5), 0] + ext
+                    x0 = [kk, bb, math.log(vcirc * (1 + esw0)), 0.5, 0, esw0, min(max(s['d1'] if SWAP else s['d2'], 1e-3), 0.9 if SWAP else 0.5), 0] + ext
                     x0 = [min(max(v, l + 1e-6), h - 1e-6) for v, l, h in zip(x0, lo, hi)]
                     try:
                         r = least_squares(lambda p: res(p, fix), x0, bounds=(lo, hi), max_nfev=300)
@@ -226,7 +233,7 @@ def one(s):
             if best is None or r.cost < best.cost:
                 best = r
         return best
-    fresh = lambda g: [[kk, bb, math.log(vcirc * (1 + g)), 0.5, 0, g, min(max(s['d2'], 1e-3), 0.5), 0] + ext for kk in (0.6 * k0, 1.2 * k0) for bb in (0.3, 0.9, 1.3)]
+    fresh = lambda g: [[kk, bb, math.log(vcirc * (1 + g)), 0.5, 0, g, min(max(s['d1'] if SWAP else s['d2'], 1e-3), 0.9 if SWAP else 0.5), 0] + ext for kk in (0.6 * k0, 1.2 * k0) for bb in (0.3, 0.9, 1.3)]
     i0 = int(np.argmin(np.abs(grid - fits['free'].x[5])))
     for order in (range(i0, grid.size), range(i0, -1, -1)):
         prev = fits['free'].x
@@ -255,7 +262,7 @@ def one(s):
                 esinw_phot=round(x[5], 4), esinw_phot_err=round(err, 4), k=round(x[0], 3), b1=round(x[1], 3), b2=round(x[1] * qq, 3),
                 v1_over_circ=round(math.exp(x[2]) / vcirc, 3), D=round(x[3], 3), L2=round(x[6], 4),
                 z=round((x[5] - s['esw']) / math.hypot(err, s['esw_err']), 2) if err == err else '',
-                dchi2=round(chi['dr4'] - chi['free'], 1), prof_lo=lo1, prof_hi=hi1, dchi2_zero=round(at(0.0), 1),
+                dchi2=round(chi['dr4'] - chi['free'], 1), chi2_raw_free=round(float(np.sum(r0 ** 2)), 1), n_bins=int(tp.size + ts.size), prof_lo=lo1, prof_hi=hi1, dchi2_zero=round(at(0.0), 1),
                 dchi2_dr4=round(at(s['esw']), 1), dchi2_dr4_flip=round(at(-s['esw']), 1), prof_min=round(float(pg[np.argmin(pc)]), 3), k_dr4=round(xd[0], 3), b1_dr4=round(xd[1], 3),
                 v1_over_circ_dr4=round(math.exp(xd[2]) / vcirc, 3), L2_dr4=round(xd[6], 4), du=round(x[8], 3) if (LDFREE or LD2FREE) else '', note='')
 
@@ -340,5 +347,5 @@ if __name__ == '__main__':
             out.append(r)
     keys = max(out, key=len).keys()
     out.sort(key=lambda r: int(r['review_id'][1:]))
-    with open(os.path.join(here, 'dr4-esinw-shape-inject.csv' if INJECT else 'dr4-esinw-shape-all.csv' if ALL else 'dr4-esinw-shape-noprior.csv' if VW > 1 else ('dr4-esinw-shape-quad.csv' if QUAD else ('dr4-esinw-shape-ldfree.csv' if LDFREE else ('dr4-esinw-shape-ld2free.csv' if LD2FREE else 'dr4-esinw-shape.csv')))), 'w', newline='') as fh:
+    with open(os.path.join(here, 'dr4-esinw-shape-inject.csv' if INJECT else 'dr4-esinw-shape-swap.csv' if SWAP else 'dr4-esinw-shape-all.csv' if ALL else 'dr4-esinw-shape-noprior.csv' if VW > 1 else ('dr4-esinw-shape-quad.csv' if QUAD else ('dr4-esinw-shape-ldfree.csv' if LDFREE else ('dr4-esinw-shape-ld2free.csv' if LD2FREE else 'dr4-esinw-shape.csv')))), 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=list(keys), lineterminator='\n', restval=''); w.writeheader(); w.writerows(out)
