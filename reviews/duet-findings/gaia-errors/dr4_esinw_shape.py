@@ -58,6 +58,7 @@ q = mod('q', os.path.join(here, '..', 'ffi-pixels', 'qlp_lc.py'))
 G = 6.674e-11; MSUN = 1.989e30
 INJECT = os.environ.get('EBA_INJECT') == '1'   # replace both stacks by the e sin w = 0 best fit plus Gaussian noise
 LDFREE = os.environ.get('EBA_LDFREE') == '1'
+LD2FREE = os.environ.get('EBA_LD2FREE') == '1'   # the occulted companion's linear limb darkening free (0.45 + du)
 QUAD = os.environ.get('EBA_QUAD') == '1'
 VW = 10.0 if os.environ.get('EBA_NOPRIOR') == '1' else 0.15   # width of the speed prior (log)   # each window divided by a parabola, not a straight line   # primary's linear limb darkening free (u1 + du)
 
@@ -131,10 +132,10 @@ def stack(t, f, c, tc, P, W):
     return np.array(Tb), np.array(Fb), np.array(Cb), np.array(Sb)
 
 
-def occ(tt_, cad, k, b2, v2, L2, t0):
+def occ(tt_, cad, k, b2, v2, L2, t0, ua=0.45):
     tt = (tt_[:, None] + es.SUB[None, :] * cad[:, None]) - t0
     z = np.sqrt(b2 ** 2 + (v2 * tt) ** 2).ravel()
-    return 1 - L2 * es.blocked(z / k, 1 / k, 0.45, 0.20).reshape(tt.shape).mean(1)
+    return 1 - L2 * es.blocked(z / k, 1 / k, ua, 0.20).reshape(tt.shape).mean(1)
 
 
 def one(s):
@@ -156,12 +157,12 @@ def one(s):
 
     def res(p, fix=None, sc=(1.0, 1.0)):
         k, b1, lnv, D, t1, esw, L2, t2 = p[:8]
-        du = p[8] if LDFREE else 0.0
+        du = p[8] if (LDFREE or LD2FREE) else 0.0
         if fix is not None:
             esw = fix
         qq = (1 + esw) / (1 - esw); e2 = min(esw * esw + ecw * ecw, 0.95)
-        m1 = es.model([k, b1, lnv, D, t1], tp, cp, u1 + du, u2)
-        m2 = occ(ts, cs, k, b1 * qq, math.exp(lnv) / qq, L2, t2)
+        m1 = es.model([k, b1, lnv, D, t1], tp, cp, u1 + (du if LDFREE else 0.0), u2)
+        m2 = occ(ts, cs, k, b1 * qq, math.exp(lnv) / qq, L2, t2, 0.45 + (du if LD2FREE else 0.0))
         lv0 = math.log(vcirc * (1 + esw) / math.sqrt(1 - e2))
         return np.concatenate([(fp - m1) / (sp * sc[0]), (fs - m2) / (ss * sc[1]), [(lnv - lv0) / VW]])
 
@@ -170,13 +171,15 @@ def one(s):
     hi = [2.5, 3.0, lv + 2.5, 1.0, 0.3 * W1, 0.7, 0.95, 0.3 * W2]
     if LDFREE:
         lo.append(-0.4); hi.append(0.4)
-    ext = [0.0] if LDFREE else []
+    if LD2FREE:
+        lo.append(-0.45); hi.append(0.45)
+    ext = [0.0] if (LDFREE or LD2FREE) else []
     k0 = math.sqrt(max(s['d1'], 1e-3))
     if INJECT:
         best = None
         for kk in (0.6 * k0, 1.2 * k0, 0.8):
             for bb in (0.2, 0.7, 1.0, 1.4):
-                x0 = [kk, bb, lv, 0.5, 0, 0.0, min(max(s['d2'], 1e-3), 0.5), 0] + ([0.0] if LDFREE else [])
+                x0 = [kk, bb, lv, 0.5, 0, 0.0, min(max(s['d2'], 1e-3), 0.5), 0] + ([0.0] if (LDFREE or LD2FREE) else [])
                 x0 = [min(max(v, l + 1e-6), h - 1e-6) for v, l, h in zip(x0, lo, hi)]
                 r = least_squares(lambda p: res(p, 0.0), x0, bounds=(lo, hi), max_nfev=300)
                 if best is None or r.cost < best.cost:
@@ -251,7 +254,7 @@ def one(s):
                 z=round((x[5] - s['esw']) / math.hypot(err, s['esw_err']), 2) if err == err else '',
                 dchi2=round(chi['dr4'] - chi['free'], 1), prof_lo=lo1, prof_hi=hi1, dchi2_zero=round(at(0.0), 1),
                 dchi2_dr4=round(at(s['esw']), 1), dchi2_dr4_flip=round(at(-s['esw']), 1), prof_min=round(float(pg[np.argmin(pc)]), 3), k_dr4=round(xd[0], 3), b1_dr4=round(xd[1], 3),
-                v1_over_circ_dr4=round(math.exp(xd[2]) / vcirc, 3), L2_dr4=round(xd[6], 4), du=round(x[8], 3) if LDFREE else '', note='')
+                v1_over_circ_dr4=round(math.exp(xd[2]) / vcirc, 3), L2_dr4=round(xd[6], 4), du=round(x[8], 3) if (LDFREE or LD2FREE) else '', note='')
 
 
 def summary():
@@ -334,5 +337,5 @@ if __name__ == '__main__':
             out.append(r)
     keys = max(out, key=len).keys()
     out.sort(key=lambda r: int(r['review_id'][1:]))
-    with open(os.path.join(here, 'dr4-esinw-shape-inject.csv' if INJECT else 'dr4-esinw-shape-noprior.csv' if VW > 1 else ('dr4-esinw-shape-quad.csv' if QUAD else ('dr4-esinw-shape-ldfree.csv' if LDFREE else 'dr4-esinw-shape.csv'))), 'w', newline='') as fh:
+    with open(os.path.join(here, 'dr4-esinw-shape-inject.csv' if INJECT else 'dr4-esinw-shape-noprior.csv' if VW > 1 else ('dr4-esinw-shape-quad.csv' if QUAD else ('dr4-esinw-shape-ldfree.csv' if LDFREE else ('dr4-esinw-shape-ld2free.csv' if LD2FREE else 'dr4-esinw-shape.csv')))), 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=list(keys), lineterminator='\n', restval=''); w.writeheader(); w.writerows(out)
