@@ -71,7 +71,12 @@ def lightcurves(ra, dec, radius=3.0):
                 m = np.where((np.abs(pos.objdec - dec) < dd) & (np.abs(pos.objra - ra) < dr))[0]
                 if not len(m):
                     continue
-                tb = pf.read_row_group(g, columns=['objectid', 'filterid', 'objra', 'objdec', 'lightcurve']).take(m).to_pylist()
+                # stream the row group in batches: a whole row group's light curves can exceed the memory of a small machine
+                tb, off = [], 0
+                for bt in pf.iter_batches(batch_size=2000, row_groups=[g], columns=['objectid', 'filterid', 'objra', 'objdec', 'lightcurve']):
+                    n = bt.num_rows; mm = m[(m >= off) & (m < off + n)] - off; off += n
+                    if len(mm): tb += bt.take(mm).to_pylist()
+                    if off > m.max(): break
                 for r in tb:
                     lc = r['lightcurve']; t = np.array(lc['hmjd'], float); mag = np.array(lc['mag'], float)
                     err = np.array(lc['magerr'], float); fl = np.array(lc['catflags'])
