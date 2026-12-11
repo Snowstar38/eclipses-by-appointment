@@ -12,8 +12,8 @@ Joins, for every probable row of overview/systems.csv, the six independent place
         on the rows nothing else placed, ztf/ztf-unplaced.csv, where the fold reaches z >= 6 at the catalogue period)
   dr4   Gaia DR4 vari_eclipsing_binary row on the target's own source at the period or an alias
         (novelty/dr4-eb-on-target.csv)
-  asassn  ASAS-SN fold on the target at >= 4 sigma (t0) or >= 5 sigma (scan) in the house's pass over the 119
-        probables ZTF could not settle (reviews/2026-12-08-fable51-run99-101-asks/run100-probables-summary.txt)
+  asassn  ASAS-SN fold on the target at >= 4 sigma (t0) or >= 6 sigma (scan, the sliding box) in the house's refolded pass over the 119
+        probables ZTF could not settle (reviews/2026-12-11-fable51-run100-refold/run100-probables-summary.txt)
   tpf   SPOC 2-min target pixel files of the rows nothing else placed (ffi-pixels/tpf-place-output.txt, 'on target')
   gaiaep  Gaia DR4 epoch photometry of the target's own source dimming inside the TESS eclipses on one clock
         (novelty/gaia-epoch-placement.csv, written by host-table/r1022_eccentric.py; and novelty/gaia-epoch-unplaced.csv,
@@ -62,7 +62,7 @@ tpf_on = {l.split(':')[0] for l in open(tpo) if l.rstrip().endswith(': on target
 tpf_tested = set(pd.read_csv(D + 'ffi-pixels/tpf-place.csv').review_id) if os.path.exists(D + 'ffi-pixels/tpf-place.csv') else set()
 asn_on, asn_tested = set(), set()
 sec = None
-for ln in open('reviews/2026-12-08-fable51-run99-101-asks/run100-probables-summary.txt'):
+for ln in open('reviews/2026-12-11-fable51-run100-refold/run100-probables-summary.txt'):
     m = re.match(r'== (.+) ==', ln.strip())
     if m: sec = m.group(1); continue
     m = re.match(r'\s*([A-Z]+\d+) TIC', ln)
