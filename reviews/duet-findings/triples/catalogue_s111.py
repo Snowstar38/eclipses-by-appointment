@@ -1,7 +1,7 @@
 """The catalogue's eclipses in the first TESS frames taken after the paper: every row of the QLP switch search with a
 sector at depth/err >= 8 (switch-search-sectors.csv: the row's refined P_fit, T0 and T14 from QLP) whose predicted
 primaries fall in sector 111's single full-frame images public so far (MAST's bucket; cameras 2-4, BTJD 4370.88 to
-4377.69, 2026 November 26 to December 3; camera 1 holds only 4.5 h).
+4377.69, camera 1 to 4377.57, 2026 November 26 to December 3).
 Light: timing/ffi_times.py's range reads of a 15 x 15 cutout per frame within +-(2.5 T14 + 0.1 d) of each predicted
 primary (clipped to the frames), tess-point position refined by a centroid, 1.6-px aperture minus the median of pixels
 5 px or more away, barycentric times (BJD TDB). Per event: depth = a line fitted to the light 0.75-2.5 T14 from the
