@@ -3,7 +3,7 @@
 Sector 87 (QLP SAP, quality 0): every eclipse is fitted on its own, a trapezoid of free centre, depth, duration and
 ingress fraction on a linear baseline, using the points within 0.35 d of the eclipse. The eclipses are split by
 parity on the 2.637843-d clock (one_sector_periods.py's sector period), and the depths of the two sets are compared;
-one linear ephemeris with a free secondary offset is fitted to all the times. Sector 111 (camera 1, BTJD 4370.88-4374.91
+one linear ephemeris with a free secondary offset is fitted to all the times. Sector 111 (camera 1, BTJD 4370.88-4377.57
 public): timing/ffi_times.py's range-read 15 x 15 cutouts of every 200-s frame, 1.5-px aperture minus the median of
 pixels 5 px or more away, barycentric times; each eclipse fitted the same way, assigned a parity by the sector-87
 ephemeris, its time compared with it (sector-87 errors carried) and its depth compared with that parity's sector-87
@@ -69,7 +69,7 @@ P_(f'  ephemeris: A at {T0A:.5f} + {P:.6f} x n (+- {eT0:.5f}, {eP:.6f}); B at A 
 o = t2p([0], [RA], [DEC], trySector=111); rows = []
 for cam, ccd, col, row in zip(o[4], o[5], o[6], o[7]):
     if int(cam) != 1: continue
-    dd_ = F.cutout('R1033', 111, int(cam), int(ccd), col, row, [(4370.8, 4375.0)], ra=RA, dec=DEC, tag='parity')
+    dd_ = F.cutout('R1033', 111, int(cam), int(ccd), col, row, [(4370.8, 4377.7)], ra=RA, dec=DEC, tag='parity2')
     tt, bc, im = dd_['t'], dd_['bc'], dd_['im']; k = np.argsort(tt); tt, bc, im = tt[k], bc[k], im[k]
     tb = tt - bc + F.bary(tt - bc, RA, DEC)
     yy, xg = np.mgrid[:im.shape[1], :im.shape[2]]; rr = np.hypot(xg - float(dd_['x']), yy - float(dd_['y']))

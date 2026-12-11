@@ -1,6 +1,6 @@
 """Table A1b's ephemerides against the first eclipses TESS took after the paper's next-eclipse lists: the primaries
-that fall in sector 111's full-frame images public so far (cameras 2-4 BTJD 4370.88-4377.69, 2026 November 26 to
-December 3; single calibrated frames on MAST's public bucket, which carry no WCS yet; camera 1 holds only 4.5 h).
+that fall in sector 111's full-frame images public so far (cameras 2-4 BTJD 4370.88-4377.69, camera 1 to
+4377.57, 2026 November 26 to December 3; single calibrated frames on MAST's public bucket, which carry no WCS yet).
 Table A1b's P, T0 and their errors are read from paper.html as in next_eclipses.py. For every A system that
 tess-point puts on a CCD with frames, each predicted primary T0 + nP inside the frames is timed with
 timing/ffi_times.py's photometry (tess-point position refined by a centroid, 1.5-px aperture, times at the star's

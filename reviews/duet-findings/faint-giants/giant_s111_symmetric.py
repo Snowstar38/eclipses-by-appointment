@@ -1,9 +1,10 @@
 """Sector 111's faint-giant occultations against B lines through QLP's B events alone (as giant_tess_spacing.py).
 TIC 755375 and 78820133 (conjunction B, camera 2, whole events) are timed by the same symmetric model as
-giant_tess_spacing.py. TIC 61504066 (camera 1, whose public frames end at BTJD 4374.91, inside its 3-d occultation)
-is timed from ingress and the flat bottom by a trapezoid of QLP's shape (T14 and ingress fraction the medians of its
-QLP B events' free fits), free centre and depth, on baselines of degree 1-3 over 1.0, 1.5 or 2.1 d before first
-contact; median and half range over the nine.
+giant_tess_spacing.py. TIC 61504066 (camera 1, 3-d occultation) is timed
+two ways: by a trapezoid of QLP's shape (T14 and ingress fraction the medians of its QLP B events' free fits), free
+centre and depth, on baselines of degree 1-3 over 1.0, 1.5 or 2.1 d before first contact (median and half range over
+the nine; this uses ingress and the flat bottom, all that camera 1 held to BTJD 4374.91), and, once the frames run
+0.3 d past last contact, by the symmetric model as the other two.
 Light: as giant_s111.py, a 15 x 15 cutout of every 200-s frame of the CCD (timing/ffi_times.py's range reads,
 tess-point position, centroid held within 1.2 px), 1.5-px aperture minus the median of pixels 5 px or more away,
 barycentric times, 30-min bins, BTJD 4370.88 onwards. Times: giant_tess_spacing.sym_time over half-windows of
@@ -104,4 +105,12 @@ for deg in (1, 2, 3):
 R = np.array(R); hr = (R[:, 0].max() - R[:, 0].min()) / 2
 P_(f'   sector 111: B at {np.median(R[:, 0]):.4f} +- {hr:.4f} (half range of 9), {(np.median(R[:, 0]) - pred) * 1440:+.1f} min from the line '
    f'(z {(np.median(R[:, 0]) - pred) / math.hypot(hr, ep):+.2f}); depth {np.median(R[:, 1]) * 100:.1f}%')
+if ts[-1] > pred + r.T14_d / 2 + 0.3:
+    res = [G.sym_time(ts, ys, pred, Wd, nk, o, 0.3) for Wd in (0.75 * r.T14_d, 0.9 * r.T14_d, 1.1 * r.T14_d) for nk in (6, 10) for o in (1, 3)]
+    tcs = np.array([a for a, cov in res]); q16, q50, q84 = np.percentile(tcs, [16, 50, 84]); er = max((q84 - q16) / 2, 0.002)
+    P_(f'   symmetric model (frames to {ts[-1]:.2f}, the whole event): B at {q50:.4f} +- {er:.4f}, {(q50 - pred) * 1440:+.1f} min from the line '
+       f'(z {(q50 - pred) / math.hypot(er, ep):+.2f})')
+    k2 = np.r_[k, n]; t2 = np.r_[tb, q50]; e2 = np.r_[eb, er]; X2 = np.c_[np.ones(len(k2)), k2]; W2 = 1 / e2 ** 2
+    c2 = np.linalg.solve(X2.T @ (X2 * W2[:, None]), X2.T @ (W2 * t2)); chi2 = float(np.sum(W2 * (t2 - X2 @ c2) ** 2))
+    P_(f'   all B times: P {c2[1]:.6f} d, chi2 {chi2:.1f} for {len(k2) - 2} dof, residuals {", ".join(f"{v:+.1f}" for v in (t2 - X2 @ c2) * 1440)} min')
 open(H + 'giant-s111-symmetric-output.txt', 'w').write('\n'.join(OUT) + '\n')

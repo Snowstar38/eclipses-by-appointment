@@ -3,7 +3,7 @@ For every host row that one_sector_periods.py timed (T0, the sector's own epoch,
 best one in one-sector-best-periods.csv where that file has the row, else the sector's own. Both clocks start from the
 same T0: the corrected one (that period) and the tabled one (the tabled period), so their difference at a cycle is
 drift_h_2026's. Every predicted primary of the corrected clock that falls in sector 111's public frames (cameras
-2-4 to BTJD 4377.69, camera 1 to 4374.91; at least D/2 + 0.1 d inside) is measured: timing/ffi_times.py's
+2-4 to BTJD 4377.69, camera 1 to 4377.57; at least D/2 + 0.1 d inside) is measured: timing/ffi_times.py's
 range-read 15 x 15 cutouts of every 200-s frame within the window, 1.5-px aperture minus the median of pixels 5 px
 or more away, barycentric times, 30-min bins; a box 0.8 D wide (D the tabled duration) on a linear baseline from
 D/2 + 0.05 to D/2 + 0.5 d each side, stepped in 6-min steps over the corrected time +-(|drift| + D) (+-D at least
