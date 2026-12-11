@@ -37,6 +37,8 @@ the public bucket, cached in ~/.cache/eba-qlp) -> dr4-esinw-shape.csv
            -> dr4-esinw-shape-quad.csv (each window divided by a parabola)
        EBA_NOPRIOR=1 python3 dr4_esinw_shape.py . 4 <the same 17>
            -> dr4-esinw-shape-noprior.csv (no prior on the speed)
+       EBA_ALL=1 python3 dr4_esinw_shape.py . 4 R1104,R1215,R1221,R1282
+           -> dr4-esinw-shape-all.csv (parabola, no speed prior and the companion's limb darkening free, together)
        python3 dr4_esinw_shape.py --summary   (dr4-esinw-shape-output.txt)
 """
 import csv, importlib.util, math, os, sys
@@ -57,10 +59,11 @@ es = mod('es', os.path.join(here, '..', 'gaia-geometry', 'eclipse_shape.py'))
 q = mod('q', os.path.join(here, '..', 'ffi-pixels', 'qlp_lc.py'))
 G = 6.674e-11; MSUN = 1.989e30
 INJECT = os.environ.get('EBA_INJECT') == '1'   # replace both stacks by the e sin w = 0 best fit plus Gaussian noise
+ALL = os.environ.get('EBA_ALL') == '1'   # parabola baseline, no speed prior and the companion's limb darkening free, together
 LDFREE = os.environ.get('EBA_LDFREE') == '1'
-LD2FREE = os.environ.get('EBA_LD2FREE') == '1'   # the occulted companion's linear limb darkening free (0.45 + du)
-QUAD = os.environ.get('EBA_QUAD') == '1'
-VW = 10.0 if os.environ.get('EBA_NOPRIOR') == '1' else 0.15   # width of the speed prior (log)   # each window divided by a parabola, not a straight line   # primary's linear limb darkening free (u1 + du)
+LD2FREE = os.environ.get('EBA_LD2FREE') == '1' or ALL   # the occulted companion's linear limb darkening free (0.45 + du)
+QUAD = os.environ.get('EBA_QUAD') == '1' or ALL
+VW = 10.0 if (os.environ.get('EBA_NOPRIOR') == '1' or ALL) else 0.15   # width of the speed prior (log)   # each window divided by a parabola, not a straight line   # primary's linear limb darkening free (u1 + du)
 
 
 def m2_from(m1, P, K1, e, K2=None):
@@ -337,5 +340,5 @@ if __name__ == '__main__':
             out.append(r)
     keys = max(out, key=len).keys()
     out.sort(key=lambda r: int(r['review_id'][1:]))
-    with open(os.path.join(here, 'dr4-esinw-shape-inject.csv' if INJECT else 'dr4-esinw-shape-noprior.csv' if VW > 1 else ('dr4-esinw-shape-quad.csv' if QUAD else ('dr4-esinw-shape-ldfree.csv' if LDFREE else ('dr4-esinw-shape-ld2free.csv' if LD2FREE else 'dr4-esinw-shape.csv')))), 'w', newline='') as fh:
+    with open(os.path.join(here, 'dr4-esinw-shape-inject.csv' if INJECT else 'dr4-esinw-shape-all.csv' if ALL else 'dr4-esinw-shape-noprior.csv' if VW > 1 else ('dr4-esinw-shape-quad.csv' if QUAD else ('dr4-esinw-shape-ldfree.csv' if LDFREE else ('dr4-esinw-shape-ld2free.csv' if LD2FREE else 'dr4-esinw-shape.csv')))), 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=list(keys), lineterminator='\n', restval=''); w.writeheader(); w.writerows(out)
