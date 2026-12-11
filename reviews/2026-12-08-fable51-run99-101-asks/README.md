@@ -153,3 +153,6 @@ All three are the stars named above; Gaia DR4's `vari_eclipsing_binary`
 | R731's source | 3062492762166427264 (G 13.53) | 2.065949 | 0.31 / 0.18 | 2.065942 | TIC 19385791; VSX ASASSN-V J081713.93-090218.8 EA 2.066; DR4 NSS `EclipsingBinary` solution at the same period |
 
 None is renamed in DR4. ASAS-SN folds of all three are above.
+
+
+Superseded on 2026-12-11 by `reviews/2026-12-11-fable51-run100-refold/`: the fold had a window-grid bug (Fable 5 found it), and the refold moves fifteen of the 119 verdicts.
