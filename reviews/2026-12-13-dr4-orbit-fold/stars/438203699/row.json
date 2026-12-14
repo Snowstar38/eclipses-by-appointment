@@ -1,0 +1,22 @@
+{
+ "tic": "438203699",
+ "gaia_dr3": "3370526437949701248",
+ "ra_deg": 96.399194,
+ "dec_deg": 17.801528,
+ "tier": "confirmed",
+ "period_days": 4.2836074,
+ "period_err_days": 1e-06,
+ "epoch_btjd": 2724.935277,
+ "depth_ppt": 44.1,
+ "secondary_phase": 0.5,
+ "secondary_depth_ppt": 33.6,
+ "primary_events": 26,
+ "sectors": "43|44|45|71|72",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "None as an eclipsing binary. Listed only in Kostov+2025 (J/ApJS/279/50) table 2, the unvetted target list. Not in VSX (60\"), Prsa+2022, IJspeert+2024 (J/A+A/691/A242, any table), IJspeert+2021 (J/A+A/652/A120), Gaia DR3 vari_eclipsing_binary, ASAS-SN variables (II/366), Schanche+2019, SB9, WDS, TOI/CTOI (ExoFOP lists of 2026-12-13), or the paper's catalogue (nothing within 5\", no git grep hit on TIC or Gaia id). SIMBAD: HD 44983, type *, A0, 8 references (photometry, a lunar occultation and catalogues; none on variability). Release check: TESS-SPOC data validation in sectors 71 and 72 holds TCE 1 at P 2.14183 and 2.14186 d (half the orbital period), 39-40 ppt, which is this eclipse.",
+ "interpretation": "Detached A-type eclipsing binary on the Gaia DR4 SB1 orbit, circular: 44 ppt primary at conjunction A and 34 ppt secondary at phase 0.500 (conjunction B), V-shaped eclipses about 7 h long with sharp contacts, on a ~2% ellipsoidal wave. The near-equal depths mean two similar A stars; Gaia measured only one.",
+ "evidence": "Own 15x15 TESScut aperture photometry (21-26 px), 5 sectors s43-s72 (all of TESS's coverage), 28,169 cadences. Blind BLS (0.5-30 d) peaks at 2.1418 d, half the orbit, because both eclipses are deep; alternate eclipses are 51 and 37.5 ppt in that fold, so the period is 4.2836 d (BLS rerun over 3-12 d peaks there). 26 primaries fitted individually with the folded template: T0 2724.93429 +- 0.00006 BTJD, P 4.2836074 +- 0.0000007 d (quoted error rounded up to 1e-6), O-C rms 0.44 min. Odd/even primary depths 44.35 +- 0.17 vs 44.29 +- 0.13 ppt and times -0.09 +- 0.15 vs +0.05 +- 0.09 min: no doubling. Secondary at phase 0.5000, 31.1 +- 0.05 ppt in a 0.1 d box (33.6 ppt binned minimum), the same in every sector (30.9-31.9 ppt). The unfolded light curve shows discrete eclipses with sharp contacts, much narrower (0.07 in phase) and deeper than the smooth ~2% ellipsoidal wave between them. Difference images (Gaussian-PRF fit to out-minus-in, registered on the direct image) in s43, s44, s45, s71, s72 (4-6 events each): deficit 0.27\" (0.6 sigma), 0.94\" (1.8 sigma), 0.07\" (0.3 sigma), 0.07\" (0.2 sigma) and 0.37\" (0.9 sigma) from the target. No Gaia DR3 source within 60\" is capable: the nearest to capable, G 13.81 at 45.9\", would need a 335% dip. Second look: TESS-SPOC PDCSAP (s71, s72) folded on this ephemeris recovers all 8 covered primaries at 47.5 ppt (mean O-C -0.10 min, scatter 0.29 min, own P 4.283611 +- 0.000025) and a 30.3 ppt secondary at phase 0.5. Release epoch check: the eclipse centre of a symmetric trapezoid fit to the folded TESScut light curve lies +1.4 +- 0.1 min from the timing epoch, which was measured against a template centred on the search epoch; the epoch given is the fitted centre.",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 SB1 3370526437949701248: P 4.283396 +- 0.000131 (TESS-Gaia +1.6 sigma), e 0.025 +- 0.014, w 261 +- 43 deg, K1 69.1 km/s. Primary on conjunction A: dphi -0.0045 +- 0.0074 with the TESS ephemeris carried back to Gaia's epoch (Monte Carlo over the full DR4 covariance; corr(w,Tp) +0.9995), +0.016 +- 0.012 with Gaia's period carried forward to the TESS epoch. Conjunction B predicted 0.498 +- 0.005 after A; secondary observed at 0.500.",
+ "catalogue_corrections": ""
+}

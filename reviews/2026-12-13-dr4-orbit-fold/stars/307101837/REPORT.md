@@ -1,0 +1,19 @@
+# TIC 307101837 (known recovery, not counted)
+
+**Tier:** known. **Claim basis:** known prior eclipsing-binary identification.
+
+**Ephemeris:** P = 4.7182673 +- 5e-06 d, T0 = BTJD 2734.95914; primary 185.0 ppt, 19 events; secondary 100.0 ppt at phase 0.5002; sectors 10|37|64|99.
+
+**Interpretation.** Detached circular-orbit binary with a hot primary (TIC Teff 10540 K): ~185 ppt primary at Gaia DR4 conjunction A and ~100 ppt secondary at phase 0.500. The eclipses are on the target: the G 6.5 star 47" away behind the TIC contamination ratio of 13 is excluded by difference images in four sectors.
+
+**Evidence.** Own 15x15 TESScut photometry with a target-side aperture (6-8 px within 1.6 px of the target and nearer it than the G 6.53 neighbour 2.3 px away; the kit's default aperture took in the neighbour and failed), sectors 10, 37, 64, 99 (the s111 cutout is off-silicon), 24,213 cadences. BLS over 0.6-15 d picks P/2 = 2.3591 d (alternating 67/36 ppt events); over 3.5-15 d it picks 4.7183 d. 19 primaries fitted with the folded template: P 4.7182673 +- 0.0000022 d (secondary's own 4.7182626 +- 0.0000042; quoted error covers both), T0 2734.95914 +- 0.0004 BTJD, O-C rms 2.9 min. Depth in this aperture 65 ppt (58-82 by sector, diluted by the neighbour). Odd/even depths 67.8 +- 2.6 vs 69.4 +- 2.4 ppt, times -1.0 +- 0.6 vs +0.9 +- 1.0 min. Secondary at phase 0.5002 +- 0.0010, 23 events, 33 ppt in this aperture (0.55 of the primary). Difference images (Gaussian PRF registered on Gaia positions) in s10 (5 events), s37 (4), s64 (6), s99 (4): deficit 0.7" (0.7 sigma), 4.7" (7.1 sigma formal), 1.5" (1.2 sigma), 3.4" (2.2 sigma) from the target, and 49.7", 44.7", 49.3", 53.9" (34-69 sigma) from the G 6.53 star. That star is the only Gaia DR3 source within 60" able to make the dip (needs 12%; the next needs 339%). The s37 offset is 0.23 px toward the saturated neighbour, likely PRF mismatch. Second TESS reduction: TESS-SPOC PDCSAP s37 (CROWDSAP 0.65) recovers 4 primaries, mean O-C -0.25 +- 0.19 min, crowding-corrected depths 185 ppt (primary) and 100 ppt (secondary; same 0.54 ratio as own photometry), SAP depth 128 ppt. Fable 5's ASAS-SN neighbour pass found the eclipse at +12.5 sigma at this ephemeris in the 9" faint source's light curve: the target's light.
+
+**Gaia DR4 orbit.** Gaia DR4 SB1 5335261362159260032: P 4.718234 +- 0.000259 d (TESS-Gaia +0.1 sigma), e 0.040 +- 0.031. Primary on conjunction A, dphi -0.011 (kit, TESS ephemeris carried to the Gaia epoch); the fold's covariance MC gives -0.010 [-0.020, +0.003] (~0.8 sigma). The kit's uncorrelated MC (sigma 0.15) is meaningless at e ~ 0.04. Conjunction B predicted at phase 0.486; secondary at 0.500.
+
+**Prior evidence.** IJspeert+2024 obaf-eb1, score 3: P 4.718236 (SPOC y3), 4.717282 (QLP y1), 4.718071 d (QLP y3). VSX GDS_J1157509-602736, type VAR (Bochum GDS, r amplitude 0.22 mag): a machine flag. ASAS-SN variables (II/366): J115749.71-602731.9 = GDS_J1157509-602736, type ROT:, cross-matched to a G 18.6 source 10.4" away (TIC 919713656). Kostov+2025 table 2 only for three faint neighbours 24-29" away. Not in Prsa+2022, Gaia DR3 vari_eclipsing_binary, Schanche+2019, SB9, TOI/CTOI, or the paper's catalogue (5" and git grep). SIMBAD HD 307387, type *.
+
+**Limitation.** Known recovery (catalogue rule); difference images run anyway because the TIC contamination ratio is 13. Absolute depths rest on TESS-SPOC's one-sector crowding correction; own photometry is diluted by the neighbour.
+
+**Catalogue corrections.** VSX GDS_J1157509-602736 type VAR: it is an eclipsing binary, P 4.7182673 d. The ASAS-SN variable J115749.71-602731.9 (type ROT:, matched to the G 18.6 source TIC 919713656 10.4" away) is probably this star's eclipse light under a wrong type and counterpart. IJspeert's QLP year-1 period 4.717282 d is 0.001 d short.
+
+**Plots:** [fold_tesscut.png](fold_tesscut.png) · [fold_twomask.png](fold_twomask.png)

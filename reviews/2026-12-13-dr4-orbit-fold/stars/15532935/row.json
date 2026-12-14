@@ -1,0 +1,22 @@
+{
+ "tic": "15532935",
+ "gaia_dr3": "2804395842202251648",
+ "ra_deg": 14.935734,
+ "dec_deg": 24.707402,
+ "tier": "confirmed",
+ "period_days": 17.531203,
+ "period_err_days": 1e-05,
+ "epoch_btjd": 3188.362743,
+ "depth_ppt": 12.3,
+ "secondary_phase": null,
+ "secondary_depth_ppt": null,
+ "primary_events": 5,
+ "sectors": "17|57|84",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "Kostov+2025 (J/ApJS/279/50) table 2 only, the list of ~900,000 unvetted, unvalidated machine-learning targets (no period; the 13.8\" neighbour TIC 15532933, Tmag 14.3, is listed there too, probably this star's leaked signal); not in Kostov tables 3-4 (queried by TIC). Not in VSX, Prsa+2022, IJspeert+2024 (J/A+A/691/A242), Gaia DR3 vari_eclipsing_binary, ASAS-SN variables (II/366), Schanche+2019, SB9, WDS, TOI/CTOI (2026-12-13 lists), or the paper's catalogue (none within 5\"; no git-grep hit for the TIC or Gaia id). SIMBAD BD+23 137, type '*', 2 references (stellar-diameter catalogues). All cone queries answered (vizier.idia.ac.za, simbad.cfa.harvard.edu). Release check: TESS-SPOC data validation in sectors 57 and 84 holds TCE 1 at P 17.5326 and 17.5319 d, 11.6 ppt, which is this eclipse.",
+ "interpretation": "Detached, highly eccentric (e=0.63) F8 binary on the Gaia DR4 AstroSpectroSB1 orbit, eclipsing at conjunction A only, just after periastron (w=94 deg): a 12.3 ppt, 1.8 h grazing eclipse on top of a ~2.5 ppt periastron (heartbeat-like) dip about 1.5 d wide. Gaia's astrometric inclination 77.7 +- 4.4 deg and mass function (0.067 Msun, so M2 ~0.65 Msun for M1 ~1.3) allow an eclipse at the periastron conjunction (needs i > ~77 deg) and none at conjunction B, as observed.",
+ "evidence": "Own 15x15 TESScut aperture photometry (19-25 px apertures), all 3 sectors (s17 30-min, s57 and s84 200-s), 21,354 cadences. Blind BLS (0.5-30 d) top peak 17.5314 d (8.7657 and 5.8438 are its aliases). 5 primary eclipses timed individually with the folded template: T0 3188.36713 +- 0.00020 BTJD, P 17.5312026 +- 0.0000083 d (error scaled by sqrt(chi2r 2.9)), O-C rms 0.46 min; the within-sector pairs give 17.5321 (s57) and 17.5316 d (s84), so the cycle count across the 1,840 d is fixed. Odd/even depths 12.39 +- 0.10 vs 12.18 +- 0.38 ppt (0.5 sigma), odd/even times +0.40 +- 0.22 vs -0.52 +- 0.25 min (1.6 sigma after chi2r scaling): no period doubling, and the SB1 orbit fixes P. No secondary: 0.06 +- 0.04 ppt at the Gaia conjunction-B phase 0.461 (0.3-0.45 d boxes, wide enough for an apastron eclipse) and nothing above the 0.2-0.3 ppt box-to-box spread anywhere outside the primary. The broad periastron dip repeats in all three sectors, so it is orbit-locked, not a systematic; the eclipse itself is discrete, with sharp ingress and egress. Difference images (PRF-shaped Gaussian fit to out-minus-in, registered on the direct image), 2 events per sector: s17 2.15\" (0.4 sigma), s57 0.20\" (0.1 sigma), s84 0.42\" (0.2 sigma) from the target. No Gaia DR3 source within 60\" is capable: the nearest to capable, G 15.04 at 13.8\" (needs 164%), is excluded at 3.1, 9.2 and 7.1 sigma; G 16.20 at 2.0\" (2-parameter solution) would need 474%. Second look: TESS-SPOC PDCSAP s17/s57/s84 folded on this ephemeris recovers 6 eclipses, depth 12.4 ppt (events 12.2-12.6), mean O-C -0.07 min (std 0.68), own P 17.5312031 +- 0.0000067 d. ASAS-SN Sky Patrol V3 on the same ephemeris is marginal but agrees: V 22.8 +- 5.8 mmag (3 points in eclipse), g 13.8 +- 5.0 mmag (7 points). Release epoch check: the eclipse centre of a symmetric trapezoid fit to the folded TESScut light curve lies -6.3 +- 0.4 min from the timing epoch, which was measured against a template centred on the search epoch; the epoch given is the fitted centre.",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 AstroSpectroSB1 2804395842202251648 (flags 0; original solutions SB1 + OrbitalPoorlyConstrained): P 17.53219 +- 0.00204 (TESS-Gaia -0.5 sigma), e 0.631 +- 0.030, w 94.2 +- 3.7 deg, i 77.7 +- 4.4 deg, K1 42.8 km/s; primary on conjunction A, dphi +0.0014 +- 0.0068; conjunction B predicted at phase 0.461 from the primary, no eclipse there. Not on ESA's EclipsingSpectro known-issue lists.",
+ "catalogue_corrections": ""
+}

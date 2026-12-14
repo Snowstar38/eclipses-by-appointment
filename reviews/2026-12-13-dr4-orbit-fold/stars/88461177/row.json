@@ -1,0 +1,22 @@
+{
+ "tic": "88461177",
+ "gaia_dr3": "1102318685258308352",
+ "ra_deg": 105.546046,
+ "dec_deg": 65.75147,
+ "tier": "confirmed",
+ "period_days": 2.7178292,
+ "period_err_days": 8.2e-06,
+ "epoch_btjd": 2849.96505,
+ "depth_ppt": 0.52,
+ "secondary_phase": 0.5,
+ "secondary_depth_ppt": 0.19,
+ "primary_events": 24,
+ "sectors": "20|47|60",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "TESS-SPOC FFI TCE in sector 47 (DV): P 1.35939 d, half the true period, T0 2580.892 BTJD, depth 441 ppm, 3.8 h, odd-even depth statistic 38, not flagged as an EB. Not in VSX (60\"), Prsa+2022, IJspeert+2024 (tessobaf score 0; not in obaf-eb1/eb2), Kostov+2025 tables 2-4, Gaia DR3 vari_eclipsing_binary, ASAS-SN variables (II/366 and the local catv2021 copy), Schanche+2019, SB9, ExoFOP TOI/CTOI, SPOC 2-min TCEs, or the paper's catalogue; SIMBAD HD 51416 (HIP 33901), A0, type '*', 12 references, none on variability.",
+ "interpretation": "Eclipsing binary of an A0 star and a small, hot companion, on an ellipsoidal wave. The light curve is a 1.42 ppt ellipsoidal (P/2) modulation plus a 0.19 ppt Doppler-beaming term (expected about 0.2 ppt for K1 17.9 km/s). On top sit two discrete, box-shaped eclipses, one at each conjunction: a 0.52 ppt flat-bottomed occultation (T14 4.0 h, ingress 0.19 h) at conjunction B, where the A star is in front (the beaming sign agrees), and a 0.19 ppt transit at conjunction A. The occultation is deeper than the transit, so the companion has the higher surface brightness. With the SB1 mass function of 0.0016 Msun (M2 about 0.2 Msun) this suggests a white-dwarf-like companion (EL CVn-like); needs modelling and spectroscopy to confirm.",
+ "evidence": "Own 15x15 TESScut aperture photometry, sectors 20, 47, 60. Sector 73 is off-silicon (row 2054, empty cutout); 2593.0-2596.6 is cut (s47 post-gap ramp). The raw light curve is dominated by a continuous 1.36 d sinusoid; Lomb-Scargle top period 1.35892 d = P/2. A joint fit of a quadratic per segment and orbital harmonics k=1-4 (eclipses masked) leaves a flat-bottomed box: 0.524 +- 0.017 ppt, T14 3.99 h, T12 0.19 h. After prewhitening the blind LS peaks, a blind BLS (1-30 d) ranks 1.3589 d (P/2) and 2.7178 d first; P/2 is excluded because alternate eclipses differ (0.52 vs 0.19 ppt), and the SB1 period is 2.7178 d. 24 eclipses timed individually (chi-square scan of the fixed trapezoid): P 2.7178292 +- 0.0000082 d, T0 2849.96505 +- 0.00065 BTJD, O-C rms 8.2 min, chi2r 0.72. All 24 are individually detected (0.37-0.64 ppt). Odd/even depths 0.508 +- 0.016 vs 0.494 +- 0.022 ppt, times -0.4 +- 1.6 vs +0.3 +- 3.0 min. Secondary 0.189 +- 0.022 ppt at phase 0.50 with the same shape: the maximum of a 0.1-0.9 phase scan, at 5.2 times the scan's spread; its centre is constrained only to 0.47-0.53. Difference images: local in-minus-out on the cube divided by the fitted wave (otherwise the ellipsoidal curvature, about 1.7 ppt, dominates), with per-cadence background removed and a pointing-dipole term fitted. Two Gaia DR3 sources are capable: G 11.02 at 39.3\" (needs 1.0%) and G 14.42 at 33.3\" (needs 22.7%). Deficit offsets: s20 (8 eclipses) 11.9\" from the target (2.7 sigma), 46.7\" (10.4 sigma) and 44.6\" (10.0 sigma) from the capable sources; s47 (9) 1.6\" (0.2 sigma), 40.9\" (2.6 sigma) and 32.8\" (2.0 sigma); s60 (5; the start-of-sector and post-gap eclipses cut) 13.6\" (3.2 sigma), 48.4\" (11.5 sigma) and 46.3\" (10.8 sigma). Two-source fits give the target amplitude at 12-27 sigma in every sector, and both capable sources zero or negative. Second look: TESS-SPOC PDCSAP s20/47/60, harmonic-divided, gives 0.565 +- 0.018 ppt at phase 0 (0.66, 0.53, 0.57 ppt by sector) and 0.261 +- 0.017 ppt at phase 0.5 (again the maximum of the phase scan). All 21 of 21 events are above 2 sigma, with mean O-C -0.1 +- 1.0 min on this ephemeris. ASAS-SN and Gaia epochs are far too coarse for 0.5 ppt.",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 SB1 1102318685258308352: P 2.7178300 +- 0.0000138 d (TESS-Gaia -0.06 sigma), e 0.013 +- 0.009. Deeper eclipse on conjunction B, dphi -0.0030 +- 0.0024 (omega-Tp correlation +1.00 honoured; mcconj -0.0004 [-0.0038,+0.0026] on the search ephemeris). Conjunction A predicted at phase 0.5049 +- 0.0024; shallower eclipse at 0.50 (0.47-0.53).",
+ "catalogue_corrections": "The TESS-SPOC s47 TCE period of 1.35939 d is half the true 2.7178292 d; its large odd-even statistic reflects the unequal eclipses."
+}

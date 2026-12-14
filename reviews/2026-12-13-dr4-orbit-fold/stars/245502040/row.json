@@ -1,0 +1,22 @@
+{
+ "tic": "245502040",
+ "gaia_dr3": "457678552653297792",
+ "ra_deg": 39.15302,
+ "dec_deg": 55.925367,
+ "tier": "confirmed",
+ "period_days": 3.9627116,
+ "period_err_days": 2.7e-06,
+ "epoch_btjd": 3033.17144,
+ "depth_ppt": 28.0,
+ "secondary_phase": 0.502,
+ "secondary_depth_ppt": 5.1,
+ "primary_events": 19,
+ "sectors": "18|58|85",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "TESS-SPOC threshold-crossing events with DV reports on MAST in s58 and s85 (dvcheck.py: 12 DV products). Kostov+2025 table 2 (unvetted machine-learning list) lists it and its 16\" neighbour TIC 245502023. VSX carries only the Gaia DR3 classifier label 'ACV|roAm|roAp|SXARI' (no period). Not in Prsa+2022, IJspeert+2024 (J/A+A/691/A242, no row), IJspeert+2021 eb-cat, Gaia DR3 vari_eclipsing_binary, ASAS-SN variables (II/366), Schanche+2019, SB9, WDS, TOI/CTOI, or the paper's catalogue (nothing within 5\", no git-grep hit for TIC or Gaia id). SIMBAD HD 16040 (B9III, Trumpler 2 member), type '*', 23 references, none on variability. All cones answered (vizier.idia.ac.za, simbad.cfa.harvard.edu).",
+ "interpretation": "Detached eclipsing binary with a B9 giant primary in the open cluster Trumpler 2: an 8 h, 28 ppt primary eclipse with a rounded bottom and a flat-bottomed (total) 5.1 ppt secondary at phase 0.502, so the companion is a smaller, cooler star fully occulted at secondary; a ~2 ppt reflection/ellipsoidal hump between eclipses. The period is the Gaia DR4 SB1 orbital period and the primary falls on the conjunction Gaia predicts.",
+ "evidence": "Own 15x15 TESScut aperture photometry (22-26 px), all 3 sectors (s18 30-min, s58 and s85 200-s), 21,845 cadences, all on silicon. Blind BLS (0.6-30 d) top peak 3.96272 d (1.9813 and 7.9255 are aliases). 19 primary eclipses timed with the recentred folded template: T0 3033.17144 +- 0.00032 BTJD, P 3.9627116 +- 0.0000027 d (error scaled by sqrt(chi2r 32)), O-C rms 2.4 min; the s18 30-min events sit ~4 min early relative to s58/s85, which carries the excess chi2. Odd/even depths 27.91 +- 0.29 vs 28.17 +- 0.30 ppt; the secondary (5.1 ppt, flat-bottomed, phase 0.502, SNR 7.9 against the box-to-box spread) differs from the primary, so P is not doubled, and the SB1 orbit fixes P. Individual primary depths range 26.5-29.8 ppt. Difference images (Gaussian-PRF fit, 6 events per sector): s18 0.91\" (2.8 sigma, formal), s58 0.50\" (1.8 sigma), s85 3.2\" (1.3 sigma) from the target, with 28.4-29.5 ppt measured in the 3x3 box, i.e. the full depth on the target's pixels. No Gaia DR3 source within 60\" is capable: the nearest to capable, G 13.57 at 16.2\", would need 283%; the four sources within 10\" are G 17.2-18.8 (needs >10,000%). Second looks: TESS-SPOC PDCSAP s58/s85 on this ephemeris recovers 12 eclipses, 28.6 ppt box depth, mean O-C -0.25 min (std 1.8), secondary 5.07 +- 0.01 ppt at 0.502, own P 3.9627023 +- 0.0000026 d; ASAS-SN Sky Patrol V3 on this ephemeris: V 26.1 +- 2.6 mmag (23 points in eclipse, 10 sigma), g 35.5 +- 3.0 mmag (45 points, 12 sigma).",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 SB1 457678552653297792 (single DR4 row): P 3.962623 +- 0.000158 (TESS-Gaia +0.56 sigma), e 0.032 +- 0.029, w 152 +- 69 deg, K1 32.1 km/s; primary on conjunction A, dphi -0.004 +- 0.011 (gaiatie_corr, full DR4 covariance); conjunction B predicted at phase 0.486 +- 0.010 after the primary, secondary observed at 0.502 (1.6 sigma). Near-circular orbit: the window is narrow because omega and T_periastron are correlated at +0.999, so the tie is moderately strong.",
+ "catalogue_corrections": "VSX lists only the Gaia DR3 classifier type ACV|roAm|roAp|SXARI; the star is an eclipsing binary (EA), P 3.9627116 d."
+}

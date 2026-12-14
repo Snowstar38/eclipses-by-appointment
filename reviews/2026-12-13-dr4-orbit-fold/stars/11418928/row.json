@@ -1,0 +1,22 @@
+{
+ "tic": "11418928",
+ "gaia_dr3": "5656869539724410496",
+ "ra_deg": 145.857535,
+ "dec_deg": -28.451746,
+ "tier": "not accepted",
+ "period_days": 14.40389,
+ "period_err_days": 0.00012,
+ "epoch_btjd": 3324.7882,
+ "depth_ppt": null,
+ "secondary_phase": null,
+ "secondary_depth_ppt": null,
+ "primary_events": 0,
+ "sectors": "8|9|35|62|89|99|110|111",
+ "claim_basis": "no earlier eclipse candidate in the sources checked",
+ "prior_evidence": "None. IJspeert+2024 lists the star only in its parent OBAF sample (tessobaf, score 0), not as an EB candidate. Not in VSX (none within 60\"), Prsa+2022, IJspeert+2021, Gaia DR3 vari_eclipsing_binary, Kostov+2025, ASAS-SN variables, Schanche+2019, SB9, WDS, TOI/CTOI, the house's SPOC/TESS-SPOC TCE caches, or the paper's catalogue (5\" cone and git grep). SIMBAD HD 84272 (HIP 47692), '*', A6III. Heartbeat-star catalogues were not searched.",
+ "interpretation": "Heartbeat star, not an eclipsing binary. The tidally excited flux variation at periastron of the eccentric Gaia DR4 SB2 orbit (e 0.42) is a 1.8 ppt brightening about 0.8 d before periastron, then a smooth trough of about 1.1 ppt, ~1 d wide, centred 0.2-0.3 d after it, recurring every 14.404 d. Conjunction B falls only 0.22 d after periastron, so the trough sits on the conjunction. QLP's detrending narrowed it into the 0.46 ppt 'dip' (with flanking bumps) that the search kept. There is no discrete eclipse.",
+ "evidence": "Own 15x15 TESScut aperture photometry (20-25 px), all 8 sectors s8-s111 (47,627 cadences). The blind BLS (1-30 d) is captured by systematics (21.55 d from the s8 ramp; blindbls_tesscut.png). The raw per-sector light curves show the brightening-then-trough at each Gaia periastron (diag/lc_sectors.png). A Kumar+1995 heartbeat model with the orbit fixed to Gaia DR4 was fitted to s35-s111 within 3.5 d of periastron (21,840 cadences, 3 d running-median detrend with the passage masked): S 480 ppm, i 46 deg, phi_w 119 deg (-omega mod 180 = 104.5 deg). A narrow gaussian dip at conjunction B (sigma 0.0625 d, i.e. a ~0.25 d eclipse) fits -68 +- 43 ppm. Across sigma 0.025-0.1 d and offsets of +-0.1 d the fitted depths are -163 to +75 ppm, all within 2.4 sigma of zero, against the search's 462 ppm. A free-width gaussian runs to its 0.3 d bound, so it absorbs model mismatch rather than an eclipse. Seven periastron passages timed with the heartbeat template (s35-s111; the two s110 passages dropped for scattered-light bumps) give P 14.40389 +- 0.00012 d and periastron at BTJD 3324.7882 +- 0.0063. Away from periastron the best box is a sector-start ramp in s35 alone (phase 0.732). At conjunction A (phase 0.588) the box depth is -0.015 +- 0.022 ppt. Second look: TESS-SPOC PDCSAP s35 and s62 show the same profile (peak-to-trough 2.75 ppt). With the heartbeat model refitted to it, a narrow dip at conjunction B fits +32 +- 64 ppm. No difference images: not an eclipse, and contratio 0.002.",
+ "limitation": "Not an eclipse. The signal is a heartbeat (periastron tidal) variation, and any eclipse at conjunction B is below ~0.05 ppt (2 sigma, 0.25 d dip).",
+ "gaia_dr4_tie": "Gaia DR4 SB2 5656869539724410496: P 14.40260 +- 0.00094 d (heartbeat P +1.4 sigma), e 0.416 +- 0.015, w 255.5 +- 1.2 deg, K1/K2 64.2/72.9 km/s. The heartbeat model evaluated at Gaia's T_p, e and w matches the folded peak (-0.8 d) and trough (+0.3 d), so the signal is centred on Gaia's periastron, and its trough covers conjunction B, 0.22 d later. The search's dphi_B of +0.002 is that trough, not an eclipse.",
+ "catalogue_corrections": ""
+}

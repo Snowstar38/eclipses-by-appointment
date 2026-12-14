@@ -1,0 +1,22 @@
+{
+ "tic": "241196395",
+ "gaia_dr3": "742007724107680768",
+ "ra_deg": 153.549856,
+ "dec_deg": 29.085569,
+ "tier": "confirmed",
+ "period_days": 2.093542,
+ "period_err_days": 6e-06,
+ "epoch_btjd": 2275.76275,
+ "depth_ppt": 2.5,
+ "secondary_phase": null,
+ "secondary_depth_ppt": null,
+ "primary_events": 22,
+ "sectors": "21|48",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "TOI-1784.01 (ExoFOP TOI list 2026-12-13): TFOPWG disposition APC (ambiguous planet candidate), P 2.0937563 d, comment 'V-shaped; TFOP SB1/APC'; SIMBAD carries it as TOI-1784.01 (Pl?). SPOC 2-min TCEs with DV reports in s21, s48 and the s14-s50 multi-sector run, and a TESS-SPOC TCE in s48. Not called an EB by TFOP. Not in VSX, Prsa+2022, Gaia DR3 vari_eclipsing_binary, IJspeert+2024 (input sample tessobaf only, score 0, not in obaf-eb1/eb2), IJspeert+2021 eb-cat, Kostov+2025 tables 2-4, ASAS-SN variables (II/366), Schanche+2019, SB9, WDS, or the paper's catalogue (none within 5\"; the TIC appears in the repository only in copies of the TOI list). SIMBAD BD+29 2016 (F5, Em*), 7 references: diameter, rotation and flare catalogues of TOIs, LAMOST parameters; none on eclipses. All cone queries answered (vizier.idia.ac.za, simbad.cfa.harvard.edu).",
+ "interpretation": "Grazing eclipse of an F5 star by a low-mass stellar companion: the Gaia DR4 SB1 orbit (K1 31.7 km/s, f(m) 0.0069 Msun, so M2 >= ~0.26 Msun for M1 ~1.3 Msun) rules out the planet reading of TOI-1784.01. A V-shaped 2.5 ppt, ~1.4 h eclipse at conjunction A (a central one would last ~3 h); no secondary, as expected for an M dwarf behind an F star. A ~1.5 ppt orbit-phased spot or reflection wave sits out of eclipse.",
+ "evidence": "Two independent reductions, both covering s21 and s48. SPOC 2-min PDCSAP (run_star_lc.py, 33,000 cadences): blind BLS (0.7-15 d) top peak 2.0936 d (1.0468 and 4.1871 are aliases); 22 eclipses timed, T0 2275.76275 +- 0.00033 BTJD, P 2.0935420 +- 0.0000019 d (error scaled by sqrt(chi2r 34)), O-C rms 2.5 min; V-shaped, 2.5 ppt at minimum; odd/even 2.47 +- 0.11 vs 2.46 +- 0.10 ppt; no secondary, 0.045 +- 0.033 ppt at Gaia's conjunction-B phase 0.5047 and <=0.07 ppt within +-0.03 of it. Own TESScut aperture photometry (22-24 px; s21 30-min, s48 10-min): blind BLS top peak 2.0936 d; 16 eclipses, P 2.0935597 +- 0.0000039 d, 1.8 ppt at minimum (cadence-smoothed), odd/even 1.73 +- 0.13 vs 1.70 +- 0.09 ppt. The two periods differ by 1.8e-5 d (2.5-4 sigma on the formal errors); per-event times of the shallow V scatter by ~5 min, worst in the 30-min s21 frames, and the quoted error is widened to 6e-6 d. Difference images (diffplus.py, injection-calibrated): s21 (11 events, 0.045 d half-window, 1.0 ppt injections) 1.3\" (0.1 sigma) from the target, s48 (11 events) 14.6\" (2.1 sigma). The only capable Gaia DR3 source within 60\", G 11.29 at 51.5\" (needs a 1% dip), is excluded at 5.2 and 7.7 sigma; the next, G 16.97 at 14.3\", would need 116%. Second look: each reduction recovers the other's eclipses (secondlook.py: SPOC 2-min folded on the TESScut ephemeris, 22 events, 2.5 ppt, mean O-C +3.5 min).",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 SB1 742007724107680768 (one solution): P 2.0935063 +- 0.0000612 (TESS-Gaia +0.58 sigma with the SPOC period, +0.87 with TESScut), e 0.019 +- 0.030, K1 31.7 km/s; eclipse on conjunction A, dphi -0.007 +- 0.009 (gaiatie_corr, SPOC ephemeris; -0.014 +- 0.009 with TESScut); conjunction B at phase 0.505, no eclipse there. A narrow window (sigma 0.009): a strong tie.",
+ "catalogue_corrections": "TOI-1784.01 (APC) is a grazing eclipsing binary with a ~0.26 Msun companion (Gaia DR4 SB1, K1 31.7 km/s), not a planet candidate."
+}

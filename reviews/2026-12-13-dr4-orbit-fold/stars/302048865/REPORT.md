@@ -1,0 +1,17 @@
+# TIC 302048865 (not accepted)
+
+**Tier:** not accepted. **Claim basis:** not applicable.
+
+**Ephemeris:** P = 7.02708 +- 9e-05 d, T0 = BTJD 2850.3747; primary 3.5 ppt, 7 events; no secondary measured; sectors 56|83.
+
+**Interpretation.** Heartbeat star with a tidally excited oscillation, not an eclipsing binary: the 3.5 ppt, ~20 h wide V-shaped dip and the hump that follows it recur at every periastron of the e = 0.54 Gaia DR4 SB1 orbit and are fitted by a Kumar et al. (1995) tidal-distortion model on the Gaia elements; a coherent oscillation at exactly 13 f_orb (1.8500 d^-1) runs through both sectors. DR4 also carries an astrometric Orbital solution at P 244.4 d for this source (a probable outer companion).
+
+**Evidence.** Own 15x15 TESScut aperture photometry (21-24 px apertures; both cutouts on silicon), s56 and s83 (the only sectors), 21,166 cadences. Blind BLS (0.6-30 d) top peak 7.0267 d. The feature is a smooth V about 20 h edge to edge, 3.5 ppt deep, followed ~13 h later by a +1-2 ppt hump; 7 features timed with the folded template scatter by 23 min rms (chi2r 375; P 7.02708 +- 0.00009 d), against 0.04-1.4 min for the eclipses timed in this batch. The dip falls at conjunction A, 0.9 h before periastron, where the relative speed is ~310 km/s: a central eclipse of the A star (R 2.3 Rsun) by any companion allowed by the mass function would last 4-6 h, not 20 h. A Kumar et al. heartbeat model with Gaia's e and omega fixed, plus orbital harmonics 1, 2, 3 and 13, fits the whole profile: periastron 2850.4325 +- 0.0013 BTJD, 0.2 sigma from Gaia's T_p; inclination at the 90 deg bound (poorly constrained). With it removed, a box eclipse of 1-6 h centred on the conjunction (+-2 h scan) fits 31-51 ppm +- 45-70 ppm (white noise; +-250-380 ppm with the 2-h red-noise factor 5.5): no eclipse. The out-of-periastron light curve carries a coherent oscillation at 1.8500 d^-1 = 13.000 f_orb in each sector separately, a tidally excited oscillation. Second look: SPOC 2-min s56 and TESS-SPOC s56/s83 PDCSAP show the same 4.2-4.4 ppt feature at every periastron, with the same ~30 min timing scatter. The five other Gaia DR3 sources within 60" are G 19.7-20.9 (including SIMBAD's 'RR?' at 13.9", G 20.40) and none could produce the feature. No difference images: the light curve already excludes an eclipse.
+
+**Gaia DR4 orbit.** Gaia DR4 SB1 2821555301701545728: P 7.026976 +- 0.000131 d (TESS - Gaia +0.65 sigma), e 0.541 +- 0.009, omega 98.0 deg; feature minimum on conjunction A, dphi -0.0062 +- 0.0040 (omega-T_p correlated MC; the fold's mcconj -0.0002 [-0.0057, +0.0054]); conjunction A lies 0.9 h before periastron in this orbit, so the conjunction match is the periastron coincidence; heartbeat-model periastron 0.2 sigma from Gaia's T_p.
+
+**Prior evidence.** None found. Not in VSX (60"), Prsa+2022, Gaia DR3 vari_eclipsing_binary or vari_classifier_result, IJspeert+2024 obaf-eb1/eb2 (only in its OBAF input sample, tessobaf), Kostov+2025 tables 2-4, ASAS-SN variables, Schanche+2019, SB9, WDS, TOI/CTOI, or the eclipses-by-appointment catalogue (5" and git grep). SIMBAD HD 223554, type '*'.
+
+**Limitation.** Not an eclipse: periastron heartbeat (orbit-locked tidal variability), excluded with the smooth/ellipsoidal class.
+
+**Plots:** [fold_tesscut.png](fold_tesscut.png) · [hb_fit.png](hb_fit.png) · [lc_unfolded.png](lc_unfolded.png) · [secondlook_SPOC.png](secondlook_SPOC.png) · [secondlook_TESS-SPOC.png](secondlook_TESS-SPOC.png)

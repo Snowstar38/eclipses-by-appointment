@@ -1,0 +1,22 @@
+{
+ "tic": "250773560",
+ "gaia_dr3": "455185650551904128",
+ "ra_deg": 33.723096,
+ "dec_deg": 52.637525,
+ "tier": "confirmed",
+ "period_days": 8.783973,
+ "period_err_days": 1.2e-05,
+ "epoch_btjd": 3134.65498,
+ "depth_ppt": 9.3,
+ "secondary_phase": 0.537,
+ "secondary_depth_ppt": 1.5,
+ "primary_events": 7,
+ "sectors": "18|58|85",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "TESS-SPOC TCEs in s58 and s85 (DV reports): TCE 1 at 17.566/17.568 d (twice the period, the primary, 9.8 ppt, 9.3 h) and TCE 2 at 8.779/8.791 d (the secondary, 1.9-2.0 ppt, at phase 0.539); no TOI or CTOI. Kostov+2025 (J/ApJS/279/50) table 2 only (unvetted machine-learning target list; the 15.1\" neighbour TIC 250773561 is listed there too). Not in VSX (60\"), Prsa+2022, IJspeert+2024 (J/A+A/691/A242, not even its input sample), IJspeert+2021 eb-cat (J/A+A/652/A120), Gaia DR3 vari_eclipsing_binary, ASAS-SN variables (II/366), Schanche+2019, SB9, WDS, TOI/CTOI (2026-12-13 lists) or the paper's catalogue (none within 5\"; no git-grep hit for the TIC or Gaia id). SIMBAD TYC 3686-1279-1, type '*'. All queries answered (vizier.idia.ac.za, simbad.cfa.harvard.edu).",
+ "interpretation": "Detached, slightly eccentric binary: an F-type subgiant (Teff 6375 K, R 4.3 Rsun) with a low-mass companion (DR4 SB1 mass function 0.0042 Msun, so M2 >~0.2 Msun for M1 ~1.5 Msun). The 9.3 ppt, ~9 h primary is U-shaped with a flat floor (the companion transits the primary's disc); the 1.5 ppt, ~8 h secondary at phase 0.537 is the companion's occultation, its displacement from 0.5 giving e cos w ~0.06. The eclipses belong to this orbit: same period, and the primary and secondary sit either side of Gaia's two conjunctions.",
+ "evidence": "Own 15x15 TESScut aperture photometry (20-25 px apertures; all three cutouts on silicon), s18 (30-min), s58 and s85 (200-s), 21,845 cadences. Blind BLS (0.7-30 d) top peak 8.7846 d (17.569 and 26.352 are its multiples). 7 primary eclipses timed individually with the recentred folded template: T0 3134.65498 +- 0.00070 BTJD, P 8.7839727 +- 0.0000123 d (error scaled by sqrt(chi2r 7.8)), O-C rms 3.0 min; s58's three consecutive events fix the cycle count (s58 to s85 is 81.000 cycles). Odd/even depths 9.49 +- 0.11 vs 9.18 +- 0.09 ppt (the difference is sector dilution: s85's events are deeper; within s58 odd 9.21 vs even 9.06/9.28), odd/even times -0.75 +- 1.48 vs +1.28 +- 1.51 min: no period doubling, and the secondary and the SB1 orbit fix P. Secondary: free search phase 0.536 (snr 18); with both eclipses masked in the detrend, 1.51 +- 0.03 ppt at phase 0.537 (s18/s58/s85 1.59/1.54/1.47), 9 secondary events timed at mean phase 0.538 +- 0.002; at Gaia's predicted conjunction-B phase 0.553 the box depth is only 0.16 +- 0.09 ppt (0.1-d box: the secondary's egress). Difference images with injection-calibrated errors (diffplus): s58 (3 events) 2.2\" = 1.5 sigma from the target, s85 (2 events) 2.8\" = 0.7 sigma, s18 (30-min, 2 events) 6.7\" = 1.0 sigma. Capable Gaia DR3 sources within 60\": G 13.47 at 15.1\" (needs 43%) excluded at 21.8 sigma (s58) and 5.0 sigma (s85); G 13.02 at 47.3\" (needs 29%) excluded at 58 and 19 sigma. Second look: TESS-SPOC PDCSAP s18/s58/s85 folded on this ephemeris recovers 6 eclipses, depth 9.7 ppt (events 8.2-10.0), mean O-C -2.1 min (std 3.2), own P 8.783981 +- 0.000012 d; secondary at 0.537 1.45 +- 0.02 ppt.",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 SB1 455185650551904128 (the only DR4 row): P 8.784198 +- 0.000500 d (TESS - Gaia -0.45 sigma), e 0.129 +- 0.020, w 25.6 +- 8.1 deg, K1 16.7 km/s. Primary on conjunction A, dphi +0.0211 +- 0.0071 (full-covariance MC, 3.0 sigma; the fold's mcconj +0.0190 [+0.0101, +0.0280]); conjunction B predicted at phase 0.553 +- 0.007 from the primary, secondary observed at 0.537 (-0.016, 2.2 sigma). The two offsets are opposite, so the eclipse pair is centred on Gaia's conjunction pair (mean offset +0.003): the mismatch is Gaia's e cos w, 0.117 +- 0.020 against 0.059 from the eclipse spacing (2.9 sigma). Not an EclipsingSpectro solution.",
+ "catalogue_corrections": ""
+}

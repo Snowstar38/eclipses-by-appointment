@@ -1,0 +1,22 @@
+{
+ "tic": "80027240",
+ "gaia_dr3": "5518016000129302272",
+ "ra_deg": 121.080265,
+ "dec_deg": -46.917121,
+ "tier": "not accepted",
+ "period_days": 7.49291,
+ "period_err_days": 8e-05,
+ "epoch_btjd": 2721.3077,
+ "depth_ppt": 0.85,
+ "secondary_phase": null,
+ "secondary_depth_ppt": null,
+ "primary_events": 21,
+ "sectors": "7|9|34|35|61|62|88|89",
+ "claim_basis": "not applicable (not an eclipse); no earlier eclipse or heartbeat identification in the sources checked",
+ "prior_evidence": "None. Not in IJspeert+2021 eb-cat (local copy), VSX (60\"), Prsa+2022, IJspeert+2024 (only the 12.5\" neighbour TIC 80027233, in tessobaf), Gaia DR3 vari_eclipsing_binary, Kostov+2025 tables 2-4, ASAS-SN variables (II/366), Schanche+2019, SB9, WDS, TOI/CTOI (2026-12-13 lists), or the paper's catalogue (none within 5\"; no git-grep hit); SPOC 2-min (s8, s34, s35) and TESS-SPOC (s7-s9, s34, s35, s61, s62) light curves exist but no DV products (no TCE). SIMBAD HD 67103, type '*'. All cone queries answered (vizier.idia.ac.za, simbad.cfa.harvard.edu).",
+ "interpretation": "Heartbeat star, not an eclipsing binary: the F-type (Teff ~6500 K) primary of the e = 0.51 Gaia DR4 SB1 orbit shows a smooth ~0.85 ppt, ~20 h wide periastron dip followed by a +0.35 ppt hump, which a Kumar et al. tidal model on Gaia's e and omega fits completely. The dip falls 4 h before periastron, at conjunction A, which is why the search kept it. A transit of this star by the ~0.4 Msun companion (f(M) 0.017 Msun) would be tens of ppt deep and is absent, so the orbit is not edge-on enough to eclipse.",
+ "evidence": "Own 15x15 TESScut aperture photometry (20-26 px), 8 sectors s7-s89 (all on silicon); blind BLS (0.7-20 d) top peak 12.61 d (scattered-light ramps), second 7.4928 d. TESS-SPOC PDCSAP, s7-s9, s34, s35, s61, s62 (28,884 cadences): blind BLS top peak 7.4928 d, best box 12 h, 0.49 ppt. Unfolded, each periastron shows the same dip-then-hump profile. The 21 troughs timed with the folded template scatter by 108 min rms (chi2r 122; P 7.49291 +- 0.00008 d), against ~1 min for real eclipses. A Kumar et al. (1995) heartbeat model with Gaia's e 0.506 and omega 122.4 deg fixed, plus orbital harmonics 1-4 and 6, fits the TESS-SPOC profile: periastron 1492.6588 +- 0.0047 BTJD (1.1 sigma from Gaia's T_p), residual rms 458 ppm, mean residual within +-3.6 h of the dip +10 ppm. A 1-8 h box at conjunction A (+-3 h scan) on top of the model fits at most 52 +- 63 ppm (2-h red-noise factor 3.4): no eclipse above ~0.2 ppt. With e and omega free under Gaia's priors (e 0.460, omega 122.0 deg) the result is the same (extra box <= 62 +- 132 ppm). The TESScut photometry gives the same fit (periastron 1.4 sigma from Gaia's, extra box 50 +- 137 ppm). Odd/even trough depths equal (1.03 vs 1.04 ppt). No difference images: the light curve already excludes an eclipse (TIC contamination ratio 0.02).",
+ "limitation": "Not an eclipse: periastron heartbeat (orbit-locked tidal variability), excluded with the smooth/ellipsoidal class.",
+ "gaia_dr4_tie": "Gaia DR4 SB1 5518016000129302272 (only DR4 orbit row for the source; RUWE 2.7): P 7.492547 +- 0.000340 d (TESS-Gaia +1.0 sigma), e 0.506 +- 0.014, w 122.4 +- 1.8 deg, K1 32.5 km/s; trough minimum on conjunction A, dphi -0.009 +- 0.006 (gaiatie_corr; fold MC -0.004 [-0.010, +0.001]); conjunction A lies 4.7 h before periastron, so the conjunction match is the periastron coincidence; heartbeat-model periastron 1.1 sigma from Gaia's T_p.",
+ "catalogue_corrections": ""
+}

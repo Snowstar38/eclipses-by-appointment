@@ -1,0 +1,22 @@
+{
+ "tic": "392996393",
+ "gaia_dr3": "5878339567032382592",
+ "ra_deg": 218.39188,
+ "dec_deg": -61.46512,
+ "tier": "probable",
+ "period_days": 11.2571443,
+ "period_err_days": 1.69e-05,
+ "epoch_btjd": 3419.78585,
+ "depth_ppt": 3.2,
+ "secondary_phase": null,
+ "secondary_depth_ppt": null,
+ "primary_events": 13,
+ "sectors": "11|12|38|99|100|101|102",
+ "claim_basis": "no earlier eclipse candidate in the sources checked",
+ "prior_evidence": "Not in VSX (only neighbours: Gaia DR3 5878339773200572544, type E, P 0.9059 d, G 16.3 at 32.5\"; an L at 39\" and a ROT at 59\"), Prsa+2022, Gaia DR3 vari_eclipsing_binary, IJspeert+2024 (the star is only in the full OBAF sample table, score 0, QLP-y1 P 4.522 d; not in obaf-eb1/eb2), Kostov+2025 tables 2-4, ASAS-SN variables, Schanche+2019, SB9, WDS, TOI/CTOI or the paper's catalogue within 5\". No SPOC or TESS-SPOC light curves, so no TCE. SIMBAD TYC 9006-161-1, type '*'. No Gaia DR4 classifier label.",
+ "interpretation": "Ellipsoidal binary (orbit-locked cos 2phi light, semi-amplitude 3.5-4.5 ppt in all seven sectors, minima at both conjunctions) with a discrete, flat-bottomed ~15-h eclipse of 3.2 ppt cut into the minimum at Gaia DR4 conjunction A (the primary behind). Nothing comparable at conjunction B (<=0.5 ppt). A luminous, distant (plx 0.55 mas) primary with a small companion; the eclipse is a discrete event, not the ellipsoidal minimum.",
+ "evidence": "Own 15x15 TESScut aperture photometry (24-29 px), 7 sectors s11-s102, 46,100 cadences. Blind BLS (8-30 d) top peak 11.2569 d; at 1-30 d it prefers P/2, where events alternate ~4 and ~1 ppt (the deep eclipse and the ellipsoidal minimum at phase 0.5). Per sector, the raw flux outside the eclipse was fitted with orbital harmonics plus per-orbit quadratics: cos 2phi -3.5 to -4.5 ppt in every sector (cos phi terms wander, systematics). On the residuals the eclipse is a box: 2.97 +- 0.03 ppt in a 0.5-d box (template minimum 3.5 ppt), sharp 1-2 h ingress/egress; phase 0.5 shows 0.48 +- 0.04 ppt with no eclipse shape. 15 eclipses timed on the residuals; two dropped (n=8 at the s99 end in scattered light, n=14 starting at an orbit start); 13 give T0 3419.78585 +- 0.00147 BTJD, P 11.2571443 +- 0.0000169 d, O-C rms 8.2 min. Odd/even depths 3.34 +- 0.17 vs 3.48 +- 0.27 ppt, times +0.01 +- 3.31 vs -0.02 +- 2.71 min. Difference images (linear per-pixel baseline 0.6-1.0 d from mid-eclipse, in-eclipse +-0.25 d, the two bad events cut): deficit 1.61\" (1.2 sigma) s11, 0.73\" (1.3 sigma) s38, 0.39\" s99 (one event), 5.87\" (2.9 sigma) s100, 2.20\" s102 (one event) from the target; s12 and s101 are noise-limited (12.7\", 14.7\" at 1.3-1.9 sigma). 11 Gaia DR3 sources within 60\" are capable at 3.3 ppt. The nearest, 5878339562710920576 (G 15.56, 6.4\", needs 60%, plx 0.23 vs 0.55 mas: unrelated), is 7.89\" (5.9 sigma) s11, 7.16\" (11.5 sigma) s38 and 5.81\" (6.4 sigma) s100 from the deficit. 5878339567032381056 (G 15.27, 22.8\") is 15-28 sigma away in those sectors, and every other capable source is >=5 sigma away in s11 and s38. A per-pixel quadratic baseline, which also removes the ellipsoidal curvature, gives 0.37\" (s38) and 0.68\" (s99). The 200-s sectors s100-s102 are limited by pointing-jitter dipoles with two events each. Second look not completed: the QLP SAP fold was still downloading when the session's usage window ran out, and ASAS-SN was not fetched.",
+ "limitation": "No second look: QLP SAP (s11-s102), CDIPS (s11/12/38) and ASAS-SN (the target-pass fold gave 7-8 mmag at <2 sigma) remain to be folded on this ephemeris.",
+ "gaia_dr4_tie": "Gaia DR4 SB1 5878339567032382592 (one orbit row): P 11.256961 +- 0.001546 d (TESS-Gaia +0.12 sigma), e 0.024 +- 0.043, w 259 +- 107 deg; primary on conjunction A, dphi +0.0002 (MC through the full DR4 covariance, corr(w,Tp) +1.000: 68% [-0.0100, +0.0177]); conjunction B at phase 0.497, where the light shows only the ellipsoidal minimum.",
+ "catalogue_corrections": ""
+}

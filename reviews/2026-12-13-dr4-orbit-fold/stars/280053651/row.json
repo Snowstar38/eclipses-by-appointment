@@ -1,0 +1,22 @@
+{
+ "tic": "280053651",
+ "gaia_dr3": "4639170304428860928",
+ "ra_deg": 45.933267,
+ "dec_deg": -76.269443,
+ "tier": "probable",
+ "period_days": 15.336134,
+ "period_err_days": 2.5e-05,
+ "epoch_btjd": 3469.73482,
+ "depth_ppt": 26.0,
+ "secondary_phase": 0.716,
+ "secondary_depth_ppt": 3.8,
+ "primary_events": 12,
+ "sectors": "1|13|27|66|69|93|96",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "SPOC 2-min single- and multi-sector (s1-s36, s1-s69) and TESS-SPOC TCEs (90 DV products); Kostov+2025 table 2 only (machine list, no period; also lists the 2.2\" companion TIC 650167577 and TIC 280053653 at 29\"). Known as a variable but not as an eclipsing binary: VSX ASAS J030343-7616.0 type ROT, P 9.75 d (Kiraga 2012, ASAS photometry of ROSAT sources); ASAS-SN variables (II/366) type VAR, no period; SIMBAD CD-76 121 (G5IV), types **/Ro*/V*/X, 9 references (SACY young-star sample, ROSAT, RAVE, TESS asteroseismic target list), none on eclipses. Not in Prsa+2022, IJspeert+2021 eb-cat, IJspeert+2024, Kostov+2025 tables 3-4, Gaia DR3 vari_eclipsing_binary, Schanche+2019, SB9, TOI/CTOI or the paper's catalogue (none within 5\"; no git-grep hit). WDS 03037-7616 = TDS 2432 (2.1\" pair). All queries answered.",
+ "interpretation": "Detached eccentric (e = 0.33) eclipsing binary on the Gaia DR4 AstroSpectroSB1 orbit of an active G5IV star (ROSAT source, flares, ~9.5 d spot modulation close to the pseudo-synchronous period 9.1 d): a 26 ppt, ~10.5 h primary at conjunction A and a 3.8 ppt secondary at phase 0.716, where Gaia's conjunction B falls (0.714). The eclipses belong to this orbit. A bound G 11.88 companion 2.1\" away (WDS TDS 2432) cannot be separated by TESS pixels.",
+ "evidence": "Own 15x15 TESScut aperture photometry (19-27 px; s39 is off silicon, dropped), s1/s13/s27/s66/s69/s93/s96, 2.5-d detrending window so the 10.5 h eclipse survives. Blind BLS (0.6-30 d) top peak 15.3360 d (7.668, 23.004, 5.112 d aliases). 12 primaries timed: T0 3469.73482 +- 0.00078 BTJD, P 15.336134 +- 0.000025 d (chi2r 29, O-C rms 9.5 min; spot-crossing timing noise, the same 9.4 min in TESS-SPOC). Depth 26.0 ppt (box), 23-29 ppt by sector. Odd/even times +0.0 +- 4.5 vs -0.0 +- 1.8 min; the orbit is eccentric and the secondary off phase 0.5, so P is not doubled. Secondary: 3.8 +- 0.05 ppt at phase 0.716 with both eclipses masked (free search 0.714; 13 secondary events, mean phase 0.7126 +- 0.0065), the same as at Gaia's conjunction-B phase 0.714. Difference images (200-s sectors): s66 0.09\" (0.1 sigma), s69 0.34\" (1 event), s93 0.55\" (1.2 sigma) from the target; s96 a poor fit (8\", 1.8 sigma). The G 12.52 source at 29\" (needs 45%) is excluded at 92-97 formal sigma (8.6 in s96). The G 11.88 companion at 2.1\" (needs 26%) is 1.9-2.3\" from the deficit (2.8-7 formal sigma, errors understated ~5x): not separable. Second looks: TESS-SPOC PDCSAP s1/s2/s13/s27-29/s66-69 on this ephemeris, 13 eclipses, 32 ppt fold, own P 15.336133 +- 0.000043 d, secondary 3.2 ppt at 0.714; ASAS-SN Sky Patrol V3 on this ephemeris, V 33.3 +- 3.6 ppt (18 points in eclipse, 9.4 sigma), g 29.5 +- 1.9 ppt (143 points, 15.9 sigma).",
+ "limitation": "The bound companion 2.1\" away (Gaia DR3 4639170308723697792, G 11.88, parallax 4.54 vs 4.74 mas, RUWE 5.5) could make the dip by flux (needs 26%) and cannot be separated by TESS difference images; the Gaia DR4 AstroSpectroSB1 orbit of the bright star, matched in period and at both conjunctions, argues that it is the host.",
+ "gaia_dr4_tie": "Gaia DR4 AstroSpectroSB1 4639170304428860928 (single DR4 solution): P 15.33667 +- 0.00053 d (TESS - Gaia -1.0 sigma), e 0.330 +- 0.011, omega 2.6 +- 2.6 deg, K1 28.6 km/s. Primary on conjunction A, dphi -0.0079 +- 0.0027 (2.9 sigma, full DR4 covariance, TESS ephemeris projected to Gaia's T_p); conjunction B predicted at phase 0.714 after the primary, secondary observed at 0.716 (free search 0.714).",
+ "catalogue_corrections": "VSX ASAS J030343-7616.0 (ROT, P 9.75 d) is also an eclipsing binary (EA), P 15.336134 d, secondary at phase 0.716; the ~9.5 d modulation is present in every TESS sector (spot rotation, near pseudo-synchronous)."
+}

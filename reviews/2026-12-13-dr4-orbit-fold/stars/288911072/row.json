@@ -1,0 +1,22 @@
+{
+ "tic": "288911072",
+ "gaia_dr3": "3030699318303758208",
+ "ra_deg": 114.74294,
+ "dec_deg": -13.225925,
+ "tier": "confirmed",
+ "period_days": 4.7759654,
+ "period_err_days": 1.7e-06,
+ "epoch_btjd": 3550.08625,
+ "depth_ppt": 41.0,
+ "secondary_phase": 0.4377,
+ "secondary_depth_ppt": 37.9,
+ "primary_events": 21,
+ "sectors": "34|61|88|108|111",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "TESS-SPOC sector 61 TCEs (data-validation products on MAST): P 4.776051 d, 43.0 ppt, 7.5 h (the primary) and P 4.775442 d, 38.0 ppt (the secondary); Kostov+2025 table 2 only (the unvetted machine-learning target list, no period; its 7.8\" and 24\" neighbours TIC 288911074 and 288911086 are listed there too), not in Kostov tables 3-4. Not in VSX (the only entry within 60\" is a G 15.6 DSCT|GDOR|SXPHE Gaia label 24\" away), IJspeert+2024 (only the 24\" neighbour TIC 288911086 is in its input sample), IJspeert+2021 eb-cat, Prsa+2022, Gaia DR3 vari_eclipsing_binary or vari_classifier (nothing within 5\"), ASAS-SN variables (II/366), Schanche+2019, SB9, WDS, Giacalone+2025, TOI/CTOI (2026-12-13 lists), or the paper's catalogue (none within 5\"; no git-grep hit for the TIC or Gaia id). SIMBAD BD-12 2075, type '*', 1 reference (an open-cluster membership study). All cone queries answered (vizier.idia.ac.za, simbad.cfa.harvard.edu).",
+ "interpretation": "Detached, slightly eccentric eclipsing binary of an A-type star (Teff ~8600 K) on the Gaia DR4 SB1 orbit (K1 40 km/s): two deep, similar V-shaped eclipses, 41.0 ppt at phase 0 (conjunction A) and 37.9 ppt at phase 0.4377, each ~7.5 h long. The displaced secondary gives e cos w ~ -0.10 (equal durations, so e sin w ~ 0); near-equal depths mean a companion of similar surface brightness.",
+ "evidence": "Own 15x15 TESScut aperture photometry (20-24 px apertures; all five cutouts on silicon; s7 is off-silicon and was not used), sectors 34, 61, 88, 108, 111 (39,205 cadences). Blind BLS (0.7-30 d) top peak 4.7759 d (2.3880 and 9.5520 are its aliases). 21 primaries timed with the recentred template: T0 3550.08625 +- 0.00023 BTJD, P 4.7759654 +- 0.0000017 d (error scaled by sqrt(chi2r 10.7)), O-C rms 1.6 min. Odd/even depths 41.09 +- 0.09 vs 41.12 +- 0.18 ppt: no period doubling, and the SB1 orbit fixes P. Secondary timed the same way: 22 events, phase 0.43769 +- 0.00007, 37.9 ppt, own period 4.7759598 +- 0.0000015 d; nothing at Gaia's conjunction-B phase 0.512 (box -0.6 to -1.0 ppt). Difference images (PRF-shaped Gaussian fit to out-minus-in, registered on Gaia DR3 positions), 4-6 events per sector: s34 0.08\" (0.2 sigma), s61 0.17\" (0.5 sigma), s88 0.79\" (2.1 sigma), s108 1.17\" (1.3 sigma) from the target. No Gaia DR3 source within 60\" is capable: the nearest to capable, G 13.90 at 57\", needs 196%, and the common-proper-motion G 15.05 star 7.9\" away needs 560%. Second look: TESS-SPOC PDCSAP s61 folded on this ephemeris recovers 5 primaries, 42.9 ppt (events 42.6-43.2), mean O-C -1.0 min (std 0.7). The ASAS-SN target pass at the fold period saw the eclipse at V 5.8 sigma (48 mmag) and g 5.4 sigma (41 mmag).",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 SB1 3030699318303758208 (only DR4 solution for the source): P 4.776549 +- 0.000642 d (TESS-Gaia -0.91 sigma), e 0.110 +- 0.122, w 315 +- 53 deg, K1 40.0 km/s. Primary on conjunction A, dphi +0.038, MC through the full DR4 covariance median +0.037 [-0.002, +0.071] (1.0 sigma); the fold's mcconj +0.003 [-0.056, +0.061]. Conjunction B predicted 0.512 after the primary; the secondary is at 0.4377: the predicted conjunction separation from Gaia's e and w is 0.544 [0.498, 0.620], 1.7 sigma from the observed 0.438 (Gaia's e cos w is +0.08 +- ~0.1 where the timing gives -0.10). A moderate tie: chance window ~0.24.",
+ "catalogue_corrections": ""
+}

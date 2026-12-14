@@ -1,0 +1,22 @@
+{
+ "tic": "140973799",
+ "gaia_dr3": "4651422476046772608",
+ "ra_deg": 78.137479,
+ "dec_deg": -72.436294,
+ "tier": "not accepted",
+ "period_days": 13.8599,
+ "period_err_days": 0.002,
+ "epoch_btjd": null,
+ "depth_ppt": null,
+ "secondary_phase": null,
+ "secondary_depth_ppt": null,
+ "primary_events": 0,
+ "sectors": "3|10|29|36|63|90|96",
+ "claim_basis": "not applicable (not an eclipse); no earlier eclipse or tidal-variability identification in the sources checked",
+ "prior_evidence": "None found. Not in VSX (60\"), Prsa+2022, IJspeert+2021 eb-cat, IJspeert+2024, Kostov+2025 tables 2-4, Gaia DR3 vari_eclipsing_binary, ASAS-SN variables, Schanche+2019, SB9, WDS, TOI/CTOI or the paper's catalogue (none within 5\"; no git-grep hit). SIMBAD HD 271108 (G0 in SIMBAD; TIC Teff 5159 K, R 5.1 Rsun, a red giant), 11 references (RAVE, APOGEE, red-giant seismology in binaries, 2024A&A...682A...7B), none on eclipses. TCE check unavailable (MAST timed out on every try). All cone queries answered.",
+ "interpretation": "Red giant (R 5.1 Rsun) on the eccentric (e = 0.17) Gaia DR4 SB1 orbit showing a smooth, orbit-locked tidal light curve (eccentric ellipsoidal / heartbeat): 3.3 ppt peak to peak, a broad ~2.8 d minimum at periastron (0.018 in phase after Gaia's T_p, conjunction A at 0.045), humps at 0.2 and 0.87, and a shallow broad minimum near apastron. No discrete eclipse. The search's 0.24 ppt dip near conjunction A is QLP's detrended remnant of the periastron minimum. The amplitude fits tidal distortion of this giant (R/a ~0.17, q ~0.2: ~1-2 ppt semi-amplitude, enhanced at periastron). The variation belongs to this orbit.",
+ "evidence": "Own 15x15 TESScut aperture photometry (17-22 px; s67 off silicon, dropped), s3/s10/s29/s36/s63/s90/s96, 42,498 cadences. Blind BLS (0.6-30 d) finds nothing at 13.86 d (top peak 24.94 d, systematics); a narrow BLS over 13.6-14.1 d on 1.5-d-detrended flux peaks at 13.968 d at the 99th-percentile level (nothing). Folded on the search ephemeris (P 13.855242, T0 1339.2719) the 0.26 d box is 81 +- 18 ppm (white) against random-phase boxes -3 +- 84 ppm; per event in the 200-s sectors -64 to +92 ppm (+-45-53), never the search's 238 ppm. With only a quadratic per orbit segment removed, every sector shows the same 2-3 ppt broad trough at the search epoch. A global fit of harmonics 1-8 of the orbital period (shape shared by all sectors) gives P 13.8599 d (Gaia 13.8579 +- 0.0005), peak to peak 3.34 ppt; the residual is flat (scatter 600 ppm per point): the best box within +-0.05 phase of conjunction A is 136 +- 28 ppm white against a 75 ppm random-phase spread (1.8 sigma), at conjunction B 91 against 45 ppm: no discrete eclipse. QLP (the detecting pipeline; files fetched directly from the HLSP archive), 8 KSPSAP / 13 SAP sectors folded on the search ephemeris: KSPSAP box -23 +- 21 ppm against random-phase boxes -1 +- 26; SAP -77 +- 15 against -4 +- 56 ppm (SAP sectors 1-97 with a 1.5-d running median): neither shows the search's 238 ppm dip; the search's detection probably came from the wave's detrended remnant. No difference images (no eclipse to locate).",
+ "limitation": "Not an eclipse: smooth orbit-locked tidal variation (eccentric ellipsoidal / heartbeat), excluded with the smooth/ellipsoidal class.",
+ "gaia_dr4_tie": "Gaia DR4 SB1 4651422476046772608 (single DR4 solution; RUWE 2.17): P 13.85788 +- 0.00052 d, e 0.166 +- 0.011, omega 67.2 +- 4.1 deg, K1 19.7 km/s. The tidal wave folds at 13.8599 d (+3.8 sigma; seven sectors with per-segment trends free) with its minimum 0.018 in phase after Gaia's T_p, 0.027 before conjunction A. The search's dip at +0.027 from conjunction A (stars.json, 'inf sigma') was the QLP-detrended wave minimum, not an eclipse at conjunction.",
+ "catalogue_corrections": ""
+}

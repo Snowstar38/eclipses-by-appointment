@@ -1,0 +1,22 @@
+{
+ "tic": "301392036",
+ "gaia_dr3": "3130779031324867200",
+ "ra_deg": 100.323273,
+ "dec_deg": 4.650749,
+ "tier": "confirmed",
+ "period_days": 15.4858,
+ "period_err_days": 3.2e-05,
+ "epoch_btjd": 1484.35744,
+ "depth_ppt": 78.0,
+ "secondary_phase": null,
+ "secondary_depth_ppt": null,
+ "primary_events": 3,
+ "sectors": "6|33",
+ "claim_basis": "no earlier eclipse candidate in the sources checked",
+ "prior_evidence": "Gaia DR3 vari_classifier label SPB (no period), carried by VSX as 'Gaia DR3 3130779031324867200'; it describes the star's g-mode pulsations, not the eclipses. No TCE (no SPOC or TESS-SPOC light curves exist). IJspeert+2024 (J/A+A/691/A242) input sample (tessobaf) only, score 0, not in obaf-eb1/eb2; not in IJspeert+2021 eb-cat. Not in Prsa+2022, Gaia DR3 vari_eclipsing_binary, Kostov+2025 tables 2-4, ASAS-SN variables (II/366), Schanche+2019, SB9, WDS, TOI/CTOI (2026-12-13 lists), or the paper's catalogue (none within 5\"; no git-grep hit). VSX's other entry nearby is a G 14.7 RS star at 21.4\". SIMBAD HD 262073 (A2V; TIC Teff 12,250 K), in the NGC 2244 field, 4 references, none on variability. All cone queries answered (vizier.idia.ac.za, simbad.cfa.harvard.edu). Release check: the Gaia classifier label describes pulsation, not eclipses, so it is not an earlier eclipse candidate.",
+ "interpretation": "Eccentric eclipsing binary (Gaia DR4 SB1, e 0.27) with a pulsating late-B primary: a 78 ppt, 5.3 h eclipse with ~2 h ingress and egress at conjunction A, and no secondary (<~3 ppt) at conjunction B, so the companion is much fainter. Multiperiodic g-mode (SPB) pulsations, 15 ppt at 0.83 c/d and several more, run through the light curve.",
+ "evidence": "Own 15x15 TESScut aperture photometry (24-28 px), s6 (30-min) and s33 (10-min), 4,420 cadences; s111 is entirely flagged and holds no eclipse. Pulsations prewhitened per sector outside the eclipse windows (prewhiten.py: 6 and 9 frequencies, 0.59-1.07 c/d, strongest 14-15 ppt at 0.83 c/d; residual rms 2.5 and 1.7 ppt). Blind BLS (0.7-30 d) on the prewhitened flux: top peak 15.4858 d. Three eclipses (s6 n=-1 and 0, s33 n=47) fitted jointly with an exposure-integrated trapezoid: depth 77.9 +- 0.6 ppt, total 5.33 h, ingress 2.03 h; times 1468.87219 +- 1.2 min, 1484.35677 +- 1.3 min, 2212.19007 +- 0.7 min; linear ephemeris T0 1484.35744 +- 0.0006 BTJD, P 15.4858004 +- 0.0000162 d (chi2 1.05, 1 dof; quoted error doubled for residual pulsation). The s6 pair alone gives 15.4846 +- 0.0012 d, which fixes the 47-cycle count. Single-event depths 71.1 +- 1.1 (n=-1, 0.6 d after the start of s6), 78.7 +- 0.8 and 79.9 +- 0.4 ppt: the shallow one is the sector-start event, and the two eclipses of opposite parity agree, so no period doubling; the SB1 orbit fixes P. No secondary: -0.4 +- 0.2 ppt in a 0.22 d box at Gaia's conjunction-B phase 0.528 (two epochs covered, in s33), box-to-box spread 1.5 ppt, nothing above 3.4 ppt at any phase. Difference images with the pulsations removed pixel by pixel (wavediff.py, injection-calibrated): s6 (2 events) 0.66\" (0.3 sigma), s33 (1 event) 0.93\" (0.7 sigma) from the target. No Gaia DR3 source within 60\" can make a 78 ppt dip: the nearest to capable, G 13.99 at 57.0\", would need 336%. Second look: ASAS-SN Sky Patrol V3 folded on this ephemeris, g 21 points within 1.2 h of mid-eclipse at +115 +- 11 mmag and V 7 points at +112 +- 8 mmag (10 and 13 sigma); nothing at phase 0.528 (g -2 +- 9 mmag).",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 SB1 3130779031324867200 (one solution): P 15.48698 +- 0.01297 (TESS-Gaia -0.09 sigma), e 0.270 +- 0.094, w 85 +- 26 deg, K1 32.5 km/s; eclipse on conjunction A, dphi -0.011 +- 0.038 (gaiatie_corr, full covariance); conjunction B predicted at phase 0.528, no eclipse there. A wide window (sigma 0.038): the period match and the single-conjunction eclipse carry the tie, which is moderate.",
+ "catalogue_corrections": ""
+}

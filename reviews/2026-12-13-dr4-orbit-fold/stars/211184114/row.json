@@ -1,0 +1,22 @@
+{
+ "tic": "211184114",
+ "gaia_dr3": "4144598777356143360",
+ "ra_deg": 269.2713,
+ "dec_deg": -17.277234,
+ "tier": "confirmed",
+ "period_days": 4.639396,
+ "period_err_days": 4.5e-05,
+ "epoch_btjd": 3799.72539,
+ "depth_ppt": 74.8,
+ "secondary_phase": 0.5314,
+ "secondary_depth_ppt": 4.27,
+ "primary_events": 10,
+ "sectors": "91|92",
+ "claim_basis": "no earlier eclipse candidate in the sources checked",
+ "prior_evidence": "None for the target. VSX's five entries within 60\" are all neighbours; the eclipsing one, Gaia DR3 4144598841721546368 (G 19.5, P 0.5335 d, 17.4\" away), is far too faint to matter and is what the search's 'eb-offP' flag picked up. IJspeert+2024 lists the star only in its tessobaf input table, with no detection (its TESS data, s91-92, postdate that work). Not in Prsa+2022, Kostov+2025 tables 2-4, Gaia DR3 vari_eclipsing_binary, ASAS-SN variables, Schanche+2019, SB9, WDS, TOI/CTOI, or the paper's catalogue (5\" and repo grep). SIMBAD HD 163493, type '*'.",
+ "interpretation": "Detached, slightly eccentric (e 0.059) eclipsing binary on its Gaia DR4 SB1 orbit: an Am-star primary (SIMBAD/Renson A0mA8-F2; TIC Teff 6800 K, 1.6 Rsun) eclipsed by a dwarf of about 0.5 Msun (f(m) 0.032 Msun). 74.8 ppt primary (T14 3.7 h) at conjunction A, 4.3 ppt secondary of equal duration at phase 0.5314 on conjunction B.",
+ "evidence": "Own 15x15 TESScut aperture photometry (22-24 px), both available sectors (s91, s92, consecutive), 17,544 cadences. Blind BLS (0.6-25 d) top peak 4.6394 d (9.28 and 2.32 d are its aliases). 10 primaries timed individually: T0 3799.72539 +- 0.00004 BTJD, P 4.639396 +- 0.000011 d formal, O-C rms 0.15 min; QLP SAP times give 4.639351 +- 0.000011 d, so the quoted error is widened to 0.000045 d. Trapezoid fits: primary 74.8 +- 0.2 ppt, T14 3.68 h; secondary 4.27 +- 0.15 ppt, T14 3.61 h, at phase 0.5314 +- 0.0001, present in both sectors (4.0 and 3.6 ppt in 0.09-d boxes). Odd/even primaries 76.30 +- 0.23 vs 76.31 +- 0.17 ppt (template scale), O-C +0.03 +- 0.10 vs -0.02 +- 0.04 min: no doubling. Flat between eclipses. Difference images (per-pixel linear baseline, registered Gaussian-PRF fit, position errors from injection-recovery at the target), primaries and secondaries stacked: s91 (8 events) deficit 0.64\" from the target (0.8 sigma), s92 (9 events) 1.43\" (1.7 sigma). No Gaia DR3 source within 60\" is capable: the easiest, G 12.74 at 32.5\", would need a 226% eclipse. Second look: QLP SAP flux (s91, s92) folded on this ephemeris: 10 primaries, O-C +0.06 +- 0.27 min, depth 86 ppt (QLP's own dilution), secondary 3.9 ppt at phase 0.5314.",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 SB1 4144598777356143360: P 4.639327 +- 0.000041 (TESS-Gaia +1.7 sigma), e 0.059 +- 0.006, w 12 +- 13 deg; primary on conjunction A, dphi -0.0044 on this ephemeris (correlated-covariance Monte Carlo on the search ephemeris: +0.0045 [-0.0011, +0.0102]; gaiatie's uncorrelated 0.05 is inflated at e 0.06); conjunction B predicted at phase 0.5365 +- 0.0043, secondary observed at 0.5314 +- 0.0001 (-1.2 sigma).",
+ "catalogue_corrections": ""
+}

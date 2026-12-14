@@ -1,0 +1,22 @@
+{
+ "tic": "268455475",
+ "gaia_dr3": "3112170415500760960",
+ "ra_deg": 105.160898,
+ "dec_deg": -1.293743,
+ "tier": "confirmed",
+ "period_days": 5.208398,
+ "period_err_days": 1e-05,
+ "epoch_btjd": 3007.9516,
+ "depth_ppt": 30.0,
+ "secondary_phase": 0.453,
+ "secondary_depth_ppt": 5.0,
+ "primary_events": 16,
+ "sectors": "7|33|87|111",
+ "claim_basis": "no earlier eclipse candidate in the sources checked",
+ "prior_evidence": "Kostov+2025 (J/ApJS/279/50) table 2 (machine-learning eclipsing-binary list, identifiers only, no period). Not in VSX (only a G 15.6 DSCT|GDOR|SXPHE star at 29.7\" and a ROT star at 59\"), Prsa+2022, Gaia DR3 VEB or vari_classifier, IJspeert+2021 or IJspeert+2024, Kostov+2025 tables 3-4, ASAS-SN variables, Schanche+2019, SB9, WDS, TOI/CTOI, or the paper's catalogue (no repository hit for the TIC or Gaia id). SIMBAD HD 292977, A0, type '*', no variability literature. No SPOC or TESS-SPOC light curves, so no TCEs.",
+ "interpretation": "Detached eccentric eclipsing binary on the Gaia DR4 SB1 orbit: an evolved A0 star (R about 5.3 Rsun) with a companion of about 0.8 Msun (from K1 42.4 km/s). Flat-bottomed 30.0 ppt primary (annular transit of the companion) at conjunction A and a flat-bottomed 5.0 ppt secondary (total occultation) at phase 0.453, e cos w about -0.074. Both eclipses shift together in time (O-C -8, +9, +5 min in 2019, 2021, 2025 and -24 min in a partial 2026 sector), as a light-travel-time orbit around a third body would make them; not modelled.",
+ "evidence": "Own 15x15 TESScut aperture photometry (22-29 px), all 4 sectors s7, s33, s87, s111 (s111 is partial, 6.8 d, every cadence carries the advisory stray-light flag 2048, used for photometry only; scattered-light ramps and a 1 h glint in s87 cut), 17,804 cadences. Blind BLS (1-30 d) top peak 5.2084 d (10.42 and 2.60 are aliases). 16 primaries timed with the folded template: T0 3007.95160 +- 0.0014 BTJD, P 5.2083979 +- 0.0000080 d (error scaled by the O-C scatter); O-C rms 9.4 min against 0.5 min per-event errors, coherent within each sector to 1 min, and shared by the secondaries, so a timing variation rather than noise. Odd/even depths 27.7 +- 1.1 vs 28.2 +- 1.0 ppt, times +0.5 +- 2.6 vs -0.2 +- 3.7 min. Secondary 4.99 +- 0.03 ppt at phase 0.4523 (0.4530-0.4536 from the primary sector by sector), flat-bottomed, in all four sectors (4.6-5.1 ppt): off phase 0.5, so P is the orbital period. s7 depths are 24 ppt in its 29 px aperture against 28 ppt in the 3x3 core, a dilution of that sector's aperture. Difference images (PRF-shaped Gaussian fit, strict quality) in s7 (3 events), s33 (5), s87 (4): deficit 0.41\" (0.8 sigma), 0.56\" (1.1 sigma), 4.40\" (1.9 sigma) from the target. The only capable Gaia DR3 source within 60\", G 13.39 at 59.1\" (needs 85%), is excluded at 164, 90 and 79 sigma; no Gaia source within 15\". Second look: ASAS-SN Sky Patrol V3 folded on this ephemeris: V (2014-2018, 901 points) primary deficit 44.5 +- 1.5 ppt (30 sigma; control windows rms 2.1 sigma), g (2018-2026, 4,880 points) 44.6 +- 4.1 ppt (11 sigma), deeper in the blue as a hot star eclipsed by a cooler one should be.",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 SB1 3112170415500760960 (flags 0): P 5.208689 +- 0.000235 (TESS-Gaia -1.2 sigma), e 0.093 +- 0.033, w 201 +- 9 deg, K1 42.4 km/s; primary on conjunction A, dphi +0.0001 +- 0.012 (MC through the DR4 correlations); conjunction B predicted at phase 0.445 +- 0.011, secondary observed at 0.453 (0.7 sigma); e cos w -0.074 from the secondary against -0.087 +- 0.031 from Gaia.",
+ "catalogue_corrections": ""
+}

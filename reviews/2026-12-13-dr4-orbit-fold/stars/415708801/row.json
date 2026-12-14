@@ -1,0 +1,22 @@
+{
+ "tic": "415708801",
+ "gaia_dr3": "2708333435428582656",
+ "ra_deg": 333.511276,
+ "dec_deg": 5.774767,
+ "tier": "confirmed",
+ "period_days": 6.6783929,
+ "period_err_days": 1.6e-06,
+ "epoch_btjd": 3382.363583,
+ "depth_ppt": 112.1,
+ "secondary_phase": 0.492,
+ "secondary_depth_ppt": 21.8,
+ "primary_events": 6,
+ "sectors": "55|82",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "TESS pipeline threshold-crossing events in sector 55, never promoted to TOI or CTOI. SPOC 2-min DV: TCE 1, P 13.3567 d (twice the true period), 111.9 ppt, epoch BTJD 2801.34. TESS-SPOC FFI: TCE 1, P 13.35416 d (2P), 111.8 ppt; TCE 2, P 6.679921 d, 24.0 ppt, epoch 2797.955 (the secondary). Kostov+2025 (J/ApJS/279/50) table 2 lists the TIC (the unvetted target list). Not in VSX (none within 60\"), Prsa+2022, IJspeert+2021/2024, Gaia DR3 vari_eclipsing_binary, Gaia DR4 classifier (no class), Kostov+2025 tables 3-4, ASAS-SN variables, Schanche+2019, SB9, WDS, TOI/CTOI, or the paper's catalogue (5\" cone and git grep of TIC and Gaia id). SIMBAD HD 210985 (HIP 109771), PM*, F8, cited in 43 papers (abundance, kinematics and photometry surveys); none reports eclipses.",
+ "interpretation": "Detached, near-circular eclipsing binary HD 210985 (F8, V 8.1). The 112 ppt primary falls on Gaia DR4 conjunction A. A 21.8 ppt secondary falls at phase 0.492, as the orbit's e cos w of -0.010 predicts. The companion is cooler (secondary/primary depth 0.19) and faint enough for Gaia to fit an SB1.",
+ "evidence": "Own 15x15 TESScut aperture photometry (21-24 px), both available sectors s55 (10 min) and s82 (200 s), 12,792 cadences. Blind BLS (0.6-20 d) top peak 6.6785 d; 3.34, 13.36 and 10.02 d are aliases. 6 primaries fitted individually (2 in s55, 4 consecutive in s82): T0 3382.37514 +- 0.00005 BTJD, P 6.6783929 +- 0.0000011 d (formal, error scaled by sqrt(chi2r); quoted error inflated to 1.6e-6 to cover the TESS-SPOC fit), O-C rms 0.17 min. The s82 run of four fixes P to ~5e-5 d, so the 108-cycle gap from s55 is unambiguous. Odd/even depths 112.31 +- 0.08 vs 112.20 +- 0.22 ppt, times -0.02 +- 0.05 vs +0.01 +- 0.10 min, and there is a separate secondary: no doubling. Secondary 21.81 +- 0.03 ppt at phase 0.4920, in both sectors (22.01, 21.73 ppt). Difference images (Gaussian PRF fit to out-minus-in, registered on the direct image) in s55 (2 events) and s82 (4 events): deficit 0.03\" and 0.06\" from the target (0.0 and 0.1 sigma). No Gaia DR3 source within 60\" is capable: the brightest neighbour, G 13.34 at 57.6\", would need a 1630% eclipse, and the rest are G > 20. Second look: TESS-SPOC PDCSAP (s55, s82) folded on this ephemeris gives 6 eclipses at 111.1-112.6 ppt, mean O-C +0.11 min, its own P 6.6783945 +- 0.0000005 d, with the secondary at 0.492. SPOC 2-min PDCSAP s55 gives 2 eclipses at 111.1 and 112.0 ppt, O-C +0.01 min. Gaia DR3 has no epoch photometry for this source, and ASAS-SN has under 100 epochs. Release epoch check: the eclipse centre of a symmetric trapezoid fit to the folded TESScut light curve lies -16.6 +- 0.0 min from the timing epoch, which was measured against a template centred on the search epoch; the epoch given is the fitted centre.",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 SB1 2708333435428582656: P 6.6784400 +- 0.0000291 (TESS-Gaia -1.6 sigma), e 0.0105 +- 0.0018, w 158 +- 11 deg, K1 47.9 km/s. The primary is on conjunction A, dphi +0.002. The kit's Monte Carlo, which treats the element errors as independent, gives +-0.044; with DR4's w-T_p correlation (+1.000) the search's Monte Carlo gives a 68% half-width of 0.0015. Conjunction B is predicted at phase 0.4938 and the secondary is observed at 0.4920, giving e cos w = -0.013 against Gaia's -0.010.",
+ "catalogue_corrections": "The sector-55 SPOC 2-min and TESS-SPOC FFI TCEs give the period as 13.354-13.357 d. The true period is 6.6783929 d: the primary and secondary eclipses alternate, and the TESS-SPOC 6.68 d TCE 2 is the secondary."
+}

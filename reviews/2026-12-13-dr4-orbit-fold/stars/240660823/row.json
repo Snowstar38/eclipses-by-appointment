@@ -1,0 +1,22 @@
+{
+ "tic": "240660823",
+ "gaia_dr3": "391273208592115712",
+ "ra_deg": 9.064406,
+ "dec_deg": 48.555761,
+ "tier": "confirmed",
+ "period_days": 13.504328,
+ "period_err_days": 2.9e-05,
+ "epoch_btjd": 2910.459903,
+ "depth_ppt": 80.0,
+ "secondary_phase": null,
+ "secondary_depth_ppt": null,
+ "primary_events": 5,
+ "sectors": "17|57|84|85",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "HD 3264 (HIP 2860, B2V), a known single-lined spectroscopic binary: SB9 orbit 28 (P 13.504 d), SIMBAD type SB*, 29 references, none about eclipses. Capistrant+2022 (J/ApJS/263/14 table 1, TESS dipper search) lists it from QLP sector 17 as an aperiodic, symmetric variable (M 0.10, not a dipper): a variability label, not an eclipse identification (the only s17 eclipses fell in a data gap and at the sector's last hours). IJspeert+2024 (J/A+A/691/A242) has it only in the tessobaf parent sample with EB score 0.0, not in obaf-eb1/eb2. Not in VSX (60\"), Prsa+2022, Gaia DR3 vari_eclipsing_binary, Kostov+2025 (no table 2-4 entry), ASAS-SN variables (II/366), Schanche+2019, WDS, TOI/CTOI (2026-12-13 lists), or the paper's catalogue (none within 5\"). The paper's repository lists it once, as a screened-out target of the 2026-11-24 expanded search (SB9 previously unreduced short-period orbits, 'insufficient_recurrence'). All cone queries answered (vizier.idia.ac.za, simbad.cfa.harvard.edu). Release check: TESS-SPOC sector 57 data validation holds TCE 1 at P 13.5043 d, 78 ppt, which is this eclipse.",
+ "interpretation": "Detached eccentric (e = 0.58) B2V binary on the Gaia DR4 SB1 and SB9 orbit, eclipsing at conjunction A: an 80 ppt, ~6 h (first to last contact) eclipse with sharp contacts and a rounded floor. The primary shows ~1% multi-periodic out-of-eclipse variability on ~1 d timescales (pulsation-like, SPB-type for a B2V star), which scatters per-event depths (72-87 ppt) and times (O-C rms 2.4 min). No eclipse at conjunction B (predicted phase ~0.19) above ~4 ppt.",
+ "evidence": "Own 15x15 TESScut aperture photometry (22-23 px apertures), sectors 17 (30-min), 57, 84, 85 (200-s), 31,396 cadences. Blind BLS (1-30 d) top peak 13.5044 d (27.009 and 6.752 d are its aliases). 5 complete primary eclipses timed individually with the folded template (s57 x2, s84 x2, s85 x1; the s17 events fell in a gap and at the sector end, the latter's ingress and floor at the predicted time): T0 2910.45651 +- 0.00038 BTJD, P 13.5043283 +- 0.0000288 d (error scaled by sqrt(chi2r 103), the excess from the pulsations); within-sector spacings 13.5069 (s57) and 13.5065 d (s84) fix the 53-cycle count from s57 to s84. Odd/even depths 73.4 vs 83.2 ppt (1.8 sigma against the 5.9 ppt per-event scatter), odd/even times +0.2 +- 1.0 vs -2.6 +- 0.9 min: no period doubling, and the SB1 orbit fixes P. No secondary: the 0.2 d box depth at the conjunction-B phase is +3.9, +2.0 and -1.4 ppt in s57, s84, s85 (pulsation noise), and the kit's best box (phase 0.216) is 2.7 sigma against the box-to-box spread. Difference images (PRF-shaped Gaussian fit to out-minus-in, registered on the direct image): s57 0.16\" (0.2 sigma, 2 events), s84 0.34\" (1.1 sigma, 2 events), s85 0.19\" (0.3 sigma, 1 event) from the target. No Gaia DR3 source within 60\" is capable: the brightest of the 14 neighbours, G 16.89 at 58.1\", would need a 46,000% dip. Second look: TESS-SPOC PDCSAP s57/s84/s85 folded on this ephemeris recovers 4 eclipses, depth 77.8 ppt (events 71-85), mean O-C -0.9 min (std 2.3), own P 13.504358 +- 0.000033 d. ASAS-SN not used (V 7.5, saturated). Release epoch check: the eclipse centre of a symmetric trapezoid fit to the folded TESScut light curve lies +4.9 +- 0.6 min from the timing epoch, which was measured against a template centred on the search epoch; the epoch given is the fitted centre.",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 SB1 391273208592115712 (only DR4 orbit row for the source): P 13.50225 +- 0.00272 (TESS-Gaia +0.8 sigma), e 0.575 +- 0.070, w 159.0 +- 8.1 deg, K1 23.7 km/s; primary on conjunction A, dphi -0.023 +- 0.022 (gaiatie; fold's correlated Monte Carlo -0.012 [-0.035, +0.010]); conjunction B predicted at phase +0.19 from the primary, no eclipse seen there.",
+ "catalogue_corrections": "The paper's 2026-11-24 expanded search set this SB9 target aside as 'insufficient_recurrence'; TESS shows five complete eclipses at the SB9 period in sectors 57, 84 and 85."
+}

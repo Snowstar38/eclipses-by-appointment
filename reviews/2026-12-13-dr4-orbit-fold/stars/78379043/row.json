@@ -1,0 +1,22 @@
+{
+ "tic": "78379043",
+ "gaia_dr3": "2926173936171908480",
+ "ra_deg": 102.396474,
+ "dec_deg": -21.181235,
+ "tier": "not accepted",
+ "period_days": 3.096859,
+ "period_err_days": 7e-06,
+ "epoch_btjd": 3774.0018,
+ "depth_ppt": 5.5,
+ "secondary_phase": null,
+ "secondary_depth_ppt": null,
+ "primary_events": 56,
+ "sectors": "6|7|33|87|108|109|110|111",
+ "claim_basis": "not applicable (not an eclipse); already published as a heartbeat binary: VSX NSV 17204, type HB, P 3.09682 d",
+ "prior_evidence": "VSX NSV 17204 = HD 49846, type HB (heartbeat), P 3.096820 d, epoch 2460687.276; SIMBAD cites 2025ApJS..276...17S, 'Short-period Heartbeat Binaries from TESS Full-frame Images'. ASAS-SN variables (II/366) has a 'VAR' (prob 0.51) at 4.7\" matched to a faint Gaia source. Not in Prsa+2022, IJspeert+2024 obaf-eb1/eb2 (only its OBAF input sample, tessobaf, at QLP periods 6.18 and 3.10 d), IJspeert+2021 eb-cat, Kostov+2025 tables 2-4, Gaia DR3 vari_eclipsing_binary, Schanche+2019, SB9, TOI/CTOI or the paper's catalogue (5\" and git grep). No SPOC/TESS-SPOC light curves or TCEs. WDS 06496-2111: D at 24.9\" (9.9 mag, DAM 736) and BC at 50\" (12.3 mag).",
+ "interpretation": "Heartbeat star, not an eclipsing binary: the B7/8 primary on the e = 0.53 Gaia DR4 SB1 orbit shows a ~5.5 ppt smooth dip followed within 6 h by a +13 ppt hump at every periastron, constant from sector to sector; the minimum falls on conjunction A, 0.7 h before periastron. A tide model fits it and no eclipse is hidden in the minimum. The epoch-to-epoch depth changes and drifting dips seen in the search come from a second, incoherent ~4.1 d signal of a few ppt, probably from the 9.9 mag WDS companion 24.9\" away inside the aperture.",
+ "evidence": "Own 15x15 TESScut aperture photometry (20-28 px apertures; all eight cutouts on silicon), s6/s7 (30-min), s33 (10-min), s87, s108-s111 (200-s), 50,453 cadences. Blind BLS (0.7-30 d) top peak 3.0968 d. 56 features timed, O-C rms 24 min (chi2r 261), P 3.0968588 +- 0.0000068 d. With a 3-d running-median detrend the per-sector binned profiles agree: minimum -5 to -6 ppt at T0, a steep rise to +12-15 ppt at +6 h, decay over ~20 h. A Kumar et al. heartbeat model on Gaia's e and omega plus orbital harmonics 1-5 fits the profile; periastron 3774.0301 +- 0.0016 BTJD, 0.3 sigma from Gaia's T_p. Eclipse-in-heartbeat test: a Fourier series (orbital harmonics 1-20) fitted with +-1.5 h around the minimum masked leaves 0.18, 0.17 and 0.13 ppt for 1, 2 and 3 h boxes, inside the distribution of the same test at 22 control phases (84th percentile 0.19, 0.16, 0.13; max 0.29, 0.26, 0.21 ppt): no eclipse above ~0.3 ppt. A central eclipse at this conjunction would last <= ~3.4 h (R1 ~2.9 Rsun, ~420 km/s near periastron). After the heartbeat is removed, the residuals (rms 1.5 ppt) carry a smooth, incoherent ~4.107 d modulation (Lomb-Scargle top peak 4.107 d, 0.754 f_orb, plus 12.6 d) with dips to -4 to -6 ppt that drift through the orbital phase. Second look: QLP SAP s6/s7/s33/s87 shows the same heartbeat (minimum -7 to -9 ppt within 0.7 h of T0, hump +16 to +18 ppt at +6.1-6.6 h; QLP's smaller aperture dilutes less). No difference images: the light curve already excludes an eclipse.",
+ "limitation": "Not an eclipse: periastron heartbeat (orbit-locked tidal variability), excluded with the smooth/ellipsoidal class.",
+ "gaia_dr4_tie": "Gaia DR4 SB1 2926173936171908480 (the only DR4 row): P 3.096712 +- 0.000134 d (TESS - Gaia +1.1 sigma), e 0.533 +- 0.046, omega 156.1 deg; heartbeat minimum on conjunction A, dphi +0.0007 +- 0.0106 (full-covariance MC on the recentred TESScut ephemeris; the search's mcconj +0.0286 used QLP's epoch); conjunction A lies 0.7 h before periastron, so the conjunction match is the periastron coincidence; heartbeat-model periastron 0.3 sigma from Gaia's T_p.",
+ "catalogue_corrections": ""
+}

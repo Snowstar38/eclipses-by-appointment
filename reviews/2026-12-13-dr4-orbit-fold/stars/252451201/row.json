@@ -1,0 +1,22 @@
+{
+ "tic": "252451201",
+ "gaia_dr3": "279683773488208640",
+ "ra_deg": 77.548946,
+ "dec_deg": 56.47092,
+ "tier": "confirmed",
+ "period_days": 3.1973831,
+ "period_err_days": 6e-07,
+ "epoch_btjd": 3118.055128,
+ "depth_ppt": 52.5,
+ "secondary_phase": 0.498,
+ "secondary_depth_ppt": 11.5,
+ "primary_events": 21,
+ "sectors": "19|59|73|86",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "TESS-SPOC single-sector TCEs in s59, s73 and s86 (DV time series: TCE_1 P 3.19739 d, 55 ppt, 3.5 h; TCE_2 13 ppt half an orbit later, the secondary), never promoted to TOI or CTOI. Kostov+2025 table 2 (J/ApJS/279/50, the ~900,000 unvetted, unvalidated target list, identifiers only). Not in VSX (60\"), Prsa+2022, IJspeert+2024 (J/A+A/691/A242), Kostov+2025 tables 3-4, Gaia DR3 vari_eclipsing_binary, ASAS-SN variables (II/366), Schanche+2019, SB9, ExoFOP TOI/CTOI, or the paper's catalogue (none within 5\", no git grep hit on TIC or Gaia id). SIMBAD TYC 3743-265-1, type *.",
+ "interpretation": "Detached, near-circular eclipsing SB1 (Gaia DR4 e 0.015 +- 0.009, K1 56.9 km/s): V-shaped 52.5 ppt primary (T14 about 3.5 h) at Gaia conjunction A and an 11.5 ppt secondary at phase 0.498, with a ~1 ppt ellipsoidal plus reflection wave between eclipses. Gaia DR3 RUWE 2.87 hints at an unresolved third body.",
+ "evidence": "Own aperture photometry from 15x15 TESScut cutouts (24-28 px apertures, local background), sectors 19, 59, 73, 86, 28,682 cadences. Blind BLS (0.6-20 d) top peak 3.1974 d; the next peaks (1.5987, 6.3948, 9.5922 d) are its aliases. 21 primaries fitted individually with the folded template: P 3.1973831 +- 0.0000006 d, T0 3118.05893 +- 0.00006 BTJD, O-C rms 0.65 min. Depth 52.5 ppt (events 51.5-53.1); odd/even 52.47 +- 0.12 vs 52.62 +- 0.09 ppt (1.0 sigma), odd/even O-C +0.05 +- 0.25 vs -0.04 +- 0.12 min. Secondary 11.53 +- 0.04 ppt at phase 0.498, present in every sector (11.32/11.50/11.63/11.53 ppt), so P is not doubled. Out of eclipse the raw flux carries cos(4 pi phi) -1.2 ppt and cos(2 pi phi) -0.8 ppt (ellipsoidal plus reflection), far below the eclipses. Difference images (out-of-eclipse minus in-eclipse, Gaussian PRF fit, registered on the direct image) in s19, s59, s73, s86 (8/8/7/3 events): deficit 0.30\" (1.0 sigma), 0.10\" (0.4 sigma), 0.31\" (0.7 sigma), 0.21\" (0.8 sigma) from the target. No Gaia DR3 source within 60\" is capable (brightest neighbour G 13.92 at 59.5\" would need a 222% dip; G 14.32 at 39.3\" 320%). Second look: ASAS-SN Sky Patrol V3 folded on this ephemeris, g band 48.8 +- 2.1 ppt in eclipse (51 points, 23.8 sigma), V band 37.0 +- 5.1 ppt (10 points, 7.2 sigma), window-averaged over the V-shaped eclipse; the TESS-SPOC TCEs independently give P 3.19739 d and 55 ppt. Release epoch check: the eclipse centre of a symmetric trapezoid fit to the folded TESScut light curve lies -5.5 +- 0.1 min from the timing epoch, which was measured against a template centred on the search epoch; the epoch given is the fitted centre.",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 SB1 279683773488208640: P 3.1973340 +- 0.0000393 d (TESS - Gaia +0.000049 d, +1.25 sigma), e 0.015 +- 0.009, w 219 +- 29 deg. Primary on conjunction A, dphi -0.0015 (the search's covariance Monte Carlo gives [-0.0029, +0.0064]; the kit's uncorrelated Monte Carlo, sigma 0.115, is meaningless here because w and Tp are fully correlated at e 0.015). Conjunction B predicted at phase 0.493; secondary observed at 0.498.",
+ "catalogue_corrections": ""
+}

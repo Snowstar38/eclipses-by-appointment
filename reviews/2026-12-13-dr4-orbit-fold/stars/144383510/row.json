@@ -1,0 +1,22 @@
+{
+ "tic": "144383510",
+ "gaia_dr3": "4025105154943662336",
+ "ra_deg": 173.207598,
+ "dec_deg": 31.781972,
+ "tier": "probable",
+ "period_days": 3.011003,
+ "period_err_days": 6e-06,
+ "epoch_btjd": 2228.33332,
+ "depth_ppt": 1.4,
+ "secondary_phase": null,
+ "secondary_depth_ppt": null,
+ "primary_events": 14,
+ "sectors": "22|49",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "No catalogue lists it as variable. Not in VSX as an eclipsing binary, Prsa+2022, Gaia DR3 vari_eclipsing_binary, Kostov+2025 tables 3/4, ASAS-SN variables (II/366), Schanche+2019, SB9 or the paper's catalogue (nothing within 5\", no git grep hit); no TOI/CTOI; SPOC TCE lists not checked. SIMBAD: BD+32 2155 (G0), type '*', with ROSAT source RX J1132.8+3146 3.5\" away (likely the star itself). The TIC contamination ratio 2.39 comes from TIC 144383508 (T 7.9, 2.2\" away), whose TIC disposition is ARTIFACT. Release check: TESS-SPOC sector 49 data validation holds TCE 1 at P 1.50510 d (half the orbital period), 0.57 ppt, epoch BTJD 2637.839 on the primary eclipse.",
+ "interpretation": "Grazing eclipse (~1.4 ppt deep, ~1.4 h, V-shaped) of an X-ray-bright G0 subgiant (TIC R 2.7 Rsun) by its >=0.66 Msun companion on Gaia DR4 conjunction A, on a 2% peak-to-peak spotted/ellipsoidal wave at the 3.011-d orbit.",
+ "evidence": "Own TESScut aperture photometry (19-22 px), s22 (30 min) and s49 (10 min). The light curve is a 2% double-humped wave whose deep minima fall on the conjunctions and whose shape changes orbit to orbit. Each event window (+-0.35 d) was divided by a 4th-order polynomial fitted with the core (+-0.04 d) excluded: a narrow V-shaped dip, ~1.2-1.4 ppt at centre and ~+-0.7 h wide, appears in all 14 events. Stacked over events, the core deficit at phase 0 is 0.76 ppt (+-0.03 d core), the largest of 200 trial phases (z 10-12 against the phase null); with 4th-order fits it is independent of window (0.2-0.5 d) while maxima give ~0, and its change with core width fits a V of half-width ~0.03 d. 14 eclipse times (s22 TESScut, s49 SPOC 2-min, 2-min errors): P 3.0110026 +- 0.0000031 d, O-C rms 1.3 min; quoted error covers the TESScut-only fit (3.0110103). Within-sector periods fix the cycle count across the gap without Gaia. Odd/even depths 1.40 +- 0.15 vs 1.31 +- 0.12 ppt, times +0.2 +- 1.1 vs -0.3 +- 0.6 min. Phase 0.5 shows 0.17 +- 0.03 ppt in both reductions (about what a grazing occultation of a ~4300 K companion would give), but the method leaves 0.1-0.3 ppt at wave minima, so no secondary is claimed. Difference images from per-pixel local polynomials: s22 (8 events) deficit 4.5\" (1.5 sigma) from the target, s49 (6 events) 5.3\" (1.4 sigma). The only capable Gaia DR3 source within 60\", 4025105086224229504 (G 16.16 at 47.3\", would need a ~75% eclipse), is excluded at 19.5 and 11.9 sigma; two-source target share 0.93 and 1.00. Second look: SPOC 2-min PDCSAP s49 shows the same dip (0.77 ppt core deficit, 6 events, O-C within 1 min).",
+ "limitation": "A ~1.4 ppt eclipse on a 2% spotted and ellipsoidal light curve. It stands out at the Gaia period (all 14 events, z ~10 against other phases), but a blind BLS of my two-sector photometry does not single out 3.011 d (top peaks 12-15 d); SPOC s49 alone gives P/2 and 3.012 d among its top peaks. Depth depends on the detrending (core mean 0.4-0.9 ppt).",
+ "gaia_dr4_tie": "Gaia DR4 SB1 4025105154943662336 (only orbit): P 3.0110291 +- 0.0000288 d (TESS-Gaia -0.9 sigma), e 0.005 +- 0.020, K1 59.8 km/s; eclipse on conjunction A, dphi +0.004; correlated DR4 Monte Carlo (mcconj) +0.0033 [-0.0010, +0.0199], ~0.7 sigma (the kit's uncorrelated sigma 0.28 is meaningless for e ~ 0).",
+ "catalogue_corrections": "TIC 144383508 (T 7.9, ARTIFACT) inflates TIC 144383510's contamination ratio to 2.39; the real flux within 60\" is the target's."
+}

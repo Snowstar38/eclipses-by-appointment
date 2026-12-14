@@ -1,0 +1,22 @@
+{
+ "tic": "412839776",
+ "gaia_dr3": "5619903482072419712",
+ "ra_deg": 111.258338,
+ "dec_deg": -21.15907,
+ "tier": "confirmed",
+ "period_days": 11.973347,
+ "period_err_days": 9.5e-05,
+ "epoch_btjd": 3696.1417,
+ "depth_ppt": 28.4,
+ "secondary_phase": 0.4995,
+ "secondary_depth_ppt": 15.5,
+ "primary_events": 15,
+ "sectors": "7|34|87|88|108|109|110|111",
+ "claim_basis": "no earlier eclipse candidate in the sources checked",
+ "prior_evidence": "Kostov+2025 (J/ApJS/279/50) table 2 only (unvetted machine-learning list, no period). Not in VSX (only two faint stars at 45\" and 59\"), Prsa+2022, IJspeert+2024 (no row), IJspeert+2021 eb-cat, Gaia DR3 vari_eclipsing_binary, ASAS-SN variables (II/366), Schanche+2019, SB9, WDS, TOI/CTOI, or the paper's catalogue (nothing within 5\", no git-grep hit for TIC or Gaia id); no SPOC or TESS-SPOC light curve, so no TCE. SIMBAD BD-20 1916 (ALS 382, sp. 'OB', NGC 2384 field), type '*', 26 references (OB-star photometry, spectral classification, rotation), none on variability or binarity. All cones answered (vizier.idia.ac.za, simbad.cfa.harvard.edu).",
+ "interpretation": "Detached eclipsing binary with a luminous hot primary (OB star, TIC Teff 11,700 K, G 8.26 at ~3 kpc): two long, flat-bottomed, box-shaped eclipses about 20 h long, 28 ppt at phase 0 and 15.5 ppt at phase 0.4995, with flat light between them. The 'ragged' look is the primary's stochastic low-frequency variability (a few ppt, red) on top of the eclipses. The search folded at P/2, where the two eclipses overlap; the alternate depths and Gaia's SB1 orbit fix P at 11.973 d. Secondary at 0.4995 matches e cos w ~ 0 for Gaia's w = 90 deg.",
+ "evidence": "Own 15x15 TESScut aperture photometry (24-29 px), 8 sectors s7-s111 (s61 dropped: off silicon), 61,088 cadences, 3-d detrending window. Blind BLS (0.6-30 d) top peak 5.98666 d with 11.9737 d second: the P/2 alias of two eclipses; at 5.987 d the events alternate 25-34 vs 12-22 ppt. Refit at 11.97 d (BLS 10-14 d peak 11.97356 d): 15 primaries timed with the recentred template, T0 3696.1417 +- 0.0064 BTJD, P 11.973347 +- 0.000095 d (error scaled by sqrt(chi2r); O-C rms 27 min from red noise on a 20 h eclipse). With both eclipses masked in the detrend: primary 28.4 ppt (sectors 24.6-35.5), secondary 15.5 ppt at phase 0.4995 (sectors 13.0-16.9; its 15 events at phase 0.4996 +- 0.0024, own P 11.97320 +- 0.00015 d). No ellipsoidal wave: the light between eclipses is flat to the few-ppt stochastic variability. Difference images (Gaussian-PRF fit, in-eclipse +-7 h, 2 events per sector): s34 0.74\" (1.5 sigma), s88 6.5\" (1.9 sigma), s108 1.1\" (0.9 sigma), s109 3.5\" (1.4 sigma), s110 2.1\" (2.0 sigma) from the target, with 19-40 ppt in the 3x3 box (s87's registration failed and is not used). No Gaia DR3 source within 60\" is capable: the nearest to capable, G 13.29 at 43.9\", would need 325%. Second look: QLP SAP_FLUX s7/s34/s87/s88 (a second reduction, independent of the TESScut photometry), 7 primaries, own P 11.97338 +- 0.00037 d, primary 43 ppt and secondary 20 ppt at phase 0.498 in SAP. The absolute depth depends on the background treatment (28 ppt in the TESScut aperture, a median 33 ppt in the 3x3 core of the difference images, 43 ppt in QLP SAP); the table gives the TESScut value. ASAS-SN has only 9 usable points for this bright star.",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 SB1 5619903482072419712 (single row): P 11.973421 +- 0.001232 (TESS-Gaia -0.06 sigma), e 0.079 +- 0.030, w 90 +- 21 deg, K1 62.6 km/s; primary on conjunction A, dphi -0.011 +- 0.009 (gaiatie_corr, full covariance); conjunction B predicted at 0.489 +- 0.011, secondary observed at 0.4995 (1.0 sigma). Both eclipses land on predicted conjunctions; a strong tie.",
+ "catalogue_corrections": ""
+}

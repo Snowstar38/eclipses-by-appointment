@@ -1,0 +1,22 @@
+{
+ "tic": "372513745",
+ "gaia_dr3": "5242775116907661824",
+ "ra_deg": 151.406305,
+ "dec_deg": -70.587912,
+ "tier": "confirmed",
+ "period_days": 13.585106,
+ "period_err_days": 2e-06,
+ "epoch_btjd": 2857.287606,
+ "depth_ppt": 88.8,
+ "secondary_phase": null,
+ "secondary_depth_ppt": null,
+ "primary_events": 13,
+ "sectors": "10|11|37|38|63|64|65|90",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "TESS-SPOC threshold-crossing events at MAST: single-sector DV TCE_1 in s37 (P 13.58505 d, 91.3 ppt, 3.90 h), s38 (13.58490), s63 (alias 18.337), s64 (13.58519) and s65 (13.58504), and the s56-s69 multi-sector DV TCE_1 (P 13.585078 +- 0.000019 d, epoch BTJD 3020.30931, 91,953 ppm, 3.88 h); never promoted to TOI/CTOI. Kostov+2025 table 2 (unvetted machine-learning list). The house's 2026-11-24 FFI tranche measured it as a repeated DV signal (field-selection.csv rank 2913) but did not shortlist it. Not in VSX (60\"), Prsa+2022, IJspeert+2024 (J/A+A/691/A242), Kostov+2025 tables 3-4, Gaia DR3 vari_eclipsing_binary or vclassre, Gaia DR4 vari_eclipsing_binary or vari_classifier_result, ASAS-SN variables (II/366), Schanche+2019, SB9, WDS, TOI/CTOI (ExoFOP lists 2026-12-13), or the paper's catalogue (none within 5\", no git grep hit). SIMBAD HD 87991 (HIP 49440) '*' F8V, 19 references, none on variability or binarity beyond Hipparcos-Gaia acceleration and comoving-pair lists.",
+ "interpretation": "Detached eccentric (e = 0.35) binary: an F8V star eclipsed once per 13.585-d orbit, an 88.8 ppt (92.7 ppt crowding-corrected), 3.9-h grazing primary at Gaia DR4 conjunction B; the other conjunction (phase 0.596) does not eclipse. Mass function 0.125 Msun, so for a ~1.15 Msun primary a K-dwarf companion of about 0.8 Msun.",
+ "evidence": "Own 15x15 TESScut aperture photometry (20-27 px apertures), 8 sectors s10-s90 (2019-2025), 54,900 cadences, all cutouts on silicon. Blind BLS (0.6-30 d) top peak 13.5850 d; the others are its aliases. 13 primary eclipses fitted individually with the folded template: T0 BTJD 2857.28371 +- 0.00005, P 13.5851060 +- 0.0000013 d, O-C rms 0.21 min. Odd/even times +0.04 +- 0.08 vs -0.05 +- 0.08 min; odd/even depths 88.3 +- 0.2 vs 89.7 +- 0.3 ppt, but every deeper (even) event falls in the first spacecraft orbit of its sector and every odd one in the second (P is within 1% of TESS's 13.7-d orbit), and the same orbit-linked alternation appears in TESS-SPOC PDCSAP, so it is instrumental; the doubled period is in any case excluded by the AstroSpectroSB1 orbit at 13.5848 d. No secondary: -0.01 +- 0.02 ppt at the Gaia-predicted conjunction-A phase 0.596 (17 orbits covered), nothing above 0.06 ppt anywhere. Difference images (Gaussian PRF fit to out-minus-in, registered on the direct image) in s10, s37, s38, s64, s65 (2 events each): deficit 0.45\" (2.1 sigma), 0.21\" (0.7), 0.37\" (1.5), 0.12\" (0.3), 0.50\" (1.9 sigma) from the target. No Gaia DR3 source within 60\" can make an 89 ppt dip (the brightest, G 12.84 at 39.8\", would need 268%). Second look: TESS-SPOC PDCSAP (s10, s11, s37, s38, s63-s65) folded on this ephemeris recovers 14 eclipses, depth 92.7 ppt, mean O-C +0.10 min (rms 0.17 min), own period 13.5851052 +- 0.0000007 d, and no secondary (-0.05 +- 0.02 ppt) at phase 0.596. Release epoch check: the eclipse centre of a symmetric trapezoid fit to the folded TESScut light curve lies +5.6 +- 0.1 min from the timing epoch, which was measured against a template centred on the search epoch; the epoch given is the fitted centre.",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 AstroSpectroSB1 5242775116907661824: P 13.584765 +- 0.000237 d (TESS-Gaia +1.4 sigma), e 0.352, w 245.9 deg, K1 47.7 km/s; primary on conjunction B, dphi -0.0002 +- 0.0015 (Monte Carlo with corr(w,Tp) +0.96; the search's full-covariance MC on its QLP ephemeris gave +0.0009 [-0.0005, +0.0024]); conjunction A predicted at phase 0.596, no eclipse there. DR4 also carries an astrometric OrbitalAlternative solution at 13.5864 d; the AstroSpectroSB1 row is used.",
+ "catalogue_corrections": ""
+}

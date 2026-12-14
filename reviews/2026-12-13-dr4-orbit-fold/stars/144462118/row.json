@@ -1,0 +1,22 @@
+{
+ "tic": "144462118",
+ "gaia_dr3": "4809366492430866176",
+ "ra_deg": 84.053973,
+ "dec_deg": -37.907665,
+ "tier": "not accepted",
+ "period_days": 4.3738518,
+ "period_err_days": 5.9e-06,
+ "epoch_btjd": 3414.99569,
+ "depth_ppt": 3.6,
+ "secondary_phase": null,
+ "secondary_depth_ppt": null,
+ "primary_events": 42,
+ "sectors": "5|6|32|33|87|98|108",
+ "claim_basis": "no earlier eclipse candidate in the sources checked",
+ "prior_evidence": "VSX carries only the Gaia DR3 classifier label 'ACV|roAm|roAp|SXARI'; IJspeert+2024 has it only in the parent OBAF sample (tessobaf; periods 2.59, 0.115, 25.2 d), not as an eclipsing binary. No SPOC/TESS-SPOC TCE (TESS-SPOC light curves s5/s6/s32/s33 carry no DV products). Not in Prsa+2022, IJspeert+2021 eb-cat, Gaia DR3 VEB, Kostov+2025, ASAS-SN variables, Schanche+2019, SB9, TOI/CTOI or the paper's catalogue. SIMBAD CD-37 2295 (A5), 6 references (RAVE, photometry); WDS B 1041: a 1.3\" companion, which is Gaia DR3 4809366496727705472 (G 12.50 at 1.1\", same parallax and proper motion, RUWE 2.4).",
+ "interpretation": "Orbit-locked but not shown to be an eclipse. A delta Scuti / A5 star (pulsations at 16.8-20.9 c/d, 2 ppt) shows, at every Gaia periastron passage, a 3.6 ppt dip about 10 h wide: a smooth asymmetric trough with sharper slope changes about 1.5 h before and 2.6 h after minimum, repeated in all 7 sectors. A Kumar tide model on Gaia's e 0.31 / w 71 deg cannot make it, but one with e 0.59 / w 32-35 deg (4.6 sigma from Gaia's e) fits the trough to ~0.3 ppt; an extra 5-6 h trapezoid is preferred in all-sector fits (dBIC 455-912) yet turns into a brightening in the 200-s sectors under the tide model, so the eclipse component is model-dependent. Physically, Gaia's K1 6.5 km/s (f(M) 1e-4 Msun) allows only a ~0.07 Msun companion if eclipsing, whose eclipse would be <~1 ppt and box-shaped with ~10-min ingress, not a 1.5-2 ppt, 1-h-ingress feature. Either the dip is mostly tidal, or it belongs to the bound G 12.5 companion at 1.1\" (whose RVs could leak into the Gaia SB1 solution). Worth follow-up; not a catalogue eclipse.",
+ "evidence": "Own 15x15 TESScut aperture photometry (21-28 px), all 7 sectors (s5-s108, all on silicon), 55,466 cadences; per-sector prewhitening of 22-40 frequencies (mostly 16.8-20.9 c/d, plus 1.04 and 1.24 c/d) with the dip masked cuts the scatter from 2.2-3.0 to 0.34-0.74 ppt. Blind BLS (0.6-30 d) on the prewhitened data: top peak 4.37405 d (8.75, 13.12, 2.187 are aliases). 42 dips timed individually (2.0-4.0 ppt, each ~25 sigma): T0 3414.99569 +- 0.00119 BTJD, P 4.3738518 +- 0.0000059 d, O-C rms 12.8 min; odd/even 3.09 +- 0.11 vs 3.18 +- 0.08 ppt; no secondary (best box 0.09 ppt). Shape tests (hb_test.png, hb_free.png, ecl_on_smooth.png): see interpretation. Difference images (diffplus.py, injection-calibrated): s32 1.7\" (0.8 sigma), s33 4.8\" (1.5), s87 3.2\" (0.5), s98 10.8\" (1.1), s108 8.9\" (2.0) from the target, depth on the target's 3x3 pixels as expected; the only capable Gaia source is the bound G 12.50 companion at 1.1\" (needs 4.4%), which TESS pixels cannot separate (offsets from it 0.4-2.3 sigma). Second look: TESS-SPOC PDCSAP s5/s6/s32/s33 (not prewhitened) on this ephemeris: box depth 3.6 +- 0.2 ppt, 19 events, own P 4.37409 +- 0.00014 d.",
+ "limitation": "Not shown to be a discrete eclipse (a smooth tide-like trough dominates; the sharper component is model-dependent and does not fit a companion with Gaia's K1); and a capable bound companion (G 12.50, 1.1\") cannot be excluded as host.",
+ "gaia_dr4_tie": "Gaia DR4 SB1 4809366492430866176 (single row): P 4.373660 +- 0.000304 (TESS-Gaia +0.63 sigma), e 0.312 +- 0.061, w 71 +- 18 deg, K1 6.46 km/s; dip on conjunction A, dphi +0.014 +- 0.020 (gaiatie_corr), 19 deg of true anomaly (~2.8 h) after periastron; the tide fit puts periastron 2.3 h before the dip (0.4 sigma from Gaia's T_periastron). Conjunction B at ~0.55 phase, nothing there.",
+ "catalogue_corrections": ""
+}

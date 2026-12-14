@@ -1,0 +1,22 @@
+{
+ "tic": "402041440",
+ "gaia_dr3": "4927188754010535808",
+ "ra_deg": 17.062224,
+ "dec_deg": -52.685918,
+ "tier": "confirmed",
+ "period_days": 1.506443,
+ "period_err_days": 1e-06,
+ "epoch_btjd": 4006.384938,
+ "depth_ppt": 16.2,
+ "secondary_phase": 0.4977,
+ "secondary_depth_ppt": 1.2,
+ "primary_events": 107,
+ "sectors": "2|29|96|103|104|105|106",
+ "claim_basis": "no earlier eclipse candidate in the sources checked",
+ "prior_evidence": "None as an eclipse candidate. Kostov+2025 table 2 (J/ApJS/279/50, unvetted machine-learning list) lists the target and two TIC entries (402041441, 616156610) for its 4.3\" companion. Gaia DR4 vari_classifier_result: SOLARLIKE (0.988). Not in VSX (60\"), Prsa+2022, IJspeert+2024 (J/A+A/691/A242), Kostov+2025 tables 3-4, Gaia DR3 vari_eclipsing_binary or vclassre, Gaia DR4 vari_eclipsing_binary or EclipsingBinary orbits, ASAS-SN variables (II/366), Schanche+2019, SB9, TOI/CTOI (ExoFOP lists 2026-12-13), or the paper's catalogue (none within 5\", no git grep hit). No SPOC or TESS-SPOC TCE (the TESS-SPOC s2 and s29 light curves have no DV products). SIMBAD HD 6856 'PM*' F8V, 5 references, none on variability; WDS 01082-5241 (FIN 69) AB, 5.1\".",
+ "interpretation": "Detached, circular (e = 0.03 +- 0.02) 1.506-d binary: a rapidly rotating, spotted F8 star (1-2% starspot modulation near the orbital period, changing shape from sector to sector) eclipsed by an M dwarf. Mass function 0.0048 Msun gives m2 ~0.22 Msun; the 18 ppt crowding-corrected depth gives R2 ~0.27 Rsun for R1 2.0 Rsun; the 1.2 ppt secondary at phase 0.498 matches an M dwarf's surface brightness in the TESS band. The G 12.64 star 4.3\" away is a bound companion (same parallax and proper motion), not the host.",
+ "evidence": "Own 15x15 TESScut aperture photometry (20-26 px apertures), 7 sectors s2-s106 (2018-2025), 54,000 cadences, detrended with a 0.3-d running median to follow the spot wave; s69 dropped (off the science pixels). Blind BLS (0.6-30 d) top peak 1.5065 d. 107 primaries fitted individually with the folded template: T0 BTJD 4006.38932 +- 0.00015, P 1.5064430 d (formal +- 0.0000005, quoted +- 0.000001 to cover spot-driven sector offsets of up to 3 min), O-C rms 3.4 min. Odd/even depths 16.20 +- 0.15 vs 16.25 +- 0.15 ppt, times -0.03 +- 0.49 vs +0.03 +- 0.43 min. Secondary 1.21 +- 0.01 ppt (box; 1.5 ppt template minimum) at phase 0.4977 +- 0.0013, positive in all seven sectors (0.6-1.8 ppt). Difference images (Gaussian PRF fit, registered on the direct image): s96, s104, s106 (15-16 events each) put the deficit 0.88\" (1.2 sigma), 1.13\" (0.7), 0.38\" (1.1 sigma) from the target and 6.1\" (7.1 sigma), 4.9\" (13.9), 6.0\" (17.9 sigma) from the only capable Gaia DR3 source, 4927188754010535424 (G 12.64, 4.3\", needs a 43% dip); s29 is uninformative (bootstrap error 0.3 px). Because 4.3\" is only 0.2 TESS pixel, the host was also tested in resolved Gaia DR4 epoch photometry (2014-2019): at 11 in-eclipse transits the target fades +19.5 +- 2.0 mmag (TESS template predicts +15.7), all 11 positive, while the companion shows -0.9 +- 3.3 mmag where it would need +498 mmag if it were the host. Second looks: those Gaia DR4 G epochs, folded on this ephemeris back to 2014; and TESS-SPOC PDCSAP (s2, s29) recovers 28 eclipses, depth 18.3 ppt (crowding-corrected), secondary 1.18 +- 0.03 ppt at 0.4977. Release epoch check: the eclipse centre of a symmetric trapezoid fit to the folded TESScut light curve lies -6.3 +- 0.3 min from the timing epoch, which was measured against a template centred on the search epoch; the epoch given is the fitted centre.",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 SB1 4927188754010535808: P 1.5064408 +- 0.0000117 d (TESS-Gaia +0.2 sigma), e 0.034 +- 0.022, w 230 +- 35 deg, K1 31.3 km/s; primary on conjunction A, dphi -0.0000 +- 0.0076 (Monte Carlo with corr(w,Tp) +0.999; the search's full-covariance MC on its QLP ephemeris: -0.0033 [-0.0101, +0.0027]); secondary at 0.4977 against conjunction B's predicted 0.486 +- 0.008.",
+ "catalogue_corrections": "Gaia DR4 vari_classifier_result SOLARLIKE (0.988): it is a spotted eclipsing binary."
+}

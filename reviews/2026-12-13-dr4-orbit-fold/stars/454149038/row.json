@@ -1,0 +1,22 @@
+{
+ "tic": "454149038",
+ "gaia_dr3": "3284860497731519488",
+ "ra_deg": 65.281745,
+ "dec_deg": 5.392889,
+ "tier": "confirmed",
+ "period_days": 14.783247,
+ "period_err_days": 4e-05,
+ "epoch_btjd": 3065.7792,
+ "depth_ppt": 8.5,
+ "secondary_phase": 0.5001,
+ "secondary_depth_ppt": 5.5,
+ "primary_events": 8,
+ "sectors": "5|32|98",
+ "claim_basis": "no earlier eclipse candidate in the sources checked",
+ "prior_evidence": "Catalogued only as a non-eclipsing variable: VSX ASAS J042108+0523.6, type MISC, P 14.507228 d (ASAS-3), and ASAS-SN variables (II/366) J042107.51+052334.8, type ROT: (prob 0.89, amplitude 0.35 mag); both describe the spot/ellipsoidal modulation, neither the eclipses. Not in Prsa+2022, IJspeert+2024, IJspeert+2021 eb-cat, Kostov+2025 tables 2-4, Gaia DR3 vari_eclipsing_binary or vari_classifier_result, Schanche+2019, SB9, WDS, TOI/CTOI (2026-12-13 lists) or the paper's catalogue (none within 5\"; no git-grep hit for the TIC or Gaia id). No SPOC/TESS-SPOC light curves, so no TCE. SIMBAD BD+05 633, G5, type '*', 2 references (diameter catalogues). All cone queries answered (vizier.idia.ac.za, simbad.cfa.harvard.edu).",
+ "interpretation": "Totally eclipsing K giant + K dwarf binary (RS CVn-like) on the Gaia DR4 AstroSpectroSB1 orbit: a 25.6 h, 8.5 ppt transit of the companion across the spotted giant (flat-ish bottom with spot-crossing bumps) and a flat-bottomed 5.5 ppt total occultation of the companion half an orbit later, on top of ~30 ppt ellipsoidal and spot modulation. Gaia's mass function (0.079 Msun) and astrometric inclination 80.5 deg give M2 ~0.75 Msun for M1 ~1.5, and with R1 ~8 Rsun predict a ~23 h eclipse, as seen. The secondary at phase 0.5001 with equal durations makes the orbit circular (e cos w = 0.0002 +- 0.0005), against Gaia's e 0.036 +- 0.007.",
+ "evidence": "Own 15x15 TESScut aperture photometry (17-26 px), s5 (30-min), s32 (10-min), s98 (200-s): all TESS has; 22,945 cadences. The detrending kit cannot handle a 1.07-d eclipse on a +-30 ppt modulation (its BLS, 0.6-30 d with a 3-d window, gives P/2 = 7.39 d), so each event was fitted on raw flux with a trapezoid times a local cubic (tools/trapev.py): 8 primaries, total duration 1.066 d, ingress 0.128 d, depths 7.0-9.1 ppt; 3 secondaries (2 in s5, 1 in s98), duration 1.08 d, flat-bottomed, 5.5/5.7 ppt (4.3 in s98, partial post-egress coverage). A joint linear ephemeris gives P 14.783247 +- 0.000040 d (errors scaled by sqrt(chi2r 4.4)), T0 3065.7792 +- 0.0030 BTJD; O-C up to +-20 min (s5 +15/+21, s32 -12/-20, s98 within 8), the scatter expected from spots on a 25-h eclipse. Secondary phase 0.5001 +- 0.0003. Odd/even: s98 primaries 9.09/8.93/8.87/9.04 ppt, equal; the occultation at phase 0.5 differs in shape (flat) and depth (5.5 ppt), so P is not doubled, and the AstroSpectroSB1 orbit fixes it. Both eclipses are discrete, with ~3-h ingress and egress. Difference images (diffplus, injection-calibrated): s5 1.39\" (0.1 sigma, 4 events), s32 2.94\" (1.6 sigma, 2 events), s98 1.30\" (0.2 sigma, 4 events) from the target. One capable Gaia DR3 source within 60\", G 14.81 at 52.3\" (needs 88%), is excluded at 29.0 sigma (s32) and 5.8 sigma (s98) (1.8 sigma in s5). Second look: QLP SAP_FLUX s5/s32 (no QLP s98), fitted the same way, recovers all 4 primaries (6.3-7.7 ppt) and both s5 secondaries (5.2/5.3 ppt), mid-times within 0.3-11 min of the own photometry.",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 AstroSpectroSB1 3284860497731519488 (one DR4 solution): P 14.78530 +- 0.00047 d (TESS-Gaia -4.3 sigma; |1/P_G-1/P_T| = 9e-6 /d, not the 63-d alias), e 0.036 +- 0.007, w 6.4 +- 13.1 deg, i 99.5 deg (80.5), K1 37.2 km/s. Primary eclipse dphi +0.0127 +- 0.0025 from conjunction A, secondary -0.0105 from conjunction B (gaiatie_corr, full covariance): the two eclipses straddle Gaia's conjunctions symmetrically, their mean sits +0.001 +- 0.0025 from the mean of Gaia's two conjunctions, and the whole mismatch is Gaia's e cos w (0.036, predicting conjunctions 0.523 apart; observed 0.5001). The search's MC-inconsistency is Gaia's spurious eccentricity, plausibly spot-induced RV distortion on a synchronised spotted giant.",
+ "catalogue_corrections": "VSX ASAS J042108+0523.6 (MISC, P 14.507228 d) and ASAS-SN J042107.51+052334.8 (ROT:) are an eclipsing binary at P 14.78325 d (circular; total secondary eclipse); the ASAS period is wrong. Gaia DR4's e 0.036 for this source is not supported by the eclipses."
+}

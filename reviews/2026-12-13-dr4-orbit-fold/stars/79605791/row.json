@@ -1,0 +1,22 @@
+{
+ "tic": "79605791",
+ "gaia_dr3": "5970654494606066944",
+ "ra_deg": 251.78009,
+ "dec_deg": -39.947129,
+ "tier": "confirmed",
+ "period_days": 9.3305802,
+ "period_err_days": 2.5e-05,
+ "epoch_btjd": 3852.75633,
+ "depth_ppt": 5.4,
+ "secondary_phase": null,
+ "secondary_depth_ppt": null,
+ "primary_events": 7,
+ "sectors": "12|39|66|93",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "TOI-4416.01: QLP FFI detection (s93 run), TFOPWG disposition PC (planet candidate) in the ExoFOP list of 2026-12-13; P 9.3305355 d, depth 5.5 ppt, 5.5 h. Not in VSX within 60\" except fainter neighbours (Gaia DR3 5970654494622937344, G 17.2 at 10.75\", is a VSX/Gaia DR3 'E' at 0.4869 d and could not make a 5 ppt dip), Prsa+2022, IJspeert+2024 or IJspeert+2021, Kostov+2025, Gaia DR3 vari_eclipsing_binary, ASAS-SN variables, Schanche+2019, SB9, WDS, CTOI, or the paper's catalogue (the TIC appears in the eba repository only inside copies of the TOI list). SIMBAD: HD 322010, F5, type *, 4 references (catalogues).",
+ "interpretation": "A very-low-mass star (M2 sin i 0.092 +- 0.007 Msun from the Gaia K1, at the hydrogen-burning limit) eclipsing an F5 star on the Gaia DR4 SB1 orbit: flat-bottomed, transit-like 5.4 ppt primary lasting 5.5 h at conjunction A, no secondary. TOI-4416.01 is an EBLM-type stellar eclipsing binary, not a planet.",
+ "evidence": "Own 15x15 TESScut aperture photometry (22-26 px), 4 sectors s12, s39, s66, s93 (all of TESScut's coverage), 21,708 cadences after cutting two compromised events (s12 BTJD 1632.1 in a scattered-light ramp, O-C +24 min; s93 BTJD 3843.4 beside a gap where the background jumps by a third). Blind BLS (1-20 d) top peak 9.3306 d (18.66 and 4.665 are aliases). The kit's template timing gave TESScut times 12-19 min later than SPOC's for the same s66/s93 eclipses, so the eclipses were re-timed with one trapezoid fitted to the SPOC fold (T14 5.51 h, ingress 0.66 h) and a quadratic baseline per event on undetrended flux: TESScut alone gives P 9.3305762 +- 0.0000110 d (7 events), SPOC 2-min alone 9.3305867 +- 0.0000101 (4 events), and TESScut s12/s39 with SPOC s66/s93 give T0 3852.75633 +- 0.00051 BTJD, P 9.3305802 +- 0.0000060 d (chi2r 0.7); the quoted error is inflated to 2.5e-5 to cover the spread between timing methods (9.33054-9.33060). Odd/even depths 5.22 +- 0.08 vs 5.18 +- 0.13 ppt; the Gaia period (9.3289 +- 0.0013) rules out 2P. No secondary: the best box between phases 0.38 and 0.56 is 0.13 ppt (SPOC; control spread 0.12 ppt), and at Gaia's predicted conjunction B (0.458) it is -0.01 +- 0.04 ppt. Depth 5.4 ppt in crowding-corrected SPOC PDCSAP; 4.4-5.2 ppt in the TESScut aperture, diluted by neighbours (TIC contamination 0.22). Difference images (Gaussian-PRF fit, registered on the direct image) in s12 (1 event), s39, s66 and s93 (2 events each): deficit 0.76\" (1.4 sigma), 1.11\" (1.2 sigma), 3.47\" (1.3 sigma) and 1.26\" (0.9 sigma) from the target. Six Gaia DR3 sources within 60\" are capable, all 35-54\" away (G 12.76 at 35.5\" needs 7.5%, G 12.99 at 44.1\" 9.1%, G 13.73 at 53.5\" 17%, G 14.78 at 44.4\" 45%, G 15.48 at 35.2\" 86%, G 15.53 at 41.7\" 89%); every one is excluded at 12-95 sigma in every sector. Second look: SPOC 2-min PDCSAP (s66, s93), a separate reduction, shows all 4 covered eclipses at 5.4 ppt, times within 1-4 min of the TESScut trapezoid times.",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 SB1 5970654494606066944 (significance 12.8, 16 RV epochs): P 9.328944 +- 0.001300 (TESS-Gaia +1.3 sigma), e 0.10 +- 0.07, w 229 +- 46 deg, K1 8.23 +- 0.64 km/s. Primary on conjunction A: dphi -0.035 +- 0.022 with the TESS ephemeris carried back to Gaia's epoch (full-covariance Monte Carlo, corr(w,Tp) +0.999), +0.020 +- 0.038 with Gaia's period carried forward. Conjunction B predicted 0.458 +- 0.047 after A; no secondary there.",
+ "catalogue_corrections": "TOI-4416.01 (TFOPWG PC) is a stellar eclipsing binary, not a planet candidate: the Gaia DR4 SB1 orbit at the eclipse period has K1 8.23 km/s, giving a ~0.09 Msun companion."
+}

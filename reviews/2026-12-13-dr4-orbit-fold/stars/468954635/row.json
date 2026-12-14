@@ -1,0 +1,22 @@
+{
+ "tic": "468954635",
+ "gaia_dr3": "3145462871671900928",
+ "ra_deg": 118.877861,
+ "dec_deg": 8.721569,
+ "tier": "known",
+ "period_days": 19.6475709,
+ "period_err_days": 2.74e-05,
+ "epoch_btjd": 2711.00714,
+ "depth_ppt": 41.2,
+ "secondary_phase": 0.418,
+ "secondary_depth_ppt": 1.04,
+ "primary_events": 7,
+ "sectors": "7|34|61|71|88",
+ "claim_basis": "known: IJspeert+2024 obaf-eb1",
+ "prior_evidence": "IJspeert+2024 obaf-eb1, score 4 (SPOC-y1 P 19.651073, QLP-y1 19.645868 d). Kostov+2025 table 2 holds only the 27\" neighbour TIC 468954637. SIMBAD HD 64686 (HIP 38708), type '*'. Not in VSX, Prsa+2022, Gaia DR3 VEB, ASAS-SN variables, TOI/CTOI or the paper's catalogue.",
+ "interpretation": "Detached eccentric EB: 41-ppt primary at Gaia DR4 conjunction A, 1.0-ppt secondary at phase 0.418 (Gaia predicts 0.411). Gaia DR4 also fits a 785.5-d astrometric orbit to the source: likely a hierarchical triple.",
+ "evidence": "Light check: SPOC 2-min s7, TESS-SPOC s34/61/71 and QLP SAP s88 (47,700 cadences). Blind BLS 19.647503 d; 7 eclipses timed, P 19.6475709 +- 0.0000274 d (error scaled by chi2r 1340: times scatter by -3 to +7 min against ~0.1 min formal errors, possibly light travel time in the 785.5-d outer orbit; not modelled). Odd/even 41.52 +- 0.50 vs 41.14 +- 0.03 ppt. Secondary 1.04 ppt at 0.418.",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 SB1 3145462871671900928 (plus an Orbital solution at 785.5 d): P 19.651983 +- 0.003439 (TESS-Gaia -1.28 sigma), e 0.185 +- 0.042, w 151.9 +- 13.9 deg; primary on conjunction A, dphi -0.0146 (full-covariance MC 68% [-0.0238, -0.0022]); conjunction B predicted at 0.411, secondary observed at 0.418.",
+ "catalogue_corrections": "IJspeert+2024 single-sector periods 19.651073 and 19.645868 d are imprecise; true P 19.6475709 d. Gaia DR4 SB1 period 19.651983 d is 1.3 sigma long."
+}
