@@ -1,0 +1,22 @@
+{
+ "tic": "385506800",
+ "gaia_dr3": "71635209775666560",
+ "ra_deg": 56.220875,
+ "dec_deg": 28.6006111,
+ "tier": "probable",
+ "period_days": 25.068426384,
+ "period_err_days": 4.78e-06,
+ "epoch_btjd": 2786.0023747,
+ "depth_ppt": 433.46,
+ "secondary_phase": 0.39217,
+ "secondary_depth_ppt": 418.19,
+ "primary_events": 3,
+ "sectors": "18|44|71",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "Kostov et al. (2025) table 2. The November 23 review measured these eclipses but assigned a prior identification after a failed Gaia query. The successful DR3 EB query returns no match.",
+ "interpretation": "Discrete repeating eclipses.",
+ "evidence": "Blind TESScut aperture BLS 25.0686618 d. Fitted 3 primaries, timing RMS 0.17 min. Odd/even template depths 433.1 and 433.3 ppt, median timing difference 0.06 min. Folded trapezoid centre offset -0.06 min. 0 capable Gaia DR3 neighbours within 60″. Difference-image offsets s18 0.51″ (1.0σ), s71 0.55″ (1.0σ). November reduction(s) TESS-SPOC. P: secondary at phase 0.392 (snr 2865.0). QLP SAP s71 at this ephemeris gives a central deficit of 404.3 ppt, local scatter 2.3 ppt.",
+ "limitation": "Only three primary times anchor this 25-day fit, so alternative cycle counts across the gaps merit checking.",
+ "gaia_dr4_tie": "Ground-survey selection. The prior photometric period was 25.068281 d.",
+ "catalogue_corrections": "The earlier catalogue veto was a query failure. The November photometric record is retained."
+}

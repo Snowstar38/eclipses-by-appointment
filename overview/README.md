@@ -7,13 +7,21 @@ python -m pip install -r overview/requirements.txt
 python overview/make_overview.py
 ```
 
-The generator reads `paper.pdf`, `overview/systems.csv` and `overview/a98.json`, then writes `overview.png` (2400 by 1260 pixels). The first page is rendered directly from the current paper at 1785 pixels wide and cropped using the original overview geometry. The sky uses the original equatorial Mollweide projection, with right ascension increasing leftward and a coordinate-aligned NASA sky background. Each dot is one included system; probable systems remain explicitly identified in the subtitle and CSV.
+The generator renders the first page of the current paper at 1785 pixels wide, crops the opening of the abstract, and combines it with the sky map and TESS curve in [overview.png](../overview.png) (2400 by 1260 pixels). The sky uses the original equatorial Mollweide projection, with right ascension increasing leftward and a coordinate-aligned NASA sky background. Each dot is one included system; probable systems remain explicitly identified in the subtitle and CSV.
 
-`systems.csv` contains 2,101 unique TICs (1,542 confirmed and 559 probable). The 154-target mixed-method review validates one earlier machine-selected eclipse candidate (R1867). [Current host positions](systems.csv) · [Validation and credit](../reviews/2026-11-24-mixed-method-154/host-257808672.md)
+`systems.csv` contains 2,192 unique TICs (1,624 confirmed and 568 probable). The 154-target mixed-method review validates one earlier machine-selected eclipse candidate (R1867). [Current host positions](systems.csv) · [Validation and credit](../reviews/2026-11-24-mixed-method-154/host-257808672.md)
 
 The map represents sky position and inclusion only: all dots have the same nominal size and color. It does not represent magnitude, distance, eclipse depth or the strength of evidence, and these quantities are not imputed. Overlapping dots can obscure individual systems. Confirmed and probable describe the physical review tiers; they do not imply a newly discovered binary or uniquely resolved source in every case.
 
-`a98.json` is the unchanged real phase-binned A98 (BD+45 2574 A) light curve from the original overview, over its 3.5-day orbit. The inset and its explanatory annotations retain the original layout. The old caption's raw-measurement count is omitted because it cannot be independently reconstructed from the archived phase-bin arrays. The original broad novelty claim has been replaced with scoped wording. The title includes confirmed and probable systems, not a claim that every system is a newly discovered binary.
+## Light curve of TIC 319477428 (R1961)
+
+[Download the measured light curve](r1961.csv.gz) · [Eclipse measurements](../reviews/2026-12-18-eclipse-review/stars/319477428/row.json) · [Timing fit](../reviews/2026-12-18-eclipse-review/stars/319477428/phot.json) · [Source checks and prior evidence](../reviews/2026-12-18-eclipse-review/stars/319477428/REPORT.md)
+
+The compressed CSV contains time in BTJD, relative aperture flux and TESS sector for all 42,591 measurements used in the fit. We measured the star in TESScut images from sectors 6, 32, 35, 87 and 98. We divided each sector by a running one-day median with the primary eclipses masked, then clipped 30 outliers. A relative flux of 1 corresponds to the usual brightness outside eclipse.
+
+The script folds those measurements using the period and reference time from 14 primary eclipses. The horizontal span covers one orbit from phase −0.25 to +0.75. Each point represents the median flux in one of 1,200 equal phase bins, with one bin centred on phase zero. The labels give the adopted depths from the review, rounded to 0.1 percentage point. The secondary eclipse falls at phase 0.34731, about 2.82 days after the primary. Aperture choice and light from neighbouring stars can affect the depths.
+
+The [original A98 curve](a98.json) remains available as archived phase bins.
 
 Exact pixels depend on the listed library versions and the DejaVu Sans font bundled with Matplotlib. The script fixes dimensions, DPI, fonts and plotting geometry and records no timestamp.
 

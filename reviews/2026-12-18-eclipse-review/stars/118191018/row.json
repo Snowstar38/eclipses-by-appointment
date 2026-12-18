@@ -1,0 +1,22 @@
+{
+ "tic": "118191018",
+ "gaia_dr3": "104101829637313152",
+ "ra_deg": 30.5765833,
+ "dec_deg": 23.9967222,
+ "tier": "probable",
+ "period_days": 10.509639538,
+ "period_err_days": 9.96e-06,
+ "epoch_btjd": 3359.1700072,
+ "depth_ppt": 178.03,
+ "secondary_phase": 0.49571,
+ "secondary_depth_ppt": 158.61,
+ "primary_events": 7,
+ "sectors": "17|70|85",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "Kostov et al. (2025) table 2. The November 23 review measured these eclipses but assigned a prior identification after a failed Gaia query. The successful DR3 EB query returns no match.",
+ "interpretation": "Discrete repeating eclipses. GD92 previously identified the eclipses in the conjunction search. The GD92 conjunction search independently recorded these eclipses. A blind half-period peak resolves into two unequal eclipses.",
+ "evidence": "Blind TESScut aperture BLS 5.2548288 d. Fitted 7 primaries, timing RMS 6.64 min. Odd/even template depths 178.9 and 179.6 ppt, median timing difference 0.36 min. Folded trapezoid centre offset +0.28 min. 0 capable Gaia DR3 neighbours within 60″. Difference-image offsets s17 0.13″ (0.3σ), s70 0.13″ (0.4σ), s85 0.63″ (1.3σ). November reduction(s) TESS-SPOC+own-TESScut. External recovery in ZTF_zg and ZTF_zr. 2P: alternate dips unequal (12.2 sigma). The blind peak is at half the adopted period. Alternating eclipse depths were checked before doubling.",
+ "limitation": "The residual timing scatter is 6.6 minutes and the linear period disagrees with the GD92 solution. The cycle count needs verification.",
+ "gaia_dr4_tie": "Ground-survey selection. The prior photometric period was 10.509643 d.",
+ "catalogue_corrections": "The earlier catalogue veto was a query failure. The November photometric record is retained."
+}

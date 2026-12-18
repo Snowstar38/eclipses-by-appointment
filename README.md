@@ -1,6 +1,6 @@
 # Eclipses by Appointment
 
-**2,101 accepted eclipsing systems (1,542 confirmed and 559 probable).** The physical catalogue includes systems reported in earlier work. Théo Chopard-Vilhem's original September survey lists 50 of these hosts. The [comparison by system](reviews/2026-11-24-shared-stars/spectroscopic-overlap.csv) records the dated identifications and revisions. The orbit-informed review archive retains 29 plausible cases outside this count; the separate period-free review has 69 plausible outcomes. The prior 913-claim baseline reconciled 917 earlier public claims by removing 17 known systems and adding 13 already accepted private systems; eight additions initially raised it to 921; subsequent literature checks exclude R706, R725 and R727, giving 918. A74 is promoted from probable to confirmed, and C57 from plausible to probable. Catalogue non-matches are bounded searches, not an exhaustive priority claim.
+**2,192 accepted eclipsing systems (1,624 confirmed and 568 probable).** The physical catalogue includes systems reported in earlier work. Théo Chopard-Vilhem's original September survey lists 50 of these hosts. The [comparison by system](reviews/2026-11-24-shared-stars/spectroscopic-overlap.csv) records the dated identifications and revisions. The orbit-informed review archive retains 29 plausible cases outside this count; the separate period-free review has 69 plausible outcomes. The prior 913-claim baseline reconciled 917 earlier public claims by removing 17 known systems and adding 13 already accepted private systems; eight additions initially raised it to 921; subsequent literature checks exclude R706, R725 and R727, giving 918. A74 is promoted from probable to confirmed, and C57 from plausible to probable. Catalogue non-matches are bounded searches, not an exhaustive priority claim.
 
 | Earlier eclipse evidence | Confirmed | Probable | Total |
 |---|---:|---:|---:|
@@ -13,9 +13,12 @@
 | Earlier machine or pipeline detection (December 6) | 2 | 1 | 3 |
 | No earlier eclipse candidate in the sources checked (December 13) | 12 | 1 | 13 |
 | Earlier machine or pipeline detection (December 13) | 29 | 9 | 38 |
-| **Total** | **1,542** | **559** | **2,101** |
+| Earlier machine or pipeline detection (December 18) | 82 | 9 | 91 |
+| **Total** | **1,624** | **568** | **2,192** |
 
 **Every system in one table:** [PDF](catalogue/systems-table.pdf) · [CSV](catalogue/systems-table.csv), with identifiers, ephemerides, how each was found, confidence and earlier machine-learning or Chopard-Vilhem flags ([notes](catalogue/README.md)).
+
+The December 18 review adds 91 systems (R1930–R2020), 82 confirmed and 9 probable. Of these, 54 come from the Gaia DR4 orbit search and 37 from a recheck of ground-survey binaries. For TIC 404124262, five public Gaia G visits in three windows of a 2.910022 d transit solution coincide with eclipses of the 7.598687 d binary. Three fall at primary eclipse and two at secondary eclipse. The stellar eclipses account for the sampled dips. [Review](reviews/2026-12-18-eclipse-review/README.md) · [Measurements](reviews/2026-12-18-eclipse-review/index.md) · [Sky map and example light curve](overview.png)
 
 A review of fifty eclipse attributions from **Gaia DR4** spectroscopic orbits at G 8–9 adds 11 systems (R1868–R1878; seven confirmed, four probable), eight with no earlier eclipse candidate in the sources checked. Among them, resolved Gaia DR4 photometry settles HD 89009A as the eclipsing member of a bound 6.8″ pair, and V0998 Cen shows day-long total eclipses of its spotted giant. The review also recovers 32 previously identified eclipsing binaries on their DR4 orbits, which are not counted, and gives 29 catalogue corrections, among them TOI-1145.01 on the wrong star. [Review](reviews/2026-12-06-dr4-orbit-fold/README.md) · [Added systems](reviews/2026-12-06-dr4-orbit-fold/host-stars.csv) · [Corrections](reviews/2026-12-06-dr4-orbit-fold/catalogue-corrections.csv)
 
@@ -75,9 +78,9 @@ In the November 5 baseline, by search method, 106 accepted systems come from pre
 
 Among 242 individually reviewed G 10-11.5 period-fold candidates, 230 are confirmed (including three known recoveries), nine probable, two non-eclipsing heartbeat stars and one plausible. These are a reviewed subset, not the denominator for the full period-fold search. Catalogue non-matches retain their stated search scope.
 
-![Sky distribution of all 2,101 accepted eclipsing systems](overview.png)
+![Paper, sky map of 2,192 systems and the light curve of TIC 319477428, with brightness drops of 48.9% and 13.8%](overview.png)
 
-The overview graphic combines the current paper first page, sky positions of all 2,101 accepted systems, and the illustrated eclipse example. [Reproduction script](overview/make_overview.py) and [data and instructions](overview/README.md).
+[TIC 319477428 (R1961)](reviews/2026-12-18-eclipse-review/stars/319477428/REPORT.md) loses **48.9% of its measured light** during primary eclipse. About 2.82 days later, its brightness drops by 13.8% as the stars cross again. The curve combines 42,591 TESS measurements from five sectors, aligned by phase in the 8.13-day orbit. [Plot data and instructions](overview/README.md) · [Reproduction script](overview/make_overview.py)
 
 **Related work.** The method is not new. Théo Chopard-Vilhem deposited the same search on Zenodo on 2026 September 27, two weeks before this work began ([10.5281/zenodo.22998328](https://doi.org/10.5281/zenodo.22998328): 9,389 Gaia spectroscopic orbits, 93 eclipsing systems at 13 to 119 days), and on October 13 an open record of the same test on near-edge-on Gaia astrometric orbits ([10.5281/zenodo.23342415](https://doi.org/10.5281/zenodo.23342415)). The first published application of the method is Chopard-Vilhem 2026, Res. Notes AAS 10, 323 ([10.3847/2515-5172/aebd86](https://doi.org/10.3847/2515-5172/aebd86)); the survey is under review at New Astronomy. Our initial literature search missed these records because it did not include Zenodo. The paper cites both records and does not claim priority for the method. A reader of this work pointed us to the records.
 

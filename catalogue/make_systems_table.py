@@ -1,6 +1,6 @@
 """Build the master table of every accepted eclipsing system.
 
-Writes catalogue/systems-table.csv (one row per accepted system, 2,101 rows at
+Writes catalogue/systems-table.csv (one row per accepted system, 2,192 rows at
 the time of writing) and catalogue/systems-table.pdf (the same table, landscape,
 with a header page). Every value is copied from a file already in this
 repository; nothing is queried online and nothing is imputed. Where the
@@ -293,7 +293,7 @@ for f, pk in [('reviews/2026-11-22-eclipse-review/host-stars.csv', 'adopted_peri
               ('reviews/2026-11-24-fable-shortlist/host-stars.csv', 'period_days'),
               ('reviews/2026-11-24-mixed-method-154/host-stars.csv', 'period_days'),
               ('reviews/2026-12-06-dr4-orbit-fold/host-stars.csv', 'period_days'),
-              ('reviews/2026-12-13-dr4-orbit-fold/host-stars.csv', 'period_days')]:
+              ('reviews/2026-12-13-dr4-orbit-fold/host-stars.csv', 'period_days'), ('reviews/2026-12-18-eclipse-review/host-stars.csv', 'period_days')]:
     for x in rows(f):
         HOST_TABLES[x['review_id']] = (x, pk, f)
 
@@ -448,7 +448,7 @@ PRIOR = {
 NOV24_PRIOR = {}
 for f in ['reviews/2026-11-24-expanded-search/host-stars.csv', 'reviews/2026-11-24-fable-paired-review/host-stars.csv',
           'reviews/2026-11-24-fable-shortlist/host-stars.csv', 'reviews/2026-11-24-mixed-method-154/host-stars.csv',
-          'reviews/2026-12-06-dr4-orbit-fold/host-stars.csv', 'reviews/2026-12-13-dr4-orbit-fold/host-stars.csv']:
+          'reviews/2026-12-06-dr4-orbit-fold/host-stars.csv', 'reviews/2026-12-13-dr4-orbit-fold/host-stars.csv', 'reviews/2026-12-18-eclipse-review/host-stars.csv']:
     for x in rows(f):
         if x.get('prior_evidence'):
             NOV24_PRIOR[x['review_id']] = x['prior_evidence']
@@ -614,7 +614,7 @@ def make_pdf():
     story.append(Paragraph(
         f'<b>ML flag</b> (column "ML"): <b>yes</b> ({fl["yes"]:,}) means the star was already an unvetted machine candidate, in the '
         f'machine-learning table 2 of Kostov et al. (2025) and/or classed as eclipsing by the Gaia DR3 variability classifier '
-        f'(for the November 22-23 additions the repository records the two together, not which one), or for some November 24 '
+        f'(for the November 22-23 additions the repository records the two together, not which one), or for later '
         f'additions an earlier public machine or pipeline detection described in the CSV. <b>pipeline only</b> ({fl["pipeline only"]}) '
         f'means an earlier TESS threshold-crossing event and nothing else. <b>no</b> ({fl["no"]:,}) means no earlier eclipse candidate '
         f'was found in the sources checked. <b>no K note</b> ({fl["no K note"]}) applies to the original A-labelled systems, whose paper '

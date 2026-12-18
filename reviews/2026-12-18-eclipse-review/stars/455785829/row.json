@@ -1,0 +1,22 @@
+{
+ "tic": "455785829",
+ "gaia_dr3": "2880369312543353856",
+ "ra_deg": 359.7172239,
+ "dec_deg": 36.8764396,
+ "tier": "confirmed",
+ "period_days": 9.702690859,
+ "period_err_days": 5.23e-06,
+ "epoch_btjd": 3163.639361,
+ "depth_ppt": 154.3,
+ "secondary_phase": 0.4998,
+ "secondary_depth_ppt": 25.8,
+ "primary_events": 7,
+ "sectors": "17|57|84",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "MAST has SPOC or TESS-SPOC DV products for this TIC. Kostov+2025 table 2 flags TIC 455785829. SIMBAD TYC 2780-198-1 (*), no linked bibliography. No prior eclipser in VSX, Prsa+2022, IJspeert+2021/2024, Gaia DR3 VEB or variability classifier, Kostov+2025 tables 3-4, Schanche+2019, TOI/CTOI, the paper or ASAS-SN.",
+ "interpretation": "Two discrete flat-bottomed eclipses of unequal depth with a nearly half-cycle separation.",
+ "evidence": "Custom TESScut apertures, 22344 cadences. Blind 0.5-30 d BLS peak 9.702673 d. 7 primary timings give 9.70269086 +/- 5.2e-06 d, rms 1.22 min. Odd/even depths 154.3 +/- 0.7 and 153.9 +/- 1.5 ppt, timing residuals +0.03 +- 0.10 and -0.02 +- 0.60 min. Secondary at 0.4998 (25.8 ppt), consistent with two eclipses per spectroscopic orbit. Gaussian difference-image offsets in arcsec (formal sigma) s17 0.35 (0.3), s57 0.36 (0.5), s84 0.32 (0.8). No capable Gaia DR3 neighbour within 60 arcsec (11 tested, least required G-band depth 853%). QLP SAP sectors 17, 84 folded at the TESScut ephemeris recover 4 primary events, 152.6 ppt box depth. Only TESScut times enter the fit.",
+ "limitation": "",
+ "gaia_dr4_tie": "Gaia DR4 SB1 2880369312543353856, P 9.7026134 d, e 0.003. TESS minus Gaia period +0.16 sigma. Conjunction A phase residual -0.00040 +/- 0.00399 (20,000 covariance draws, projected at the Gaia epoch). B predicted at 0.4991 +/- 0.0040.",
+ "catalogue_corrections": ""
+}

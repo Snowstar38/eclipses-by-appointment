@@ -1,0 +1,22 @@
+{
+ "tic": "5719821",
+ "gaia_dr3": "104299673011304704",
+ "ra_deg": 33.1358241467006,
+ "dec_deg": 24.219874385065,
+ "tier": "probable",
+ "period_days": 3.194309422,
+ "period_err_days": 8.58e-07,
+ "epoch_btjd": 2938.8411271,
+ "depth_ppt": 79.21,
+ "secondary_phase": 0.49981,
+ "secondary_depth_ppt": 9.84,
+ "primary_events": 36,
+ "sectors": "42|43|58|71|85",
+ "claim_basis": "earlier public machine or TESS pipeline detection",
+ "prior_evidence": "Kostov et al. (2025) table 2 machine flag. MAST has TESS data-validation products. First file periods (d) 3.194349, 3.194020. No prior EB identification in the catalogues screened.",
+ "interpretation": "Discrete repeating eclipses. GD219 already identified these eclipses. The November review left the host unresolved. Removing a sector 42 ramp at BTJD 2457–2458 restores the orbital peak. Multiple sectors show small positional residuals and the depth differs between apertures.",
+ "evidence": "Blind TESScut aperture BLS 3.1943224 d. Fitted 36 primaries, timing RMS 1.09 min. Odd/even template depths 78.0 and 77.3 ppt, median timing difference 0.15 min. Folded trapezoid centre offset -0.14 min. 0 capable Gaia DR3 neighbours within 60″. Difference-image offsets s42 1.40″ (3.1σ), s43 2.03″ (3.6σ), s58 0.96″ (1.6σ), s71 2.01″ (3.4σ), s85 0.96″ (1.5σ). QLP SAP in sector 70 gives a central median deficit of 101.4 ppt from 111 points at this ephemeris.",
+ "limitation": "Residual centroid offsets of 1–2 arcsec remain despite the phase match and absence of a capable neighbour.",
+ "gaia_dr4_tie": "Gaia DR4 SB1, P = 3.1942814 ± 0.0000957 d. TESS differs by +0.29σ. Conjunction A, phase offset -0.00401 ± 0.00809 with orbit covariance.",
+ "catalogue_corrections": ""
+}
