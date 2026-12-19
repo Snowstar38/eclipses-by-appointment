@@ -755,6 +755,20 @@ put('R1022', 'secondary', 'adopted_epoch_btjd, secondary_phase, depth_ppt, secon
     'proposed', 'trapezoid and eccentric two-sphere fits to the four s91 eclipses', R22)
 put('R1022', 'host', 'limitation', 'add: eccentric orbit; the secondary sits 1.991 d after the primary, so a P/2 fold shows it at phase 0.292',
     'proposed', 'eclipse model and Gaia DR4 SB1 agree on the eccentricity (0.599 against 0.630 +- 0.010)', R22)
+# December 19 fold review: saturated stars, twice-counted eclipses
+FR = 'reviews/2026-12-19-dr4-fold-review/'
+FP = 'reviews/duet-findings/ffi-pixels/'
+put('A20', 'fold-review', 'outcome', 'passes on the star: saturated (G 6.3); the missing light is at the ends of the bleed trail, not on a neighbour', 'proposed',
+    'whole cutout loses 17.0-17.3 ppt in all three sectors; unsaturated near-wing pixels lose 0.85-1.10 of that (neighbour model 0.62-0.80); offsets point N, N, S along each sector\'s column', FP + 'fold-review-bleed-output.txt', target=FR + 'confirmed-audit.csv')
+put('R1000', 'fold-review', 'outcome', 'saturated (G 6.4): bleed, not a neighbour; placement untested by the difference-image centroid', 'proposed',
+    'whole cutout loses 4.1-4.5 ppt; near-wing pixels 1.01-1.02 of that; offsets at position angles 144, 290 and 324 deg, each along its sector\'s column', FP + 'fold-review-bleed-output.txt', target=FR + 'probable-recheck.csv')
+put('R1539', 'fold-review', 'outcome', 'saturated (G 6.1): open; the offsets (45-48 arcsec N) and the columns point the same way in all three sectors', 'open',
+    'near-wing pixels lose 1.00-1.21 of the cutout depth (neighbour model 0.75-0.95); a Gaia source of G <= 11.6 near RA 288.5748, Dec +11.7244 would be needed for a neighbour', FP + 'fold-review-bleed-output.txt', target=FR + 'probable-recheck.csv')
+for rid in ('R1671', 'R1792', 'R1796'):
+    put(rid, 'fold-review', 'outcome', 'falls short: three timed eclipses (each counted once)', 'proposed',
+        'the same eclipse timed from QLP and from the full-frame cube was counted twice', FP + 'fold-review-duplicates.csv', target=FR + 'probable-recheck.csv')
+put('R733', 'fold-review', 'why, alternate_dips_differ', 'two QLP eclipses (sectors 27, 101); no sign of twice the period', 'proposed',
+    'the sector-101 cube time duplicates the QLP time of the same eclipse and is 410 min early (22-h eclipse); that pair makes the 213-min scatter and the +13.7 sigma odd-even', FP + 'fold-review-duplicates.csv', target=FR + 'confirmed-audit.csv')
 # a period decision replaces the general rewording of the same row
 for rid, field in list(rows):
     if field == 'text' and (rid, 'period') in rows:
