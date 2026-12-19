@@ -13,7 +13,7 @@ def extend(tic, pw, base='res'):
     src = f"{D}/{base}{'_pw' if pw else ''}_v2/{tic}.json"; dst = f"{D}/{base}{'_pw' if pw else ''}/{tic}.json"
     R = json.load(open(src))
     if R.get('status') != 'ok' and base != 'res':
-        return tic, 'ground: no QLP ephemeris'
+        json.dump(R, open(dst, 'w')); return tic, 'ground: no QLP ephemeris'
     if R.get('status') != 'ok':
         TG = M.TG or json.load(open(f'{M.KIT}/short-targets.json')); M.TG = TG
         r = M.measure(tic, M.ROWS[tic], TG[tic]['gaia'], prewhiten=pw); r['joint_with_ffi'] = True
@@ -94,7 +94,10 @@ if __name__ == '__main__':
     tics = sys.argv[1:] or [os.path.basename(p) for p in glob.glob(f'{D}/ffi/*') if os.path.basename(p) in M.ROWS]
     jobs = [(t, pw) for t in tics for pw in (False, True)]
     if not sys.argv[1:]:        # the ground-survey leads keep their own folders
-        jobs += [(os.path.basename(p), pw, 'res_g') for p in glob.glob(f'{D}/ffi/*') if os.path.basename(p) not in M.ROWS for pw in (False, True)]
+        jobs += [(os.path.basename(p), pw, 'res_g') for p in glob.glob(f'{D}/ffi/*') if os.path.basename(p) not in M.ROWS and os.path.exists(f'{D}/res_g_v2/' + os.path.basename(p) + '.json') for pw in (False, True)]
+    if os.environ.get('EXT_BASE'):       # another list with its own folders, e.g. res_p for the catalogue's probable rows
+        eb = os.environ['EXT_BASE']
+        jobs = [(os.path.basename(p)[:-5], pw, eb) for p in glob.glob(f'{D}/{eb}_v2/*.json') if '_alt' not in p and os.path.isdir(f'{D}/ffi/' + os.path.basename(p)[:-5]) for pw in (False, True)]
     t0 = time.time(); c = collections.Counter()
     with mp.Pool(4) as pool:
         for i, (tic, st) in enumerate(pool.imap_unordered(job, jobs)):

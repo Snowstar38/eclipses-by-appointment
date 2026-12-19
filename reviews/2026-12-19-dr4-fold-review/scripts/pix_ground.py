@@ -7,10 +7,12 @@ import numpy as np
 import concurrent.futures as cf
 import pix as X, wcsmeta as WM, pixwcs, ffi_wcs as FW
 D = '/home/user/data'
-rows = {r['tic']: r for r in csv.DictReader(open('/home/user/kit/03-ground.csv', encoding='utf-8-sig'))}
+GB = os.environ.get('GBASE', 'g')
+rows = {r['tic']: r for r in csv.DictReader(open(os.environ.get('GCSV', '/home/user/kit/03-ground.csv'), encoding='utf-8-sig'))}
+os.makedirs(f'{D}/pix_{GB}', exist_ok=True)
 
 def pick(tic):
-    a = json.load(open(f'{D}/res_g/{tic}.json')); b = json.load(open(f'{D}/res_g_pw/{tic}.json'))
+    a = json.load(open(f'{D}/res_{GB}/{tic}.json')); b = json.load(open(f'{D}/res_{GB}_pw/{tic}.json'))
     if b.get('status') != 'ok': return 'std', a
     h = b.get('harm_amp_ppt') or [0, 0, 0]; wave = math.hypot(h[0], h[1]); b['wave_ppt'] = wave
     if a.get('status') != 'ok': return 'pw', b
@@ -25,7 +27,7 @@ def run(tic):
     for s in X.pick_sectors(r):
         try: res['sectors'].append(X.do_sector(tic, r, s))
         except Exception as ex: res['sectors'].append(dict(sector=s, error=repr(ex)[:200]))
-    json.dump(res, open(f'{D}/pix_g/{tic}.json', 'w'))
+    json.dump(res, open(f'{D}/pix_{GB}/{tic}.json', 'w'))
     return tic, 'ok'
 
 if __name__ == '__main__':
@@ -36,7 +38,7 @@ if __name__ == '__main__':
     W = json.load(open(f'{D}/wcs.json'))
     keys = set()
     for t in rows:
-        p = f'{D}/pix_g/{t}.json'
+        p = f'{D}/pix_{GB}/{t}.json'
         if os.path.exists(p):
             for s in json.load(open(p))['sectors']:
                 if 'cam' in s: keys.add((s['sector'], s['cam'], s['ccd']))
@@ -50,7 +52,7 @@ if __name__ == '__main__':
         p = FW.sky2pix(w, float(rows[tic]['ra_deg']), float(rows[tic]['dec_deg']))
         return None if p is None else (float(p[0]), float(p[1]))
     for t in rows:
-        p = f'{D}/pix_g/{t}.json'
+        p = f'{D}/pix_{GB}/{t}.json'
         if os.path.exists(p):
             r = json.load(open(p)); pixwcs.augment(r, predict); json.dump(r, open(p, 'w'))
     print('done', len(todo), 'new wcs', f'{time.time()-t0:.0f}s')

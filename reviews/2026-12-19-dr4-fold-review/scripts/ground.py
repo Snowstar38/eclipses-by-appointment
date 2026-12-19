@@ -6,13 +6,14 @@ sys.path.insert(0, '/home/user/work')
 import numpy as np
 import measure as M, eclib as E
 D = '/home/user/data'
-rows = {r['tic']: r for r in csv.DictReader(open('/home/user/kit/03-ground.csv', encoding='utf-8-sig'))}
+GB = os.environ.get('GBASE', 'g')            # 'g': the 44 ground-survey leads; 'p': the catalogue's probable rows
+rows = {r['tic']: r for r in csv.DictReader(open(os.environ.get('GCSV', '/home/user/kit/03-ground.csv'), encoding='utf-8-sig'))}
 
 def one(a):
     tic, alt, pw = a
     r = rows[tic]
     P = float(r['P_twin_alternative'] or 0) if alt else float(r['P_adopted'])
-    out = f"{D}/res_g{'_pw' if pw else ''}/{tic}{'_alt' if alt else ''}.json"
+    out = f"{D}/res_{GB}{'_pw' if pw else ''}/{tic}{'_alt' if alt else ''}.json"
     if not P: return tic, 'no alt'
     try:
         dur = float(r['duration_h'] or 3.0)
@@ -25,7 +26,8 @@ def one(a):
 
 if __name__ == '__main__':
     import multiprocessing as mp
-    jobs = [(t, alt, pw) for t in rows for alt in (False, True) for pw in (False, True)]
+    for d_ in ('', '_pw'): os.makedirs(f'{D}/res_{GB}{d_}', exist_ok=True)
+    jobs = [(t, alt, pw) for t in rows for alt in (False, True) for pw in (False, True) if not alt or rows[t].get('P_twin_alternative')]
     t0 = time.time()
     with mp.Pool(4) as pool:
         for i, (tic, st) in enumerate(pool.imap_unordered(one, jobs)):

@@ -69,10 +69,26 @@ Confirmed rows need four timed eclipses in two sectors at 20σ. Every accepted r
 
 **Ground-survey leads.** Of the 44, the same measurement and pixel check place the eclipses on the star in two or more sectors for 17, leave 17 probable (few events, one sector, or alternate dips that differ and point to twice the period), and could not time two eclipses for 6. Three are off the star: TIC 93318615 (missing light 80″ away), TIC 24318948 (26″) and TIC 388013451 (14″ to 25″, with an unstable clock). TIC 265592269 is mixed. Their DR3 and DR4 eclipse-list checks were already clean in the December 18 query ledger.
 
+## The catalogue's probable rows
+
+The same measurement was run on the 557 probable rows of the December 18 systems table that have a period ([probable-recheck.csv](probable-recheck.csv)): QLP from the mirror at the tabled period, the full-frame sectors 99 to 111 (1,756 more timed eclipses), and the pixel check against the table position. There is no Gaia tie here. A row passes when it has four timed eclipses in two sectors at 20σ, a clock within 15 min or a tenth of the duration, a period within 0.03% of the table, two sectors that place the missing light on the star, none that places it off, and an aperture depth above 5σ in two sectors.
+
+| Outcome | Rows |
+|---|---:|
+| Passes the physical tests here | 350 (122 with eclipses timed in 2026 sectors) |
+| Still probable, with the failing tests named | 146 |
+| Off the star | 14 |
+| Placement mixed between sectors | 4 |
+| Not measured (no QLP light curve on the mirror, or fewer than two timed eclipses) | 43 |
+
+This does not change any tier. Each probable row carries its own stated limitation, and the house decides which of them these tests answer. Ten passing rows have alternate dips that differ by more than 4σ and are flagged as likely at twice the tabled period. Five rows that passed the numbers were kept probable on a look at their folds.
+
+The off-star list recovers the four rows already known as blends, R731 (62″ to 66″), R778 (49″ to 111″), R1745 (17″ to 18″) and R1763 (32″), and R1728 (43″ to 46″), already traced to a neighbour. It adds R788 (TIC 1269035: 14″ to 15″ in three sectors at S/N above 100), R1539 (TIC 209135578: 48″ to 50″) and R1000 (TIC 380859887: 19″ to 25″). R788 is one of the rows whose Gaia orbit cannot host its eclipse; a neighbour 14″ away would explain that. R770, R776, R798 and R827 are weak cases, and R1727 and R1729 have one sector on the star and one off. Twenty rows fit a period more than 0.03% from the table, among them R1033 at 2.637608 d, which matches the settled value.
+
 ## Files
 
 Each star with an accepted or probable eclipse has a folder under `stars/` with a report, the timing and fold (`phot.json`), the pixel check with its cutouts (`diff.json`), the table row (`row.json`) and one plot: the fold over the orbit, the primary and the secondary, and for each imaged sector the star's image and the missing light, with a cross at the Gaia position and a ring at the fitted centre. The folds show the QLP light curves; the full-frame sectors enter through their eclipse times, listed in `phot.json` with their source.
 
-The scripts in `scripts/` are the ones that ran, in order: `dl_qlp.py`, `measure.py` (plain and `--pw`), `choose.py`, `pix.py`, `wcsmeta.py`, `pixwcs.py`, `ffi.py`, `extend.py`, `choose.py` and `pix.py` again for the extended stars, `final.py`, `final2.py`, `ground.py`, `pix_ground.py`, `build.py`. They need Python 3 with numpy and Pillow, the shortlist kit, and `tess_cube.py` and `ffi_wcs.py` from `reviews/duet-findings`. Their paths are those of the machine they ran on.
+The scripts in `scripts/` are the ones that ran, in order: `dl_qlp.py`, `measure.py` (plain and `--pw`), `choose.py`, `pix.py`, `wcsmeta.py`, `pixwcs.py`, `ffi.py`, `extend.py`, `choose.py` and `pix.py` again for the extended stars, `final.py`, `final2.py`, `ground.py`, `pix_ground.py`, `build.py`, and for the catalogue's probable rows `dl_prob.py`, then `ground.py`, `ffi.py`, `extend.py` and `pix_ground.py` with `GBASE=p` and `GCSV=scripts/probable-rows-input.csv`, then `prob_build.py`. They need Python 3 with numpy and Pillow, the shortlist kit, and `tess_cube.py` and `ffi_wcs.py` from `reviews/duet-findings`. Their paths are those of the machine they ran on.
 
 Photometry comes from [QLP](https://archive.stsci.edu/hlsp/qlp) and the TESS full-frame cubes on the public STScI S3 mirror. Orbits are from the Gaia DR4 non-single-star table as packed in the shortlist kit.

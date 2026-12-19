@@ -20,6 +20,9 @@ def stars():
         except Exception: pass
     for r in csv.DictReader(open(f'{KIT}/03-ground.csv', encoding='utf-8-sig')):
         out.setdefault(r['tic'], (float(r['ra_deg']), float(r['dec_deg']), 0.0, 0.0))
+    if os.path.exists(f'{D}/prob/list.csv'):      # the catalogue's probable rows (table coordinates, no proper motion)
+        for r in csv.DictReader(open(f'{D}/prob/list.csv')):
+            out.setdefault(r['tic'], (float(r['ra_deg']), float(r['dec_deg']), 0.0, 0.0))
     return out
 
 
@@ -81,6 +84,7 @@ def one(job):
 if __name__ == '__main__':
     t0 = time.time(); W = all_wcs(); print('wcs', f'{time.time()-t0:.0f}s', flush=True)
     S = stars(); tics = sys.argv[1:] or list(S)
+    if os.environ.get('FFI_LIST'): tics = [r['tic'] for r in csv.DictReader(open(os.environ['FFI_LIST']))]
     WCS.update(W); STARS.update(S)
     jobs = []
     for t in tics:
