@@ -52,6 +52,10 @@ The Gaia archive was out of reach, so the neighbour light budget uses the TIC co
 
 Confirmed rows need four timed eclipses in two sectors at 20σ. Every accepted row's folded curve was also looked at; 11 confirmed rows were moved to probable and 3 probable rows set aside on that look.
 
+## Catalogue screen: all 876 open
+
+All 876 candidate additions in host-stars.csv are open for the screen for earlier identifications below, and none has been taken by a cloud session. The whole screen is with Astra (December 19). When a star is screened, its result belongs in a column or file beside host-stars.csv; the headline count changes only after that.
+
 ## What is not yet checked
 
 - **Earlier identifications.** The shortlist had already removed matches to the paper, the December 18 recoveries, the MAST eclipsing-binary catalogue, Prša et al. (2022), IJspeert et al. (2021, 2024), Kostov et al. (2025) tables 3 and 4 and Schanche et al. (2019). SIMBAD, live VSX, the Gaia DR3 and DR4 eclipsing-binary lists, ASAS-SN and TESS data-validation products were not queried here. Bright, deep systems in this list may well be in the Gaia lists.
