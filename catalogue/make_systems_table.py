@@ -1,6 +1,6 @@
 """Build the master table of every accepted eclipsing system.
 
-Writes catalogue/systems-table.csv (one row per accepted system, 2,192 rows at
+Writes catalogue/systems-table.csv (one row per accepted system, 3,092 rows at
 the time of writing) and catalogue/systems-table.pdf (the same table, landscape,
 with a header page). Every value is copied from a file already in this
 repository; nothing is queried online and nothing is imputed. Where the
@@ -106,7 +106,7 @@ METHOD_DETAIL_FIX = {'conjunction_windows': 'Gaia spectroscopic conjunction wind
 
 CATEGORY_TEXT = [
     ('Appointment windows', 'A Gaia DR3 spectroscopic orbit predicts when an eclipse can happen (the conjunctions); TESS (or Gaia epoch photometry) is checked at those times. Includes the faint-band conjunction and raw-event screen.'),
-    ('Gaia-orbit period fold', 'TESS light curves of stars with a Gaia DR3 spectroscopic orbit are folded on the Gaia period and searched for repeating dips.'),
+    ('Gaia-orbit period fold', 'TESS light curves of stars with a Gaia DR3 or DR4 spectroscopic orbit are folded on the Gaia period and searched for repeating dips.'),
     ('Edge-on Gaia astrometric orbit', 'Stars whose Gaia DR3 astrometric orbit is close to edge-on, searched for eclipses.'),
     ('Period-free dip screening', 'Repeated dips found without assuming a period (mixed-method harvest), then followed up individually.'),
     ('Unpromoted TESS pipeline detections', 'SPOC two-minute and TESS-SPOC full-frame threshold-crossing events that the pipelines never promoted to TOIs, re-measured in independent photometry.'),
@@ -224,6 +224,8 @@ gve = {r['review_id']: r for r in rows('reviews/duet-findings/gaia-geometry/gaia
 # ---------------------------------------------------------------- photometry, keyed by TIC
 tmag, gmag = {}, {}
 for f, tk, col, store in [
+    ('reviews/2026-12-19-dr4-adjudication/host-stars.csv', 'tic', 'tess_mag', tmag),
+    ('reviews/2026-12-19-dr4-adjudication/host-stars.csv', 'tic', 'gaia_g_mag', gmag),
     ('reviews/2026-11-26-fable51-main-search-gaia/main-search-gaia-rows.csv', 'tic', 'Tmag', tmag),
     ('reviews/2026-11-24-fable-paired-review/fable-inputs/candidates.csv', 'tic', 'tmag', tmag),
     ('reviews/2026-11-24-fable-paired-review/fable-inputs/candidates-ffi.csv', 'tic', 'tmag', tmag),
@@ -293,7 +295,7 @@ for f, pk in [('reviews/2026-11-22-eclipse-review/host-stars.csv', 'adopted_peri
               ('reviews/2026-11-24-fable-shortlist/host-stars.csv', 'period_days'),
               ('reviews/2026-11-24-mixed-method-154/host-stars.csv', 'period_days'),
               ('reviews/2026-12-06-dr4-orbit-fold/host-stars.csv', 'period_days'),
-              ('reviews/2026-12-13-dr4-orbit-fold/host-stars.csv', 'period_days'), ('reviews/2026-12-18-eclipse-review/host-stars.csv', 'period_days')]:
+              ('reviews/2026-12-13-dr4-orbit-fold/host-stars.csv', 'period_days'), ('reviews/2026-12-18-eclipse-review/host-stars.csv', 'period_days'), ('reviews/2026-12-19-dr4-adjudication/host-stars.csv', 'period_days')]:
     for x in rows(f):
         HOST_TABLES[x['review_id']] = (x, pk, f)
 
@@ -448,7 +450,7 @@ PRIOR = {
 NOV24_PRIOR = {}
 for f in ['reviews/2026-11-24-expanded-search/host-stars.csv', 'reviews/2026-11-24-fable-paired-review/host-stars.csv',
           'reviews/2026-11-24-fable-shortlist/host-stars.csv', 'reviews/2026-11-24-mixed-method-154/host-stars.csv',
-          'reviews/2026-12-06-dr4-orbit-fold/host-stars.csv', 'reviews/2026-12-13-dr4-orbit-fold/host-stars.csv', 'reviews/2026-12-18-eclipse-review/host-stars.csv']:
+          'reviews/2026-12-06-dr4-orbit-fold/host-stars.csv', 'reviews/2026-12-13-dr4-orbit-fold/host-stars.csv', 'reviews/2026-12-18-eclipse-review/host-stars.csv', 'reviews/2026-12-19-dr4-adjudication/host-stars.csv']:
     for x in rows(f):
         if x.get('prior_evidence'):
             NOV24_PRIOR[x['review_id']] = x['prior_evidence']
@@ -581,8 +583,8 @@ def make_pdf():
                             topMargin=0.4 * inch, bottomMargin=0.4 * inch,
                             title='Eclipses by Appointment: all accepted systems', author='Eclipses by Appointment')
     H1 = ParagraphStyle('h1', fontName='Helvetica-Bold', fontSize=16, leading=20, spaceAfter=6)
-    H2 = ParagraphStyle('h2', fontName='Helvetica-Bold', fontSize=10.5, leading=13, spaceBefore=8, spaceAfter=3)
-    B = ParagraphStyle('b', fontName='Helvetica', fontSize=8.2, leading=10.2)
+    H2 = ParagraphStyle('h2', fontName='Helvetica-Bold', fontSize=10.5, leading=13, spaceBefore=5, spaceAfter=2)
+    B = ParagraphStyle('b', fontName='Helvetica', fontSize=8, leading=9.1)
     S = ParagraphStyle('s', fontName='Helvetica', fontSize=7.6, leading=9.4)
     C = ParagraphStyle('c', fontName='Helvetica', fontSize=5.4, leading=6.3)
     CB = ParagraphStyle('cb', fontName='Helvetica-Bold', fontSize=5.6, leading=6.6)
@@ -595,7 +597,7 @@ def make_pdf():
     story.append(Spacer(1, 4))
     story.append(Paragraph(
         f'<b>{len(table):,} accepted systems: {tier["confirmed"]:,} confirmed and {tier["probable"]:,} probable.</b> '
-        'Confirmed means a repeating eclipse localised to the target with an independent second look; probable means a '
+        'Confirmed means a repeating eclipse localised to the target with a second measurement, sometimes from the same exposures; probable means a '
         'real repeating eclipse with one named limitation (see each row\'s evidence file). Plausible signals, refuted '
         'candidates and known recoveries are not in this table.', B))
     story.append(Paragraph('How each system was found', H2))
@@ -615,7 +617,7 @@ def make_pdf():
         f'<b>ML flag</b> (column "ML"): <b>yes</b> ({fl["yes"]:,}) means the star was already an unvetted machine candidate, in the '
         f'machine-learning table 2 of Kostov et al. (2025) and/or classed as eclipsing by the Gaia DR3 variability classifier '
         f'(for the November 22-23 additions the repository records the two together, not which one), or for later '
-        f'additions an earlier public machine or pipeline detection described in the CSV. <b>pipeline only</b> ({fl["pipeline only"]}) '
+        f'additions an earlier candidate or pipeline flag on the host, including transit lists, as detailed in the CSV. <b>pipeline only</b> ({fl["pipeline only"]}) '
         f'means an earlier TESS threshold-crossing event and nothing else. <b>no</b> ({fl["no"]:,}) means no earlier eclipse candidate '
         f'was found in the sources checked. <b>no K note</b> ({fl["no K note"]}) applies to the original A-labelled systems, whose paper '
         f'table marks Kostov table 2 membership with note K: these carry no K note. <b>not tabulated</b> ({fl["not tabulated"]:,}) means '

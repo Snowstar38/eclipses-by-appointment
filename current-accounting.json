@@ -1,11 +1,11 @@
 {
-  "ledger_sha256": "0546f4d62e41d3387181c3ee314e0f1615eec85fa744af1f53d4bf9c651186bc",
+  "ledger_sha256": "34cf46f0f07983865f93b7221ccdc0f93d69f91e25511501b886a609bcd65444",
   "delta_sha256": "5f0c4559d5aec7d24a763508e3e850134836b65eacaf0953ba646083f73b498b",
   "identity_accounting_sha256": "dbea96b2106e044147de62b07e2c51ddfc77a83a5e10b83402f148ea0e903d28",
   "accepted": {
-    "all": 2192,
-    "confirmed": 1624,
-    "probable": 568
+    "all": 3092,
+    "confirmed": 2294,
+    "probable": 798
   },
   "operation": {
     "prior_known_removals": 17,
@@ -13,21 +13,21 @@
     "A74_probable_to_confirmed": 1,
     "later_eligible_dip_additions": 8
   },
-  "scientific_register_rows": 2116,
-  "reviewed_R_rows": 2018,
+  "scientific_register_rows": 3016,
+  "reviewed_R_rows": 2918,
   "post_R675": {
-    "rows": 1343,
+    "rows": 2243,
     "physical": {
-      "confirmed": 849,
-      "probable": 486,
+      "confirmed": 1519,
+      "probable": 716,
       "plausible": 8
     },
     "novelty": {
-      "new_claim": 292,
+      "new_claim": 392,
       "not_claim_eligible": 7,
       "known_prior_recovery": 41,
       "pending_novelty": 1,
-      "prior_machine_candidate_validation": 1002,
+      "prior_machine_candidate_validation": 1802,
       "prior_transit_classification_at_different_period": 0
     }
   },
@@ -42,16 +42,16 @@
     "Difference-image attribution of field variability": 4,
     "Re-measurement of unpromoted SPOC two-minute threshold-crossing events": 214,
     "Re-measurement of unpromoted TESS-SPOC full-frame threshold-crossing events": 325,
-    "Eclipse search of ground-survey spectroscopic binaries": 387,
+    "Eclipse search of ground-survey spectroscopic binaries": 422,
     "Gaia epoch photometry at spectroscopic conjunctions": 9,
     "Gaia epoch photometry with wider eclipse windows": 4,
-    "Gaia DR4 spectroscopic-orbit period fold": 116
+    "Gaia DR4 spectroscopic-orbit period fold": 981
   },
   "counted_scientific_tier": {
-    "CONFIRMED": 1440,
-    "PROBABLE": 557
+    "CONFIRMED": 2110,
+    "PROBABLE": 787
   },
-  "map_sha256": "1f3565d436eaa81f25e95e63c391179daa299ce37a1e4f42863717e55a3532f4",
+  "map_sha256": "f8676a81bf05c3c2fd3661b6a14f904cc762c7a815019539f9b947298f699e1f",
   "period_free_reviews": {
     "reviewed": 380,
     "confirmed": 29,
@@ -81,12 +81,12 @@
     "localized_periodic_field_source": 4,
     "SPOC_2min_TCE_remeasurement": 214,
     "TESS_SPOC_FFI_TCE_remeasurement": 325,
-    "ground_survey_spectroscopic_binary_eclipse_search": 387,
+    "ground_survey_spectroscopic_binary_eclipse_search": 422,
     "Gaia_epoch_photometry": 9,
     "Gaia_epoch_photometry_wider_windows": 4,
-    "Gaia_DR4_period_fold": 116
+    "Gaia_DR4_period_fold": 981
   },
-  "claim_decision_sha256": "a51a9285f7bc7ef9b0bdb9ecdd4d31739dc2548937dc2d6a8394efcf100c5c22",
+  "claim_decision_sha256": "b5efdcde12d47de251dcdcaf44e799a12cd88f0b27be8a1d0983fc28c695bde1",
   "prior_publication_before_reconciliation": {
     "all": 917,
     "confirmed": 812,
@@ -105,32 +105,33 @@
     "newly_reviewed_supplementary_catalogue_checks": "ASAS-SN, SB9 and WDS unavailable; no added eclipsing claim"
   },
   "latest_review_campaign": {
-    "date": "2026-12-18",
-    "reviewed_distinct_fields": 110,
-    "distinct_counted_hosts": 91,
+    "date": "2026-12-19",
+    "reviewed_distinct_fields": 920,
+    "distinct_counted_hosts": 900,
     "prior_identifications_removed": 0,
-    "count_change_from_prior_publication": 91,
-    "known_recoveries_not_counted": 7,
+    "count_change_from_prior_publication": 900,
+    "known_recoveries_not_counted": 6,
+    "held": 14,
     "searches": {
-      "Gaia DR4 spectroscopic-orbit period fold": 54,
-      "Eclipse search of ground-survey spectroscopic binaries": 37
+      "Gaia DR4 spectroscopic-orbit period fold": 865,
+      "Eclipse search of ground-survey spectroscopic binaries": 35
     },
     "counts_by_tier": {
-      "confirmed": 82,
-      "probable": 9
+      "confirmed": 670,
+      "probable": 230
     },
     "counts_by_prior": {
-      "no_earlier_eclipse_candidate": 0,
-      "earlier_machine_or_pipeline_detection": 91
+      "no_earlier_eclipse_candidate": 100,
+      "earlier_machine_or_pipeline_detection": 800
     },
     "numbered_reviews": {
-      "first": "R1930",
-      "last": "R2020"
+      "first": "R2021",
+      "last": "R2920"
     },
-    "receipt": "reviews/2026-12-18-eclipse-review/README.md",
-    "host_register": "reviews/2026-12-18-eclipse-review/host-stars.csv",
-    "ledger_sha256": "0546f4d62e41d3387181c3ee314e0f1615eec85fa744af1f53d4bf9c651186bc",
-    "scope": "Selected DR4 orbit folds and a recheck of the ground-survey catalogue filter. The host register covers additions only. Physical and prior-evidence checks are separate."
+    "receipt": "reviews/2026-12-19-dr4-adjudication/README.md",
+    "host_register": "reviews/2026-12-19-dr4-adjudication/host-stars.csv",
+    "ledger_sha256": "34cf46f0f07983865f93b7221ccdc0f93d69f91e25511501b886a609bcd65444",
+    "scope": "Shortlist and residual ground sample. Physical and catalogue tests separate. Incomplete SIMBAD and direct VSX coverage."
   },
   "literature_corrections": {
     "removed_claims": [
@@ -367,7 +368,7 @@
     "ledger_sha256": "3b4479ae0feddc3a51fe12177dec6cf380cce4f16bb7b4c965385f016271d528",
     "scope": "Historical next100 campaign before this revision; not current cumulative totals."
   },
-  "highest_R_identifier": 2020,
+  "highest_R_identifier": 2920,
   "review_population_baseline": {
     "scope": "Frozen reviewed identity population before final-night catalogue recovery and new physical reviews",
     "rows": 1317,
@@ -412,7 +413,7 @@
   "ledger_file": "accepted-systems.csv",
   "ledger_scope": "One row per counted host. Historical rows retain their published identifiers and tiers. Gaia DR3 is blank where the previous accepted ledger supplied no identifier.",
   "historical_digest_scope": "The delta_sha256 and identity_accounting_sha256 fields describe the earlier baseline reconciliation.",
-  "scientific_register_sha256": "41cf38f68073f7de7e8170f65a0f1aa0f11f75849f0709502b67d641d1e63f28",
+  "scientific_register_sha256": "179db3aec217963e769e7e1869846981c80f0f999cecd3577f96814825870830",
   "claim_decision_scope": "The adjudication register covers selected review campaigns. The accepted-systems ledger supplies the complete counted roster.",
   "historical_2026_11_22": {
     "accepted": {
@@ -456,19 +457,19 @@
     }
   },
   "accepted_by_prior_evidence": {
-    "scope": "Composition of the accepted sample by earlier eclipse evidence. The systems accepted through 2026-11-05 passed the seven-source catalogue screen of the paper's Methods; their status in unvetted machine lists was not tabulated as a separate column. The November 24 machine-candidate subtotal includes earlier TESS pipeline detections. The earlier transit classification at a different period is tabulated separately. The December 6 and December 13 Gaia DR4 orbit-fold additions are included, with earlier TESS pipeline detections under the machine-candidate subtotal. December 18 includes unvetted table 2 matches in the earlier machine subtotal.",
+    "scope": "Composition of the accepted sample by earlier eclipse evidence. The systems accepted through 2026-11-05 passed the seven-source catalogue screen of the paper's Methods; their status in unvetted machine lists was not tabulated as a separate column. The November 24 machine-candidate subtotal includes earlier TESS pipeline detections. The earlier transit classification at a different period is tabulated separately. The December 6 and December 13 Gaia DR4 orbit-fold additions are included, with earlier TESS pipeline detections under the machine-candidate subtotal. December 18 includes unvetted table 2 matches in the earlier machine subtotal. December 19 non-matches are bounded by recorded coverage. Earlier flags include candidate and transit records on the host, even at other periods.",
     "through_2026_11_05_catalogue_screened": {
       "all": 1027,
       "confirmed": 866,
       "probable": 161
     },
     "no_earlier_eclipse_candidate_in_scoped_checks": {
-      "confirmed": 79,
-      "probable": 84
+      "confirmed": 132,
+      "probable": 131
     },
     "previously_unvetted_machine_candidate": {
-      "confirmed": 679,
-      "probable": 323
+      "confirmed": 1296,
+      "probable": 506
     },
     "prior_transit_classification_at_different_period": {
       "confirmed": 0,
@@ -729,5 +730,33 @@
     "host_register": "reviews/2026-12-13-dr4-orbit-fold/host-stars.csv",
     "ledger_sha256": "1a05572830247c0500212b317aa4e9ca145c8687c57128def6d3b72847de5b2d",
     "scope": "The 239 remaining eye-read eclipse rows of the Gaia DR4 spectroscopic-orbit fold at G < 10 reviewed; 51 counted additions, 171 known recoveries recorded and not counted, 17 not accepted (15 tidal variability at periastron)."
+  },
+  "historical_2026_12_18_eclipse_review": {
+    "date": "2026-12-18",
+    "reviewed_distinct_fields": 110,
+    "distinct_counted_hosts": 91,
+    "prior_identifications_removed": 0,
+    "count_change_from_prior_publication": 91,
+    "known_recoveries_not_counted": 7,
+    "searches": {
+      "Gaia DR4 spectroscopic-orbit period fold": 54,
+      "Eclipse search of ground-survey spectroscopic binaries": 37
+    },
+    "counts_by_tier": {
+      "confirmed": 82,
+      "probable": 9
+    },
+    "counts_by_prior": {
+      "no_earlier_eclipse_candidate": 0,
+      "earlier_machine_or_pipeline_detection": 91
+    },
+    "numbered_reviews": {
+      "first": "R1930",
+      "last": "R2020"
+    },
+    "receipt": "reviews/2026-12-18-eclipse-review/README.md",
+    "host_register": "reviews/2026-12-18-eclipse-review/host-stars.csv",
+    "ledger_sha256": "0546f4d62e41d3387181c3ee314e0f1615eec85fa744af1f53d4bf9c651186bc",
+    "scope": "Selected DR4 orbit folds and a recheck of the ground-survey catalogue filter. The host register covers additions only. Physical and prior-evidence checks are separate."
   }
 }
