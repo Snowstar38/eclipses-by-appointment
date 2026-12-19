@@ -65,7 +65,9 @@ def cube_times(L):
     sys.path.insert(0, '/home/user/repo/reviews/duet-findings/novelty')
     TC = importlib.import_module('tess_cube')
     LL = TC.layout(L['url']); T = TC.times(L['url'], LL)
-    return (T['TSTART'] + T['TSTOP']) / 2 + T.get('BARYCORR', 0), T.get('DQUALITY', np.zeros(len(T['TSTART'])))
+    # TSTART/TSTOP in the cubes are already barycentric at the CCD's reference pixel (QLP's TIME equals their mid-point
+    # within 35 s), so BARYCORR is not added again
+    return (T['TSTART'] + T['TSTOP']) / 2, T.get('DQUALITY', np.zeros(len(T['TSTART'])))
 
 
 def gauss_fit(img, x0, y0, half=2):
@@ -92,7 +94,7 @@ def do_sector(tic, r, s):
     col0, row0 = int(round(xq)) - H, int(round(yq)) - H
     L = layout(s, m['cam'], m['ccd'])
     N = L['n'][1]
-    h0, h1, c = E.read_table(f'{QLP}/{tic}/s{s:04d}.fits')
+    c = E.read_table(f'{QLP}/{tic}/s{s:04d}.fits')[2] if os.path.exists(f'{QLP}/{tic}/s{s:04d}.fits') else {'TIME': np.zeros(0)}
     if len(c['TIME']) == N:
         t = c['TIME'].copy(); q = c.get('QUALITY', np.zeros(N)); tsrc = 'qlp'
         bad = ~np.isfinite(t)

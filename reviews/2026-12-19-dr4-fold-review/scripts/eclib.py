@@ -4,6 +4,7 @@ import os, glob, math, json
 import numpy as np
 
 QLP = '/home/user/data/qlp'
+FFI = '/home/user/data/ffi'
 SZ = {'D': 8, 'E': 4, 'J': 4, 'K': 8, 'I': 2, 'L': 1, 'A': 1, 'B': 1}
 DT = {'D': '>f8', 'E': '>f4', 'J': '>i4', 'K': '>i8', 'I': '>i2', 'B': 'u1'}
 
@@ -70,6 +71,29 @@ def load_star(tic, binmin=10.0):
             t, f, orb = tb[keep], fb[keep], ob[keep]
         # split into segments at orbit changes and at gaps over 0.5 d
         brk = np.where((np.diff(orb) != 0) | (np.diff(t) > 0.5))[0] + 1
+        for a, b in zip(np.r_[0, brk], np.r_[brk, len(t)]):
+            if b - a < 30: continue
+            m = np.median(f[a:b])
+            T.append(t[a:b]); F.append(f[a:b] / m); S.append(np.full(b - a, s)); G.append(np.full(b - a, seg)); seg += 1
+    # sectors with no QLP file on the mirror: our own aperture photometry from the full-frame cubes (ffi.py)
+    for p in sorted(glob.glob(f'{FFI}/{tic}/s*.npz')):
+        s = int(os.path.basename(p)[1:5])
+        if s in meta: continue
+        try: z = np.load(p)
+        except Exception: continue
+        t, f, bk = z['t'].astype(float), z['ap'].astype(float), z['bkg'].astype(float)
+        ok = ffi_clean(t, f, bk, z['ok'])
+        if ok.sum() < 200: continue
+        meta[s] = dict(cam=int(z['cam']), ccd=int(z['ccd']), ra=None, dec=None, x=float(z['col']) + 0.5, y=float(z['row']) + 0.5, tmag=None, src='ffi')
+        t, f = t[ok], f[ok]
+        dt = np.median(np.diff(t)) * 1440
+        if dt < binmin * 0.8:
+            k = int(round(binmin / dt))
+            idx = np.floor((t - t[0]) / (binmin / 1440.)).astype(int)
+            u, inv, cnt = np.unique(idx, return_inverse=True, return_counts=True)
+            tb = np.bincount(inv, t) / cnt; fb = np.bincount(inv, f) / cnt
+            keep = cnt >= max(1, k // 2); t, f = tb[keep], fb[keep]
+        brk = np.where(np.diff(t) > 0.5)[0] + 1
         for a, b in zip(np.r_[0, brk], np.r_[brk, len(t)]):
             if b - a < 30: continue
             m = np.median(f[a:b])
@@ -268,3 +292,42 @@ def gaia_tie(g, PT, ePT, T0, rng):
         w = 'A' if abs(res['dphi_A']) <= abs(res['dphi_B']) else 'B'
         res['conj'] = w; res['z_est'] = float(abs(res[f'dphi_{w}']) / res['sig_est'])
     return res
+
+
+def bary_delay(t_btjd, ra, dec):
+    """Light-travel delay (days) from the observer near Earth to the barycentre for a star at ra, dec (deg): the
+    low-precision solar position gives it to about a second, enough for the difference between two directions."""
+    n = np.asarray(t_btjd, float) + 2457000.0 - 2451545.0
+    L = np.radians(280.460 + 0.9856474 * n); g = np.radians(357.528 + 0.9856003 * n)
+    lam = L + np.radians(1.915) * np.sin(g) + np.radians(0.020) * np.sin(2 * g)
+    R = 1.00014 - 0.01671 * np.cos(g) - 0.00014 * np.cos(2 * g)
+    eps = math.radians(23.4393)
+    a, d = math.radians(ra), math.radians(dec)
+    x, y, z = math.cos(d) * math.cos(a), math.cos(d) * math.sin(a), math.sin(d)
+    ye = y * math.cos(eps) + z * math.sin(eps)                    # ecliptic x, y of the star
+    return -R * 499.004784 / 86400.0 * (x * np.cos(lam) + ye * np.sin(lam))
+
+
+def ffi_clean(t, f, bk, ok0):
+    """Frames of a full-frame aperture light curve to keep: unflagged, not within 0.03 d of a missing
+    frame (pointing excursions around momentum dumps leak past the flags), background not jumping against its
+    running median, and no strong scattered light."""
+    ok = ok0 & np.isfinite(t) & np.isfinite(f) & (f > 0) & np.isfinite(bk)
+    if ok.sum() < 200: return ok
+    cad = np.median(np.diff(t[np.isfinite(t)]))
+    tg = t[np.isfinite(t)]; d = np.diff(tg); j = np.where(d > 2.5 * cad)[0]
+    tb = list(tg[j]) + list(tg[j + 1])
+    if tb:
+        tb = np.sort(np.array(tb)); k = np.searchsorted(tb, t)
+        near = np.minimum(np.abs(t - tb[np.clip(k - 1, 0, len(tb) - 1)]), np.abs(t - tb[np.clip(k, 0, len(tb) - 1)]))
+        ok &= ~(near < 0.03)
+    if ok.sum() < 200: return ok
+    i = np.where(ok)[0]; b = bk[i]; n = len(b); h = 50
+    pad = np.r_[b[h:0:-1], b, b[-2:-h - 2:-1]]
+    win = np.lib.stride_tricks.sliding_window_view(pad, 2 * h + 1)[:n]
+    med = np.median(win, axis=1); r = b - med; mad = 1.4826 * np.median(np.abs(r)) + 1e-6
+    bad = (np.abs(r) > 6 * mad) & (np.abs(r) > 0.03 * np.abs(np.median(b)) + 0.5)
+    bad |= b > 2.5 * np.median(b) + 1.0
+    ok[i[bad]] = False
+    ok &= f > 0.2 * np.median(f[ok])
+    return ok

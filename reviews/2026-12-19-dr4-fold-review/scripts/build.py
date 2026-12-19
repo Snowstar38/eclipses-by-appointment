@@ -91,12 +91,12 @@ def pix_text(P, m=None):
 def phot_json(R):
     keep = ('P', 'eP', 'T0', 'eT0', 'depth_ppt', 'edepth_ppt', 'depth_snr', 'T14_h', 'fin', 'good_events', 'covered_events', 'sectors_with_eclipse', 'timing_rms_min', 'timing_chi2',
             'timing_dof', 'odd_even', 'secondary', 'secondary_fit', 'secondary_detected', 'ooe', 'harm_amp_ppt', 'wave_ppt', 'prewhitened', 'scatter_ppt', 'sectors_data', 'baseline_d', 'scan', 'gaia',
-            'fold_sec_phase', 'P_list', 'P_gaia_list')
+            'fold_sec_phase', 'P_list', 'P_gaia_list', 'ffi', 'ffi_sectors', 'P_qlp', 'eP_qlp', 'T0_qlp', 'good_events_qlp', 'joint_with_ffi')
     o = {k: R[k] for k in keep if k in R}
     for k in ('fold_full', 'fold_prim', 'fold_sec'):
         o[k] = [None if (q is None or not math.isfinite(q)) else round(q, 5) for q in R.get(k, [])]
-    o['events_columns'] = ['cycle', 'time_btjd', 'time_err_d', 'depth_scale', 'sector', 'used']
-    o['events'] = [[e['n'], e['tc'], e['et'], e['amp'], e['sector'], int(e['good'])] for e in R.get('events', [])]
+    o['events_columns'] = ['cycle', 'time_btjd', 'time_err_d', 'depth_scale', 'sector', 'used', 'source']
+    o['events'] = [[e['n'], e['tc'], e['et'], e['amp'], e['sector'], int(e['good']), e.get('src', 'qlp')] for e in R.get('events', [])]
     return o
 
 
@@ -165,7 +165,15 @@ if __name__ == '__main__':
         if m.get('neigh_ppt') is None: bud = 'No TIC contamination ratio.'
         elif m['budget_excludes']: bud = f"TIC contamination ratio {c:.3f}: all neighbours together hold {m['neigh_ppt']:.1f} ppt of the light, too little for the dip."
         else: bud = f"TIC contamination ratio {c:.3f}: neighbours hold {m['neigh_ppt']:.1f} ppt of the light, so the light budget alone does not exclude them; placement rests on the difference images and the orbit tie."
-        ev = (f"QLP light curves in {len(R['sectors_data'])} sectors ({min(R['sectors_data'])} to {max(R['sectors_data'])}). Fitted {R['good_events']} of {R['covered_events']} covered primaries, timing RMS {R['timing_rms_min']:.2f} min. "
+        fsec = [x for x in R.get('ffi_sectors', []) if R.get('ffi', {}).get(str(x), {}).get('timed')] if 'ffi' in R else [int(k) for k, v_ in R.get('meta', {}).items() if v_.get('src') == 'ffi']
+        qsec = [x for x in R['sectors_data'] if str(x) not in {str(k) for k, v_ in R.get('meta', {}).items() if v_.get('src') == 'ffi'}]
+        ffi_txt = ''
+        if fsec:
+            nf = sum(1 for e in R['events'] if e.get('good') and e.get('src') == 'ffi') if 'ffi' in R else None
+            ffi_txt = f" Aperture photometry from the full-frame cubes adds sectors {'|'.join(map(str, sorted(fsec)))}" + (f" with {nf} of the timed eclipses" if nf else '') + '.'
+            if 'P_qlp' in R: ffi_txt += f" QLP alone gave P = {R['P_qlp']:.7f} d from {R['good_events_qlp']} eclipses."
+            if R.get('joint_with_ffi'): ffi_txt += ' QLP alone did not give two timed eclipses; the clock comes from both together.'
+        ev = (f"QLP light curves in {len(qsec)} sectors ({min(qsec) if qsec else '-'} to {max(qsec) if qsec else '-'}).{ffi_txt} Fitted {R['good_events']} of {R['covered_events']} covered primaries, timing RMS {R['timing_rms_min']:.2f} min. "
               + (f"Odd/even depths {oe['odd_ppt']:.1f} and {oe['even_ppt']:.1f} ppt ({oe['sigma']:+.1f}σ). " if oe.get('sigma') is not None else '') + f"Duration {R['T14_h']:.2f} h. " + pix_text(P) + bud)
         prior = ('Kostov et al. (2025) table 2 machine flag. ' if m['kostov'] else 'Not in Kostov et al. (2025) table 2. ') + (' '.join(x.split(' disp ')[0] + ' (' + x.split(' disp ')[1].split(' P=')[0] + ').' if ' disp ' in x else x.split(' P=')[0] + '.' for x in m['toi']) + ' ' if m['toi'] else '') \
             + (m['standing_note'] + '. ' if m['standing_note'] else '') + NOTSCREENED
@@ -236,7 +244,7 @@ if __name__ == '__main__':
                       secondary_phase=(f"{sf['phase']:.5f}" if sf else ''), secondary_depth_ppt=(f"{sf['depth_ppt']:.2f}" if sf else ''), pixel_sectors_on='|'.join(map(str, ps['on'])), pixel_sectors_off='|'.join(map(str, ps['far'])),
                       evidence=pix_text(P), measured_on=('wave-removed' if mode == 'pw' else 'plain')))
         lines = [f'# TIC {t}', f'**Ground-survey lead.** {outc}.', f"**Ephemeris:** P = {R['P']:.9f} ± {sig(R['eP'])} d, T0 = BTJD {R['T0']:.7f}; primary {R['depth_ppt']:.2f} ppt, {R['T14_h']:.2f} h, {R['good_events']} timed eclipses; sectors {'|'.join(map(str, R['sectors_with_eclipse']))}.",
-                 f"**Evidence.** Timing RMS {R['timing_rms_min']:.2f} min. " + (f"Odd/even depths {oe['odd_ppt']:.1f} and {oe['even_ppt']:.1f} ppt ({oe['sigma']:+.1f}σ). " if oe.get('sigma') is not None else '') + pix_text(P),
+                 f"**Evidence.** " + (f"Aperture photometry from the full-frame cubes adds sectors {'|'.join(str(k) for k, v_ in sorted(R.get('ffi', {}).items()) if v_.get('timed'))}. " if any(v_.get('timed') for v_ in R.get('ffi', {}).values()) else '') + f"Timing RMS {R['timing_rms_min']:.2f} min. " + (f"Odd/even depths {oe['odd_ppt']:.1f} and {oe['even_ppt']:.1f} ppt ({oe['sigma']:+.1f}σ). " if oe.get('sigma') is not None else '') + pix_text(P),
                  f"**November record.** P = {r0['P_adopted']} d, {r0['depth_ppt']} ppt. {r0['reason']}", '**Files:** [plot.png](plot.png) · [phot.json](phot.json) · [diff.json](diff.json)']
         head = f"TIC {t}  ground-survey lead  P {R['P']:.6f} d  {R['depth_ppt']:.1f} ppt  {R['T14_h']:.1f} h  {R['good_events']} timed eclipses"
         write_star(f'{OUT}/stars/{t}', t, R, P, dict(base, outcome=outc), lines, head)
