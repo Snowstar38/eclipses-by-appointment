@@ -1,0 +1,11 @@
+# TIC 243589899
+
+**Ground-survey lead.** physically confirmed here: recurring eclipses placed on the star in two or more sectors.
+
+**Ephemeris:** P = 5.561872959 ± 2.43e-06 d, T0 = BTJD 2398.3918397; primary 22.14 ppt, 3.45 h, 13 timed eclipses; sectors 11|38|64.
+
+**Evidence.** Timing RMS 1.30 min. Odd/even depths 22.4 and 21.8 ppt (+1.3σ). Difference-image offsets from the Gaia position: s38 1.4″ (S/N 50, 5 events), s11 2.1″ (S/N 20, 4 events), s64 1.4″ (S/N 47, 4 events). 3×3 pixel aperture depths 19.5|18.5|18.8 ppt. 
+
+**November record.** P = 5.561877 d, 20.37 ppt. real repeating eclipse, P=5.561877 d; diff images unresolved/undetermined, 0 capable neighbours <=90" (companions <10" not excluded); P vs 2P: photometric P/2P degenerate (equal alternate dips, no other dip); SB2 (two luminous stars) means a secondary e; limitation: SB2 (two luminous stars) means a secondary eclipse should exist, so the twin solution 2P=11.123755 d is preferred
+
+**Files:** [plot.png](plot.png) · [phot.json](phot.json) · [diff.json](diff.json)

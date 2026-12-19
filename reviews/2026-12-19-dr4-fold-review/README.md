@@ -1,0 +1,70 @@
+# Gaia DR4 fold review of December 19, 2026
+
+This review measures the 1,235 leads of the S34EBs shortlist (Gaia DR4 spectroscopic orbits with P < 20 d whose QLP light curves showed a dip when folded on the Gaia period) and 44 ground-survey leads left without an image review on December 18. It finds recurring eclipses on the Gaia binary for 944 of the 1,235 stars: 791 confirmed and 153 probable. Of these, 865 are candidate additions (724 confirmed, 141 probable). **None is counted yet.** The catalogue services could not be reached from the machine this ran on, so the screen for earlier identifications is still to do, and no accepted register, count or release file is changed here.
+
+[Candidate additions](host-stars.csv) · [Measurements and evidence](index.md) · [Not accepted](non-eclipse.csv) · [Ground-survey leads](ground-survey.csv)
+
+| Outcome | Stars | Table |
+|---|---:|---|
+| Candidate additions, confirmed | 724 | host-stars.csv |
+| Candidate additions, probable | 141 | host-stars.csv |
+| Carry a catalogue flag from the shortlist | 56 (49 confirmed, 7 probable) | catalogue-flags.csv |
+| Known eclipsing systems recovered | 16 (12 confirmed, 4 probable) | recoveries.csv |
+| Earlier house holds, measured again | 7 (6 confirmed, 1 probable) | earlier-holds.csv |
+| Heartbeat-like or continuous variation | 87 | non-eclipse.csv |
+| Not established | 50 | non-eclipse.csv |
+| Missing light off the star | 5 | non-eclipse.csv |
+| No repeating eclipse recovered | 149 | non-eclipse.csv |
+
+Of the 865 candidate additions, 703 carry the Kostov et al. (2025) table 2 machine flag and 20 more are TOIs; 142 have neither and would be new to every source checked so far.
+
+## Timing and light loss
+
+Every QLP light curve on the public S3 mirror was used, 7,079 files for the 1,235 stars (471 listed files for sectors 99 to 104 are not on the mirror). SAP flux is normalised per orbit and binned to 10 minutes. A box search within ±0.0006 P of the listed fold period fixes the dip, and the same search at 60 unrelated periods gives its noise level. Each covered eclipse is then timed on its own with the star's fitted trapezoid, on the cadence of its own sector, and a line through the times gives the period and epoch. Listed folds at half the Gaia period are measured on the orbital period, so the other dip becomes the secondary. Depths at odd and even cycles are compared, and the best secondary is fitted.
+
+For stars with an orbital wave of at least a quarter of the dip, or 3 ppt, and for stars whose plain measurement fails a test that the wave-removed one passes, the first three orbital harmonics are fitted per sector with the eclipses masked and removed before the fit (401 candidate additions). The plain and wave-removed measurements are both kept in the scripts' outputs, and `measured_on` says which one a row uses.
+
+A dip is not treated as an eclipse when the brightening beside it exceeds 0.30 of its depth below 80 ppt (heartbeat-like), when it is over 12 h wide and under 15 ppt deep, when it is wider than 0.15 P, when the times scatter by more than 15 min and 0.15 of the duration, or when the folded depth is under 12σ.
+
+## Orbit comparison
+
+The photometric period is compared with the Gaia DR4 period, and the eclipse epoch with the two conjunctions of the Gaia orbit (T_periastron + 936.875 = BTJD). The orbit covariance table could not be read here, so the expected phase error is taken as 1/(2π K/σ_K) cycles, with σ_e/π added for the eccentric shift. Across the sample the periods agree with a median below 1σ and the median phase offset is 0.008. A confirmed row needs |ΔP| ≤ 3.5σ and a phase within 0.03 or 3.5 expected errors of a conjunction. Because the search window is ±0.0006 P wide, an unrelated eclipsing neighbour has almost no chance of matching the period.
+
+## Placement
+
+For up to three sectors per star, one per cadence era where possible, an 11 × 11 pixel cutout of the full-frame cube is read from the S3 mirror by byte range. In-eclipse and out-of-eclipse frames at the measured ephemeris give a difference image per event, and a Gaussian fit gives the centre of the missing light. The star's expected position comes from the cube's own WCS at mid-sector and the Gaia DR4 coordinates moved with the TIC proper motion. On 582 isolated-star sectors this prediction matches the star's fitted image to 0.06 px in the median and 0.13 px at the 90th percentile. QLP's own SAP_X and SAP_Y are aperture centroids, pulled toward bright neighbours by up to a pixel in crowded fields, and should not be used as the star's position.
+
+A sector places the eclipse on the star when the difference image has S/N ≥ 5 and its centre is within 5.25″ (a quarter pixel) or 3σ of the Gaia position, and off the star when S/N ≥ 8 and the centre is more than 10.5″ away. A confirmed row needs two on-star sectors, none off, and a 3 × 3 pixel aperture depth above 5σ in two sectors. That aperture photometry is a second reduction of the same exposures. It is not an independent observation.
+
+The Gaia archive was out of reach, so the neighbour light budget uses the TIC contamination ratio c. Neighbours hold c/(1 + c) of the light. For 218 candidate additions the dip is more than 1.2 times that, so no neighbour can make it. For the rest the placement rests on the difference images and the orbit tie, and each row says which.
+
+Confirmed rows need four timed eclipses in two sectors at 20σ. Every accepted row's folded curve was also looked at; 11 confirmed rows were moved to probable and 3 probable rows set aside on that look.
+
+## What is not yet checked
+
+- **Earlier identifications.** The shortlist had already removed matches to the paper, the December 18 recoveries, the MAST eclipsing-binary catalogue, Prša et al. (2022), IJspeert et al. (2021, 2024), Kostov et al. (2025) tables 3 and 4 and Schanche et al. (2019). SIMBAD, live VSX, the Gaia DR3 and DR4 eclipsing-binary lists, ASAS-SN and TESS data-validation products were not queried here. Bright, deep systems in this list may well be in the Gaia lists.
+- **Gaia neighbours within 60″**, in the house's two-source G-band budget.
+- **The orbit covariance** for the phase errors.
+- **An independent survey.** No ZTF, ASAS-SN or Gaia epoch photometry was used.
+
+`claim_basis` gives what a row would carry if counted. `review_id` is left empty.
+
+## Beside the count
+
+**Planet candidates with stellar companions.** 69 leads are TOIs or CTOIs ([planet-candidates.csv](planet-candidates.csv)). For all 65 with a listed period, Gaia DR4 has a spectroscopic orbit at that period, its half or its double. The velocity amplitudes give minimum companion masses of 0.08 to 1.09 M☉ (median 0.35), so the transiting bodies are stars. 32 are still dispositioned PC or APC by TFOP and 28 are CTOIs only. CTOI 130469151.01 is listed at half the 4.8056 d orbit.
+
+**Heartbeat-like stars.** 28 of the 87 non-eclipse stars show a dip with a brightening beside it at the Gaia period, as tidal light on an eccentric orbit does. Gaia's eccentricities for them run from 0.04 to 0.61 (median 0.28). They are listed in non-eclipse.csv with their orbits.
+
+**Eclipse times off a linear clock.** Seven confirmed systems scatter far beyond their timing errors ([timing-scatter.csv](timing-scatter.csv)). TIC 97712001 (5.989 d, 135 ppt) moves by +93, −40, 0, −19, −48, +2 and +45 min between sectors, with a 48 min drift across three consecutive sectors. TIC 334486349 (13.80 d) moves by up to 65 min. These are leads for third bodies or apsidal motion, not claims.
+
+**Earlier holds.** Seven stars held earlier for an unresolved source or prior literature are measured again ([earlier-holds.csv](earlier-holds.csv)). The eclipses of TIC 229608810, 362220946, 219466076 and 194310833 match their own Gaia orbits in period and conjunction phase, which a neighbour's eclipses would not. The earlier decisions stand until the house looks.
+
+**Ground-survey leads.** Of the 44, the same measurement and pixel check place the eclipses on the star in two or more sectors for 16, leave 18 probable (few events, one sector, or alternate dips that differ and point to twice the period), and could not time two eclipses for 6. Three are off the star: TIC 93318615 (missing light 80″ away), TIC 24318948 (26″) and TIC 388013451 (14″ to 25″, with an unstable clock). TIC 265592269 is mixed. Their DR3 and DR4 eclipse-list checks were already clean in the December 18 query ledger.
+
+## Files
+
+Each star with an accepted or probable eclipse has a folder under `stars/` with a report, the timing and fold (`phot.json`), the pixel check with its cutouts (`diff.json`), the table row (`row.json`) and one plot: the fold over the orbit, the primary and the secondary, and for each imaged sector the star's image and the missing light, with a cross at the Gaia position and a ring at the fitted centre.
+
+The scripts in `scripts/` are the ones that ran, in order: `dl_qlp.py`, `measure.py` (plain and `--pw`), `choose.py`, `pix.py`, `wcsmeta.py`, `pixwcs.py`, `final.py`, `final2.py`, `ground.py`, `pix_ground.py`, `build.py`. They need Python 3 with numpy and Pillow, the shortlist kit, and `tess_cube.py` and `ffi_wcs.py` from `reviews/duet-findings`. Their paths are those of the machine they ran on.
+
+Photometry comes from [QLP](https://archive.stsci.edu/hlsp/qlp) and the TESS full-frame cubes on the public STScI S3 mirror. Orbits are from the Gaia DR4 non-single-star table as packed in the shortlist kit.

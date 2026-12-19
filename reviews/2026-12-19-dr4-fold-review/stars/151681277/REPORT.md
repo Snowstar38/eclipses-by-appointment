@@ -1,0 +1,15 @@
+# TIC 151681277
+
+**Tier:** confirmed. **Standing:** candidate addition; catalogue screen pending. **Claim basis if counted:** earlier public machine or TESS pipeline detection.
+
+**Ephemeris:** P = 10.048518257 ± 2.08e-05 d, T0 = BTJD 2769.8820737; primary 36.94 ppt, 7.27 h, 7 timed eclipses in 3 sectors; secondary 2.78 ppt at phase 0.61040; sectors 9|63|90.
+
+**Interpretation.** Discrete repeating eclipses. Measured after removing an orbital wave of 6.3 ppt. Secondary eclipse of 2.78 ppt at phase 0.6104.
+
+**Evidence.** QLP light curves in 3 sectors (9 to 90). Fitted 7 of 7 covered primaries, timing RMS 7.50 min. Odd/even depths 36.4 and 37.1 ppt (-0.5σ). Duration 7.27 h. Difference-image offsets from the Gaia position: s90 1.5″ (S/N 56, 3 events), s9 1.1″ (S/N 52, 2 events), s63 1.8″ (S/N 60, 2 events). 3×3 pixel aperture depths 37.0|35.0|37.4 ppt. TIC contamination ratio 0.044: neighbours hold 42.3 ppt of the light, so the light budget alone does not exclude them; placement rests on the difference images and the orbit tie.
+
+**Orbit comparison.** Gaia DR4 SB1ScanAngleK1, P = 10.0470530 ± 0.0008384 d. TESS differs by +1.75σ. Conjunction A, phase offset +0.01429 (expected error 0.01037 from the velocity amplitude and eccentricity errors; orbit covariance not used).
+
+**Prior evidence.** Kostov et al. (2025) table 2 machine flag. Not screened from here: SIMBAD, live VSX, the Gaia DR3 and DR4 eclipsing-binary lists, ASAS-SN, TESS data-validation products.
+
+**Files:** [plot.png](plot.png) · [phot.json](phot.json) · [diff.json](diff.json) · [row.json](row.json)
