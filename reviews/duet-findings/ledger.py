@@ -769,6 +769,8 @@ for rid in ('R1671', 'R1792', 'R1796'):
         'the same eclipse timed from QLP and from the full-frame cube was counted twice', FP + 'fold-review-duplicates.csv', target=FR + 'probable-recheck.csv')
 put('R733', 'fold-review', 'why, alternate_dips_differ', 'two QLP eclipses (sectors 27, 101); no sign of twice the period', 'proposed',
     'the sector-101 cube time duplicates the QLP time of the same eclipse and is 410 min early (22-h eclipse); that pair makes the 213-min scatter and the +13.7 sigma odd-even', FP + 'fold-review-duplicates.csv', target=FR + 'confirmed-audit.csv')
+put('R1915', 'fold-review', 'outcome', 'not measured: the fold took a smooth 6.318-d wave (24.6-h "eclipse", 239-min timing rms, a "secondary" at phase 0.25), not the 3.2-h eclipse of the TESS-SPOC TCEs; its mixed placement says nothing about the eclipse', 'proposed',
+    "the review's own fold_prim for TIC 193395724 is a sinusoid-like wave; QLP sectors 41-82 folded at 6.32010 d with a 3.2-h box show the eclipse (1-3 ppt after 1-d detrending)", FR + 'stars/193395724/phot.json', target=FR + 'confirmed-audit.csv')
 # a period decision replaces the general rewording of the same row
 for rid, field in list(rows):
     if field == 'text' and (rid, 'period') in rows:
