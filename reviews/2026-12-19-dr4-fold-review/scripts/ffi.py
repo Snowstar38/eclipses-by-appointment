@@ -20,9 +20,10 @@ def stars():
         except Exception: pass
     for r in csv.DictReader(open(f'{KIT}/03-ground.csv', encoding='utf-8-sig')):
         out.setdefault(r['tic'], (float(r['ra_deg']), float(r['dec_deg']), 0.0, 0.0))
-    if os.path.exists(f'{D}/prob/list.csv'):      # the catalogue's probable rows (table coordinates, no proper motion)
-        for r in csv.DictReader(open(f'{D}/prob/list.csv')):
-            out.setdefault(r['tic'], (float(r['ra_deg']), float(r['dec_deg']), 0.0, 0.0))
+    for lst in (f'{D}/prob/list.csv', f'{D}/conf/list.csv'):      # the catalogue's own rows (table coordinates, no proper motion)
+        if os.path.exists(lst):
+            for r in csv.DictReader(open(lst)):
+                out.setdefault(r['tic'], (float(r['ra_deg']), float(r['dec_deg']), 0.0, 0.0))
     return out
 
 

@@ -6,7 +6,7 @@
 
 **Interpretation.** Discrete repeating eclipses. Probable: by eye: saw-tooth wave with a 17 h dip; continuous variation not excluded.
 
-**Evidence.** QLP light curves in 5 sectors (43 to 72). Fitted 7 of 7 covered primaries, timing RMS 13.92 min. Odd/even depths 15.3 and 15.0 ppt (+0.3σ). Duration 17.45 h. Difference-image offsets from the Gaia position: s43 1.2″ (S/N 24, 2 events), s71 0.3″ (S/N 19, 2 events), s45 0.3″ (S/N 50, 2 events). 3×3 pixel aperture depths 8.4|7.4|6.4 ppt. No TIC contamination ratio.
+**Evidence.** QLP light curves in 5 sectors (43 to 72). Fitted 7 of 7 covered primaries, timing RMS 13.92 min. Odd/even depths 15.3 and 15.0 ppt (+0.3σ). Duration 17.45 h. Difference-image offsets from the catalogue position: s43 1.2″ (S/N 24, 2 events), s71 0.3″ (S/N 19, 2 events), s45 0.3″ (S/N 50, 2 events, cube WCS 56″ from the star's image). 3×3 pixel aperture depths 8.4|7.4|6.4 ppt. No TIC contamination ratio.
 
 **Orbit comparison.** Gaia DR4 SB1, P = 16.5523848 ± 0.0044245 d. TESS differs by -0.71σ. Conjunction B, phase offset -0.01338 (expected error 0.01838 from the velocity amplitude and eccentricity errors; orbit covariance not used).
 

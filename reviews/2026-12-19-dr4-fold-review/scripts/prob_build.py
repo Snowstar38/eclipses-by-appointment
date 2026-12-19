@@ -20,13 +20,13 @@ if __name__ == '__main__':
     os.makedirs(f'{OUT}/stars', exist_ok=True)
     for t, r0 in rows.items():
         base = dict(row_id=r0['row_id'], tic=t, table_period_days=r0['P_adopted'], table_depth_ppt=r0['depth_ppt'], method=r0['method'], added=r0['added'])
-        a = J(f'{D}/res_p/{t}.json')
+        a = J(f'{D}/res_{PG.GB}/{t}.json')
         if not a or a.get('status') in ('no_data', 'error', None):
             out.append(dict(base, outcome='not measured: no QLP light curve on the mirror', why='')); continue
-        mode, R = PG.pick(t); P = J(f'{D}/pix_p/{t}.json')
+        mode, R = PG.pick(t); P = J(f'{D}/pix_{PG.GB}/{t}.json')
         if R.get('status') != 'ok':
             out.append(dict(base, outcome='not measured: fewer than two timed eclipses', why=f"QLP sectors {len(R.get('sectors_data', []))}")); continue
-        ps = F1.pix_summary(P); T14 = R['T14_h'] / 24; oe = R['odd_even']; hb = F1.hb_ratio(J(f'{D}/res_p/{t}.json') if a.get('status') == 'ok' else R)
+        ps = F1.pix_summary(P); T14 = R['T14_h'] / 24; oe = R['odd_even']; hb = F1.hb_ratio(J(f'{D}/res_{PG.GB}/{t}.json') if a.get('status') == 'ok' else R)
         why = []; twin = False
         if hb and hb[0] > 0.30 and R['depth_ppt'] < 80: why.append(f'brightening beside the dip ({hb[0]:.2f} of its depth): heartbeat-like')
         if T14 / R['P'] > 0.15: why.append('dip wider than 0.15 of the period')
@@ -39,7 +39,7 @@ if __name__ == '__main__':
         if abs(dP) > 3e-4: why.append(f'fitted period differs from the table by {dP * 100:+.3f}%')
         if len(ps['on']) < 2: why.append(f"missing light placed on the star in {len(ps['on'])} sector(s)")
         if len(ps['ap']) < 2: why.append(f"aperture depth above 5 sigma in {len(ps['ap'])} sector(s)")
-        if ps['far'] and len(ps['far']) >= len(ps['on']): outc = 'off the star: the missing light sits on a neighbour'
+        if len(ps['far']) >= 2 or (ps['far'] and not ps['on']): outc = 'off the star: the missing light sits on a neighbour'
         elif ps['far']: outc = 'unresolved: placement mixed between sectors'
         elif not why and t in EYE_P: outc = 'still probable'; why.append('by eye: ' + EYE_P[t])
         elif not why: outc = 'passes the physical tests here'
@@ -52,8 +52,8 @@ if __name__ == '__main__':
                    secondary_depth_ppt=(f"{sf['depth_ppt']:.2f}" if sf else ''), pixel_sectors_on='|'.join(map(str, ps['on'])), pixel_sectors_off='|'.join(map(str, ps['far'])), evidence=B.pix_text(P),
                    measured_on=('wave-removed' if mode == 'pw' else 'plain'), ra_deg=r0['ra_deg'], dec_deg=r0['dec_deg'])
         out.append(rec)
-        if outc.startswith(('passes', 'off', 'unresolved')):
-            lines = [f"# TIC {t} ({r0['row_id']})", f'**Catalogue probable row, measured again.** {outc}.' + (' ' + rec['alternate_dips_differ'] + '.' if twin else ''),
+        if outc.startswith(('off', 'unresolved') if os.environ.get('PB_KIND') == 'confirmed' else ('passes', 'off', 'unresolved')):
+            lines = [f"# TIC {t} ({r0['row_id']})", f'**Catalogue {os.environ.get('PB_KIND', 'probable')} row, measured again.** {outc}.' + (' ' + rec['alternate_dips_differ'] + '.' if twin else ''),
                      f"**Ephemeris:** P = {R['P']:.9f} ± {B.sig(R['eP'])} d, T0 = BTJD {R['T0']:.7f}; primary {R['depth_ppt']:.2f} ppt, {R['T14_h']:.2f} h, {R['good_events']} timed eclipses; sectors {rec['sectors']}." + (f" Sectors from 2026 full-frame images: {rec['sectors_2026']}." if fsec else ''),
                      f"**Evidence.** Timing RMS {R['timing_rms_min']:.2f} min. " + (f"Odd/even depths {oe['odd_ppt']:.1f} and {oe['even_ppt']:.1f} ppt ({oe['sigma']:+.1f}σ). " if oe.get('sigma') is not None else '') + B.pix_text(P),
                      f"**Catalogue row.** {r0['row_id']}, P = {r0['P_adopted']} d, {r0['depth_ppt']} ppt, {r0['method']}, added {r0['added']}.", '**Files:** [plot.png](plot.png) · [phot.json](phot.json) · [diff.json](diff.json)']
@@ -63,7 +63,7 @@ if __name__ == '__main__':
     for r in out:
         for k in r:
             if k not in cols: cols.append(k)
-    with open(f'{OUT}/probable-recheck.csv', 'w', newline='') as f:
+    with open(f"{OUT}/{os.environ.get('PB_OUT', 'probable-recheck.csv')}", 'w', newline='') as f:
         w = csv.DictWriter(f, cols, lineterminator='\n'); w.writeheader(); w.writerows(out)
     c = collections.Counter(r['outcome'].split(':')[0] for r in out); print(c)
     print(collections.Counter((r['method'][:30], r['outcome'].split(':')[0][:20]) for r in out).most_common(30))

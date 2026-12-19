@@ -6,7 +6,7 @@
 
 **Interpretation.** Discrete repeating eclipses.
 
-**Evidence.** QLP light curves in 5 sectors (14 to 81). Fitted 11 of 12 covered primaries, timing RMS 2.23 min. Odd/even depths 20.4 and 20.5 ppt (-0.2σ). Duration 7.70 h. Difference-image offsets from the Gaia position: s41 2.1″ (S/N 56, 3 events), s14 2.0″ (S/N 11, 2 events), s81 2.4″ (S/N 41, 2 events). 3×3 pixel aperture depths 18.6|18.3|19.3 ppt. No TIC contamination ratio.
+**Evidence.** QLP light curves in 5 sectors (14 to 81). Fitted 11 of 12 covered primaries, timing RMS 2.23 min. Odd/even depths 20.4 and 20.5 ppt (-0.2σ). Duration 7.70 h. Difference-image offsets from the catalogue position: s41 2.1″ (S/N 56, 3 events), s14 2.0″ (S/N 11, 2 events), s81 2.4″ (S/N 41, 2 events). 3×3 pixel aperture depths 18.6|18.3|19.3 ppt. No TIC contamination ratio.
 
 **Orbit comparison.** Gaia DR4 SB1, P = 8.3531828 ± 0.0009995 d. TESS differs by +1.70σ. Conjunction A, phase offset +0.00496 (expected error 0.01768 from the velocity amplitude and eccentricity errors; orbit covariance not used).
 

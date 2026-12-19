@@ -1,28 +1,28 @@
 # Gaia DR4 fold review of December 19, 2026
 
-This review measures the 1,235 leads of the S34EBs shortlist (Gaia DR4 spectroscopic orbits with P < 20 d whose QLP light curves showed a dip when folded on the Gaia period) and 44 ground-survey leads left without an image review on December 18. It finds recurring eclipses on the Gaia binary for 952 of the 1,235 stars: 813 confirmed and 139 probable. Of these, 873 are candidate additions (742 confirmed, 131 probable). **None is counted yet.** The catalogue services could not be reached from the machine this ran on, so the screen for earlier identifications is still to do, and no accepted register, count or release file is changed here.
+This review measures the 1,235 leads of the S34EBs shortlist (Gaia DR4 spectroscopic orbits with P < 20 d whose QLP light curves showed a dip when folded on the Gaia period) and 44 ground-survey leads left without an image review on December 18. It finds recurring eclipses on the Gaia binary for 955 of the 1,235 stars: 814 confirmed and 141 probable. Of these, 876 are candidate additions (743 confirmed, 133 probable). **None is counted yet.** The catalogue services could not be reached from the machine this ran on, so the screen for earlier identifications is still to do, and no accepted register, count or release file is changed here.
 
 [Candidate additions](host-stars.csv) · [Measurements and evidence](index.md) · [Not accepted](non-eclipse.csv) · [Ground-survey leads](ground-survey.csv)
 
 | Outcome | Stars | Table |
 |---|---:|---|
-| Candidate additions, confirmed | 742 | host-stars.csv |
-| Candidate additions, probable | 131 | host-stars.csv |
+| Candidate additions, confirmed | 743 | host-stars.csv |
+| Candidate additions, probable | 133 | host-stars.csv |
 | Carry a catalogue flag from the shortlist | 56 (52 confirmed, 4 probable) | catalogue-flags.csv |
 | Known eclipsing systems recovered | 16 (12 confirmed, 4 probable) | recoveries.csv |
 | Earlier house holds, measured again | 7 (all confirmed) | earlier-holds.csv |
 | Heartbeat-like or continuous variation | 92 | non-eclipse.csv |
 | Not established | 49 | non-eclipse.csv |
-| Missing light off the star | 4 | non-eclipse.csv |
+| Missing light off the star | 1 | non-eclipse.csv |
 | No repeating eclipse recovered | 138 | non-eclipse.csv |
 
-Of the 873 candidate additions, 708 carry the Kostov et al. (2025) table 2 machine flag and 20 more are TOIs; 145 have neither and would be new to every source checked so far.
+Of the 876 candidate additions, 711 carry the Kostov et al. (2025) table 2 machine flag and 20 more are TOIs; 145 have neither and would be new to every source checked so far.
 
 ## Timing and light loss
 
 Every QLP light curve on the public S3 mirror was used, 7,079 files for the 1,235 stars (471 listed files for sectors 99 to 104 are not on the mirror). SAP flux is normalised per orbit and binned to 10 minutes. A box search within ±0.0006 P of the listed fold period fixes the dip, and the same search at 60 unrelated periods gives its noise level. Each covered eclipse is then timed on its own with the star's fitted trapezoid, on the cadence of its own sector, and a line through the times gives the period and epoch. Listed folds at half the Gaia period are measured on the orbital period, so the other dip becomes the secondary. Depths at odd and even cycles are compared, and the best secondary is fitted.
 
-For stars with an orbital wave of at least a quarter of the dip, or 3 ppt, and for stars whose plain measurement fails a test that the wave-removed one passes, the first three orbital harmonics are fitted per sector with the eclipses masked and removed before the fit (406 candidate additions). `measured_on` says which measurement a row uses.
+For stars with an orbital wave of at least a quarter of the dip, or 3 ppt, and for stars whose plain measurement fails a test that the wave-removed one passes, the first three orbital harmonics are fitted per sector with the eclipses masked and removed before the fit (407 candidate additions). `measured_on` says which measurement a row uses.
 
 A dip is not treated as an eclipse when the brightening beside it exceeds 0.30 of its depth below 80 ppt (heartbeat-like), when it is over 12 h wide and under 15 ppt deep, when it is wider than 0.15 P, when the times scatter by more than 15 min and 0.15 of the duration, or when the folded depth is under 12σ.
 
@@ -42,9 +42,13 @@ The photometric period is compared with the Gaia DR4 period, and the eclipse epo
 
 For up to three sectors per star, one per cadence era where possible, an 11 × 11 pixel cutout of the full-frame cube is read from the S3 mirror by byte range. In-eclipse and out-of-eclipse frames at the measured ephemeris give a difference image per event, and a Gaussian fit gives the centre of the missing light. The star's expected position comes from the cube's own WCS at mid-sector and the Gaia DR4 coordinates moved with the TIC proper motion. On 582 isolated-star sectors this prediction matches the star's fitted image to 0.06 px in the median and 0.13 px at the 90th percentile. QLP's own SAP_X and SAP_Y are aperture centroids, pulled toward bright neighbours by up to a pixel in crowded fields, and should not be used as the star's position.
 
-A sector places the eclipse on the star when the difference image has S/N ≥ 5 and its centre is within 5.25″ (a quarter pixel) or 3σ of the Gaia position, and off the star when S/N ≥ 8 and the centre is more than 10.5″ away. A confirmed row needs two on-star sectors, none off, and a 3 × 3 pixel aperture depth above 5σ in two sectors. That aperture photometry is a second reduction of the same exposures. It is not an independent observation.
+A sector places the eclipse on the star when the difference image has S/N ≥ 5 and its centre is within 5.25″ (a quarter pixel) or 3σ of the Gaia position, and off the star when S/N ≥ 8 and the centre is more than 10.5″ away. A star counts as off when two sectors say so, or one does and none places it on the star.
 
-The Gaia archive was out of reach, so the neighbour light budget uses the TIC contamination ratio c. Neighbours hold c/(1 + c) of the light. For 221 candidate additions the dip is more than 1.2 times that, so no neighbour can make it. For the rest the placement rests on the difference images and the orbit tie, and each row says which.
+One mid-sector WCS does not always describe the pointing at the eclipse times. In some sectors the star's own image sits 10″ to 25″ from its WCS position while the missing light sits on that image. The check on the catalogue's confirmed rows exposed this: it first reported eleven confirmed systems as mixed, each with one high-S/N sector off by the same vector as the star itself. The star's image offset from its catalogue position is therefore compared across its sectors in sky coordinates. A sector whose offset departs from the star's median by more than 8″ is measured against the star's own image as well, takes the smaller of the two offsets, and is never counted as off. That happens in 3% to 5% of the imaged sectors, which includes crowded stars whose image centroid is itself unstable. The reports name these sectors.
+
+A confirmed row needs two on-star sectors, none off, and a 3 × 3 pixel aperture depth above 5σ in two sectors. That aperture photometry is a second reduction of the same exposures. It is not an independent observation.
+
+The Gaia archive was out of reach, so the neighbour light budget uses the TIC contamination ratio c. Neighbours hold c/(1 + c) of the light. For 223 candidate additions the dip is more than 1.2 times that, so no neighbour can make it. For the rest the placement rests on the difference images and the orbit tie, and each row says which.
 
 Confirmed rows need four timed eclipses in two sectors at 20σ. Every accepted row's folded curve was also looked at; 11 confirmed rows were moved to probable and 3 probable rows set aside on that look.
 
@@ -67,28 +71,34 @@ Confirmed rows need four timed eclipses in two sectors at 20σ. Every accepted r
 
 **Earlier holds.** Seven stars held earlier for an unresolved source or prior literature are measured again ([earlier-holds.csv](earlier-holds.csv)). The eclipses of TIC 229608810, 362220946, 219466076 and 194310833 match their own Gaia orbits in period and conjunction phase, which a neighbour's eclipses would not. The earlier decisions stand until the house looks.
 
-**Ground-survey leads.** Of the 44, the same measurement and pixel check place the eclipses on the star in two or more sectors for 17, leave 17 probable (few events, one sector, or alternate dips that differ and point to twice the period), and could not time two eclipses for 6. Three are off the star: TIC 93318615 (missing light 80″ away), TIC 24318948 (26″) and TIC 388013451 (14″ to 25″, with an unstable clock). TIC 265592269 is mixed. Their DR3 and DR4 eclipse-list checks were already clean in the December 18 query ledger.
+**Ground-survey leads.** Of the 44, the same measurement and pixel check place the eclipses on the star in two or more sectors for 18, leave 17 probable (few events, one sector, or alternate dips that differ and point to twice the period), and could not time two eclipses for 6. Three are off the star: TIC 93318615 (missing light 80″ away), TIC 24318948 (26″) and TIC 388013451 (14″ to 25″, with an unstable clock). Their DR3 and DR4 eclipse-list checks were already clean in the December 18 query ledger.
 
-## The catalogue's probable rows
+## The catalogue's own rows
 
-The same measurement was run on the 557 probable rows of the December 18 systems table that have a period ([probable-recheck.csv](probable-recheck.csv)): QLP from the mirror at the tabled period, the full-frame sectors 99 to 111 (1,756 more timed eclipses), and the pixel check against the table position. There is no Gaia tie here. A row passes when it has four timed eclipses in two sectors at 20σ, a clock within 15 min or a tenth of the duration, a period within 0.03% of the table, two sectors that place the missing light on the star, none that places it off, and an aperture depth above 5σ in two sectors.
+The same measurement was run on the rows of the December 18 systems table that have a period: QLP from the mirror at the tabled period, the full-frame sectors 99 to 111, and the pixel check against the table position. There is no Gaia tie here. A row passes when it has four timed eclipses in two sectors at 20σ, a clock within 15 min or a tenth of the duration, a period within 0.03% of the table, two sectors that place the missing light on the star, none that places it off, and an aperture depth above 5σ in two sectors. **This changes no tier.** Each probable row carries its own stated limitation, and the house decides which of them these tests answer.
 
-| Outcome | Rows |
-|---|---:|
-| Passes the physical tests here | 350 (122 with eclipses timed in 2026 sectors) |
-| Still probable, with the failing tests named | 146 |
-| Off the star | 14 |
-| Placement mixed between sectors | 4 |
-| Not measured (no QLP light curve on the mirror, or fewer than two timed eclipses) | 43 |
+| Outcome | Probable rows ([probable-recheck.csv](probable-recheck.csv)) | Confirmed rows ([confirmed-audit.csv](confirmed-audit.csv)) |
+|---|---:|---:|
+| Passes the physical tests here | 353 | 1,433 |
+| of those, with eclipses timed in 2026 sectors | 122 | 439 |
+| Falls short of a test, named in the table | 150 | 143 |
+| Off the star | 9 | 2 |
+| Placement mixed between sectors | 2 | 7 |
+| Not measured (no QLP light curve on the mirror, or fewer than two timed eclipses) | 43 | 39 |
+| Rows measured | 557 | 1,624 |
 
-This does not change any tier. Each probable row carries its own stated limitation, and the house decides which of them these tests answer. Ten passing rows have alternate dips that differ by more than 4σ and are flagged as likely at twice the tabled period. Five rows that passed the numbers were kept probable on a look at their folds.
+The full-frame sectors add 1,763 timed eclipses to the probable rows and 3,789 to the confirmed ones. Of the 143 confirmed rows that fall short, 100 have only two or three timed eclipses in the data reachable here.
 
-The off-star list recovers the four rows already known as blends, R731 (62″ to 66″), R778 (49″ to 111″), R1745 (17″ to 18″) and R1763 (32″), and R1728 (43″ to 46″), already traced to a neighbour. It adds R788 (TIC 1269035: 14″ to 15″ in three sectors at S/N above 100), R1539 (TIC 209135578: 48″ to 50″) and R1000 (TIC 380859887: 19″ to 25″). R788 is one of the rows whose Gaia orbit cannot host its eclipse; a neighbour 14″ away would explain that. R770, R776, R798 and R827 are weak cases, and R1727 and R1729 have one sector on the star and one off. Twenty rows fit a period more than 0.03% from the table, among them R1033 at 2.637608 d, which matches the settled value.
+**Probable rows off the star.** The list recovers the four rows already known as blends, R731 (62″ to 66″), R778 (49″ to 111″), R1745 (17″ to 18″) and R1763 (32″), and R1728 (43″ to 46″), already traced to a neighbour. It adds R788 (TIC 1269035: 14″ to 15″ in three sectors at S/N above 100), R1539 (TIC 209135578: 48″ to 50″) and R1000 (TIC 380859887: 19″ to 25″). R788 is one of the rows whose Gaia orbit cannot host its eclipse; a neighbour 14″ away would explain that. R827 is a weak case (one event at S/N 10), and R770 and R776 are mixed.
+
+**Confirmed rows off the star.** A20 (TIC 235666667, 26.38 d, 18 ppt) has its missing light 32″ to 49″ from the star in all three imaged sectors, one event each, at S/N 5, 9 and 21. A118 (TIC 64696335, 41.87 d, 6 ppt) sits 8″ to 18″ off in three single events at S/N 21, 15 and 8. Both deserve the house's own look before anything is said about them. Seven more have one weak sector off and the others on (A184, R391, R677, R733, R765, R835, R1915).
+
+**Periods.** Ten passing probable rows and 29 passing confirmed rows have alternate dips that differ by more than 4σ, which points to twice the tabled period. Twenty probable rows and three confirmed rows fit a period more than 0.03% from the table, among them R1033 at 2.637608 d, which matches the settled value. Five probable rows that passed the numbers were kept back on a look at their folds.
 
 ## Files
 
 Each star with an accepted or probable eclipse has a folder under `stars/` with a report, the timing and fold (`phot.json`), the pixel check with its cutouts (`diff.json`), the table row (`row.json`) and one plot: the fold over the orbit, the primary and the secondary, and for each imaged sector the star's image and the missing light, with a cross at the Gaia position and a ring at the fitted centre. The folds show the QLP light curves; the full-frame sectors enter through their eclipse times, listed in `phot.json` with their source.
 
-The scripts in `scripts/` are the ones that ran, in order: `dl_qlp.py`, `measure.py` (plain and `--pw`), `choose.py`, `pix.py`, `wcsmeta.py`, `pixwcs.py`, `ffi.py`, `extend.py`, `choose.py` and `pix.py` again for the extended stars, `final.py`, `final2.py`, `ground.py`, `pix_ground.py`, `build.py`, and for the catalogue's probable rows `dl_prob.py`, then `ground.py`, `ffi.py`, `extend.py` and `pix_ground.py` with `GBASE=p` and `GCSV=scripts/probable-rows-input.csv`, then `prob_build.py`. They need Python 3 with numpy and Pillow, the shortlist kit, and `tess_cube.py` and `ffi_wcs.py` from `reviews/duet-findings`. Their paths are those of the machine they ran on.
+The scripts in `scripts/` are the ones that ran, in order: `dl_qlp.py`, `measure.py` (plain and `--pw`), `choose.py`, `pix.py`, `wcsmeta.py`, `pixwcs.py`, `ffi.py`, `extend.py`, `choose.py` and `pix.py` again for the extended stars, `final.py`, `final2.py`, `ground.py`, `pix_ground.py`, `build.py`, and for the catalogue's own rows `dl_prob.py` and `dl_conf.py`, then `ground.py`, `ffi.py`, `extend.py` and `pix_ground.py` with `GBASE=p` or `c` and `GCSV` set to `scripts/probable-rows-input.csv` or `scripts/confirmed-rows-input.csv`, then `prob_build.py`. `etv.py` makes the timing notes. They need Python 3 with numpy and Pillow, the shortlist kit, and `tess_cube.py` and `ffi_wcs.py` from `reviews/duet-findings`. Their paths are those of the machine they ran on.
 
 Photometry comes from [QLP](https://archive.stsci.edu/hlsp/qlp) and the TESS full-frame cubes on the public STScI S3 mirror. Orbits are from the Gaia DR4 non-single-star table as packed in the shortlist kit.

@@ -83,9 +83,10 @@ def pix_text(P, m=None):
     parts, aps = [], []
     for s in (P or {}).get('sectors', []):
         if s.get('offset_wcs_arcsec') is None or not s.get('diff_fit'): continue
-        parts.append(f"s{s['sector']} {s['offset_wcs_arcsec']:.1f}″ (S/N {s.get('diff_peak_snr', 0):.0f}, {s.get('n_events_imaged', 0)} events)")
+        o_ = s.get('offset_sky_arcsec', s['offset_wcs_arcsec'])
+        parts.append(f"s{s['sector']} {o_:.1f}″ (S/N {s.get('diff_peak_snr', 0):.0f}, {s.get('n_events_imaged', 0)} events" + (f", cube WCS {s['pointing_arcsec']:.0f}″ from the star's image" if s.get('pointing_arcsec', 0) > 8 else '') + ')')
         if s.get('ap_depth_ppt') is not None: aps.append(f"{s['ap_depth_ppt']:.1f}")
-    return ('Difference-image offsets from the Gaia position: ' + ', '.join(parts) + '. ' if parts else 'No usable difference image. ') + (f"3×3 pixel aperture depths {'|'.join(aps)} ppt. " if aps else '')
+    return ('Difference-image offsets from the catalogue position: ' + ', '.join(parts) + '. ' if parts else 'No usable difference image. ') + (f"3×3 pixel aperture depths {'|'.join(aps)} ppt. " if aps else '')
 
 
 def phot_json(R):
@@ -145,6 +146,7 @@ if __name__ == '__main__':
         m = M[t]; tier = m['tier']
         mode = m['mode']; R = J(f"{D}/res{'_pw' if mode == 'pw' else ''}/{t}.json"); P = J(f'{D}/pix/{t}.json')
         g = (R or {}).get('gaia', {}) if R else {}
+        if P: F1.pix_summary(P)            # adds the pointing-corrected offsets to the sector records
         if tier not in ('confirmed', 'probable'):
             outc = {'not_eclipse': 'not an eclipse: heartbeat-like or continuous variation', 'not_established': 'not established', 'off_target': 'held: missing light off the star',
                     'none': 'no repeating eclipse recovered in the QLP light curves'}[tier]
@@ -233,7 +235,7 @@ if __name__ == '__main__':
         if len(R['sectors_with_eclipse']) < 2: why.append('one sector')
         if oe.get('sigma') is not None and abs(oe['sigma']) > 4: why.append(f"alternate dips differ by {oe['sigma']:+.1f}σ: twice the period is likely")
         if abs(R['P'] / float(r0['P_adopted']) - 1) > 3e-4: why.append('the fitted period moved from the November value')
-        if ps['far'] and len(ps['far']) >= len(ps['on']): outc = 'off target: the missing light sits on a neighbour'
+        if len(ps['far']) >= 2 or (ps['far'] and not ps['on']): outc = 'off target: the missing light sits on a neighbour'
         elif len(ps['on']) >= 2 and not ps['far'] and not why: outc = 'physically confirmed here: recurring eclipses placed on the star in two or more sectors'
         elif len(ps['on']) >= 1 and not ps['far']: outc = 'probable: ' + '; '.join(why + ([f"placed on the star in {len(ps['on'])} sector(s)"] if len(ps['on']) < 2 else []))
         else: outc = 'unresolved: ' + '; '.join(why + ['placement mixed between sectors' if ps['far'] else 'no usable placement'])

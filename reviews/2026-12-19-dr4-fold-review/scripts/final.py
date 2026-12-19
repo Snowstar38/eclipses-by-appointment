@@ -29,20 +29,53 @@ def hb_ratio(r):
     return float(max(L, R) / dep), float(min(L, R) / dep)
 
 
+_W = {}
+
+
+def sky_offsets(p):
+    """Offset of the missing light from the star, per sector, robust against a cube whose mid-sector WCS does not
+    describe the pointing at the eclipse times. In sky coordinates (cube CD matrix) the star's own image sits at a
+    fixed vector b from its catalogue position (zero for an isolated star, a blend's pull otherwise), the same in
+    every sector; b is the median over the star's sectors, and the offset is (missing light - star image) + b.
+    Returns per sector that offset and how far the star's image is from where b puts it (the cube's pointing error).
+    pix_summary uses the plain WCS offset unless the pointing error exceeds 8 arcsec."""
+    if not _W: _W.update(json.load(open(f'{D}/wcs.json')))
+    recs = []
+    for s in p.get('sectors', []):
+        w = _W.get(f"{s.get('sector')}-{s.get('cam')}-{s.get('ccd')}") if 'cam' in s else None
+        if not w or 'CD1_1' not in w or not s.get('diff_fit') or not s.get('direct_fit') or not s.get('wcs_xy'): continue
+        cd = np.array([[w['CD1_1'], w['CD1_2']], [w['CD2_1'], w['CD2_2']]]) * 3600.0
+        star = cd @ (np.array(s['direct_fit'][:2]) - np.array(s['wcs_xy'])); dif = cd @ (np.array(s['diff_fit'][:2]) - np.array(s['direct_fit'][:2]))
+        recs.append((s['sector'], star, dif))
+    if len(recs) < 2: return {}
+    stars = np.array([r[1] for r in recs])
+    if len(recs) == 2: b = stars[int(np.argmin(np.hypot(stars[:, 0], stars[:, 1])))]
+    else: b = np.median(stars, axis=0)
+    return {r[0]: (float(np.hypot(*(r[2] + b))), float(np.hypot(*(r[1] - b)))) for r in recs}
+
+
 def pix_summary(p):
-    out = dict(n=0, on=[], far=[], weak=[], ap=[], rows=[])
+    out = dict(n=0, on=[], far=[], weak=[], ap=[], rows=[], pointing=[])
     if not p or 'sectors' not in p: return out
+    so = sky_offsets(p)
     for s in p['sectors']:
         if 'error' in s or s.get('n_events_imaged', 0) == 0 or not s.get('diff_fit'): continue
         out['n'] += 1
         off = s.get('offset_wcs_arcsec'); snr = s.get('diff_peak_snr', 0); er = s.get('offset_err_arcsec') or 0.0
+        suspect = False
+        if s['sector'] in so and so[s['sector']][1] > 8.0 and off is not None:
+            # this cube's WCS puts the star more than 8 arcsec from where its image sits relative to the star's other
+            # sectors: measure against the star's own image instead, and never call such a sector off the star
+            off2, perr = so[s['sector']]; s['pointing_arcsec'] = perr
+            if off2 < off: off = off2; s['offset_sky_arcsec'] = off2       # the smaller of the two: either reference may be the faulty one
+            out['pointing'].append(s['sector']); suspect = True
         glob_pk = s.get('diff_peak_all_xy') == s.get('diff_peak_xy')
         rec = dict(sector=s['sector'], off=off, offd=s.get('offset_arcsec'), err=s.get('offset_err_arcsec'), snr=snr, nev=s['n_events_imaged'], glob=glob_pk,
                    ap=s.get('ap_depth_ppt'), eap=s.get('ap_edepth_ppt'))
         out['rows'].append(rec)
         if off is None: continue
         if snr >= 5 and off <= max(5.25, 3 * er): out['on'].append(s['sector'])
-        elif snr >= 8 and off > max(10.5, 3 * er): out['far'].append(s['sector'])
+        elif snr >= 8 and off > max(10.5, 3 * er) and not suspect: out['far'].append(s['sector'])
         else: out['weak'].append(s['sector'])
         if s.get('ap_depth_ppt') is not None and s.get('ap_edepth_ppt') and s['ap_depth_ppt'] / s['ap_edepth_ppt'] >= 5: out['ap'].append(s['sector'])
     return out
@@ -79,7 +112,7 @@ def decide(t, row, ch, R, Rstd, P, hits, toi):
         f['why'] = '; '.join(notecl); return f
     if not tieP or not tiePh:
         f['tier'] = 'not_established'; f['why'] = 'clock does not match the Gaia orbit (' + ('period ' if not tieP else '') + ('phase' if not tiePh else '') + ')'; return f
-    if ps['far'] and len(ps['far']) >= len(ps['on']):
+    if len(ps['far']) >= 2 or (ps['far'] and not ps['on']):
         f['tier'] = 'off_target'; f['why'] = 'missing light centred more than 10.5 arcsec from the star in sectors ' + '|'.join(map(str, ps['far'])); return f
     strong = (R['good_events'] >= 4 and len(R['sectors_with_eclipse']) >= 2 and R['depth_snr'] >= 20 and (R['odd_even']['sigma'] is None or abs(R['odd_even']['sigma']) <= 4)
               and abs(g['dP_sigma']) <= 3.5 and abs(dph) <= max(0.03, 3.5 * g.get('sig_est', 0)))

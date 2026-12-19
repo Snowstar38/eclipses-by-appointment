@@ -6,7 +6,7 @@
 
 **Interpretation.** Discrete repeating eclipses. Measured after removing an orbital wave of 5.5 ppt. Secondary eclipse of 6.65 ppt at phase 0.5000.
 
-**Evidence.** QLP light curves in 3 sectors (55 to 92). Fitted 12 of 12 covered primaries, timing RMS 0.76 min. Odd/even depths 100.8 and 99.2 ppt (+0.9σ). Duration 4.26 h. Difference-image offsets from the Gaia position: s82 1.0″ (S/N 224, 5 events), s55 1.2″ (S/N 126, 2 events), s92 1.3″ (S/N 257, 5 events). 3×3 pixel aperture depths 58.9|58.1|70.5 ppt. TIC contamination ratio 0.218: neighbours hold 179.1 ppt of the light, so the light budget alone does not exclude them; placement rests on the difference images and the orbit tie.
+**Evidence.** QLP light curves in 3 sectors (55 to 92). Fitted 12 of 12 covered primaries, timing RMS 0.76 min. Odd/even depths 100.8 and 99.2 ppt (+0.9σ). Duration 4.26 h. Difference-image offsets from the catalogue position: s82 1.0″ (S/N 224, 5 events), s55 1.2″ (S/N 126, 2 events), s92 1.3″ (S/N 257, 5 events). 3×3 pixel aperture depths 58.9|58.1|70.5 ppt. TIC contamination ratio 0.218: neighbours hold 179.1 ppt of the light, so the light budget alone does not exclude them; placement rests on the difference images and the orbit tie.
 
 **Orbit comparison.** Gaia DR4 SB1, P = 5.1397662 ± 0.0003890 d. TESS differs by -0.35σ. Conjunction A, phase offset -0.00406 (expected error 0.01145 from the velocity amplitude and eccentricity errors; orbit covariance not used).
 

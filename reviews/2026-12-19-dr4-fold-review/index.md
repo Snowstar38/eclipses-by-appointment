@@ -773,6 +773,7 @@
 | [234065541](stars/234065541/REPORT.md) | confirmed | candidate-addition | 5.085338212 | 15.88 | 13 |
 | [211194850](stars/211194850/REPORT.md) | confirmed | candidate-addition | 1.944958578 | 4.52 | 28 |
 | [316316108](stars/316316108/REPORT.md) | confirmed | candidate-addition | 7.501988366 | 6.98 | 8 |
+| [189996573](stars/189996573/REPORT.md) | confirmed | candidate-addition | 1.603182617 | 4.93 | 80 |
 | [369672661](stars/369672661/REPORT.md) | confirmed | candidate-addition | 8.942058131 | 6.52 | 5 |
 | [301900477](stars/301900477/REPORT.md) | confirmed | candidate-addition | 4.454100383 | 9.71 | 27 |
 | [332350266](stars/332350266/REPORT.md) | confirmed | candidate-addition | 10.683916257 | 8.43 | 8 |
@@ -817,6 +818,7 @@
 | [52555068](stars/52555068/REPORT.md) | confirmed | candidate-addition | 2.624163720 | 8.51 | 15 |
 | [165655125](stars/165655125/REPORT.md) | probable | catalogue-flag | 11.210172458 | 395.46 | 3 |
 | [81104046](stars/81104046/REPORT.md) | probable | candidate-addition | 17.320346821 | 159.36 | 6 |
+| [13723846](stars/13723846/REPORT.md) | probable | candidate-addition | 15.111952229 | 296.40 | 3 |
 | [178145249](stars/178145249/REPORT.md) | probable | candidate-addition | 19.934527650 | 281.00 | 2 |
 | [268913734](stars/268913734/REPORT.md) | probable | candidate-addition | 9.954907638 | 228.20 | 16 |
 | [56939500](stars/56939500/REPORT.md) | probable | candidate-addition | 19.447022857 | 133.50 | 3 |
@@ -873,6 +875,7 @@
 | [407048527](stars/407048527/REPORT.md) | probable | candidate-addition | 7.444537433 | 58.49 | 2 |
 | [309153030](stars/309153030/REPORT.md) | probable | candidate-addition | 4.715157455 | 112.20 | 3 |
 | [327075390](stars/327075390/REPORT.md) | probable | candidate-addition | 6.531496222 | 71.18 | 3 |
+| [404516445](stars/404516445/REPORT.md) | probable | candidate-addition | 18.708728415 | 164.52 | 3 |
 | [415338373](stars/415338373/REPORT.md) | probable | candidate-addition | 15.609602533 | 51.50 | 3 |
 | [36828508](stars/36828508/REPORT.md) | probable | candidate-addition | 9.642472087 | 100.47 | 7 |
 | [125177370](stars/125177370/REPORT.md) | probable | candidate-addition | 17.360534150 | 133.11 | 3 |
@@ -916,7 +919,6 @@
 | [96122461](stars/96122461/REPORT.md) | probable | candidate-addition | 5.200430852 | 10.23 | 20 |
 | [24082628](stars/24082628/REPORT.md) | probable | candidate-addition | 15.507984858 | 6.07 | 3 |
 | [305686480](stars/305686480/REPORT.md) | probable | candidate-addition | 5.717038867 | 22.51 | 6 |
-| [189996573](stars/189996573/REPORT.md) | probable | candidate-addition | 1.603182617 | 4.93 | 80 |
 | [110909908](stars/110909908/REPORT.md) | probable | candidate-addition | 2.581381313 | 27.31 | 51 |
 | [28291395](stars/28291395/REPORT.md) | probable | candidate-addition | 17.092995667 | 11.97 | 4 |
 | [275073967](stars/275073967/REPORT.md) | probable | candidate-addition | 12.743136637 | 3.83 | 13 |
@@ -936,6 +938,7 @@
 | [252955102](stars/252955102/REPORT.md) | probable | candidate-addition | 1.327532877 | 6.32 | 22 |
 | [380671368](stars/380671368/REPORT.md) | probable | candidate-addition | 4.068624034 | 4.45 | 13 |
 | [279851358](stars/279851358/REPORT.md) | probable | candidate-addition | 18.895631946 | 5.86 | 2 |
+| [110972589](stars/110972589/REPORT.md) | probable | candidate-addition | 14.768944931 | 12.58 | 3 |
 | [260767135](stars/260767135/REPORT.md) | probable | candidate-addition | 5.077003901 | 3.12 | 15 |
 | [22522896](stars/22522896/REPORT.md) | probable | candidate-addition | 7.429142847 | 6.98 | 6 |
 | [128449971](stars/128449971/REPORT.md) | probable | candidate-addition | 12.706051340 | 3.95 | 4 |

@@ -6,7 +6,7 @@
 
 **Interpretation.** Discrete repeating eclipses. Measured after removing an orbital wave of 1.7 ppt. A brightening beside the eclipse suggests tidal (heartbeat) light on an eccentric orbit. Probable: by eye: shallow dip on a sloping, noisy fold; 47 of 82 covered events timed.
 
-**Evidence.** QLP light curves in 9 sectors (15 to 83). Fitted 47 of 82 covered primaries, timing RMS 7.12 min. Odd/even depths 5.3 and 5.3 ppt (-0.1σ). Duration 1.75 h. Difference-image offsets from the Gaia position: s83 1.7″ (S/N 10, 10 events), s55 4.4″ (S/N 11, 6 events), s15 7.4″ (S/N 3, 2 events). 3×3 pixel aperture depths 4.1|5.9|4.0 ppt. TIC contamination ratio 0.182: neighbours hold 153.9 ppt of the light, so the light budget alone does not exclude them; placement rests on the difference images and the orbit tie.
+**Evidence.** QLP light curves in 9 sectors (15 to 83). Fitted 47 of 82 covered primaries, timing RMS 7.12 min. Odd/even depths 5.3 and 5.3 ppt (-0.1σ). Duration 1.75 h. Difference-image offsets from the catalogue position: s83 1.7″ (S/N 10, 10 events), s55 4.4″ (S/N 11, 6 events), s15 7.4″ (S/N 3, 2 events). 3×3 pixel aperture depths 4.1|5.9|4.0 ppt. TIC contamination ratio 0.182: neighbours hold 153.9 ppt of the light, so the light budget alone does not exclude them; placement rests on the difference images and the orbit tie.
 
 **Orbit comparison.** Gaia DR4 SB1, P = 2.3311991 ± 0.0000936 d. TESS differs by -2.72σ. Conjunction A, phase offset +0.02357 (expected error 0.02049 from the velocity amplitude and eccentricity errors; orbit covariance not used).
 

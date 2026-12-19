@@ -6,7 +6,7 @@
 
 **Interpretation.** Discrete repeating eclipses. Secondary eclipse of 3.32 ppt at phase 0.5007.
 
-**Evidence.** QLP light curves in 3 sectors (13 to 93). Aperture photometry from the full-frame cubes adds sectors 103|104 with 6 of the timed eclipses. QLP alone gave P = 5.5362205 d from 13 eclipses. Fitted 19 of 19 covered primaries, timing RMS 0.87 min. Odd/even depths 48.7 and 49.0 ppt (-0.3σ). Duration 3.58 h. Difference-image offsets from the Gaia position: s66 1.9″ (S/N 95, 5 events), s13 3.1″ (S/N 64, 3 events), s93 1.8″ (S/N 94, 4 events). 3×3 pixel aperture depths 54.5|53.5|53.9 ppt. TIC contamination ratio 0.026: all neighbours together hold 25.2 ppt of the light, too little for the dip.
+**Evidence.** QLP light curves in 3 sectors (13 to 93). Aperture photometry from the full-frame cubes adds sectors 103|104 with 6 of the timed eclipses. QLP alone gave P = 5.5362205 d from 13 eclipses. Fitted 19 of 19 covered primaries, timing RMS 0.87 min. Odd/even depths 48.7 and 49.0 ppt (-0.3σ). Duration 3.58 h. Difference-image offsets from the catalogue position: s66 1.9″ (S/N 95, 5 events), s13 3.1″ (S/N 64, 3 events), s93 1.8″ (S/N 94, 4 events). 3×3 pixel aperture depths 54.5|53.5|53.9 ppt. TIC contamination ratio 0.026: all neighbours together hold 25.2 ppt of the light, too little for the dip.
 
 **Orbit comparison.** Gaia DR4 SB1, P = 5.5372155 ± 0.0006287 d. TESS differs by -1.58σ. Conjunction A, phase offset -0.00664 (expected error 0.02038 from the velocity amplitude and eccentricity errors; orbit covariance not used).
 
