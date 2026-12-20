@@ -4,6 +4,8 @@
 
 **All 400 await review.** These are the next leads after [the 540-star review](../2026-12-20-orbit-recheck/index.md). None was in that queue or in the 3,456 accepted systems at [9c3ce0b](https://github.com/Snowstar38/eclipses-by-appointment/tree/9c3ce0ba3d16268c440d3d143291b3138b8a6324). Six have [earlier reports](catalogs/register.csv) with paths from the repository root. Check for later work before assigning credit or a new number. Keep TIC and Gaia IDs as strings.
 
+**SIMBAD correction.** If you downloaded commit 991d78a15, replace [simbad.csv](catalogs/simbad.csv), [coverage.csv](catalogs/coverage.csv) and [start.csv](start.csv) or download the refreshed ZIP. The first export treated degrees as arcseconds. All 400 cones have now been checked and each returned position independently matched with Astropy. The other measurements and ranks are unchanged.
+
 ## Pick up one batch
 
 1. Unzip review.zip and open **inspect.html** locally. It contains the image viewer and can also be [downloaded separately](https://github.com/Snowstar38/eclipses-by-appointment/raw/refs/heads/main/reviews/2026-12-20-next-400/inspect.html). Use the arrows or type a TIC. [start.csv](start.csv) follows the original rank. Two reviewers can split odd and even batch numbers.
@@ -27,7 +29,7 @@ The 299 timed targets have 782 pairs of direct and missing-light images from 2,6
 
 ## Catalogue checks
 
-- [Coverage](catalogs/coverage.csv) records the Gaia DR3 and DR4 identity and variability checks, the event clock or initial fallback, and survey queries. All 400 have VizieR [VSX](catalogs/variables.csv) within 150 arcseconds (2026-10-18 edition) and [ATLAS, ZTF and Kepler](catalogs/survey.csv) within 30 arcseconds. Direct VSX was not used. [SIMBAD](catalogs/simbad.csv) returned 20-arcsecond searches for the first 120 targets before the service became unavailable. Blank coverage is unknown.
+- [Coverage](catalogs/coverage.csv) records the Gaia DR3 and DR4 identity and variability checks, the event clock or initial fallback, and survey queries. All 400 have VizieR [VSX](catalogs/variables.csv) within 150 arcseconds (2026-10-18 edition) and [ATLAS, ZTF and Kepler](catalogs/survey.csv) within 30 arcseconds. Direct VSX was not used. [SIMBAD](catalogs/simbad.csv) covers all 400 targets within 20 arcseconds, with 356 nearby records across 308 fields. The simbad_rows column in start.csv counts these records. The SIMBAD object type belongs to the listed position. Check its separation before associating it with the target.
 - [Local crossmatches](catalogs/matches.csv) include exact identifiers and positions within 30 arcseconds in the [previous review’s comparison tables](../2026-12-20-orbit-recheck/catalogs/README.md). [Paper matches](catalogs/papers.csv) include Tarrants and Mendes, Callahan et al. and the register. Candidate flags alone do not settle credit.
 - [IJspeert et al. 2024](catalogs/obaf.csv) includes year-specific QLP and SPOC periods and epochs within 150 arcseconds, compared with the initial orbital fold. Recompute against the final clock. [Gaia neighbours](catalogs/gaia-neighbours.csv) checks DR3 field IDs against DR4 eclipsing binaries. [TESS and ExoFOP](catalogs/tess.csv) and [422 threshold crossings](catalogs/all-tces.csv) cover 324 validation products on 122 targets. Repeated products can describe one signal.
 - These are bounded searches. A missing match cannot establish priority. See the [parent review](../2026-12-20-orbit-recheck/index.md) for the methods and source acknowledgements.
