@@ -7,16 +7,18 @@ B = 'https://stpubdata.s3.amazonaws.com/mast/hlsp/qlp/'
 C = os.path.expanduser('~/.cache/eba-qlp')
 
 
-def url(s, tic):
+def url(s, tic, v=1):
     t = f'{tic:016d}'
-    return f'{B}s{s:04d}/{t[0:4]}/{t[4:8]}/{t[8:12]}/{t[12:16]}/hlsp_qlp_tess_ffi_s{s:04d}-{t}_tess_v01_llc.fits'
+    return f'{B}s{s:04d}/{t[0:4]}/{t[4:8]}/{t[8:12]}/{t[12:16]}/hlsp_qlp_tess_ffi_s{s:04d}-{t}_tess_v{v:02d}_llc.fits'
 
 
 def fetch(s, tic):
     os.makedirs(C, exist_ok=True); p = f'{C}/{tic}-{s}.fits'
     if os.path.exists(p): return p if os.path.getsize(p) > 0 else None
-    try: open(p, 'wb').write(urllib.request.urlopen(url(s, tic), timeout=60).read()); return p
-    except Exception: open(p, 'wb').close(); return None
+    for v in (1, 2):                      # sectors 74-79 are on the bucket as v02 only
+        try: open(p, 'wb').write(urllib.request.urlopen(url(s, tic, v), timeout=60).read()); return p
+        except Exception: pass
+    open(p, 'wb').close(); return None
 
 
 def _hdr(b, off):

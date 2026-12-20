@@ -13,7 +13,14 @@ that in three regimes:
                      fall back to 1.5 times the Roemer delay, which leaves 1.6 min rms against the
                      re-times (timing/clock_model_check.py), so
                      those times also get S1415_FALLBACK_ERR_MIN added in quadrature.
-  everything else  : barycentric (BTJD).
+  sector 80        : late by 0-3.4 min, by camera (camera 1 about 0, 2 about 1.5, 3 about 2.6, 4 about 3.3 min);
+                     about (203.8 + 0.268 roemer_s) s, rms 20 s (timing/qlp_s80_clock.py).
+  sector 85        : on some CCDs the second orbit (BTJD > 3623.4) runs 1.8-2.6 min early; not modelled here,
+                     so those times get S85_ERR_MIN added in quadrature (timing/qlp_clock_audit.py).
+  Where timing/qlp-cube-clock.csv holds the star-sector (QLP TIME against the full-frame cube's frame times,
+  timing/qlp_cube_clock.py), that measurement is used instead in sectors 14, 15, 80, 83 and 85, with
+  CUBE_ERR_MIN (s14-15) or nothing added.
+  everything else  : barycentric (BTJD); every sector to 98 matches the cube frame times to a few seconds.
 SPOC two-minute and TESS-SPOC times are barycentric in every sector; pass spoc=True for them.
 correction_min(sector, btjd, ra, dec, tic=None, spoc=False) returns the minutes to subtract;
 extra_err_min(sector, tic=None, spoc=False) the timing error to add in quadrature.
@@ -25,6 +32,10 @@ import pandas as pd
 FROZEN_BTJD = 4069.5
 S1415_FALLBACK_FACTOR = 1.5
 S1415_FALLBACK_ERR_MIN = 1.6
+S85_ERR_MIN = 1.5
+S85_ORBIT2_BTJD = 3623.4
+CUBE_SECTORS = (14, 15, 80, 83, 85)
+CUBE_ERR_MIN = {14: 0.65, 15: 0.65}
 _HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -61,15 +72,39 @@ def correction_min(sector, btjd, ra, dec, tic=None, spoc=False):
     for s_ in (14, 15):
         sh = S1415_SHIFT_MIN.get((str(tic), s_)) if tic is not None else None
         c = np.where(sector == s_, -sh if sh is not None else S1415_FALLBACK_FACTOR * rm, c)
+    c = np.where(sector == 80, (203.8 + 0.268 * rm * 60) / 60, c)
+    if tic is not None:
+        for s_ in CUBE_SECTORS:
+            m = sector == s_
+            if m.any() and (str(tic), s_) in _cube():
+                c = np.where(m, _cc.correction_s(_cube(), tic, s_, btjd) / 60, c)
     return np.where(spoc, 0.0, c)
 
 
-def extra_err_min(sector, tic=None, spoc=False):
-    sector = np.atleast_1d(np.asarray(sector))
-    fb = np.isin(sector, (14, 15)) & ~np.asarray(spoc, bool)
+_CUBE = None
+
+
+def _cube():
+    global _CUBE, _cc
+    if _CUBE is None:
+        import importlib, sys
+        sys.path.insert(0, _HERE); _cc = importlib.import_module('qlp_cube_clock') if os.path.exists(os.path.join(_HERE, 'qlp-cube-clock.csv')) else None
+        _CUBE = _cc.load() if _cc else {}
+    return _CUBE
+
+
+def extra_err_min(sector, tic=None, spoc=False, btjd=None):
+    sector = np.atleast_1d(np.asarray(sector)); sp = np.asarray(spoc, bool)
+    fb = np.isin(sector, (14, 15)) & ~sp
+    cube = np.zeros(len(sector), bool)
     if tic is not None:
-        fb &= ~np.array([(str(tic), int(s)) in S1415_SHIFT_MIN for s in sector])
-    return np.where(fb, S1415_FALLBACK_ERR_MIN, 0.0)
+        cube = np.array([int(s) in CUBE_SECTORS and (str(tic), int(s)) in _cube() for s in sector])
+        fb &= ~np.array([(str(tic), int(s)) in S1415_SHIFT_MIN for s in sector]) & ~cube
+    e = np.where(fb, S1415_FALLBACK_ERR_MIN, 0.0)
+    e = np.where(cube & ~sp, [CUBE_ERR_MIN.get(int(s), 0.0) for s in sector], e)
+    if btjd is not None:
+        e = np.where((sector == 85) & (np.atleast_1d(btjd) > S85_ORBIT2_BTJD) & ~cube & ~sp, S85_ERR_MIN, e)
+    return e
 
 
 def positions():
