@@ -74,3 +74,23 @@ cols = ['review_id', 'tic', 'P', 'n_sectors', 'span_yr', 'chi2_line', 'dof_line'
 print(O[cols].to_string(index=False, float_format=lambda v: f'{v:.3g}'))
 good = O[(O.dof_ltt >= 2) & (O.chi2_ltt / O.dof_ltt.clip(lower=1) < 3) & ~O.Pout_at_edge]
 print(f'\ncircular light-travel orbit within the baseline, chi2/dof < 3 with >= 2 dof: {len(good)}: ' + ', '.join(good.review_id))
+
+# Forecasts: for the systems whose two eclipses move together or whose curve is smooth, the circular orbit's prediction at
+# the middle of each coming TESS sector that tess-point lists (sector mid-times taken as BTJD 4358 + 27.3 (s - 110)),
+# against the line alone; both relative to the line fitted with the orbit.
+try:
+    from tess_stars2px import tess_stars2px_function_entry as t2p
+    H = pd.read_csv(os.path.join(HERE, '..', '..', '2026-12-19-dr4-adjudication', 'host-stars.csv'), encoding='utf-8-sig', dtype={'tic': str}).set_index('tic')
+    print('\nForecasts (orbit minus line, min) for coming TESS sectors:')
+    for r in O[O.review_id.isin(['R2087', 'R2041', 'R2461', 'R2586', 'R2466', 'R2856', 'R2734', 'R2909', 'R2549', 'R2234'])].itertuples():
+        h = H.loc[r.tic]; o = t2p(int(r.tic), h.ra_deg, h.dec_deg); fut = sorted({int(s) for s in o[3] if s > 111})
+        if not fut: print(f'  {r.review_id}: no TESS sector after 111 in tess-point'); continue
+        q = S[S.tic == r.tic]; t = q.btjd.values; y = q.oc_min.values; e = q.err_min.values; x = (t - 3000) / 1000; one = np.ones_like(x)
+        ph = 2 * np.pi * t / r.Pout_d; cc, cf = lsq(y, e, np.vstack([one, x, np.sin(ph), np.cos(ph)]).T)
+        out_ = []
+        for s in fut:
+            tm = 4358 + 27.3 * (s - 110); p = 2 * np.pi * tm / r.Pout_d
+            out_.append(f's{s} {cf[2] * np.sin(p) + cf[3] * np.cos(p):+.1f}')
+        print(f'  {r.review_id} (orbit {r.Pout_d:.0f} d): ' + ', '.join(out_))
+except ImportError:
+    pass
