@@ -1,0 +1,31 @@
+R012 / TIC 339787086: 48 eclipse times (26 P, 22 S), sectors [14, 40, 54, 81]; inner masses from DR4 SB2 (i = 90): m1 1.469, m2 1.328 Msun
+Outer-orbit sign check: model pair velocity vs DR4 Keplerian curve, correlation +1.000 (m3 0.9 Msun gives K 13.6 km/s)
+Two bodies (Keplerian pair): chi2 9195 for 48 times
+line: chi2 9195 for 45
+line + DR4 light travel: chi2 4427 for 45
+Coplanar, edge-on three-body fit: chi2 times 30.5 for 48 times; priors chi2 1.2 (P2, e2, w2, T2, K pulls -0.3, +0.4, +0.0, +0.7, +0.7)
+   P2 274.85 d, e2 0.468, w2 329.6 deg, T2 1062.0, m3 0.938 Msun, model K 14.45 km/s; inner P1 3.779287, e1 0.0039
+   residuals by sector (mean, rms; min): s14 +0.09, 0.36; s40 -0.08, 0.43; s54 -0.07, 0.36; s81 +0.08, 0.38
+Tilted outer orbits (outer inclination, node on the sky relative to the pair's; rest refitted): chi2 total / times
+  inc2  90.0  node  +5.0  mutual   5.0 deg:    31.8 /    30.5   m3 0.94  e2 0.469  pair di/dt -0.149 deg/yr
+  inc2  85.0  node  +0.0  mutual   5.0 deg:    31.8 /    30.6   m3 0.94  e2 0.472  pair di/dt +0.000 deg/yr
+  inc2  90.0  node +10.0  mutual  10.0 deg:    32.3 /    30.9   m3 0.94  e2 0.478  pair di/dt -0.297 deg/yr
+  inc2  80.0  node  +0.0  mutual  10.0 deg:    32.3 /    30.8   m3 0.97  e2 0.475  pair di/dt +0.001 deg/yr
+  inc2  77.0  node  +0.0  mutual  13.0 deg:    33.1 /    31.2   m3 1.00  e2 0.480  pair di/dt +0.001 deg/yr
+  inc2 103.0  node  +0.0  mutual  13.0 deg:    33.2 /    31.2   m3 1.00  e2 0.479  pair di/dt -0.001 deg/yr
+  inc2  77.0  node -15.0  mutual  19.8 deg:    34.4 /    32.1   m3 0.95  e2 0.522  pair di/dt +0.450 deg/yr
+  inc2  90.0  node +20.0  mutual  20.0 deg:    35.8 /    32.5   m3 0.99  e2 0.490  pair di/dt -0.594 deg/yr
+  inc2  70.0  node  +0.0  mutual  20.0 deg:    37.8 /    33.8   m3 1.10  e2 0.492  pair di/dt +0.003 deg/yr
+  inc2  77.0  node +15.0  mutual  19.8 deg:    38.4 /    33.5   m3 1.08  e2 0.470  pair di/dt -0.450 deg/yr
+  inc2  60.0  node  +0.0  mutual  30.0 deg:    72.8 /    54.7   m3 1.47  e2 0.511  pair di/dt +0.012 deg/yr
+  inc2  90.0  node +40.0  mutual  40.0 deg:    75.8 /    35.6   m3 1.26  e2 0.585  pair di/dt -1.308 deg/yr
+Best tilted fit, all free: chi2 times 30.5 for 48 times; priors chi2 1.3 (P2, e2, w2, T2, K pulls -0.3, +0.4, +0.0, +0.7, +0.7)
+   P2 274.85 d, e2 0.469, w2 329.8 deg, T2 1062.0, m3 0.945 Msun, model K 14.54 km/s; inner P1 3.779288, e1 0.0039; outer inc 90.0 deg, node +5.0 deg
+   residuals by sector (mean, rms; min): s14 +0.09, 0.36; s40 -0.08, 0.43; s54 -0.07, 0.36; s81 +0.08, 0.38
+   pair inclination in the best tilted fit: BTJD 1690: i1 90.36 deg; BTJD 2410: i1 90.09 deg; BTJD 2790: i1 89.89 deg; BTJD 3530: i1 89.61 deg; BTJD 4400: i1 89.19 deg
+Durations: a 14.39 Rsun, R1 + R2 ~ 2.62 Rsun, impact parameter ~ 1.77 Rsun (0.68 of R1 + R2); d ln T14 / di ~ -11.9 % per degree, so 0.08 +- 0.10 %/yr allows |di/dt| < 0.023 deg/yr (2 sigma)
+Forecast, coplanar model, primary O-C against the mean ephemeris (P 3.7794089, T0 2.66210), every 60 d: BTJD 4402 +15.3; BTJD 4462 +12.4; BTJD 4523 +6.2; BTJD 4583 +0.1; BTJD 4644 +10.9; BTJD 4704 +15.8; BTJD 4765 +10.7; BTJD 4825 +4.2; BTJD 4886 +0.9; BTJD 4946 +17.1; BTJD 5007 +14.9; BTJD 5067 +8.8; BTJD 5128 +2.5
+   range BTJD 4400-5130: -0.5 to +17.4 min; steepest change 1.69 min per cycle
+Convention check, outer omega + 180 deg (prior and start): chi2 times 90.3 for 48 times; priors chi2 12.7 (P2, e2, w2, T2, K pulls -0.9, +1.8, -0.2, +1.0, +2.7)
+   P2 274.77 d, e2 0.612, w2 147.3 deg, T2 1064.8, m3 0.989 Msun, model K 16.87 km/s; inner P1 3.779127, e1 0.0043
+   residuals by sector (mean, rms; min): s14 +0.59, 0.79; s40 -0.41, 0.63; s54 -0.21, 0.47; s81 +0.27, 0.78
