@@ -1,0 +1,48 @@
+photocentre a0 = 1.169 au; a0 sin i / c = 9.69 min; delay over the orbit spans 13.76 min
+linear ephemeris only: chi2 2484.1 / 50
+  s13: mean O-C -6.96 +- 0.24 min, n 9
+  s27: mean O-C +1.05 +- 0.18 min, n 8
+  s67: mean O-C +6.01 +- 0.16 min, n 6
+  s101: mean O-C -0.35 +- 0.16 min, n 8
+  s102: mean O-C -1.57 +- 0.18 min, n 6
+  s103: mean O-C -1.04 +- 0.14 min, n 8
+  s104: mean O-C -0.48 +- 0.16 min, n 7
+Gaia orbit as published, scale +1: chi2 10516.5 / 50  (s13 -12.30, s27 +0.07, s67 +13.89, s101 -1.72, s102 -2.72, s103 -1.97, s104 -1.19)
+Gaia orbit as published, scale -1: chi2 479.3 / 50  (s13 -1.63, s27 +2.03, s67 -1.87, s101 +1.03, s102 -0.43, s103 -0.11, s104 +0.23)
+scale free, elements held: s -0.83 +- 0.05 (errors x sqrt(8.06)); chi2 394.9 / 49
+free scale, Gaia priors: s -1.68 +- 0.15; P 2736 +- 28; Tp 424 +- 10; e 0.703; w 354.1; chi2 times 207.8 / 49
+control, periastron scrambled (2000): chi2 <= 479.3 in 0.135; median 934.0
+flank re-times (37): linear chi2 8027.6; scale +1 chi2 30783.2; scale -1 chi2 1398.5
+  flank, scale free: s -0.91 +- 0.07; chi2 1334.7 / 34
+delay on the flipped branch (scale -1) at each sector, relative to the orbit's mean:
+  s13 BTJD 1668: -3.32 min
+  s27 BTJD 2049: -0.06 min
+  s67 BTJD 3139: +5.59 min
+  s101 BTJD 4113: -6.53 min
+  s102 BTJD 4141: -6.37 min
+  s103 BTJD 4166: -6.23 min
+  s104 BTJD 4192: -6.08 min
+next periastron BTJD 6229 (+- 5); delay forecast, scale -1:
+  BTJD 4400: -4.65 min
+  BTJD 4600: -3.08 min
+  BTJD 4800: -1.38 min
+  BTJD 5000: +0.37 min
+  BTJD 5200: +2.10 min
+  BTJD 5400: +3.74 min
+  BTJD 5600: +5.15 min
+  BTJD 6000: +5.93 min
+profile of the scale, Gaia priors (chi2 times + priors):
+  s -2.50: chi2 320.5 (times 282.3); P 2680
+  s -2.00: chi2 229.4 (times 225.4); P 2722
+  s -1.68: chi2 209.8 (times 207.8); P 2736
+  s -1.50: chi2 216.2 (times 212.9); P 2746
+  s -1.25: chi2 248.5 (times 242.7); P 2767
+  s -1.00: chi2 310.7 (times 303.0); P 2805
+  s -0.75: chi2 406.7 (times 398.6); P 2904
+  s -0.50: chi2 607.3 (times 580.8); P 3038
+  s +0.00: chi2 2484.1 (times 2484.1); P 2902
+  s +1.00: chi2 1255.1 (times 945.5); P 2063
+sector 114 forecast, O-C at BTJD 4465 (reference P 2.8356481, T0 3580.01306):
+  straight line through all times: +0.10 min
+  Gaia orbit, scale -1, elements held: +2.12 min
+  Gaia priors fit (scale -1.68): +4.86 min
