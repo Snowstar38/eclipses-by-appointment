@@ -17,11 +17,11 @@ R1842: DR4 AstroSpectroSB1 P 280.14 +- 0.18 d, e 0.098, omega 89.7 deg, periastr
 
 R1608: DR4 Orbital P 1301.25 +- 3.24 d, e 0.266, omega 135.3 deg, periastron BTJD 859.2 +- 7.3, i 90.2 deg, photocentre 0.793 au
    52 eclipse times (24 secondaries), BTJD 2011-3530, from timing/ltt-candidates-events.csv
-   linear ephemeris: chi2 18786 for 49
-   DR4 orbit fixed, amplitude free: chi2 952 for 48; A +553 +- 6 s (+1.107 au)
-   periastron free: best 904.4 (+45.2 d from DR4, +6.2 sigma of DR4), range +42 to +49 d; chi2 196; A +566 s
-   period free (DR4 e, omega, periastron): best 1330.5 d (+9.0 sigma of DR4), range 1327.6-1333.8; chi2 232; A +554 s
-   free eccentric orbit: P 1243.5 d, e 0.627, omega 142.5 deg, periastron 1014.7 (+155.4 d from DR4); A +751 s; chi2 89 for 45 (DR4 orbit worse by 864, 438 after scaling by 1.97)
+   linear ephemeris: chi2 18074 for 49
+   DR4 orbit fixed, amplitude free: chi2 666 for 48; A +546 +- 6 s (+1.094 au)
+   periastron free: best 900.8 (+41.6 d from DR4, +5.7 sigma of DR4), range +38 to +45 d; chi2 88; A +557 s
+   period free (DR4 e, omega, periastron): best 1326.6 d (+7.8 sigma of DR4), range 1323.7-1329.5; chi2 143; A +546 s
+   free eccentric orbit: P 1277.0 d, e 0.320, omega 142.1 deg, periastron 959.7 (+100.4 d from DR4); A +583 s; chi2 81 for 45 (DR4 orbit worse by 585, 323 after scaling by 1.81)
 
 A95: DR4 Orbital P 541.94 +- 0.48 d, e 0.151, omega 238.0 deg, periastron BTJD 1165.4 +- 6.5, i 103.3 deg, photocentre 0.403 au
    66 eclipse times (36 secondaries), BTJD 1741-3423, from triples/a95-events.csv
@@ -65,12 +65,12 @@ R1842: DR4 masses put the pair (the 1.13 Msun companion, G flux ratio 0.054) on 
    DR4 orbit + quadratic: chi2 1797 for 760; A -260 s; curvature -63 s per (400 d)^2, as dP/dt -3.35e-09 d/d or a line-of-sight acceleration 1.00 km/s per year
    DR4 orbit + quadratic + cubic: chi2 1531 for 759; A -233 s
    (the timing's own eccentric orbit at 274.0 d: see the R1842 block above)
-R1608, DR4 orbit, light travel: chi2 952 for 48; A +553 +- 18 s
-R1608, DR4 orbit, light travel + dynamical: chi2 206 for 47; A +673 +- 13 s; dynamical amplitude +215 +- 16 s
-   dynamical amplitude = m3/M (P1^2/P2)(1-e2^2)^-1.5/(2 pi): m3/M 0.49; with a12 1.35 au: a 2.73 au, M 1.60, m3 0.79, pair 0.81 Msun; photocentre 0.793 au = a |m3/M - beta| -> tertiary light share beta 0.20 or 0.78
-   forecast s119 (BTJD ~4620): primary at +6.4 min against the fitted linear ephemeris (light travel alone on DR4's orbit: +8.4 min relative to the same ephemeris)
-   forecast s125 (BTJD ~4785): primary at +5.2 min against the fitted linear ephemeris (light travel alone on DR4's orbit: +5.1 min relative to the same ephemeris)
-   forecast s126 (BTJD ~4812): primary at +4.0 min against the fitted linear ephemeris (light travel alone on DR4's orbit: +3.7 min relative to the same ephemeris)
+R1608, DR4 orbit, light travel: chi2 666 for 48; A +546 +- 15 s
+R1608, DR4 orbit, light travel + dynamical: chi2 84 for 47; A +652 +- 8 s; dynamical amplitude +190 +- 11 s
+   dynamical amplitude = m3/M (P1^2/P2)(1-e2^2)^-1.5/(2 pi): m3/M 0.44; with a12 1.31 au: a 3.00 au, M 2.12, m3 0.92, pair 1.20 Msun; photocentre 0.793 au = a |m3/M - beta| -> tertiary light share beta 0.17 or 0.70
+   forecast s119 (BTJD ~4620): primary at +6.4 min against the fitted linear ephemeris (light travel alone on DR4's orbit: +8.1 min relative to the same ephemeris)
+   forecast s125 (BTJD ~4785): primary at +5.0 min against the fitted linear ephemeris (light travel alone on DR4's orbit: +4.9 min relative to the same ephemeris)
+   forecast s126 (BTJD ~4812): primary at +3.8 min against the fitted linear ephemeris (light travel alone on DR4's orbit: +3.5 min relative to the same ephemeris)
 R625 primaries (87): linear chi2 317, DR4 orbit chi2 95 for 83; A +207 +- 15 s
    eclipsing pair: a12 sin i 0.416 au, f(m3) 0.014 Msun; m3 >= 0.38, 0.48, 0.58 Msun for 1.0, 1.5, 2.0 Msun pairs (i 128.3 deg)
    sector means: rms 0.65 min about the linear ephemeris, 0.14 min about DR4's orbit (10 sectors)
@@ -81,6 +81,6 @@ A95:
 DR4 periastron time counted from J2016.0 (BTJD 389.0) instead of J2017.5:
    R1850: chi2 3369 against 467 at J2017.5
    R1842: chi2 6353 against 3931 at J2017.5
-   R1608: chi2 2719 against 952 at J2017.5
+   R1608: chi2 2598 against 666 at J2017.5
    R969: chi2 285 against 230 at J2017.5
    R625: chi2 1231 against 1029 at J2017.5

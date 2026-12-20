@@ -32,7 +32,10 @@ def load(rid):
         a = pd.read_csv(D + 'expanded-search/r1842-all-sectors-times.csv')
         return a.btjd.values, a.cycle.values.astype(float), (a.kind == 'sec').values, a.err_d.values, 'r1842-all-sectors-times.csv'
     if rid == 'R1608':
-        a = pd.read_csv(D + 'timing/ltt-candidates-events.csv'); a = a[(a.review_id == 'R1608') & a.best]
+        a = pd.read_csv(D + 'timing/ltt-candidates-events.csv'); a = a[(a.review_id == 'R1608') & a.best].copy()
+        import sys; sys.path.insert(0, D + 'timing'); from time_offsets import correction_min   # QLP's sector-80 clock
+        q = (a['product'] == 'qlp').values
+        a.loc[q, 'btjd'] = a.btjd.values[q] - correction_min(a.sector.values[q], a.btjd.values[q], 283.2, 27.28, tic=str(a.tic.iloc[0])) / 1440
         return a.btjd.values, a.cycle.values.astype(float), (a.kind == 'sec').values, a.err_d.values, 'timing/ltt-candidates-events.csv'
     if rid == 'A95':
         a = pd.read_csv(D + 'triples/a95-events.csv')

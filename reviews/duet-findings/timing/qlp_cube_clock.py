@@ -1,6 +1,6 @@
 """Per-star QLP clock error in the faulty sectors (14, 15, 80, and the second orbits of 83 and 85), measured frame by frame against the full-frame cubes,
-for every December 19 addition with QLP eclipse times there (fold review phot.json events) and every catalogue row
-whose measurements.json has events there.
+for every December 19 addition with QLP eclipse times there (fold review phot.json events) every catalogue row
+whose measurements.json has events there, and every system with QLP times there in the timing sweeps.
 QLP TIME minus the cube mid-time of the same frame, moved from the CCD's reference pixel to the star's direction; where the
 frame counts differ, QLP's CADENCENO is laid on the cube index at the best shift and the offset wrapped to half a cadence
 (these sectors' 1800-s and 200-s cadences are far longer than the errors, except s14-15's, where the wrap is checked
@@ -119,6 +119,14 @@ if __name__ == '__main__':
         if t not in pos: continue
         for s_ in sorted({x.get('sector') for x in d['events'] if isinstance(x, dict) and x.get('sector') in FAULTY}):
             if (t, s_) not in have: have.add((t, s_)); jobs.append((t, int(s_), *pos[t]))
+    # and every system with QLP sector means or events there in the timing sweeps
+    import glob
+    _, rid = positions(); r2t = {v: k for k, v in rid.items()}
+    sw = pd.concat([pd.read_csv(f) for f in glob.glob(os.path.join(HERE, 'etv-sweep-*-sectors.csv'))] + [pd.read_csv(os.path.join(HERE, 'ltt-candidates-events.csv'))])
+    sw = sw[(sw['product'] == 'qlp') & sw.sector.isin(FAULTY)]
+    for r_, s_ in sorted(set(zip(sw.review_id, sw.sector))):
+        t = r2t.get(r_)
+        if t in pos and (t, s_) not in have: have.add((t, s_)); jobs.append((t, int(s_), *pos[t]))
     print(f'{len(jobs)} star-sectors in sectors {FAULTY}', flush=True)
     with cf.ThreadPoolExecutor(8) as ex: R = [x for r in ex.map(lambda j: measure(*j), jobs) if r for x in r]
     R = pd.DataFrame(R).sort_values(['sector', 'camera', 'ccd', 'tic', 'orbit'])
