@@ -1,0 +1,701 @@
+=== TIC 104028872 | rank 321 batch 17 | Tmag 11.23 | RA 43.3930 Dec 51.1652 | Gaia DR4 440457009404571904
+ASTRA SCREEN: hold; reason: no ephemeris; catalogue check: survey 5as; Gaia G visits: -; image fits 0, median offset - arcsec
+GAIA DR4 ORBIT: SB1 P=3.336003+-0.000199 d, e=0.155+-0.088, omega=305+-36 deg, K1=7.9 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio 0.0326655619
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 7364 in sectors [18, 58, 85]; scatter 6.79 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 16.0 at P=3.335983 (unrelated-period controls: median 4.3, max 4.6; at half the orbit 14.1; at twice 11.6)
+  trapezoid: depth 3.03 ppt, T14 20.02 h (= 0.2500 P), flat fraction 0.65, measured on wave-removed curve; wave-removed depth 3.03 ppt, plain depth 6.41 ppt
+  timed primaries: 5 good of 20 covered, in 3 sectors; line P=3.3361026+-0.0001345 d, T0=2901.85885 BTJD; timing rms 59.71 min, chi2/dof 84.1/3
+  O-C by sector, min (mean+-err, n): s18 +3.66+-17.70 (2); s58 -24.11+-25.34 (1); s85 +2.32+-9.47 (2)
+  depth by sector, ppt (mean+-err, n): s18 8.66+-1.07 (2); s58 3.38+-0.79 (1); s85 3.74+-0.48 (2); event amplitude chi2_red 20.8
+  odd/even cycles: even [3.74, 0.48, 2], odd [5.23, 0.63, 3] (ppt, err, n); difference -1.9 sigma
+  events (cycle:sector:amp/err:good): -332:s18:1.64/0.47:n -331:s18:1.68/0.44:n -330:s18:9.77/1.05:n -329:s18:0.97/0.72:n -328:s18:1.82/0.38:Y -327:s18:1.51/0.50:n -326:s18:10.54/1.02:Y -5:s58:0.43/0.28:n -4:s58:0.98/0.26:n -3:s58:1.04/0.29:n -2:s58:0.79/0.29:n -1:s58:0.41/0.28:n 0:s58:1.11/0.26:Y 1:s58:0.59/0.27:n 2:s58:0.77/0.28:n 214:s85:1.18/0.29:n 215:s85:1.22/0.21:Y 216:s85:1.40/0.35:n 219:s85:1.24/0.24:Y 220:s85:-1.95/0.58:n
+  deepest other dip: phase 0.4040, depth 0.47 ppt, T14 14.01 h, S/N 1.7 (box z 0.3, noise of box z 0.5); counted as secondary: False; Gaia e and omega predict secondary at 0.556+-0.054
+  out-of-eclipse wave at the orbit: half range 3.06 ppt (cos1 +0.03, sin1 +1.10, cos2 -0.70, sin2 +0.52); brightening beside dip / depth = - (z -)
+  orbit tie: photometric minus Gaia period = 0.41 sigma; epoch is +0.0182 cycles from Gaia conjunction A (error 0.0481, z 0.38); from the other conjunction +0.4618
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 0
+  primary fold, hours:ppt  -38.8:0.8 -36.3:1.1 -33.8:0.6 -31.3:0.0 -28.8:0.0 -26.3:-0.5 -23.8:-0.1 -21.3:0.4 -18.8:-0.0 -16.3:-0.1 -13.8:-0.3 -11.3:-1.2 -8.8:-1.5 -6.2:-2.4 -3.8:-2.9 -1.2:-3.5 +1.2:-3.7 +3.8:-2.8 +6.2:-2.4 +8.8:-1.2 +11.3:-0.2 +13.8:0.9 +16.3:-0.8 +18.8:0.1 +21.3:0.1 +23.8:0.1 +26.3:-0.3 +28.8:-0.6 +31.3:0.1 +33.8:0.8 +36.3:0.9 +38.8:1.1
+  other-dip fold, hours:ppt  -38.4:-2.6 -35.0:-3.1 -31.7:-3.6 -28.4:-2.8 -25.0:-2.1 -21.7:-0.5 -18.4:0.8 -15.0:-0.5 -11.7:0.1 -8.3:0.2 -5.0:-0.4 -1.7:-0.2 +1.7:0.7 +5.0:0.8 +8.3:1.2 +11.7:0.7 +15.0:0.5 +18.4:0.0 +21.7:-0.0 +25.0:-0.0 +28.4:0.1 +31.7:0.1 +35.0:-0.5 +38.4:-1.8
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -6.7 -6.2 -6.2 -5.2 -4.5 -3.1 -2.5 -1.0 0.1 0.8 -0.3 1.5 1.3 2.7 1.7 3.1 1.3 1.1 -0.2 0.5 -0.3 -0.8 -1.7 -0.7 -0.7 -0.7 -0.8 0.2 -0.1 0.5 1.3 1.4 2.3 1.3 2.4 0.3 1.3 -0.6 -0.1 -2.2 -2.3 -4.4 -4.0 -6.4 -5.5 -7.5 -5.8 -7.5 -6.4 -7.1
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even -0.0 -0.3 -1.0 -2.5 -2.6 -2.9 -3.4 -3.0 -1.1 0.9 0.9 0.1 | odd 0.2 -0.2 -1.0 -1.5 -2.6 -3.3 -3.0 -3.0 -1.8 -1.1 -0.3 -0.5
+ASTRA FIT: status no_ephemeris, tier hold, P=3.336125879, depth - ppt, T14 - h, 0 primaries in 0 sectors, rms - min, secondary phase - depth - ppt (S/N -), mode plain, wave 0.00 ppt, brightening -, fold S/N -, odd/even - sigma; orbit dP - sigma, conj - dphi - z -
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 0 imaged sectors
+  Gaia DR3 sources within 60 arcsec: 33; able to make the dip by eclipsing fully or less: 4: 38.5" G=17.3 (flux 0.006 of target, needs 0.88 deep); 49.2" G=16.0 (flux 0.021 of target, needs 0.26 deep); 51.5" G=16.3 (flux 0.015 of target, needs 0.34 deep); 57.5" G=16.9 (flux 0.009 of target, needs 0.61 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.24 arcsec)
+  VSX 113.2": ZTF J025328.22+510817.0 type EW P=0.267549600000 [ratio 0.0802]
+  VSX 147.4": Gaia DR3 440366368408249472 type E P=0.679730000000 [ratio 0.2037]
+  survey ZTF 0.2": ZTFJ025334.32+510954.6 type  P=92.6790500 [ratio 27.7806]
+  SIMBAD 0.0": TYC 3309-819-1 otype SB* (1 refs)
+PRIOR SIGNALS ON THIS STAR: none found in the staged tables
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): not an eclipse | dip 20.0 h wide (0.250 P), 3.0 ppt: continuous variation | Astra's registered fits: on star 0, off 0, of which a capable neighbour fits as well 0, imaged 0; my pixel check: peak within 1.5 px in 0, farther in 0
+
+=== TIC 128063701 | rank 322 batch 17 | Tmag 12.07 | RA 92.4785 Dec 37.0799 | Gaia DR4 3454022114016131840
+ASTRA SCREEN: strict; reason: -; catalogue check: Kostov25-T2; Gaia G visits: no core visit; image fits 2, median offset 0.78 arcsec
+GAIA DR4 ORBIT: SB1 P=2.751068+-0.000153 d, e=0.146+-0.050, omega=168+-15 deg, K1=35.6 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio 10.6404724
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 5132 in sectors [60, 73]; scatter 5.68 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 98.2 at P=2.750797 (unrelated-period controls: median 11.0, max 12.8; at half the orbit 72.7; at twice 72.7)
+  trapezoid: depth 50.78 ppt, T14 3.25 h (= 0.0492 P), flat fraction 0.45, measured on plain curve; wave-removed depth 50.29 ppt, plain depth 50.78 ppt
+  timed primaries: 12 good of 13 covered, in 2 sectors; line P=2.7508458+-0.0000074 d, T0=3284.85679 BTJD; timing rms 2.03 min, chi2/dof 17.1/10
+  O-C by sector, min (mean+-err, n): s60 +0.08+-0.78 (5); s73 -0.06+-0.66 (7)
+  depth by sector, ppt (mean+-err, n): s60 49.93+-0.75 (5); s73 49.98+-0.66 (7); event amplitude chi2_red 0.7
+  odd/even cycles: even [49.04, 0.72, 5], odd [50.77, 0.68, 7] (ppt, err, n); difference -1.7 sigma
+  events (cycle:sector:amp/err:good): -125:s60:1.02/0.04:Y -123:s60:0.98/0.04:Y -122:s60:0.96/0.04:Y -119:s60:0.99/0.03:Y -118:s60:0.97/0.03:Y 1:s73:1.03/0.06:Y 2:s73:1.00/0.03:Y 3:s73:0.98/0.03:Y 4:s73:0.93/0.03:Y 5:s73:1.04/0.04:Y 8:s73:0.96/0.04:Y 9:s73:1.00/0.03:Y 10:s73:0.84/0.09:n
+  deepest other dip: phase 0.5017, depth 3.73 ppt, T14 2.76 h, S/N 6.7 (box z 7.5, noise of box z 2.9); counted as secondary: False; Gaia e and omega predict secondary at 0.409+-0.030
+  out-of-eclipse wave at the orbit: half range 1.13 ppt (cos1 +0.08, sin1 +0.07, cos2 -0.55, sin2 +0.02); brightening beside dip / depth = 0.001 (z 0.2)
+  orbit tie: photometric minus Gaia period = -1.45 sigma; epoch is -0.0492 cycles from Gaia conjunction A (error 0.0167, z -2.94); from the other conjunction -0.4586
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 3: t=3292.0135 ph=0.6017 34.58ppt 2.81h z=14.9 s73; t=2943.4045 ph=0.8737 53.79ppt 1.17h z=12.1 s60; t=3291.9195 ph=0.5675 29.21ppt 1.0h z=9.9 s73
+  primary fold, hours:ppt  -6.3:-1.8 -5.9:-2.2 -5.5:-0.9 -5.1:-1.7 -4.7:-1.5 -4.3:0.2 -3.9:0.7 -3.5:-1.8 -3.0:-1.0 -2.6:-1.3 -2.2:-2.7 -1.8:-1.6 -1.4:-11.9 -1.0:-38.4 -0.6:-49.9 -0.2:-51.4 +0.2:-50.4 +0.6:-47.7 +1.0:-35.8 +1.4:-10.9 +1.8:0.2 +2.2:-0.1 +2.6:-2.1 +3.0:0.5 +3.5:-1.4 +3.9:0.8 +4.3:-0.2 +4.7:-0.2 +5.1:2.3 +5.5:1.2 +5.9:-1.9 +6.3:1.8
+  other-dip fold, hours:ppt  -6.2:-0.8 -5.7:-1.4 -5.2:-1.6 -4.6:-0.7 -4.1:-0.2 -3.5:1.0 -3.0:0.5 -2.4:-1.6 -1.9:-1.1 -1.4:-1.2 -0.8:-3.5 -0.3:-5.2 +0.3:-3.5 +0.8:-3.1 +1.4:-0.4 +1.9:0.3 +2.4:0.1 +3.0:-0.1 +3.5:-1.6 +4.1:-1.1 +4.6:-1.6 +5.2:-1.3 +5.7:-1.6 +6.2:-1.2
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -43.6 -2.0 -0.5 0.7 0.1 0.4 1.4 0.0 -1.8 -1.1 -0.3 -1.2 -0.7 0.5 1.8 0.4 -0.6 0.3 0.5 0.0 -0.9 -1.1 0.6 -1.0 -3.6 -3.4 -0.0 -0.5 -1.3 -1.5 -2.3 -0.4 -0.1 0.5 0.8 0.7 0.5 0.6 0.0 0.9 0.4 -0.1 -0.8 -2.0 0.2 -1.6 -0.9 -0.9 -3.7 -44.0
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even -1.1 -1.6 -4.4 -18.2 -46.0 -51.1 -50.5 -41.8 -15.5 -0.2 0.1 -1.9 | odd -0.8 -1.3 -0.2 -15.5 -47.7 -51.3 -49.6 -44.9 -13.1 -0.4 -0.9 1.1
+ASTRA FIT: status ok, tier strict, P=2.750848024, depth 49.38 ppt, T14 3.12 h, 11 primaries in 2 sectors, rms 1.83 min, secondary phase - depth - ppt (S/N -), mode plain, wave 2.34 ppt, brightening 0.001, fold S/N 102, odd/even -1.0 sigma; orbit dP -1.44 sigma, conj A dphi -0.0498 z -3.05
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 2 imaged sectors
+  s73: 6 events, missing-light peak S/N 48.7 (1.6 px from star pixel; S/N at star pixel 6.6), centre 19.7 arcsec from catalogue position, 25.4 from the star's own image (image is 5.8 from catalogue position); 3x3 aperture depth 2.4+-0.0 ppt
+  s60: 5 events, missing-light peak S/N 34.2 (1.8 px from star pixel; S/N at star pixel 13.8), centre 19.0 arcsec from catalogue position, 25.6 from the star's own image (image is 7.9 from catalogue position); 3x3 aperture depth 2.7+-0.1 ppt
+  Astra s73 (scene): S/N 18.0, offset 0.38+-1.02 arcsec, pattern match to target 0.994 vs best rival 0.969, least target share 0.985, peak at global max True
+  Astra s60 (scene): S/N 13.8, offset 1.19+-1.23 arcsec, pattern match to target 0.986 vs best rival 0.957, least target share 0.935, peak at global max True
+  Gaia DR3 sources within 60 arcsec: 29; able to make the dip by eclipsing fully or less: 3: 4.6" G=14.7 (flux 0.125 of target, needs 0.45 deep); 10.5" G=14.9 (flux 0.107 of target, needs 0.51 deep); 25.8" G=9.0 (flux 24.051 of target, needs 0.05 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.27 arcsec)
+  VSX 85.4": Gaia DR3 3454022187029289216 type ROT P=10.362000000000 [ratio 3.7668]
+  VSX 148.4": Gaia DR3 3454021465474796928 type DSCT|GDOR|SXPHE P=-
+  local table Kostov25-T2 4.6": same_id 0, TIC 128063698 
+  local table Kostov25-T2 10.2": same_id 0, TIC 128063702 
+  survey ATLAS 10.5": J092.4821+37.0803 type dubious P=-
+  Gaia G epoch photometry: 79 visits, 0 in eclipse core, median deficit  ppt, scatter 1.5 ppt, result: no core visit
+PRIOR SIGNALS ON THIS STAR: none found in the staged tables
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): probable | a neighbour able to make the dip fits the missing light as well (4.6 arcsec away) | Astra's registered fits: on star 2, off 0, of which a capable neighbour fits as well 2, imaged 2; my pixel check: peak within 1.5 px in 0, farther in 2
+
+=== TIC 402719764 | rank 323 batch 17 | Tmag 12.07 | RA 224.3521 Dec -73.2085 | Gaia DR4 5793820825431091712
+ASTRA SCREEN: strict; reason: -; catalogue check: -; Gaia G visits: no core visit; image fits 3, median offset 1.13 arcsec
+GAIA DR4 ORBIT: SB1 P=8.226576+-0.001698 d, e=0.514+-0.036, omega=132+-6 deg, K1=41.3 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio 1.93785334
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 24757 in sectors [12, 38, 39, 65, 66, 93, 99, 100, 102]; scatter 3.13 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 54.3 at P=8.231275 (unrelated-period controls: median 8.7, max 9.4; at half the orbit 38.4; at twice 38.8)
+  trapezoid: depth 17.44 ppt, T14 1.95 h (= 0.0099 P), flat fraction 0.25, measured on plain curve; wave-removed depth 17.57 ppt, plain depth 17.44 ppt
+  timed primaries: 20 good of 20 covered, in 9 sectors; line P=8.2312233+-0.0000059 d, T0=3114.43391 BTJD; timing rms 3.19 min, chi2/dof 23.0/18
+  O-C by sector, min (mean+-err, n): s12 +3.22+-4.63 (1); s38 -2.52+-1.59 (3); s39 +1.99+-2.06 (2); s65 +0.84+-1.69 (3); s66 +0.17+-1.58 (4); s93 +1.35+-1.38 (3); s99 -0.44+-2.12 (1); s100 -0.86+-3.07 (1); s102 -2.63+-2.31 (2)
+  depth by sector, ppt (mean+-err, n): s12 15.13+-1.99 (1); s38 18.04+-1.05 (3); s39 16.96+-1.44 (2); s65 14.85+-0.82 (3); s66 17.90+-0.84 (4); s93 17.72+-0.79 (3); s99 15.46+-0.97 (1); s100 16.98+-1.67 (1); s102 15.98+-0.97 (2); event amplitude chi2_red 1.5
+  odd/even cycles: even [17.62, 0.49, 10], odd [15.76, 0.47, 10] (ppt, err, n); difference 2.7 sigma
+  events (cycle:sector:amp/err:good): -180:s12:0.87/0.11:Y -94:s38:1.04/0.10:Y -93:s38:1.04/0.12:Y -92:s38:1.03/0.10:Y -91:s39:0.98/0.09:Y -90:s39:0.92/0.20:Y -5:s65:1.01/0.08:Y -4:s65:0.71/0.07:Y -3:s65:0.98/0.11:Y -2:s66:0.95/0.09:Y -1:s66:1.14/0.11:Y 0:s66:1.01/0.09:Y 1:s66:1.06/0.10:Y 87:s93:1.12/0.10:Y 88:s93:1.02/0.09:Y 89:s93:0.97/0.06:Y 116:s99:0.89/0.06:Y 117:s100:0.97/0.10:Y 124:s102:0.85/0.09:Y 125:s102:0.97/0.07:Y
+  deepest other dip: phase 0.1810, depth 1.83 ppt, T14 3.90 h, S/N 8.8 (box z 7.7, noise of box z 2.1); counted as secondary: False; Gaia e and omega predict secondary at 0.268+-0.033
+  out-of-eclipse wave at the orbit: half range 0.23 ppt (cos1 -0.03, sin1 -0.07, cos2 +0.17, sin2 +0.03); brightening beside dip / depth = 0.025 (z 2.6)
+  orbit tie: photometric minus Gaia period = 2.74 sigma; epoch is +0.0311 cycles from Gaia conjunction A (error 0.0148, z 2.10); from the other conjunction -0.2371
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 4: t=3849.7897 ph=0.3374 24.77ppt 2.31h z=17.8 s93; t=3849.8732 ph=0.3475 19.35ppt 0.78h z=10.4 s93; t=3105.1307 ph=0.8698 18.66ppt 1.0h z=9.7 s66; t=3089.9768 ph=0.0287 14.43ppt 2.61h z=9.5 s65
+  primary fold, hours:ppt  -3.8:2.4 -3.5:0.4 -3.3:0.8 -3.0:0.1 -2.8:1.2 -2.6:-0.9 -2.3:0.5 -2.1:-0.9 -1.8:0.1 -1.6:0.7 -1.3:0.1 -1.1:-0.3 -0.8:-3.0 -0.6:-9.8 -0.4:-14.5 -0.1:-16.8 +0.1:-17.6 +0.4:-14.8 +0.6:-10.2 +0.8:-3.5 +1.1:-1.4 +1.3:-0.1 +1.6:-1.2 +1.8:0.2 +2.1:-0.4 +2.3:-1.6 +2.6:-1.0 +2.8:-0.6 +3.0:-1.2 +3.3:-1.3 +3.5:-1.9 +3.8:0.1
+  other-dip fold, hours:ppt  -7.5:0.2 -6.8:-0.3 -6.2:0.8 -5.5:-0.4 -4.9:0.1 -4.2:0.1 -3.6:0.6 -2.9:0.1 -2.3:-0.1 -1.6:-0.6 -1.0:-1.1 -0.3:-1.5 +0.3:-1.8 +1.0:-1.3 +1.6:-0.1 +2.3:-0.7 +2.9:0.5 +3.6:-0.7 +4.2:-0.3 +4.9:-0.8 +5.5:-0.7 +6.2:-0.8 +6.8:-0.2 +7.5:-0.6
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -3.5 -0.8 0.4 0.5 0.4 -0.1 -0.1 0.1 -0.3 -0.8 -0.5 0.2 0.1 -0.4 0.0 -0.3 -0.2 -0.6 -0.0 -0.4 0.2 0.9 0.2 -0.1 -0.5 -0.1 0.1 0.1 0.7 0.3 -0.1 0.5 0.1 -0.5 -0.4 -0.3 -0.1 0.0 0.3 0.1 -0.1 0.1 -0.3 -0.4 -0.2 -0.3 0.4 0.6 0.2 -2.3
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even 0.2 -1.0 -0.5 -5.9 -13.1 -16.7 -16.3 -12.3 -4.8 -0.6 -0.8 -0.3 | odd 0.9 1.4 -0.2 -3.4 -11.5 -16.8 -17.1 -12.9 -4.9 -1.8 -0.6 0.3
+ASTRA FIT: status ok, tier strict, P=8.231211282, depth 16.53 ppt, T14 2.01 h, 19 primaries in 9 sectors, rms 3.44 min, secondary phase - depth - ppt (S/N -), mode wave, wave 3.60 ppt, brightening 0.036, fold S/N 40, odd/even -2.4 sigma; orbit dP 2.73 sigma, conj A dphi 0.0315 z 2.14
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 3 imaged sectors
+  s66: 4 events, missing-light peak S/N 19.4 (0.7 px from star pixel; S/N at star pixel 3.3), centre 21.1 arcsec from catalogue position, 37.1 from the star's own image (image is 16.8 from catalogue position); 3x3 aperture depth 2.2+-0.2 ppt
+  s38: 3 events, missing-light peak S/N 21.0 (0.6 px from star pixel; S/N at star pixel 3.4), centre 17.0 arcsec from catalogue position, 40.4 from the star's own image (image is 23.6 from catalogue position); 3x3 aperture depth 2.3+-0.2 ppt
+  s12: 1 events, missing-light peak S/N 12.0 (1.8 px from star pixel; S/N at star pixel 4.8), centre 20.4 arcsec from catalogue position, 32.2 from the star's own image (image is 13.4 from catalogue position); 3x3 aperture depth 3.4+-0.7 ppt
+  Astra s66 (scene): S/N 19.4, offset 1.13+-1.04 arcsec, pattern match to target 0.981 vs best rival 0.970, least target share 0.945, peak at global max True
+  Astra s38 (scene): S/N 21.0, offset 0.68+-1.10 arcsec, pattern match to target 0.971 vs best rival 0.968, least target share 0.708, peak at global max True
+  Astra s12 (scene): S/N 12.0, offset 3.98+-3.07 arcsec, pattern match to target 0.746 vs best rival 0.737, least target share 0.620, peak at global max False
+  Gaia DR3 sources within 60 arcsec: 75; able to make the dip by eclipsing fully or less: 8: 6.9" G=15.6 (flux 0.052 of target, needs 0.33 deep); 19.9" G=16.6 (flux 0.021 of target, needs 0.80 deep); 36.4" G=10.9 (flux 4.082 of target, needs 0.02 deep); 39.0" G=16.5 (flux 0.025 of target, needs 0.69 deep); 43.3" G=14.2 (flux 0.207 of target, needs 0.10 deep); 56.2" G=16.6 (flux 0.022 of target, needs 0.78 deep); 57.5" G=15.3 (flux 0.070 of target, needs 0.25 deep); 58.0" G=12.2 (flux 1.239 of target, needs 0.03 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.29 arcsec)
+  VSX 128.8": Gaia DR3 5793820520499506432 type E P=0.800960000000 [ratio 0.0973]
+  VSX 148.4": Gaia DR3 5793823853393939968 type ROT P=-
+  SIMBAD 0.0": Gaia DR3 5793820825431091712 otype SB* (1 refs)
+  Gaia G epoch photometry: 94 visits, 0 in eclipse core, median deficit  ppt, scatter 1.5 ppt, result: no core visit
+PRIOR SIGNALS ON THIS STAR: none found in the staged tables
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): confirmed | Astra's registered fits: on star 3, off 0, of which a capable neighbour fits as well 0, imaged 3; my pixel check: peak within 1.5 px in 2, farther in 1
+
+=== TIC 143047115 | rank 324 batch 17 | Tmag 12.21 | RA 167.6652 Dec -9.2782 | Gaia DR4 3759251047303959808
+ASTRA SCREEN: caution; reason: depth changes between events The clock passes only the wider DR4 tolerance.; catalogue check: -; Gaia G visits: no core visit; image fits 3, median offset 3.12 arcsec
+GAIA DR4 ORBIT: SB1 P=13.873956+-0.000953 d, e=0.103+-0.027, omega=247+-12 deg, K1=42.9 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio -
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 8399 in sectors [36, 63, 100]; scatter 1.73 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 25.7 at P=13.877065 (unrelated-period controls: median 9.2, max 11.1; at half the orbit 21.7; at twice 21.4)
+  trapezoid: depth 5.16 ppt, T14 7.80 h (= 0.0234 P), flat fraction 0.25, measured on plain curve; wave-removed depth 4.82 ppt, plain depth 5.16 ppt
+  timed primaries: 4 good of 5 covered, in 3 sectors; line P=13.8773539+-0.0000962 d, T0=3021.48711 BTJD; timing rms 8.00 min, chi2/dof 3.9/2
+  O-C by sector, min (mean+-err, n): s36 -1.33+-7.75 (1); s63 +1.10+-5.56 (2); s100 -1.39+-10.18 (1)
+  depth by sector, ppt (mean+-err, n): s36 7.99+-0.50 (1); s63 5.74+-0.31 (2); s100 2.72+-0.36 (1); event amplitude chi2_red 27.5
+  odd/even cycles: even [3.78, 0.29, 2], odd [6.64, 0.32, 2] (ppt, err, n); difference -6.7 sigma
+  events (cycle:sector:amp/err:good): -53:s36:1.55/0.10:Y 0:s63:1.12/0.09:Y 1:s63:1.11/0.08:Y 76:s100:0.53/0.07:Y 77:s100:0.37/0.07:n
+  deepest other dip: phase 0.4997, depth 0.42 ppt, T14 11.70 h, S/N 2.4 (box z 2.9, noise of box z 1.7); counted as secondary: False; Gaia e and omega predict secondary at 0.526+-0.011
+  out-of-eclipse wave at the orbit: half range 0.23 ppt (cos1 -0.03, sin1 -0.01, cos2 -0.10, sin2 +0.02); brightening beside dip / depth = -0.063 (z -3.5)
+  orbit tie: photometric minus Gaia period = 3.55 sigma; epoch is -0.0059 cycles from Gaia conjunction B (error 0.0055, z -1.08); from the other conjunction +0.4682
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 0
+  primary fold, hours:ppt  -15.1:-0.1 -14.1:0.0 -13.2:-0.2 -12.2:-0.5 -11.2:-0.1 -10.2:-0.0 -9.3:-0.3 -8.3:-0.7 -7.3:-0.6 -6.3:-0.5 -5.4:-0.3 -4.4:-0.2 -3.4:-1.3 -2.4:-2.7 -1.5:-3.7 -0.5:-5.3 +0.5:-5.5 +1.5:-4.2 +2.4:-2.7 +3.4:-1.1 +4.4:-0.6 +5.4:-0.9 +6.3:-0.3 +7.3:-0.6 +8.3:-0.6 +9.3:-0.0 +10.2:-0.3 +11.2:-0.8 +12.2:-0.6 +13.2:0.0 +14.1:-0.2 +15.1:0.0
+  other-dip fold, hours:ppt  -22.4:0.1 -20.5:-0.0 -18.5:0.4 -16.6:1.0 -14.6:-0.1 -12.7:-0.2 -10.7:-0.1 -8.8:-0.0 -6.8:-0.2 -4.9:-0.2 -2.9:-0.4 -1.0:-0.1 +1.0:-0.5 +2.9:-0.8 +4.9:0.1 +6.8:-0.2 +8.8:0.2 +10.7:0.1 +12.7:0.5 +14.6:-0.2 +16.6:-0.4 +18.5:0.1 +20.5:0.1 +22.4:-0.4
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -2.1 -0.4 -0.2 -0.1 -0.1 0.2 0.3 0.3 0.1 -0.3 0.3 0.2 -0.1 0.0 -0.2 0.1 0.2 -0.2 -0.2 -0.1 -0.2 0.1 0.3 -0.1 -0.3 -0.4 0.2 -0.1 -0.1 -0.0 0.0 0.2 -0.3 0.3 -0.1 -0.1 0.0 -0.0 0.3 0.1 0.1 0.2 0.2 -0.1 -0.1 0.1 0.1 -0.2 -0.4 -2.2
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even -0.9 -0.6 -0.9 -0.6 -2.4 -4.6 -5.3 -3.0 -0.8 -0.9 -0.7 -0.7 | odd -0.6 -0.1 -0.1 -1.8 -3.9 -5.3 -5.5 -3.8 -1.5 -0.3 -0.3 -0.6
+ASTRA FIT: status ok, tier caution, P=13.87738694, depth 4.40 ppt, T14 7.34 h, 5 primaries in 3 sectors, rms 9.29 min, secondary phase - depth - ppt (S/N -), mode wave, wave 3.89 ppt, brightening -0.026, fold S/N 24, odd/even -0.4 sigma; orbit dP 3.59 sigma, conj B dphi -0.0062 z -1.12
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 3 imaged sectors
+  s63: 2 events, missing-light peak S/N 16.5 (1.0 px from star pixel; S/N at star pixel 4.9), centre 18.7 arcsec from catalogue position, 10.6 from the star's own image (image is 9.1 from catalogue position); 3x3 aperture depth 5.6+-0.3 ppt
+  s36: 1 events, missing-light peak S/N 7.3 (0.2 px from star pixel; S/N at star pixel 7.3), centre 3.0 arcsec from catalogue position, 0.2 from the star's own image (image is 2.8 from catalogue position); 3x3 aperture depth 8.9+-0.4 ppt
+  s100: 2 events, missing-light peak S/N 6.2 (0.9 px from star pixel; S/N at star pixel 2.4), centre 17.3 arcsec from catalogue position, 2.2 from the star's own image (image is 16.8 from catalogue position); 3x3 aperture depth 2.7+-0.4 ppt
+  Astra s63 (wcs): S/N 16.5, offset 12.03+-1.39 arcsec, pattern match to target 0.608 vs best rival 0.033, least target share 0.860, peak at global max True
+  Astra s36 (wcs): S/N 7.3, offset 3.12+-2.66 arcsec, pattern match to target 0.964 vs best rival -0.099, least target share 0.984, peak at global max True
+  Astra s100 (wcs): S/N 6.2, offset 2.10+-2.95 arcsec, pattern match to target 0.911 vs best rival -0.060, least target share 0.951, peak at global max True
+  Gaia DR3 sources within 60 arcsec: 2; able to make the dip by eclipsing fully or less: 2: 52.0" G=15.9 (flux 0.055 of target, needs 0.08 deep); 52.3" G=17.5 (flux 0.013 of target, needs 0.34 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.11 arcsec)
+  SIMBAD 0.0": UCAC4 404-051867 otype SB* (1 refs)
+  Gaia G epoch photometry: 94 visits, 0 in eclipse core, median deficit  ppt, scatter 3.72 ppt, result: no core visit
+PRIOR SIGNALS ON THIS STAR: none found in the staged tables
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): hold | eclipse off the Gaia conjunction: period 3.5 sigma from Gaia, epoch -0.006 cycles from conjunction B (-1.1 sigma) | Astra's registered fits: on star 2, off 1, of which a capable neighbour fits as well 0, imaged 3; my pixel check: peak within 1.5 px in 3, farther in 0
+
+=== TIC 287448499 | rank 325 batch 17 | Tmag 12.28 | RA 326.4195 Dec 32.3772 | Gaia DR4 1946093322984580736
+ASTRA SCREEN: strict; reason: -; catalogue check: Kostov25-T2 | Gaia transit; Gaia G visits: single-cycle or inconsistent deficit; image fits 2, median offset 0.55 arcsec
+GAIA DR4 ORBIT: SB1 P=8.625865+-0.000633 d, e=0.162+-0.038, omega=338+-12 deg, K1=43.4 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio 0.180386141
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 4568 in sectors [15, 56]; scatter 2.00 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 198.2 at P=8.625014 (unrelated-period controls: median 63.9, max 86.6; at half the orbit 136.3; at twice 152.2)
+  trapezoid: depth 76.60 ppt, T14 3.25 h (= 0.0157 P), flat fraction 0.25, measured on plain curve; wave-removed depth 76.41 ppt, plain depth 76.60 ppt
+  timed primaries: 4 good of 4 covered, in 2 sectors; line P=8.6250152+-0.0000059 d, T0=2837.60178 BTJD; timing rms 0.23 min, chi2/dof 0.5/2
+  O-C by sector, min (mean+-err, n): s15 +0.01+-1.01 (1); s56 -0.00+-0.43 (3)
+  depth by sector, ppt (mean+-err, n): s15 76.83+-1.56 (1); s56 75.97+-0.50 (3); event amplitude chi2_red 1.1
+  odd/even cycles: even [76.12, 0.58, 2], odd [75.9, 0.86, 2] (ppt, err, n); difference 0.2 sigma
+  events (cycle:sector:amp/err:good): -130:s15:1.00/0.02:Y -1:s56:1.00/0.01:Y 0:s56:0.99/0.01:Y 1:s56:0.98/0.01:Y
+  deepest other dip: phase 0.6355, depth 20.53 ppt, T14 3.25 h, S/N 66.4 (box z 52.4, noise of box z 1.2); counted as secondary: True; Gaia e and omega predict secondary at 0.596+-0.026
+  secondary phase by sector (phase+-err, n): s15 0.63485+-0.00014 (2); s56 0.63528+-0.00009 (4)
+  out-of-eclipse wave at the orbit: half range 0.18 ppt (cos1 -0.06, sin1 -0.08, cos2 +0.06, sin2 +0.04); brightening beside dip / depth = -0.001 (z -0.3)
+  orbit tie: photometric minus Gaia period = -1.34 sigma; epoch is -0.0223 cycles from Gaia conjunction A (error 0.0155, z -1.44); from the other conjunction +0.3821
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 0
+  primary fold, hours:ppt  -6.3:0.2 -5.9:-0.6 -5.5:-0.6 -5.1:-1.8 -4.7:-0.4 -4.3:-0.2 -3.9:0.3 -3.5:-0.7 -3.0:-0.7 -2.6:-0.4 -2.2:0.8 -1.8:-0.9 -1.4:-12.6 -1.0:-38.0 -0.6:-61.9 -0.2:-76.9 +0.2:-77.2 +0.6:-63.1 +1.0:-38.4 +1.4:-14.3 +1.8:-1.4 +2.2:-0.6 +2.6:0.6 +3.0:-0.8 +3.5:-0.1 +3.9:0.9 +4.3:-1.1 +4.7:1.0 +5.1:-0.1 +5.5:-0.2 +5.9:-0.7 +6.3:0.3
+  other-dip fold, hours:ppt  -6.2:0.6 -5.7:0.1 -5.2:0.4 -4.6:0.4 -4.1:0.6 -3.5:0.1 -3.0:-0.2 -2.4:0.4 -1.9:0.5 -1.4:-4.5 -0.8:-13.1 -0.3:-17.8 +0.3:-17.6 +0.8:-9.7 +1.4:-2.5 +1.9:0.7 +2.4:0.3 +3.0:1.1 +3.5:0.5 +4.1:0.8 +4.6:-0.2 +5.2:-0.1 +5.7:0.7 +6.2:0.8
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -18.0 0.2 0.3 -0.1 0.1 0.2 -0.1 -0.3 -0.2 0.5 -0.1 -0.0 -0.5 0.0 0.1 -0.2 -0.0 0.1 0.1 -0.3 0.2 0.4 -0.3 0.8 0.5 -0.1 -0.1 0.1 -0.1 0.2 0.2 -7.7 -0.2 0.5 -0.0 0.2 0.2 0.3 0.4 -0.1 -0.1 -0.2 -0.3 -0.1 0.1 0.2 0.2 0.1 -0.2 -21.3
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even -0.1 0.7 -0.0 -17.1 -45.5 -73.2 -73.5 -51.1 -20.1 -1.4 -1.7 -0.5 | odd -1.0 -0.1 -0.5 -16.9 -50.9 -74.9 -74.5 -52.9 -19.2 -0.9 1.3 -0.1
+ASTRA FIT: status ok, tier strict, P=8.625014707, depth 77.88 ppt, T14 3.38 h, 4 primaries in 2 sectors, rms 0.32 min, secondary phase 0.6352 depth 18.93 ppt (S/N 54.5), mode plain, wave 0.82 ppt, brightening -0.006, fold S/N 198, odd/even 0.5 sigma; orbit dP -1.34 sigma, conj A dphi -0.0222 z -1.46
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 2 imaged sectors
+  s56: 3 events, missing-light peak S/N 122.9 (0.3 px from star pixel; S/N at star pixel 122.9), centre 5.0 arcsec from catalogue position, 3.3 from the star's own image (image is 1.8 from catalogue position); 3x3 aperture depth 68.5+-0.4 ppt
+  s15: 1 events, missing-light peak S/N 61.1 (0.8 px from star pixel; S/N at star pixel 57.6), centre 3.4 arcsec from catalogue position, 3.4 from the star's own image (image is 1.1 from catalogue position); 3x3 aperture depth 72.2+-1.2 ppt
+  Astra s56 (scene): S/N 122.9, offset 0.50+-0.20 arcsec, pattern match to target 0.995 vs best rival 0.522, least target share 0.981, peak at global max True
+  Astra s15 (scene): S/N 57.6, offset 0.60+-0.27 arcsec, pattern match to target 0.994 vs best rival 0.543, least target share 1.000, peak at global max True
+  Gaia DR3 sources within 60 arcsec: 27; able to make the dip by eclipsing fully or less: 1: 18.8" G=14.3 (flux 0.221 of target, needs 0.43 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit 2.1476740689832914; link to DR4 true (sep 0.40 arcsec)
+  local table Kostov25-T2 19.0": same_id 0, TIC 287448494 
+  local table Kostov25-T2 0.0": same_id 1, TIC 287448499 
+  Gaia G epoch photometry: 152 visits, 1 in eclipse core, median deficit 79.23 ppt, scatter 1.5 ppt, result: single-cycle or inconsistent deficit
+PRIOR SIGNALS ON THIS STAR: Kostov25-T2; Kostov25 table 2 flag
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): confirmed | Astra's registered fits: on star 2, off 0, of which a capable neighbour fits as well 0, imaged 2; my pixel check: peak within 1.5 px in 2, farther in 0
+
+=== TIC 229055065 | rank 326 batch 17 | Tmag 11.66 | RA 331.7959 Dec -35.3206 | Gaia DR4 6611304937543247488
+ASTRA SCREEN: hold; reason: no ephemeris; catalogue check: -; Gaia G visits: -; image fits 0, median offset - arcsec
+GAIA DR4 ORBIT: SB1 P=17.895549+-0.003088 d, e=0.085+-0.044, omega=238+-22 deg, K1=27.8 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio 0.005571729
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 8832 in sectors [1, 28, 68, 95]; scatter 1.16 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 9.7 at P=17.919135 (unrelated-period controls: median 6.8, max 7.8; at half the orbit 7.2; at twice 11.7)
+  trapezoid: depth 1.25 ppt, T14 16.90 h (= 0.0393 P), flat fraction 0.85, measured on plain curve; wave-removed depth 2.07 ppt, plain depth 1.25 ppt
+  timed primaries: 1 good of 4 covered: NO LINE FIT; scan epoch T0=3161.6994
+  depth by sector, ppt (mean+-err, n): s1 16.39+-1.49 (1); event amplitude chi2_red 0.0
+  odd/even cycles: even [16.39, 1.49, 1], odd None (ppt, err, n); difference - sigma
+  events (cycle:sector:amp/err:good): -102:s1:13.16/1.20:Y -101:s1:0.27/0.16:n -61:s28:-0.45/0.20:n 0:s68:0.44/0.16:n
+  deepest other dip: phase 0.1803, depth 0.43 ppt, T14 14.36 h, S/N 3.8 (box z 4.8, noise of box z 1.3); counted as secondary: False; Gaia e and omega predict secondary at 0.471+-0.018
+  out-of-eclipse wave at the orbit: half range 0.53 ppt (cos1 +0.26, sin1 -0.08, cos2 +0.25, sin2 -0.04); brightening beside dip / depth = 0.848 (z 18.5)
+  orbit tie: photometric minus Gaia period = - sigma; epoch is -0.1262 cycles from Gaia conjunction A (error 0.0126, z -10.01); from the other conjunction +0.4023
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 0
+  primary fold, hours:ppt  -32.7:0.0 -30.6:-0.1 -28.5:0.3 -26.4:-0.1 -24.3:1.2 -22.2:2.5 -20.1:1.9 -18.0:3.1 -15.8:2.2 -13.7:1.0 -11.6:0.9 -9.5:-0.4 -7.4:-0.8 -5.3:-1.1 -3.2:-1.2 -1.1:-1.1 +1.1:-1.3 +3.2:-1.6 +5.3:-1.8 +7.4:-0.7 +9.5:0.2 +11.6:-0.1 +13.7:0.1 +15.8:0.2 +18.0:0.8 +20.1:0.9 +22.2:1.4 +24.3:0.8 +26.4:0.2 +28.5:0.9 +30.6:0.5 +32.7:-0.3
+  other-dip fold, hours:ppt  -32.4:0.1 -29.6:0.2 -26.8:0.0 -23.9:-0.2 -21.1:0.2 -18.3:0.2 -15.5:-0.4 -12.7:0.1 -9.9:0.1 -7.0:-0.1 -4.2:-0.2 -1.4:-0.6 +1.4:-0.2 +4.2:-0.3 +7.0:-0.3 +9.9:0.1 +12.7:0.4 +15.5:-1.7 +18.3:0.9 +21.1:0.2 +23.9:-0.0 +26.8:0.1 +29.6:0.2 +32.4:-
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -1.2 0.1 0.9 0.3 -0.0 0.0 0.1 0.0 -0.3 -0.3 0.0 0.3 0.1 -0.0 -0.0 -0.1 -0.2 0.0 -0.1 -0.2 0.1 -0.1 -0.1 -0.1 0.0 0.0 -0.0 0.0 0.0 0.0 0.0 -0.1 0.1 0.0 -0.1 -0.2 -0.1 -0.0 0.1 0.1 -0.0 0.1 0.0 -0.1 -0.0 0.2 -0.0 2.0 0.9 -1.0
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even 3.5 1.2 -0.8 -1.6 -2.5 -2.2 -2.8 -6.4 -2.3 -0.6 -0.3 0.2 | odd -0.1 0.7 0.6 0.3 0.3 0.4 0.1 -0.0 -0.3 0.7 0.2 0.1
+ASTRA FIT: status no_ephemeris, tier hold, P=17.89233482, depth - ppt, T14 - h, 1 primaries in 0 sectors, rms - min, secondary phase - depth - ppt (S/N -), mode plain, wave 0.00 ppt, brightening -, fold S/N -, odd/even - sigma; orbit dP - sigma, conj - dphi - z -
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 0 imaged sectors
+  Gaia DR3 sources within 60 arcsec: 6; able to make the dip by eclipsing fully or less: 1: 40.9" G=17.6 (flux 0.006 of target, needs 0.56 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.27 arcsec)
+  SIMBAD 0.0": TYC 7495-614-1 otype SB* (1 refs)
+PRIOR SIGNALS ON THIS STAR: none found in the staged tables
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): no eclipse recovered | box S/N 10 against 8 at unrelated periods | Astra's registered fits: on star 0, off 0, of which a capable neighbour fits as well 0, imaged 0; my pixel check: peak within 1.5 px in 0, farther in 0
+
+=== TIC 279042136 | rank 327 batch 17 | Tmag 11.80 | RA 235.2134 Dec -57.6297 | Gaia DR4 5882400578936121344
+ASTRA SCREEN: hold; reason: brightening or unstable baseline beside the dip, wide and shallow, width inconsistent with detached eclipses; catalogue check: -; Gaia G visits: repeat deficit; image fits 3, median offset 5.17 arcsec
+GAIA DR4 ORBIT: SB1 P=5.678820+-0.000384 d, e=0.271+-0.067, omega=124+-10 deg, K1=49.8 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio 0.9474639
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 13384 in sectors [12, 39, 65, 101, 103]; scatter 2.33 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 34.0 at P=5.678751 (unrelated-period controls: median 5.7, max 6.4; at half the orbit 24.4; at twice 25.5)
+  trapezoid: depth 9.41 ppt, T14 14.40 h (= 0.1057 P), flat fraction 0.05, measured on plain curve; wave-removed depth 7.70 ppt, plain depth 9.41 ppt
+  timed primaries: 18 good of 19 covered, in 5 sectors; line P=5.6787984+-0.0000728 d, T0=3090.12189 BTJD; timing rms 104.79 min, chi2/dof 326.0/16
+  O-C by sector, min (mean+-err, n): s12 -137.36+-15.71 (3); s39 +58.29+-8.63 (4); s65 +2.51+-8.55 (4); s101 -42.45+-7.42 (3); s103 +10.40+-4.52 (4)
+  depth by sector, ppt (mean+-err, n): s12 8.31+-0.60 (3); s39 10.75+-0.42 (4); s65 9.72+-0.38 (4); s101 8.47+-0.24 (3); s103 9.36+-0.20 (4); event amplitude chi2_red 3.7
+  odd/even cycles: even [9.18, 0.17, 10], odd [9.29, 0.2, 8] (ppt, err, n); difference -0.4 sigma
+  events (cycle:sector:amp/err:good): -257:s12:0.91/0.13:Y -256:s12:0.83/0.24:n -255:s12:0.76/0.11:Y -254:s12:0.96/0.10:Y -128:s39:1.35/0.10:Y -127:s39:1.04/0.07:Y -125:s39:1.33/0.11:Y -124:s39:1.00/0.09:Y -3:s65:1.16/0.07:Y -2:s65:1.01/0.08:Y -1:s65:1.09/0.08:Y 0:s65:0.59/0.12:Y 179:s101:0.85/0.05:Y 181:s101:0.93/0.04:Y 182:s101:0.92/0.04:Y 188:s103:1.02/0.04:Y 189:s103:0.94/0.04:Y 190:s103:1.00/0.04:Y 191:s103:1.02/0.04:Y
+  deepest other dip: phase 0.2230, depth 1.02 ppt, T14 21.60 h, S/N 13.2 (box z 10.6, noise of box z 4.2); counted as secondary: False; Gaia e and omega predict secondary at 0.401+-0.035
+  out-of-eclipse wave at the orbit: half range 0.98 ppt (cos1 -0.16, sin1 +0.12, cos2 +0.39, sin2 +0.27); brightening beside dip / depth = 0.074 (z 13.1)
+  orbit tie: photometric minus Gaia period = -0.06 sigma; epoch is +0.0463 cycles from Gaia conjunction A (error 0.0120, z 3.87); from the other conjunction -0.3542
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 0
+  primary fold, hours:ppt  -27.9:0.4 -26.1:0.4 -24.3:0.7 -22.5:0.5 -20.7:0.9 -18.9:-0.1 -17.1:-0.1 -15.3:-0.7 -13.5:-1.5 -11.7:-2.0 -9.9:-3.0 -8.1:-3.7 -6.3:-3.7 -4.5:-5.4 -2.7:-5.0 -0.9:-8.5 +0.9:-8.3 +2.7:-6.1 +4.5:-4.4 +6.3:-2.0 +8.1:0.2 +9.9:1.7 +11.7:1.8 +13.5:2.0 +15.3:1.8 +17.1:1.6 +18.9:0.6 +20.7:-0.3 +22.5:0.1 +24.3:-0.7 +26.1:-0.6 +27.9:-0.8
+  other-dip fold, hours:ppt  -41.4:-2.5 -37.8:-3.6 -34.2:-5.0 -30.6:-8.4 -27.0:-5.4 -23.4:-1.2 -19.8:1.7 -16.2:1.9 -12.6:1.1 -9.0:-0.1 -5.4:-0.6 -1.8:-0.9 +1.8:-0.8 +5.4:-0.4 +9.0:-0.4 +12.6:-0.0 +16.2:0.2 +19.8:0.2 +23.4:0.7 +27.0:0.2 +30.6:0.6 +34.2:-0.0 +37.8:0.0 +41.4:-0.2
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -7.6 -4.9 -1.5 1.5 1.8 1.9 1.3 -0.1 -0.4 -0.5 -0.9 -1.1 -0.5 -0.1 -0.5 -0.0 0.0 0.1 0.3 0.6 0.6 0.2 0.7 -0.1 -0.0 -0.1 -0.0 0.4 -0.0 0.0 0.1 0.4 0.2 -0.1 0.1 -0.0 -0.3 -0.4 -0.1 0.3 0.3 0.8 0.5 -0.1 -0.9 -1.7 -3.0 -3.9 -5.0 -7.5
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even -1.6 -2.6 -3.7 -3.1 -4.5 -7.9 -7.5 -5.4 -2.6 0.3 1.4 2.2 | odd -1.6 -2.4 -3.4 -4.7 -5.5 -7.8 -8.1 -5.3 -2.4 0.8 1.8 1.9
+ASTRA FIT: status ok, tier hold, P=5.678706294, depth 6.42 ppt, T14 24.02 h, 18 primaries in 5 sectors, rms 62.31 min, secondary phase - depth - ppt (S/N -), mode plain, wave 0.00 ppt, brightening 0.344, fold S/N 41, odd/even -1.6 sigma; orbit dP -0.29 sigma, conj A dphi 0.0174 z 1.51
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 3 imaged sectors
+  s39: 4 events, missing-light peak S/N 19.8 (0.7 px from star pixel; S/N at star pixel 8.4), centre 3.5 arcsec from catalogue position, 5.7 from the star's own image (image is 4.0 from catalogue position); 3x3 aperture depth 7.2+-0.2 ppt
+  s65: 4 events, missing-light peak S/N 33.9 (0.2 px from star pixel; S/N at star pixel 33.9), centre 8.4 arcsec from catalogue position, 11.7 from the star's own image (image is 3.3 from catalogue position); 3x3 aperture depth 5.1+-0.2 ppt
+  s12: 3 events, missing-light peak S/N 9.5 (1.1 px from star pixel; S/N at star pixel 5.6), centre 4.1 arcsec from catalogue position, 6.1 from the star's own image (image is 3.0 from catalogue position); 3x3 aperture depth 3.6+-0.3 ppt
+  Astra s39 (scene): S/N 18.3, offset 3.48+-0.99 arcsec, pattern match to target 0.938 vs best rival 0.795, least target share 0.797, peak at global max True
+  Astra s65 (scene): S/N 33.9, offset 11.38+-0.36 arcsec, pattern match to target 0.726 vs best rival 0.843, least target share 0.001, peak at global max False
+  Astra s12 (scene): S/N 5.6, offset 5.17+-2.05 arcsec, pattern match to target 0.885 vs best rival 0.851, least target share 0.590, peak at global max True
+  Gaia DR3 sources within 60 arcsec: 489; able to make the dip by eclipsing fully or less: 47: 9.1" G=17.7 (flux 0.007 of target, needs 0.93 deep); 9.8" G=17.6 (flux 0.008 of target, needs 0.85 deep); 16.2" G=15.8 (flux 0.040 of target, needs 0.17 deep); 21.2" G=17.5 (flux 0.008 of target, needs 0.78 deep); 23.5" G=16.3 (flux 0.025 of target, needs 0.26 deep); 25.7" G=16.4 (flux 0.023 of target, needs 0.29 deep); 27.6" G=16.5 (flux 0.022 of target, needs 0.30 deep); 28.3" G=17.5 (flux 0.008 of target, needs 0.81 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.15 arcsec)
+  VSX 35.2": Gaia DR3 5882400647660367104 type E P=0.738490000000 [ratio 0.1300]
+  VSX 36.1": Gaia DR3 5882400574542650112 type E P=0.267626000000 [ratio 0.0471]
+  VSX 61.0": Gaia DR3 5882400647655646848 type L P=-
+  VSX 79.9": Gaia DR3 5882400819435134080 type L P=-
+  VSX 93.5": Gaia DR3 5882401059972517632 type ROT P=-
+  VSX 100.5": Gaia DR3 5882397623998535936 type L P=-
+  VSX 112.1": Gaia DR3 5882400716375117696 type SR|M P=222.200000000000 [ratio 39.1280]
+  VSX 113.4": Gaia DR3 5882397933236179968 type E P=0.398772000000 [ratio 0.0702]
+  Gaia DR4 eclipsing neighbour 39.5": P=0.95767 [ratio 0.1686], G=19.6, source 5882400544581142912
+  Gaia DR4 eclipsing neighbour 35.3": P=0.73847 [ratio 0.1300], G=18.8, source 5882400647660367104
+  SIMBAD 0.0": UCAC4 162-143948 otype SB* (1 refs)
+  Gaia G epoch photometry: 96 visits, 7 in eclipse core, median deficit 5.13 ppt, scatter 1.5 ppt, result: repeat deficit
+PRIOR SIGNALS ON THIS STAR: none found in the staged tables
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): not an eclipse | dip 14.4 h wide (0.106 P), 9.4 ppt: continuous variation | Astra's registered fits: on star 2, off 1, of which a capable neighbour fits as well 0, imaged 3; my pixel check: peak within 1.5 px in 3, farther in 0
+
+=== TIC 192083684 | rank 328 batch 17 | Tmag 10.88 | RA 136.9486 Dec -36.6379 | Gaia DR4 5623157452369296512
+ASTRA SCREEN: hold; reason: no ephemeris; catalogue check: -; Gaia G visits: -; image fits 0, median offset - arcsec
+GAIA DR4 ORBIT: SB1 P=1.305121+-0.000017 d, e=0.054+-0.030, omega=305+-32 deg, K1=32.7 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio 0.0887504742
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 10613 in sectors [8, 9, 35, 62, 89]; scatter 3.98 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 91.3 at P=1.305122 (unrelated-period controls: median 5.6, max 11.6; at half the orbit 60.7; at twice 62.6)
+  trapezoid: depth 0.22 ppt, T14 3.90 h (= 0.1245 P), flat fraction 0.85, measured on wave-removed curve; wave-removed depth 0.22 ppt, plain depth 16.05 ppt
+  timed primaries: 6 good of 79 covered, in 3 sectors; line P=1.3051561+-0.0000307 d, T0=3002.94020 BTJD; timing rms 39.57 min, chi2/dof 326.0/4
+  O-C by sector, min (mean+-err, n): s35 +10.24+-3.53 (1); s62 -13.62+-2.84 (4); s89 +16.15+-4.33 (1)
+  depth by sector, ppt (mean+-err, n): s35 2.78+-0.41 (1); s62 1.51+-0.15 (4); s89 1.32+-0.28 (1); event amplitude chi2_red 7.1
+  odd/even cycles: even [1.67, 0.21, 2], odd [1.53, 0.16, 4] (ppt, err, n); difference 0.5 sigma
+  deepest other dip: phase 0.4377, depth 0.15 ppt, T14 3.31 h, S/N 0.8 (box z 0.9, noise of box z 0.7); counted as secondary: False; Gaia e and omega predict secondary at 0.520+-0.019
+  out-of-eclipse wave at the orbit: half range 11.65 ppt (cos1 -7.69, sin1 +0.83, cos2 -6.77, sin2 -0.57); brightening beside dip / depth = -15.231 (z -37.5)
+  orbit tie: photometric minus Gaia period = 1.00 sigma; epoch is -0.0555 cycles from Gaia conjunction A (error 0.0392, z -1.41); from the other conjunction +0.4249
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 0
+  primary fold, hours:ppt  -7.6:-0.1 -7.1:-0.2 -6.6:0.1 -6.1:-0.2 -5.6:0.1 -5.1:-0.1 -4.6:-0.2 -4.1:-0.2 -3.7:-0.1 -3.2:-0.3 -2.7:0.0 -2.2:0.0 -1.7:-0.1 -1.2:-0.2 -0.7:-0.2 -0.2:-0.1 +0.2:-0.2 +0.7:-0.1 +1.2:-0.3 +1.7:-0.2 +2.2:0.6 +2.7:0.7 +3.2:0.5 +3.7:0.3 +4.1:-0.1 +4.6:0.1 +5.1:0.1 +5.6:-0.1 +6.1:-0.2 +6.6:-0.2 +7.1:-0.4 +7.6:-0.2
+  other-dip fold, hours:ppt  -7.5:-0.1 -6.8:-0.3 -6.2:-0.1 -5.5:0.0 -4.9:-0.1 -4.2:-0.0 -3.6:-0.1 -2.9:-0.0 -2.3:0.0 -1.6:-0.0 -1.0:0.1 -0.3:-0.0 +0.3:0.0 +1.0:-0.0 +1.6:0.2 +2.3:0.1 +2.9:-0.0 +3.6:-0.1 +4.2:-0.1 +4.9:-0.1 +5.5:-0.0 +6.2:-0.1 +6.8:0.0 +7.5:-0.2
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -18.5 -17.8 -16.7 -14.1 -12.4 -10.1 -8.0 -5.5 -3.2 -1.2 0.7 2.4 3.6 4.4 5.0 5.0 4.8 4.0 3.4 2.5 1.4 0.3 -0.5 -1.2 -1.7 -2.0 -2.3 -2.0 -1.6 -0.9 -0.2 0.8 1.8 2.4 2.8 3.1 2.9 2.5 1.3 0.3 -1.8 -3.7 -6.3 -8.7 -11.2 -13.2 -15.1 -16.8 -17.9 -18.4
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even -0.3 -0.2 -0.1 -0.5 -0.6 -0.5 -0.5 -0.8 -0.5 1.1 1.4 0.6 | odd -0.0 -0.0 0.2 0.2 0.2 0.3 0.0 0.3 0.1 0.1 -0.2 0.0
+ASTRA FIT: status no_ephemeris, tier hold, P=1.305115564, depth - ppt, T14 - h, 0 primaries in 0 sectors, rms - min, secondary phase - depth - ppt (S/N -), mode plain, wave 0.00 ppt, brightening -, fold S/N -, odd/even - sigma; orbit dP - sigma, conj - dphi - z -
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 0 imaged sectors
+  Gaia DR3 sources within 60 arcsec: 49; able to make the dip by eclipsing fully or less: 5: 30.8" G=16.7 (flux 0.007 of target, needs 0.82 deep); 36.7" G=15.8 (flux 0.015 of target, needs 0.36 deep); 48.2" G=13.1 (flux 0.177 of target, needs 0.04 deep); 50.2" G=15.1 (flux 0.028 of target, needs 0.20 deep); 56.3" G=16.8 (flux 0.006 of target, needs 0.92 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.68 arcsec)
+  VSX 148.4": Gaia DR3 5623157349290102272 type ROT P=-
+  SIMBAD 0.0": TYC 7163-2661-1 otype SB* (1 refs)
+PRIOR SIGNALS ON THIS STAR: none found in the staged tables
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): not an eclipse | orbital wave of 11.6 ppt half range and no eclipse left once it is removed | Astra's registered fits: on star 0, off 0, of which a capable neighbour fits as well 0, imaged 0; my pixel check: peak within 1.5 px in 0, farther in 0
+
+=== TIC 194603334 | rank 329 batch 17 | Tmag 11.46 | RA 50.6319 Dec 38.1245 | Gaia DR4 234721547571567744
+ASTRA SCREEN: hold; reason: no ephemeris; catalogue check: -; Gaia G visits: -; image fits 0, median offset - arcsec
+GAIA DR4 ORBIT: SB1 P=16.866369+-0.019285 d, e=0.139+-0.230, omega=138+-69 deg, K1=2.9 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio 0.0130827408
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 7210 in sectors [18, 58, 85]; scatter 1.43 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 7.6 at P=16.891652 (unrelated-period controls: median 5.1, max 6.8; at half the orbit 6.6; at twice 6.8)
+  trapezoid: depth 1.93 ppt, T14 2.40 h (= 0.0059 P), flat fraction 0.45, measured on plain curve; wave-removed depth 1.92 ppt, plain depth 1.93 ppt
+  timed primaries: 2 good of 5 covered, in 2 sectors; line P=16.8911150+-0.0000986 d, T0=2903.73940 BTJD; timing rms 0.00 min, chi2/dof 0.0/0
+  O-C by sector, min (mean+-err, n): s58 +0.00+-3.38 (1); s85 -0.00+-4.92 (1)
+  depth by sector, ppt (mean+-err, n): s58 2.54+-0.49 (1); s85 2.88+-0.66 (1); event amplitude chi2_red 0.2
+  odd/even cycles: even [2.66, 0.39, 2], odd None (ppt, err, n); difference - sigma
+  events (cycle:sector:amp/err:good): -65:s18:0.73/0.35:n -1:s58:1.14/0.30:n 0:s58:1.31/0.26:Y 42:s85:1.50/0.34:Y 43:s85:1.25/0.34:n
+  deepest other dip: phase 0.8603, depth 1.26 ppt, T14 2.40 h, S/N 3.8 (box z 5.0, noise of box z 2.3); counted as secondary: False; Gaia e and omega predict secondary at 0.434+-0.134
+  out-of-eclipse wave at the orbit: half range 0.08 ppt (cos1 +0.03, sin1 -0.04, cos2 -0.03, sin2 -0.01); brightening beside dip / depth = 0.153 (z 1.9)
+  orbit tie: photometric minus Gaia period = 1.28 sigma; epoch is +0.0789 cycles from Gaia conjunction A (error 0.0663, z 1.19); from the other conjunction -0.3554
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 0
+  primary fold, hours:ppt  -4.7:-0.2 -4.3:0.5 -4.0:-0.5 -3.8:-0.3 -3.5:1.3 -3.1:-0.2 -2.9:0.3 -2.5:0.5 -2.2:1.0 -1.9:-0.7 -1.6:-0.1 -1.4:-0.3 -1.1:-0.1 -0.8:-1.3 -0.5:-1.9 -0.1:-2.3 +0.1:-1.6 +0.5:-1.9 +0.8:-0.9 +1.1:-1.0 +1.4:0.2 +1.6:-0.1 +1.9:0.2 +2.2:1.4 +2.5:0.9 +2.9:0.8 +3.1:0.6 +3.5:0.2 +3.8:-0.0 +4.0:0.2 +4.3:-0.3 +4.7:-1.3
+  other-dip fold, hours:ppt  -4.6:-1.1 -4.2:-0.9 -3.8:0.2 -3.4:0.8 -3.0:0.7 -2.6:0.6 -2.2:0.5 -1.8:-0.1 -1.4:0.1 -1.0:-0.5 -0.6:-1.5 -0.2:-1.5 +0.2:-1.2 +0.6:-1.1 +1.0:-0.4 +1.4:0.6 +1.8:-0.2 +2.2:0.3 +2.6:-0.2 +3.0:-0.1 +3.4:0.3 +3.8:-0.2 +4.2:0.5 +4.6:-0.5
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -0.2 -0.1 0.1 -0.2 0.1 -0.1 0.1 0.1 0.2 0.2 -0.2 0.1 -0.1 0.1 -0.0 -0.1 -0.0 -0.1 -0.1 0.2 0.1 0.0 -0.0 -0.3 0.2 0.1 0.2 -0.0 -0.1 0.3 -0.7 -1.1 0.2 0.5 0.4 0.6 -0.6 0.1 0.1 0.0 0.3 -0.0 -0.2 -0.3 0.4 0.3 0.3 0.0 -0.3 -0.2
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even 1.5 -0.3 -0.3 0.2 -4.0 -2.1 -2.2 -1.2 -1.4 1.1 0.7 1.7 | odd -1.1 -1.0 0.3 -0.6 -0.9 -1.6 -1.4 -1.4 -0.5 -0.9 -0.2 0.7
+ASTRA FIT: status no_ephemeris, tier hold, P=16.89108621, depth - ppt, T14 - h, 1 primaries in 0 sectors, rms - min, secondary phase - depth - ppt (S/N -), mode plain, wave 0.00 ppt, brightening -, fold S/N -, odd/even - sigma; orbit dP - sigma, conj - dphi - z -
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 0 imaged sectors
+  Gaia DR3 sources within 60 arcsec: 10; able to make the dip by eclipsing fully or less: 3: 34.1" G=16.8 (flux 0.012 of target, needs 0.43 deep); 54.8" G=16.1 (flux 0.023 of target, needs 0.22 deep); 58.0" G=17.4 (flux 0.007 of target, needs 0.75 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.68 arcsec)
+  VSX 110.8": CSS_J032225.6+380603 type EW P=0.428382000000 [ratio 0.0254]
+  SIMBAD 0.0": TYC 2861-2257-1 otype * (0 refs)
+PRIOR SIGNALS ON THIS STAR: none found in the staged tables
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): no eclipse recovered | box S/N 8 against 7 at unrelated periods | Astra's registered fits: on star 0, off 0, of which a capable neighbour fits as well 0, imaged 0; my pixel check: peak within 1.5 px in 0, farther in 0
+
+=== TIC 36981301 | rank 330 batch 17 | Tmag 11.38 | RA 230.6852 Dec -10.4449 | Gaia DR4 6316184716589857792
+ASTRA SCREEN: strict; reason: -; catalogue check: -; Gaia G visits: repeat deficit; image fits 2, median offset 0.39 arcsec
+GAIA DR4 ORBIT: SB1 P=3.772916+-0.000097 d, e=0.046+-0.042, omega=245+-28 deg, K1=76.9 km/s; shortlist tag P2 (P2 = shortlist folded on half the orbit); TIC contamination ratio 0.0652576
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 3144 in sectors [51, 91]; scatter 1.61 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 190.9 at P=3.773017 (unrelated-period controls: median 33.5, max 44.7; at half the orbit 245.9; at twice 142.7)
+  trapezoid: depth 45.56 ppt, T14 3.25 h (= 0.0359 P), flat fraction 0.25, measured on plain curve; wave-removed depth 44.45 ppt, plain depth 45.56 ppt
+  timed primaries: 8 good of 8 covered, in 2 sectors; line P=3.7730326+-0.0000028 d, T0=3786.91062 BTJD; timing rms 1.56 min, chi2/dof 7.5/6
+  O-C by sector, min (mean+-err, n): s51 +0.03+-0.99 (3); s91 -0.00+-0.33 (5)
+  depth by sector, ppt (mean+-err, n): s51 44.92+-0.91 (3); s91 44.22+-0.24 (5); event amplitude chi2_red 2.0
+  odd/even cycles: even [44.21, 0.37, 4], odd [44.3, 0.29, 4] (ppt, err, n); difference -0.2 sigma
+  events (cycle:sector:amp/err:good): -288:s51:0.93/0.03:Y -287:s51:1.03/0.03:Y -284:s51:1.05/0.05:Y -3:s91:0.99/0.01:Y -2:s91:0.97/0.01:Y 1:s91:0.98/0.01:Y 2:s91:0.97/0.01:Y 3:s91:0.95/0.01:Y
+  deepest other dip: phase 0.5016, depth 43.13 ppt, T14 3.25 h, S/N 191.4 (box z 157.1, noise of box z 3.3); counted as secondary: True; Gaia e and omega predict secondary at 0.488+-0.020
+  secondary phase by sector (phase+-err, n): s51 0.50117+-0.00029 (2); s91 0.50083+-0.00011 (4)
+  out-of-eclipse wave at the orbit: half range 1.26 ppt (cos1 -0.76, sin1 +0.02, cos2 +0.08, sin2 -0.18); brightening beside dip / depth = -0.006 (z -2.2)
+  orbit tie: photometric minus Gaia period = 1.21 sigma; epoch is -0.0091 cycles from Gaia conjunction A (error 0.0095, z -0.96); from the other conjunction -0.4968
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 0
+  primary fold, hours:ppt  -6.3:-0.4 -5.9:0.2 -5.5:-0.6 -5.1:-0.1 -4.7:-0.1 -4.3:0.0 -3.9:-0.4 -3.5:-0.9 -3.0:-0.0 -2.6:0.4 -2.2:-0.1 -1.8:-0.7 -1.4:-9.9 -1.0:-24.6 -0.6:-37.6 -0.2:-44.2 +0.2:-45.1 +0.6:-37.7 +1.0:-24.0 +1.4:-9.8 +1.8:-1.4 +2.2:-0.0 +2.6:-0.2 +3.0:-0.4 +3.5:-1.5 +3.9:-1.0 +4.3:-0.9 +4.7:-1.4 +5.1:-0.6 +5.5:-0.9 +5.9:-0.6 +6.3:-0.7
+  other-dip fold, hours:ppt  -6.2:0.4 -5.7:-0.1 -5.2:2.3 -4.6:5.9 -4.1:5.8 -3.5:5.7 -3.0:3.9 -2.4:5.8 -1.9:3.8 -1.4:-7.4 -0.8:-24.5 -0.3:-36.5 +0.3:-36.8 +0.8:-25.3 +1.4:-8.1 +1.9:0.8 +2.4:0.4 +3.0:0.7 +3.5:0.1 +4.1:-0.4 +4.6:-0.1 +5.2:-0.5 +5.7:0.0 +6.2:0.2
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -25.9 -0.6 -0.9 -0.7 -0.7 -0.2 -0.3 -0.1 0.3 0.6 0.5 0.1 0.7 0.5 0.7 -0.1 -0.1 -0.6 0.1 0.4 0.5 0.2 4.3 5.1 -17.1 -24.5 0.6 -0.3 -0.2 -0.3 -0.0 0.5 0.8 1.0 0.4 0.6 0.4 0.4 0.1 -0.0 0.1 -0.1 0.6 0.2 -0.2 -0.3 -0.1 -0.2 -0.0 -26.1
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even 0.4 0.2 -0.4 -12.6 -30.9 -42.7 -45.4 -30.9 -12.9 -2.2 0.2 -0.9 | odd -0.3 0.2 -0.6 -12.2 -30.4 -44.2 -43.8 -31.5 -12.5 -0.2 -0.4 0.2
+ASTRA FIT: status ok, tier strict, P=3.773028011, depth 43.94 ppt, T14 3.42 h, 8 primaries in 2 sectors, rms 0.84 min, secondary phase 0.5012 depth 37.70 ppt (S/N 74.3), mode wave, wave 3.42 ppt, brightening -0.001, fold S/N 207, odd/even -0.6 sigma; orbit dP 1.16 sigma, conj A dphi -0.0082 z -0.86
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 2 imaged sectors
+  s91: 5 events, missing-light peak S/N 113.4 (0.7 px from star pixel; S/N at star pixel 95.8), centre 2.8 arcsec from catalogue position, 1.5 from the star's own image (image is 4.0 from catalogue position); 3x3 aperture depth 41.4+-0.2 ppt
+  s51: 3 events, missing-light peak S/N 57.6 (0.7 px from star pixel; S/N at star pixel 21.3), centre 3.6 arcsec from catalogue position, 1.4 from the star's own image (image is 4.8 from catalogue position); 3x3 aperture depth 40.2+-0.4 ppt
+  Astra s91 (scene): S/N 113.4, offset 0.49+-0.15 arcsec, pattern match to target 0.990 vs best rival 0.660, least target share 1.000, peak at global max True
+  Astra s51 (scene): S/N 21.3, offset 0.29+-0.40 arcsec, pattern match to target 0.991 vs best rival 0.643, least target share 1.000, peak at global max True
+  Gaia DR3 sources within 60 arcsec: 8; able to make the dip by eclipsing fully or less: 1: 17.4" G=14.8 (flux 0.067 of target, needs 0.70 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.40 arcsec)
+  VSX 38.9": Gaia DR3 6316172965559333376 type RS P=-
+  SIMBAD 0.0": UCAC2  28209383 otype SB* (4 refs)
+  Gaia G epoch photometry: 59 visits, 3 in eclipse core, median deficit 31.39 ppt, scatter 5.05 ppt, result: repeat deficit
+PRIOR SIGNALS ON THIS STAR: none found in the staged tables
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): confirmed | Astra's registered fits: on star 2, off 0, of which a capable neighbour fits as well 0, imaged 2; my pixel check: peak within 1.5 px in 2, farther in 0
+
+=== TIC 375582313 | rank 331 batch 17 | Tmag 12.48 | RA 307.4207 Dec 5.2090 | Gaia DR4 4245610051527721600
+ASTRA SCREEN: caution; reason: only three timed primaries; catalogue check: Kostov25-T2; Gaia G visits: no core visit; image fits 2, median offset 2.51 arcsec
+GAIA DR4 ORBIT: SB1 P=9.586498+-0.003248 d, e=0.336+-0.128, omega=31+-16 deg, K1=30.1 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio 0.20598805
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 4015 in sectors [54, 81]; scatter 2.99 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 145.1 at P=9.588358 (unrelated-period controls: median 58.5, max 74.6; at half the orbit 98.0; at twice 128.4)
+  trapezoid: depth 59.59 ppt, T14 5.20 h (= 0.0226 P), flat fraction 0.65, measured on plain curve; wave-removed depth 59.37 ppt, plain depth 59.59 ppt
+  timed primaries: 3 good of 3 covered, in 2 sectors; line P=9.5884674+-0.0000205 d, T0=3517.07786 BTJD; timing rms 0.39 min, chi2/dof 0.5/1
+  O-C by sector, min (mean+-err, n): s54 -0.06+-2.14 (1); s81 +0.01+-0.68 (2)
+  depth by sector, ppt (mean+-err, n): s54 57.16+-1.40 (1); s81 59.36+-0.52 (2); event amplitude chi2_red 1.6
+  odd/even cycles: even [59.36, 0.52, 2], odd [57.16, 1.4, 1] (ppt, err, n); difference 1.5 sigma
+  events (cycle:sector:amp/err:good): -76:s54:0.96/0.02:Y -1:s81:0.99/0.01:Y 1:s81:1.01/0.01:Y
+  deepest other dip: phase 0.6217, depth 4.12 ppt, T14 7.80 h, S/N 10.6 (box z 12.5, noise of box z 1.8); counted as secondary: True; Gaia e and omega predict secondary at 0.683+-0.077
+  secondary phase by sector (phase+-err, n): s54 0.62259+-0.00097 (1); s81 0.62270+-0.00049 (2)
+  out-of-eclipse wave at the orbit: half range 0.56 ppt (cos1 -0.17, sin1 -0.17, cos2 -0.10, sin2 +0.24); brightening beside dip / depth = -0.008 (z -1.5)
+  orbit tie: photometric minus Gaia period = 0.61 sigma; epoch is +0.0046 cycles from Gaia conjunction A (error 0.0227, z 0.20); from the other conjunction +0.3220
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 0
+  primary fold, hours:ppt  -10.1:-0.1 -9.4:0.9 -8.8:-1.2 -8.1:-1.2 -7.5:0.2 -6.8:-1.9 -6.2:-0.7 -5.5:-0.2 -4.9:-0.4 -4.2:-0.7 -3.6:-0.3 -2.9:0.6 -2.3:-23.1 -1.6:-52.8 -1.0:-58.9 -0.3:-61.6 +0.3:-61.0 +1.0:-62.0 +1.6:-53.6 +2.3:-24.6 +2.9:-0.1 +3.6:-0.5 +4.2:-0.9 +4.9:0.4 +5.5:0.7 +6.2:-1.5 +6.8:-1.0 +7.5:-0.8 +8.1:-2.2 +8.8:-1.5 +9.4:-1.1 +10.1:0.5
+  other-dip fold, hours:ppt  -14.9:0.5 -13.7:0.1 -12.3:-0.0 -11.1:1.9 -9.8:1.0 -8.4:1.4 -7.2:0.6 -5.8:1.6 -4.5:1.0 -3.2:-1.4 -1.9:-4.1 -0.7:-3.6 +0.7:-4.0 +1.9:-4.0 +3.2:-2.6 +4.5:1.0 +5.8:2.1 +7.2:0.7 +8.4:0.5 +9.8:0.6 +11.1:2.1 +12.3:0.6 +13.7:0.7 +14.9:-0.1
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -28.9 -0.9 -0.1 0.6 0.4 -0.1 -0.0 -0.8 -0.7 -0.1 0.8 0.4 0.4 -0.1 0.1 0.5 0.5 -0.7 -0.6 -0.2 -0.2 -0.1 -0.5 0.2 0.6 -0.6 0.2 -0.5 0.7 1.3 -1.9 -3.3 1.1 1.1 -0.2 0.4 0.6 -0.5 0.1 0.1 0.1 -0.5 -0.5 0.3 0.6 0.5 -0.2 0.2 -0.8 -29.1
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even 0.2 2.6 4.9 -15.9 -51.6 -62.9 -60.6 -60.6 -28.0 2.5 -0.4 -1.6 | odd -0.8 -1.3 -0.2 -30.8 -57.6 -61.3 -61.5 -59.1 -32.6 -0.8 0.2 -0.2
+ASTRA FIT: status ok, tier caution, P=9.588452089, depth 59.58 ppt, T14 5.55 h, 3 primaries in 2 sectors, rms 0.31 min, secondary phase 0.6221 depth 4.05 ppt (S/N 14.7), mode wave, wave 3.09 ppt, brightening -0.010, fold S/N 148, odd/even 2.0 sigma; orbit dP 0.60 sigma, conj A dphi 0.0050 z 0.22
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 2 imaged sectors
+  s81: 2 events, missing-light peak S/N 72.7 (0.9 px from star pixel; S/N at star pixel 53.2), centre 7.7 arcsec from catalogue position, 9.0 from the star's own image (image is 1.5 from catalogue position); 3x3 aperture depth 37.2+-0.3 ppt
+  s54: 1 events, missing-light peak S/N 52.8 (0.8 px from star pixel; S/N at star pixel 24.1), centre 8.1 arcsec from catalogue position, 9.3 from the star's own image (image is 2.7 from catalogue position); 3x3 aperture depth 33.8+-0.7 ppt
+  Astra s81 (scene): S/N 64.1, offset 1.91+-0.18 arcsec, pattern match to target 0.991 vs best rival 0.423, least target share 0.992, peak at global max True
+  Astra s54 (scene): S/N 52.8, offset 3.11+-0.45 arcsec, pattern match to target 0.982 vs best rival 0.476, least target share 0.953, peak at global max True
+  Gaia DR3 sources within 60 arcsec: 32; able to make the dip by eclipsing fully or less: 2: 32.5" G=13.9 (flux 0.384 of target, needs 0.21 deep); 56.2" G=15.8 (flux 0.072 of target, needs 0.89 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.13 arcsec)
+  local table Kostov25-T2 0.0": same_id 1, TIC 375582313 
+  local table Kostov25-T2 23.1": same_id 0, TIC 375582315 
+  survey ATLAS 22.9": J307.4150+05.2118 type dubious P=-
+  Gaia G epoch photometry: 60 visits, 0 in eclipse core, median deficit  ppt, scatter 4.89 ppt, result: no core visit
+PRIOR SIGNALS ON THIS STAR: Kostov25-T2; Kostov25 table 2 flag
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): probable | 3 timed eclipses | Astra's registered fits: on star 2, off 0, of which a capable neighbour fits as well 0, imaged 2; my pixel check: peak within 1.5 px in 2, farther in 0
+
+=== TIC 33875946 | rank 332 batch 17 | Tmag 12.30 | RA 93.7060 Dec -15.4753 | Gaia DR4 2992897936737883904
+ASTRA SCREEN: hold; reason: no ephemeris; catalogue check: -; Gaia G visits: -; image fits 0, median offset - arcsec
+GAIA DR4 ORBIT: SB1 P=13.298993+-0.006186 d, e=0.493+-0.139, omega=71+-21 deg, K1=10.7 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio 0.396723777
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 7789 in sectors [6, 33, 87]; scatter 2.31 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 6.7 at P=13.293275 (unrelated-period controls: median 5.4, max 7.2; at half the orbit 5.3; at twice 8.0)
+  trapezoid: depth 5.82 ppt, T14 6.40 h (= 0.0201 P), flat fraction 0.05, measured on plain curve; wave-removed depth 7.00 ppt, plain depth 5.82 ppt
+  timed primaries: 2 good of 5 covered, in 1 sectors; line P=13.3327841+-0.0073778 d, T0=2216.07799 BTJD; timing rms 0.00 min, chi2/dof 0.0/0
+  O-C by sector, min (mean+-err, n): s87 -0.00+-5.07 (2)
+  depth by sector, ppt (mean+-err, n): s87 19.57+-1.23 (2); event amplitude chi2_red 1.6
+  odd/even cycles: even [21.26, 1.83, 1], odd [18.18, 1.66, 1] (ppt, err, n); difference 1.2 sigma
+  events (cycle:sector:amp/err:good): -55:s6:-0.18/0.10:n -1:s33:-0.24/0.12:n 0:s33:0.26/0.13:n 109:s87:3.12/0.28:Y 110:s87:3.65/0.32:Y
+  deepest other dip: phase 0.9247, depth 1.32 ppt, T14 4.48 h, S/N 2.9 (box z 3.5, noise of box z 1.3); counted as secondary: False; Gaia e and omega predict secondary at 0.386+-0.127
+  out-of-eclipse wave at the orbit: half range 0.56 ppt (cos1 +0.28, sin1 -0.04, cos2 +0.28, sin2 +0.00); brightening beside dip / depth = 0.451 (z 17.4)
+  orbit tie: photometric minus Gaia period = -0.59 sigma; epoch is -0.1673 cycles from Gaia conjunction B (error 0.1624, z -1.03); from the other conjunction +0.4465
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 0
+  primary fold, hours:ppt  -12.4:0.9 -11.6:1.2 -10.8:2.8 -10.0:2.5 -9.2:2.3 -8.4:0.4 -7.6:0.3 -6.8:-0.7 -6.0:-0.9 -5.2:-0.9 -4.4:-0.4 -3.6:-2.7 -2.8:-3.2 -2.0:-5.2 -1.2:-5.5 -0.4:-7.3 +0.4:-6.6 +1.2:1.6 +2.0:1.4 +2.8:0.2 +3.6:3.4 +4.4:3.1 +5.2:2.8 +6.0:3.7 +6.8:2.7 +7.6:2.9 +8.4:2.4 +9.2:4.4 +10.0:2.5 +10.8:2.1 +11.6:-0.1 +12.4:1.5
+  other-dip fold, hours:ppt  -12.3:-0.5 -11.2:1.1 -10.1:1.7 -9.1:0.8 -8.0:-0.7 -6.9:0.3 -5.9:0.4 -4.8:1.2 -3.7:2.3 -2.7:0.5 -1.6:-0.7 -0.5:-3.1 +0.5:0.1 +1.6:-1.8 +2.7:0.3 +3.7:-1.0 +4.8:-0.1 +5.9:0.8 +6.9:0.8 +8.0:0.4 +9.1:1.5 +10.1:1.9 +11.2:1.0 +12.3:1.2
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): 1.2 2.3 -0.3 0.3 -0.1 0.2 0.1 -0.0 -0.1 -0.1 -0.1 -0.1 -0.0 0.2 -0.1 0.3 0.0 0.2 -0.5 -0.4 -0.3 0.2 -0.0 0.5 -0.1 0.1 -0.2 0.5 -0.2 0.1 -0.3 0.2 0.1 0.3 0.0 -0.0 0.1 0.0 -0.2 -0.2 -0.1 -0.3 0.3 0.1 0.5 0.7 -0.6 1.0 1.3 -3.2
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even 0.4 0.3 -1.1 -3.4 -5.4 -7.3 -6.8 0.0 -2.5 4.8 3.7 4.7 | odd -2.0 -2.0 -2.9 -4.4 -5.3 -5.9 -2.6 3.2 2.9 2.2 2.8 1.9
+ASTRA FIT: status no_ephemeris, tier hold, P=13.28236853, depth - ppt, T14 - h, 1 primaries in 0 sectors, rms - min, secondary phase - depth - ppt (S/N -), mode plain, wave 0.00 ppt, brightening -, fold S/N -, odd/even - sigma; orbit dP - sigma, conj - dphi - z -
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 0 imaged sectors
+  Gaia DR3 sources within 60 arcsec: 22; able to make the dip by eclipsing fully or less: 4: 28.3" G=15.6 (flux 0.070 of target, needs 0.30 deep); 28.9" G=13.5 (flux 0.450 of target, needs 0.06 deep); 32.6" G=14.4 (flux 0.206 of target, needs 0.12 deep); 58.9" G=16.6 (flux 0.028 of target, needs 0.73 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.05 arcsec)
+  VSX 145.7": Gaia DR3 2992897799298919296 type ROT P=0.350607000000 [ratio 0.0264]
+  VSX 147.9": Gaia DR3 2992898967530042752 type DSCT|GDOR|SXPHE P=0.038842600000 [ratio 0.0029]
+PRIOR SIGNALS ON THIS STAR: none found in the staged tables
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): no eclipse recovered | box S/N 7 against 7 at unrelated periods | Astra's registered fits: on star 0, off 0, of which a capable neighbour fits as well 0, imaged 0; my pixel check: peak within 1.5 px in 0, farther in 0
+
+=== TIC 253446819 | rank 333 batch 17 | Tmag 12.02 | RA 196.8488 Dec -55.6696 | Gaia DR4 6066739441336121600
+ASTRA SCREEN: hold; reason: brightening or unstable baseline beside the dip, wide and shallow, large timing scatter; catalogue check: offset >6as; Gaia G visits: inconclusive; image fits 2, median offset 47.36 arcsec
+GAIA DR4 ORBIT: AstroSpectroSB1 P=19.981512+-0.001698 d, e=0.019+-0.021, omega=320+-55 deg, K1=33.0 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio 1.24047339
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 22615 in sectors [11, 37, 38, 64, 65, 99, 100, 101]; scatter 3.06 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 11.9 at P=19.963602 (unrelated-period controls: median 6.6, max 10.4; at half the orbit 8.2; at twice 10.8)
+  trapezoid: depth 3.43 ppt, T14 14.40 h (= 0.0301 P), flat fraction 0.45, measured on plain curve; wave-removed depth 3.49 ppt, plain depth 3.43 ppt
+  timed primaries: 3 good of 7 covered, in 3 sectors; line P=19.9645297+-0.0019030 d, T0=3062.84429 BTJD; timing rms 66.38 min, chi2/dof 129.4/1
+  O-C by sector, min (mean+-err, n): s64 -4.03+-10.95 (1); s100 +42.34+-6.89 (1); s101 -106.81+-11.16 (1)
+  depth by sector, ppt (mean+-err, n): s64 4.48+-0.60 (1); s100 9.65+-0.43 (1); s101 10.72+-0.64 (1); event amplitude chi2_red 32.1
+  odd/even cycles: even [4.48, 0.6, 1], odd [9.99, 0.36, 2] (ppt, err, n); difference -7.9 sigma
+  events (cycle:sector:amp/err:good): -73:s11:-0.44/0.25:n -37:s37:0.28/0.20:n -36:s38:0.55/0.17:n -1:s64:-0.59/0.16:n 0:s64:1.30/0.17:Y 51:s100:2.81/0.13:Y 53:s101:3.12/0.19:Y
+  deepest other dip: phase 0.6779, depth 0.89 ppt, T14 17.28 h, S/N 5.3 (box z 4.7, noise of box z 1.8); counted as secondary: False; Gaia e and omega predict secondary at 0.491+-0.013
+  out-of-eclipse wave at the orbit: half range 0.20 ppt (cos1 +0.06, sin1 +0.04, cos2 -0.03, sin2 -0.08); brightening beside dip / depth = 0.169 (z 5.4)
+  orbit tie: photometric minus Gaia period = -6.66 sigma; epoch is +0.1285 cycles from Gaia conjunction B (error 0.0165, z 7.77); from the other conjunction -0.3624
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 0
+  primary fold, hours:ppt  -27.9:0.4 -26.1:2.3 -24.3:1.3 -22.5:1.4 -20.7:-0.6 -18.9:-0.5 -17.1:-0.0 -15.3:1.7 -13.5:2.1 -11.7:0.4 -9.9:-0.9 -8.1:-1.1 -6.3:-2.8 -4.5:-4.1 -2.7:-3.2 -0.9:-4.0 +0.9:-3.0 +2.7:-2.5 +4.5:-1.3 +6.3:-1.2 +8.1:-0.9 +9.9:-1.2 +11.7:-0.4 +13.5:-0.9 +15.3:-0.5 +17.1:-0.2 +18.9:0.0 +20.7:-0.3 +22.5:0.1 +24.3:0.1 +26.1:-0.1 +27.9:-0.6
+  other-dip fold, hours:ppt  -33.1:-0.0 -30.2:-0.2 -27.4:-0.3 -24.5:-0.1 -21.6:0.3 -18.7:1.3 -15.8:0.5 -13.0:-0.2 -10.1:0.2 -7.2:-0.1 -4.3:-0.9 -1.4:-0.8 +1.4:-0.4 +4.3:-0.3 +7.2:-0.3 +10.1:0.2 +13.0:-0.6 +15.8:-0.0 +18.7:0.3 +21.6:-0.0 +24.5:0.0 +27.4:0.2 +30.2:-0.3 +33.1:-0.3
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -1.8 -0.5 -0.0 -0.1 -0.1 0.6 0.1 -0.2 0.2 0.6 0.0 0.1 0.2 0.2 -0.2 1.1 0.1 -0.2 0.4 -0.1 -0.1 0.2 -0.1 -0.3 0.1 0.2 0.2 -0.2 0.8 -0.3 -0.1 0.3 0.3 -0.6 -0.3 -0.1 -0.1 0.1 0.1 -0.1 0.3 -0.2 0.4 0.6 0.1 0.5 -0.6 1.0 0.6 -2.9
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even -1.4 -0.8 -0.5 -1.6 -3.7 -3.5 -0.8 -0.6 -1.6 -1.1 -0.4 -0.2 | odd 2.1 -0.1 -1.2 -3.1 -4.5 -3.8 -4.1 -2.3 -0.9 -1.1 -0.9 -0.9
+ASTRA FIT: status ok, tier hold, P=19.98172098, depth 4.29 ppt, T14 68.46 h, 4 primaries in 4 sectors, rms 652.25 min, secondary phase - depth - ppt (S/N -), mode plain, wave 0.00 ppt, brightening -, fold S/N 24, odd/even 2.8 sigma; orbit dP 0.01 sigma, conj B dphi 0.0650 z 0.94
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 3 imaged sectors
+  s11: fit failed
+  s37: 1 events, missing-light peak S/N 27.3 (1.6 px from star pixel; S/N at star pixel 19.1), centre 63.7 arcsec from catalogue position, 77.1 from the star's own image (image is 20.8 from catalogue position); 3x3 aperture depth 1.8+-0.1 ppt
+  s64: 1 events, missing-light peak S/N 23.7 (3.4 px from star pixel; S/N at star pixel 6.3), centre 75.1 arcsec from catalogue position, 88.0 from the star's own image (image is 26.0 from catalogue position); 3x3 aperture depth 2.7+-0.1 ppt
+  Astra s37 (wcs): S/N 17.4, offset 72.27+-0.80 arcsec, pattern match to target -0.004 vs best rival 0.896, least target share 0.000, peak at global max False
+  Astra s64 (wcs): S/N 6.0, offset 22.45+-8.48 arcsec, pattern match to target 0.099 vs best rival 0.426, least target share 0.000, peak at global max False
+  Gaia DR3 sources within 60 arcsec: 162; able to make the dip by eclipsing fully or less: 32: 5.0" G=18.0 (flux 0.006 of target, needs 0.71 deep); 16.0" G=14.5 (flux 0.151 of target, needs 0.03 deep); 16.8" G=18.1 (flux 0.006 of target, needs 0.76 deep); 21.9" G=17.4 (flux 0.011 of target, needs 0.40 deep); 24.2" G=16.7 (flux 0.021 of target, needs 0.21 deep); 27.3" G=18.3 (flux 0.004 of target, needs 0.96 deep); 28.6" G=16.7 (flux 0.019 of target, needs 0.23 deep); 29.4" G=17.6 (flux 0.008 of target, needs 0.51 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.33 arcsec)
+  VSX 42.3": Gaia DR3 6066739510050355072 type E P=0.322572000000 [ratio 0.0162]
+  VSX 60.0": Gaia DR3 6066742464993117568 type ROT P=9.217800000000 [ratio 0.4617]
+  VSX 113.5": Gaia DR3 6066739097738706688 type ROT P=-
+  VSX 121.6": Gaia DR3 6066742327554134528 type ROT P=-
+  Gaia DR4 eclipsing neighbour 42.3": P=0.32257 [ratio 0.0162], G=19.1, source 6066739510050355072
+  SIMBAD 0.0": UCAC4 172-089092 otype SB* (1 refs)
+  Gaia G epoch photometry: 147 visits, 13 in eclipse core, median deficit 0.32 ppt, scatter 1.5 ppt, result: inconclusive
+PRIOR SIGNALS ON THIS STAR: none found in the staged tables
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): no eclipse recovered | box S/N 12 against 10 at unrelated periods | Astra's registered fits: on star 0, off 1, of which a capable neighbour fits as well 0, imaged 2; my pixel check: peak within 1.5 px in 0, farther in 2
+
+=== TIC 441329700 | rank 334 batch 17 | Tmag 12.28 | RA 309.2433 Dec -30.3300 | Gaia DR4 6793666160853409664
+ASTRA SCREEN: hold; reason: no ephemeris; catalogue check: -; Gaia G visits: -; image fits 0, median offset - arcsec
+GAIA DR4 ORBIT: SB1 P=16.403587+-0.011950 d, e=0.129+-0.134, omega=26+-52 deg, K1=5.5 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio -
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 9263 in sectors [1, 27, 67, 95]; scatter 1.96 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 319.4 at P=16.398757 (unrelated-period controls: median 220.1, max 257.9; at half the orbit 204.3; at twice 480.3)
+  trapezoid: depth 115.81 ppt, T14 2.50 h (= 0.0064 P), flat fraction 0.85, measured on plain curve; wave-removed depth 113.72 ppt, plain depth 115.81 ppt
+  timed primaries: 1 good of 4 covered: NO LINE FIT; scan epoch T0=3123.7056
+  depth by sector, ppt (mean+-err, n): s1 502.87+-46.52 (1); event amplitude chi2_red 0.0
+  odd/even cycles: even [502.87, 46.52, 1], odd None (ppt, err, n); difference - sigma
+  events (cycle:sector:amp/err:good): -109:s1:0.01/0.01:n -108:s1:4.34/0.40:Y -66:s27:-0.01/0.01:n -65:s27:0.02/0.01:n
+  deepest other dip: phase 0.0112, depth 77.64 ppt, T14 2.12 h, S/N 142.5 (box z 187.4, noise of box z 1.9); counted as secondary: True; Gaia e and omega predict secondary at 0.573+-0.081
+  out-of-eclipse wave at the orbit: half range 0.21 ppt (cos1 +0.09, sin1 -0.00, cos2 +0.09, sin2 -0.03); brightening beside dip / depth = 0.103 (z 43.3)
+  orbit tie: photometric minus Gaia period = - sigma; epoch is -0.0379 cycles from Gaia conjunction A (error 0.0384, z -0.99); from the other conjunction +0.3888
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 1: t=1352.3183 ph=0.9804 85.25ppt 2.67h z=51.6 s1
+  primary fold, hours:ppt  -4.8:-1.2 -4.5:-4.0 -4.2:-2.5 -3.9:5.7 -3.6:39.9 -3.3:1.4 -3.0:30.1 -2.7:0.4 -2.3:23.2 -2.0:28.1 -1.7:2.2 -1.4:2.7 -1.1:-157.4 -0.8:-0.2 -0.5:-118.8 -0.2:-2.6 +0.2:-125.1 +0.5:-162.9 +0.8:-0.9 +1.1:-169.8 +1.4:0.3 +1.7:0.3 +2.0:1.7 +2.3:-0.2 +2.7:-1.7 +3.0:1.0 +3.3:0.2 +3.6:-167.3 +3.9:-141.7 +4.2:0.9 +4.5:-74.6 +4.8:-0.1
+  other-dip fold, hours:ppt  -4.8:-118.8 -4.4:-107.9 -4.0:-135.8 -3.5:-170.2 -3.1:0.1 -2.7:0.2 -2.3:1.2 -1.9:-0.7 -1.5:0.0 -1.0:-138.3 -0.6:0.2 -0.2:-94.9 +0.2:-62.3 +0.6:-47.0 +1.0:-22.9 +1.5:-0.7 +1.9:2.6 +2.3:-0.9 +2.7:0.5 +3.1:0.6 +3.5:1.7 +4.0:-2.0 +4.4:0.6 +4.8:0.5
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -41.9 0.1 -0.3 -0.6 0.7 -0.6 -0.1 0.7 -0.4 -0.4 0.2 -0.1 -0.2 0.6 -0.1 -0.5 0.5 -0.1 -0.7 0.8 0.1 -0.1 0.0 0.2 -0.1 -0.1 -0.2 0.2 -0.2 -0.2 0.1 -0.3 0.3 0.0 0.2 0.0 -0.2 0.1 -0.0 -0.6 0.3 -0.0 -0.1 0.1 1.0 -0.6 -0.4 0.3 -1.6 -7.3
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even 55.8 42.0 3.1 -210.5 -357.0 -0.3 -249.2 -272.9 -426.8 0.6 0.6 -0.8 | odd 1.7 2.1 1.3 0.0 0.2 -1.1 -0.5 0.7 0.8 -1.2 2.9 1.6
+ASTRA FIT: status no_ephemeris, tier hold, P=16.40179527, depth - ppt, T14 - h, 0 primaries in 0 sectors, rms - min, secondary phase - depth - ppt (S/N -), mode plain, wave 0.00 ppt, brightening -, fold S/N -, odd/even - sigma; orbit dP - sigma, conj - dphi - z -
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 0 imaged sectors
+  Gaia DR3 sources within 60 arcsec: 13; able to make the dip by eclipsing fully or less: 2: 48.6" G=14.3 (flux 0.273 of target, needs 0.16 deep); 56.6" G=13.9 (flux 0.401 of target, needs 0.12 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.07 arcsec)
+  SIMBAD 0.0": UCAC4 299-242448 otype SB* (1 refs)
+PRIOR SIGNALS ON THIS STAR: none found in the staged tables
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): no eclipse recovered | box S/N 319 against 258 at unrelated periods | Astra's registered fits: on star 0, off 0, of which a capable neighbour fits as well 0, imaged 0; my pixel check: peak within 1.5 px in 0, farther in 0
+
+=== TIC 9392421 | rank 335 batch 17 | Tmag 10.72 | RA 167.7778 Dec 39.5268 | Gaia DR4 764958758026610560
+ASTRA SCREEN: strict; reason: -; catalogue check: Tarrants | ExoFOP | TCE; Gaia G visits: no core visit; image fits 2, median offset 1.56 arcsec
+GAIA DR4 ORBIT: SB1 P=9.617230+-0.001318 d, e=0.069+-0.038, omega=58+-29 deg, K1=9.3 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio 0.00403649127
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 3469 in sectors [22, 48]; scatter 0.66 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 71.4 at P=9.613783 (unrelated-period controls: median 26.5, max 29.5; at half the orbit 49.8; at twice 66.2)
+  trapezoid: depth 6.66 ppt, T14 5.20 h (= 0.0225 P), flat fraction 0.85, measured on plain curve; wave-removed depth 6.53 ppt, plain depth 6.66 ppt
+  timed primaries: 4 good of 4 covered, in 2 sectors; line P=9.6136611+-0.0000440 d, T0=2613.51617 BTJD; timing rms 3.34 min, chi2/dof 26.7/2
+  O-C by sector, min (mean+-err, n): s22 -0.08+-0.96 (2); s48 +0.06+-0.84 (2)
+  depth by sector, ppt (mean+-err, n): s22 6.40+-0.14 (2); s48 6.66+-0.12 (2); event amplitude chi2_red 1.4
+  odd/even cycles: even [6.63, 0.11, 3], odd [6.28, 0.2, 1] (ppt, err, n); difference 1.6 sigma
+  events (cycle:sector:amp/err:good): -73:s22:0.94/0.03:Y -72:s22:0.98/0.03:Y 0:s48:1.03/0.03:Y 2:s48:0.98/0.03:Y
+  deepest other dip: phase 0.0562, depth 0.41 ppt, T14 10.40 h, S/N 4.5 (box z 5.3, noise of box z 1.1); counted as secondary: False; Gaia e and omega predict secondary at 0.523+-0.019
+  out-of-eclipse wave at the orbit: half range 0.14 ppt (cos1 -0.07, sin1 -0.00, cos2 -0.01, sin2 -0.05); brightening beside dip / depth = -0.014 (z -1.5)
+  orbit tie: photometric minus Gaia period = -2.71 sigma; epoch is +0.0147 cycles from Gaia conjunction A (error 0.0116, z 1.28); from the other conjunction +0.4918
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 0
+  primary fold, hours:ppt  -10.1:-0.1 -9.4:0.3 -8.8:-0.4 -8.1:-0.1 -7.5:-0.2 -6.8:-0.3 -6.2:-0.2 -5.5:0.2 -4.9:0.1 -4.2:0.0 -3.6:-0.3 -2.9:-0.2 -2.3:-4.6 -1.6:-6.2 -1.0:-6.9 -0.3:-7.2 +0.3:-7.2 +1.0:-6.9 +1.6:-6.2 +2.3:-4.6 +2.9:-0.2 +3.6:-0.2 +4.2:-0.4 +4.9:0.2 +5.5:0.0 +6.2:0.2 +6.8:-0.2 +7.5:-0.5 +8.1:-0.1 +8.8:-0.1 +9.4:-0.7 +10.1:-0.7
+  other-dip fold, hours:ppt  -19.9:-0.2 -18.2:0.0 -16.5:-0.2 -14.7:-5.4 -13.0:-7.1 -11.3:-5.9 -9.5:-0.2 -7.8:0.1 -6.1:-0.2 -4.3:-0.2 -2.6:-0.4 -0.9:-0.5 +0.9:-0.6 +2.6:-0.3 +4.3:-0.3 +6.1:-0.2 +7.8:-0.0 +9.5:0.2 +11.3:-0.2 +13.0:0.1 +14.7:-0.0 +16.5:0.1 +18.2:-0.3 +19.9:-0.2
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -3.5 -0.1 -0.5 -0.4 0.0 -0.1 -0.1 -0.1 0.1 0.1 -0.0 -0.0 0.0 0.1 0.1 -0.1 0.0 -0.1 0.1 0.2 0.2 0.0 -0.1 0.1 -0.1 0.1 -0.1 -0.0 -0.1 0.5 0.1 -0.0 -0.4 0.1 -0.1 -0.0 -0.1 -0.1 0.0 0.1 0.1 -0.0 -0.1 0.0 0.0 0.0 0.1 0.2 -0.1 -3.6
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even 0.1 -0.1 -0.3 -4.9 -6.4 -7.1 -7.1 -6.5 -4.9 -0.0 -0.4 0.0 | odd -0.6 -0.5 -0.3 -4.7 -7.3 -7.1 -7.0 -7.0 -5.6 -0.8 -0.3 -
+ASTRA FIT: status ok, tier strict, P=9.613665987, depth 6.52 ppt, T14 5.43 h, 4 primaries in 2 sectors, rms 1.55 min, secondary phase - depth - ppt (S/N -), mode plain, wave 1.42 ppt, brightening -0.007, fold S/N 77, odd/even 1.8 sigma; orbit dP -2.70 sigma, conj A dphi 0.0147 z 1.27
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 2 imaged sectors
+  s22: 2 events, missing-light peak S/N 11.8 (0.8 px from star pixel; S/N at star pixel 5.3), centre 3.5 arcsec from catalogue position, 1.4 from the star's own image (image is 4.3 from catalogue position); 3x3 aperture depth 6.0+-0.2 ppt
+  s48: 2 events, missing-light peak S/N 10.5 (1.0 px from star pixel; S/N at star pixel 10.5), centre 0.8 arcsec from catalogue position, 1.3 from the star's own image (image is 0.6 from catalogue position); 3x3 aperture depth 6.8+-0.1 ppt
+  Astra s22 (scene): S/N 5.3, offset 1.79+-2.20 arcsec, pattern match to target 0.981 vs best rival -, least target share -, peak at global max True
+  Astra s48 (scene): S/N 10.5, offset 1.33+-1.41 arcsec, pattern match to target 0.993 vs best rival -, least target share -, peak at global max True
+  Gaia DR3 sources within 60 arcsec: 3; able to make the dip by eclipsing fully or less: 0
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.40 arcsec)
+  paper Tarrants & Mendes 2023 S5.T2.2.77: TOI-1822 class EB P=- 
+  SIMBAD 0.0": TOI-1822 otype SB* (2 refs)
+  SIMBAD 0.0": TOI-1822.01 otype Pl? (2 refs)
+  TESS: 2 DV products, ExoFOP: TOI 1822.01 APC 9.6136615 d
+  TCE P=19.22354 [= 2/1 of our P] depth 7.03 ppt dur 5.4 h MES 57
+  Gaia G epoch photometry: 87 visits, 0 in eclipse core, median deficit  ppt, scatter 6.31 ppt, result: no core visit
+PRIOR SIGNALS ON THIS STAR: Tarrants & Mendes 2023 (EB); ExoFOP TOI 1822.01 APC 9.6136615 d; TESS TCE at this period
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): confirmed | Astra's registered fits: on star 2, off 0, of which a capable neighbour fits as well 0, imaged 2; my pixel check: peak within 1.5 px in 2, farther in 0
+
+=== TIC 417352285 | rank 336 batch 17 | Tmag 10.91 | RA 323.1814 Dec 53.1054 | Gaia DR4 2172677689950502656
+ASTRA SCREEN: hold; reason: brightening or unstable baseline beside the dip, wide and shallow; catalogue check: -; Gaia G visits: inconclusive; image fits 3, median offset 5.57 arcsec
+GAIA DR4 ORBIT: SB1 P=7.036619+-0.001162 d, e=0.394+-0.113, omega=25+-13 deg, K1=62.0 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio -
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 21845 in sectors [15, 16, 56, 57, 76, 77, 83, 84]; scatter 1.34 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 44.9 at P=7.040107 (unrelated-period controls: median 8.9, max 9.4; at half the orbit 30.3; at twice 33.6)
+  trapezoid: depth 5.06 ppt, T14 20.80 h (= 0.1231 P), flat fraction 0.65, measured on plain curve; wave-removed depth 7.27 ppt, plain depth 5.06 ppt
+  timed primaries: 23 good of 25 covered, in 8 sectors; line P=7.0396454+-0.0001873 d, T0=3380.84191 BTJD; timing rms 97.34 min, chi2/dof 1911.3/21
+  O-C by sector, min (mean+-err, n): s15 +8.30+-14.33 (2); s16 +55.48+-8.28 (4); s56 -72.65+-4.91 (3); s57 -10.33+-6.82 (3); s76 +80.24+-7.15 (2); s77 +131.28+-6.32 (2); s83 -33.88+-5.18 (3); s84 -28.47+-4.85 (4)
+  depth by sector, ppt (mean+-err, n): s15 6.85+-0.56 (2); s16 5.81+-0.18 (4); s56 6.29+-0.11 (3); s57 4.76+-0.13 (3); s76 3.96+-0.14 (2); s77 6.36+-0.22 (2); s83 7.60+-0.15 (3); s84 5.15+-0.10 (4); event amplitude chi2_red 55.0
+  odd/even cycles: even [5.48, 0.07, 14], odd [5.69, 0.08, 9] (ppt, err, n); difference -2.0 sigma
+  events (cycle:sector:amp/err:good): -236:s15:0.92/0.15:Y -235:s15:-1.44/0.11:n -234:s15:1.88/0.17:Y -233:s16:0.89/0.06:Y -232:s16:1.05/0.07:Y -231:s16:1.56/0.08:Y -230:s16:1.47/0.09:Y -78:s56:1.46/0.04:Y -76:s56:0.77/0.04:Y -75:s56:1.50/0.04:Y -74:s57:1.05/0.04:Y -72:s57:0.54/0.05:Y -71:s57:1.23/0.06:Y -1:s76:0.34/0.05:n 0:s76:0.80/0.04:Y 1:s76:0.75/0.05:Y 3:s77:1.05/0.05:Y 6:s77:2.05/0.09:Y 26:s83:1.78/0.06:Y 27:s83:1.38/0.05:Y 28:s83:1.47/0.05:Y 29:s84:0.70/0.03:Y 30:s84:1.49/0.05:Y 31:s84:1.29/0.04:Y 32:s84:0.89/0.04:Y
+  deepest other dip: phase 0.8045, depth -0.54 ppt, T14 41.60 h, S/N -19.4 (box z 9.5, noise of box z 4.0); counted as secondary: False; Gaia e and omega predict secondary at 0.725+-0.067
+  out-of-eclipse wave at the orbit: half range 1.52 ppt (cos1 +0.86, sin1 -0.18, cos2 +0.45, sin2 -0.35); brightening beside dip / depth = 0.138 (z 31.5)
+  orbit tie: photometric minus Gaia period = 2.57 sigma; epoch is +0.0257 cycles from Gaia conjunction A (error 0.0317, z 0.81); from the other conjunction +0.3010
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 0
+  primary fold, hours:ppt  -40.3:-0.4 -37.7:-0.5 -35.1:-0.6 -32.5:-0.3 -29.9:-0.2 -27.3:0.2 -24.7:0.8 -22.1:1.6 -19.5:2.1 -16.9:2.6 -14.3:2.3 -11.7:0.8 -9.1:-1.7 -6.5:-4.2 -3.9:-6.6 -1.3:-5.6 +1.3:-5.2 +3.9:-4.5 +6.5:-3.6 +9.1:-2.7 +11.7:-1.6 +14.3:-0.7 +16.9:-0.4 +19.5:-0.0 +22.1:-0.1 +24.7:-0.2 +27.3:-0.2 +29.9:-0.1 +32.5:0.1 +35.1:0.3 +37.7:0.3 +40.3:0.2
+  other-dip fold, hours:ppt  -79.7:-0.0 -72.8:0.1 -65.9:-0.3 -58.9:0.0 -52.0:0.2 -45.1:0.0 -38.1:-0.0 -31.2:-0.1 -24.3:-0.2 -17.3:0.0 -10.4:-0.1 -3.5:-0.5 +3.5:-0.1 +10.4:1.4 +17.3:2.3 +24.3:-2.1 +31.2:-5.9 +38.1:-4.0 +45.1:-1.6 +52.0:-0.2 +58.9:-0.2 +65.9:0.1 +72.8:0.2 +79.7:0.0
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -5.1 -4.0 -3.0 -1.5 -0.6 -0.2 -0.1 -0.3 -0.1 0.1 0.3 0.2 0.1 -0.1 0.1 -0.1 0.0 -0.0 0.1 0.0 -0.3 -0.4 -0.1 0.3 0.2 0.1 0.0 -0.0 0.0 -0.1 0.0 -0.1 -0.2 -0.1 -0.1 0.2 0.0 -0.2 -0.5 -0.6 -0.3 -0.1 0.6 1.6 2.3 2.5 0.8 -2.3 -5.8 -5.8
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even 2.3 2.3 0.6 -2.4 -6.1 -6.5 -5.7 -4.4 -3.2 -1.8 -0.6 -0.0 | odd 2.0 2.9 1.9 -1.5 -5.1 -5.1 -4.5 -3.6 -2.5 -1.0 -0.4 -0.2
+ASTRA FIT: status ok, tier hold, P=7.040118304, depth 6.00 ppt, T14 24.20 h, 22 primaries in 8 sectors, rms 120.11 min, secondary phase - depth - ppt (S/N -), mode wave, wave 2.03 ppt, brightening 0.399, fold S/N 122, odd/even 0.7 sigma; orbit dP 2.96 sigma, conj A dphi 0.0080 z 0.25
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 3 imaged sectors
+  s16: 4 events, missing-light peak S/N 12.0 (0.5 px from star pixel; S/N at star pixel 12.0), centre 4.1 arcsec from catalogue position, 2.3 from the star's own image (image is 2.0 from catalogue position); 3x3 aperture depth 4.9+-0.3 ppt
+  s84: 3 events, missing-light peak S/N 20.7 (0.7 px from star pixel; S/N at star pixel 20.7), centre 7.1 arcsec from catalogue position, 5.9 from the star's own image (image is 5.1 from catalogue position); 3x3 aperture depth 5.0+-0.1 ppt
+  s56: 2 events, missing-light peak S/N 17.3 (0.5 px from star pixel; S/N at star pixel 15.2), centre 11.9 arcsec from catalogue position, 11.1 from the star's own image (image is 4.5 from catalogue position); 3x3 aperture depth 4.4+-0.1 ppt
+  Astra s16 (wcs): S/N 12.0, offset 2.80+-1.64 arcsec, pattern match to target 0.972 vs best rival 0.291, least target share 0.927, peak at global max True
+  Astra s84 (scene): S/N 20.7, offset 5.57+-1.13 arcsec, pattern match to target 0.954 vs best rival 0.259, least target share 0.933, peak at global max False
+  Astra s56 (scene): S/N 17.3, offset 10.59+-1.00 arcsec, pattern match to target 0.627 vs best rival 0.116, least target share 0.805, peak at global max False
+  Gaia DR3 sources within 60 arcsec: 63; able to make the dip by eclipsing fully or less: 7: 29.2" G=16.5 (flux 0.009 of target, needs 0.67 deep); 30.2" G=16.2 (flux 0.012 of target, needs 0.50 deep); 30.2" G=15.8 (flux 0.018 of target, needs 0.35 deep); 38.9" G=16.3 (flux 0.011 of target, needs 0.55 deep); 51.7" G=16.1 (flux 0.014 of target, needs 0.43 deep); 53.7" G=15.0 (flux 0.038 of target, needs 0.16 deep); 55.5" G=15.3 (flux 0.030 of target, needs 0.21 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.07 arcsec)
+  VSX 83.5": Gaia DR3 2172677621225574912 type E P=0.254184000000 [ratio 0.0361]
+  VSX 118.5": Gaia DR3 2172678308420305792 type ROT P=-
+  SIMBAD 0.0": TYC 3966-1291-1 otype * (0 refs)
+  Gaia G epoch photometry: 101 visits, 1 in eclipse core, median deficit -90.11 ppt, scatter 2.34 ppt, result: inconclusive
+PRIOR SIGNALS ON THIS STAR: none found in the staged tables
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): not an eclipse | dip 20.8 h wide (0.123 P), 5.1 ppt: continuous variation | Astra's registered fits: on star 1, off 1, of which a capable neighbour fits as well 0, imaged 3; my pixel check: peak within 1.5 px in 3, farther in 0
+
+=== TIC 24843792 | rank 337 batch 17 | Tmag 10.74 | RA 142.3817 Dec -31.2481 | Gaia DR4 5632131631909595392
+ASTRA SCREEN: hold; reason: no ephemeris; catalogue check: -; Gaia G visits: -; image fits 0, median offset - arcsec
+GAIA DR4 ORBIT: SB1 P=2.518023+-0.000067 d, e=0.108+-0.037, omega=337+-22 deg, K1=19.3 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio 0.38821876
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 8421 in sectors [8, 9, 35, 89, 99]; scatter 6.23 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 59.1 at P=2.518134 (unrelated-period controls: median 5.2, max 13.7; at half the orbit 50.1; at twice 41.0)
+  trapezoid: depth -16.66 ppt, T14 14.40 h (= 0.2383 P), flat fraction 0.45, measured on wave-removed curve; wave-removed depth -16.66 ppt, plain depth 28.85 ppt
+  timed primaries: 0 good of 34 covered: NO LINE FIT; scan epoch T0=3721.3328
+  events (cycle:sector:amp/err:good): -874:s8:-1095.12/114.27:n -873:s8:-1252.69/115.29:n -872:s8:-1183.38/112.95:n -871:s8:-986.42/108.63:n -867:s8:-1202.30/107.08:n -866:s8:-968.96/118.23:n -864:s9:-948.25/137.75:n -863:s9:-1083.98/139.76:n -862:s9:-996.43/134.56:n -861:s9:-843.68/136.06:n -859:s9:-1351.51/150.70:n -858:s9:-891.24/90.83:n -857:s9:-1067.66/92.62:n -856:s9:-1061.00/105.99:n -855:s9:-345.62/237.46:n -581:s35:-1603.94/78.49:n -579:s35:-1587.97/89.31:n -575:s35:-1267.79/94.50:n -574:s35:-1674.94/93.82:n -573:s35:-1645.77/92.64:n -1:s89:-1568.88/79.01:n 0:s89:-2032.11/88.17:n 1:s89:-1957.70/94.37:n 2:s89:-1826.34/99.07:n 3:s89:-2081.55/93.64:n 4:s89:-2074.85/90.60:n 5:s89:-1751.81/77.28:n 6:s89:-1968.18/73.08:n 8:s89:-2068.28/78.55:n 9:s89:-2106.04/77.82:n 10:s89:-1735.67/195.73:n 136:s99:-772.99/85.46:n 137:s99:-1088.48/89.29:n 138:s99:-1326.61/86.01:n
+  deepest other dip: phase 0.5081, depth 3.76 ppt, T14 12.24 h, S/N 17.1 (box z 16.8, noise of box z 4.1); counted as secondary: False; Gaia e and omega predict secondary at 0.563+-0.023
+  out-of-eclipse wave at the orbit: half range 23.14 ppt (cos1 -18.55, sin1 -0.48, cos2 -11.40, sin2 +0.92); brightening beside dip / depth = - (z -)
+  orbit tie: photometric minus Gaia period = - sigma; epoch is +0.0314 cycles from Gaia conjunction A (error 0.0275, z 1.14); from the other conjunction +0.4683
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 0
+  primary fold, hours:ppt  -27.9:-6.5 -26.1:-5.1 -24.3:-3.6 -22.5:-2.1 -20.7:-1.1 -18.9:0.1 -17.1:0.2 -15.3:-0.1 -13.5:-0.2 -11.7:0.2 -9.9:1.6 -8.1:3.3 -6.3:6.3 -4.5:10.5 -2.7:14.5 -0.9:17.8 +0.9:18.5 +2.7:15.2 +4.5:11.2 +6.3:7.4 +8.1:4.2 +9.9:1.5 +11.7:-0.3 +13.5:0.3 +15.3:0.2 +17.1:-0.1 +18.9:-0.5 +20.7:-0.5 +22.5:-1.7 +24.3:-3.3 +26.1:-5.1 +27.9:-5.9
+  other-dip fold, hours:ppt  -27.6:14.4 -25.2:9.1 -22.8:4.6 -20.4:0.9 -18.0:0.0 -15.6:0.2 -13.2:-0.3 -10.8:-0.3 -8.4:-1.7 -6.0:-3.9 -3.6:-5.5 -1.2:-6.7 +1.2:-6.7 +3.6:-5.2 +6.0:-3.3 +8.4:-1.1 +10.8:-0.0 +13.2:-0.1 +15.6:0.2 +18.0:0.3 +20.4:1.5 +22.8:5.7 +25.2:10.1 +27.6:15.4
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -28.8 -29.2 -28.8 -27.4 -25.6 -22.7 -19.7 -15.8 -11.5 -7.7 -4.2 -1.4 0.9 2.8 3.8 4.2 3.6 2.4 0.9 -0.1 -1.4 -2.7 -3.9 -4.2 -4.9 -4.2 -3.4 -2.6 -1.0 0.8 2.5 4.2 5.2 5.9 5.9 5.2 4.5 2.3 -0.8 -4.3 -8.4 -12.5 -16.5 -20.2 -23.9 -27.5 -28.8 -30.0 -30.0 -29.3
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even -0.1 -0.4 2.1 5.7 11.0 16.6 17.1 12.2 6.4 2.6 0.5 -1.0 | odd 0.4 1.2 4.5 8.4 13.7 18.2 18.8 14.4 9.1 4.2 1.6 0.5
+ASTRA FIT: status no_ephemeris, tier hold, P=2.518122477, depth - ppt, T14 - h, 0 primaries in 0 sectors, rms - min, secondary phase - depth - ppt (S/N -), mode plain, wave 0.00 ppt, brightening -, fold S/N -, odd/even - sigma; orbit dP - sigma, conj - dphi - z -
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 0 imaged sectors
+  Gaia DR3 sources within 60 arcsec: 24; able to make the dip by eclipsing fully or less: 3: 18.8" G=12.4 (flux 0.285 of target, needs 0.02 deep); 45.5" G=14.3 (flux 0.047 of target, needs 0.11 deep); 52.6" G=16.4 (flux 0.007 of target, needs 0.69 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.14 arcsec)
+  VSX 94.1": Gaia DR3 5632131734988804864 type E P=1.999240000000 [ratio 0.7939]
+  VSX 111.5": Gaia DR3 5632131284014939776 type RS P=-
+  SIMBAD 0.0": TYC 7154-1565-1 otype * (0 refs)
+  SIMBAD 18.8": UCAC2  18642661 otype * (3 refs)
+PRIOR SIGNALS ON THIS STAR: none found in the staged tables
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): not an eclipse | orbital wave of 23.1 ppt half range and no eclipse left once it is removed | Astra's registered fits: on star 0, off 0, of which a capable neighbour fits as well 0, imaged 0; my pixel check: peak within 1.5 px in 0, farther in 0
+
+=== TIC 200854862 | rank 338 batch 17 | Tmag 12.32 | RA 54.1235 Dec 38.0003 | Gaia DR4 224336797689138048
+ASTRA SCREEN: strict; reason: -; catalogue check: -; Gaia G visits: inconclusive; image fits 2, median offset 0.79 arcsec
+GAIA DR4 ORBIT: SB1 P=2.227241+-0.000085 d, e=0.026+-0.037, omega=266+-108 deg, K1=78.7 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio 0.0412591249
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 5619 in sectors [58, 86]; scatter 3.87 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 38.0 at P=2.227226 (unrelated-period controls: median 5.7, max 10.2; at half the orbit 40.6; at twice 27.8)
+  trapezoid: depth 4.49 ppt, T14 4.50 h (= 0.0842 P), flat fraction 0.05, measured on wave-removed curve; wave-removed depth 4.49 ppt, plain depth 9.44 ppt
+  timed primaries: 15 good of 20 covered, in 2 sectors; line P=2.2271666+-0.0000082 d, T0=2906.76201 BTJD; timing rms 7.27 min, chi2/dof 16.3/13
+  O-C by sector, min (mean+-err, n): s58 +0.02+-2.03 (11); s86 -0.04+-2.96 (4)
+  depth by sector, ppt (mean+-err, n): s58 6.16+-0.28 (11); s86 5.91+-0.49 (4); event amplitude chi2_red 0.5
+  odd/even cycles: even [6.26, 0.33, 8], odd [5.9, 0.35, 7] (ppt, err, n); difference 0.7 sigma
+  events (cycle:sector:amp/err:good): -10:s58:1.18/0.20:Y -9:s58:1.45/0.22:Y -8:s58:1.37/0.22:Y -7:s58:1.32/0.20:Y -6:s58:1.63/0.22:Y -5:s58:1.54/0.19:Y -4:s58:1.58/0.40:n -3:s58:1.24/0.20:Y -2:s58:1.22/0.20:Y -1:s58:1.38/0.23:Y 0:s58:1.36/0.21:Y 1:s58:1.41/0.19:Y 328:s86:1.93/0.52:n 329:s86:1.87/0.94:n 331:s86:1.29/0.24:Y 332:s86:1.09/0.19:Y 333:s86:1.49/0.22:Y 334:s86:1.66/0.67:n 338:s86:1.46/0.23:Y 339:s86:1.00/0.34:n
+  deepest other dip: phase 0.4631, depth -0.62 ppt, T14 2.25 h, S/N -1.7 (box z 1.1, noise of box z 0.8); counted as secondary: False; Gaia e and omega predict secondary at 0.499+-0.031
+  out-of-eclipse wave at the orbit: half range 4.70 ppt (cos1 -2.06, sin1 +0.16, cos2 -3.66, sin2 -0.22); brightening beside dip / depth = -0.806 (z -24.2)
+  orbit tie: photometric minus Gaia period = -0.88 sigma; epoch is -0.0056 cycles from Gaia conjunction A (error 0.0163, z -0.34); from the other conjunction +0.4956
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 0
+  primary fold, hours:ppt  -8.7:0.2 -8.2:0.1 -7.6:-0.1 -7.0:-0.3 -6.5:-0.5 -5.9:0.3 -5.3:-0.4 -4.8:0.1 -4.2:0.3 -3.7:-0.5 -3.1:-0.1 -2.5:0.7 -2.0:0.2 -1.4:0.5 -0.8:-0.9 -0.3:-6.9 +0.3:-6.2 +0.8:-1.7 +1.4:0.8 +2.0:0.4 +2.5:-0.1 +3.1:0.3 +3.7:0.3 +4.2:0.4 +4.8:0.5 +5.3:-0.0 +5.9:-0.9 +6.5:0.5 +7.0:-0.3 +7.6:0.1 +8.2:0.4 +8.7:-0.2
+  other-dip fold, hours:ppt  -8.6:-0.8 -7.9:-0.0 -7.1:-0.1 -6.4:0.4 -5.6:-0.1 -4.9:-0.3 -4.1:-0.1 -3.4:0.5 -2.6:0.1 -1.9:-0.1 -1.1:0.0 -0.4:0.9 +0.4:0.2 +1.1:-0.0 +1.9:-1.6 +2.6:-0.9 +3.4:0.6 +4.1:0.9 +4.9:1.3 +5.6:0.9 +6.4:0.2 +7.1:-0.6 +7.9:0.2 +8.6:-0.1
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -10.4 -5.5 -5.6 -4.8 -4.0 -3.9 -2.5 -1.3 -0.7 0.2 1.2 2.0 2.7 3.2 3.1 2.6 2.6 2.2 1.2 0.8 0.0 -1.6 -1.0 -2.1 -4.0 -4.2 -2.6 -1.4 -1.4 -1.6 -0.5 0.4 0.9 2.1 2.5 2.8 3.3 2.8 2.2 1.8 0.8 -0.4 -1.4 -2.8 -3.7 -4.4 -5.5 -5.5 -5.9 -10.5
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even 0.1 -0.3 0.8 0.2 0.1 -5.5 -4.2 -0.3 0.2 0.1 0.6 0.3 | odd 0.1 -0.4 0.3 0.3 -0.1 -5.5 -6.8 0.2 0.7 -0.2 0.7 0.1
+ASTRA FIT: status ok, tier strict, P=2.227164800, depth 8.10 ppt, T14 2.00 h, 18 primaries in 2 sectors, rms 3.94 min, secondary phase 0.4993 depth 2.67 ppt (S/N 9.7), mode wave, wave 5.16 ppt, brightening 0.047, fold S/N 31, odd/even -1.7 sigma; orbit dP -0.90 sigma, conj A dphi -0.0045 z -0.36
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 2 imaged sectors
+  s58: 12 events, missing-light peak S/N 21.5 (0.6 px from star pixel; S/N at star pixel 17.3), centre 4.5 arcsec from catalogue position, 0.5 from the star's own image (image is 4.3 from catalogue position); 3x3 aperture depth 9.0+-0.3 ppt
+  s86: 6 events, missing-light peak S/N 14.9 (0.6 px from star pixel; S/N at star pixel 13.4), centre 4.5 arcsec from catalogue position, 1.1 from the star's own image (image is 4.1 from catalogue position); 3x3 aperture depth 8.2+-0.5 ppt
+  Astra s58 (scene): S/N 21.5, offset 0.57+-0.84 arcsec, pattern match to target 0.985 vs best rival 0.982, least target share 0.753, peak at global max True
+  Astra s86 (scene): S/N 14.9, offset 1.01+-1.08 arcsec, pattern match to target 0.977 vs best rival 0.975, least target share 0.618, peak at global max True
+  Gaia DR3 sources within 60 arcsec: 13; able to make the dip by eclipsing fully or less: 4: 2.6" G=17.2 (flux 0.019 of target, needs 0.44 deep); 26.0" G=17.4 (flux 0.016 of target, needs 0.52 deep); 40.0" G=16.7 (flux 0.030 of target, needs 0.28 deep); 44.4" G=17.8 (flux 0.010 of target, needs 0.78 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.34 arcsec)
+  Gaia G epoch photometry: 64 visits, 1 in eclipse core, median deficit 14.5 ppt, scatter 4.95 ppt, result: inconclusive
+PRIOR SIGNALS ON THIS STAR: none found in the staged tables
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): probable | a neighbour able to make the dip fits the missing light as well (2.6 arcsec away) | Astra's registered fits: on star 2, off 0, of which a capable neighbour fits as well 2, imaged 2; my pixel check: peak within 1.5 px in 2, farther in 0
+
+=== TIC 51386095 | rank 339 batch 17 | Tmag 12.36 | RA 305.1902 Dec 13.4938 | Gaia DR4 1804825178530926336
+ASTRA SCREEN: strict; reason: -; catalogue check: ASAS-SN | TCE; Gaia G visits: repeat deficit; image fits 2, median offset 1.44 arcsec
+GAIA DR4 ORBIT: SB1 P=7.405702+-0.000951 d, e=0.328+-0.044, omega=93+-7 deg, K1=63.3 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio 0.5497556
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 5953 in sectors [54, 81]; scatter 4.73 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 357.2 at P=7.404512 (unrelated-period controls: median 64.1, max 79.5; at half the orbit 347.8; at twice 267.9)
+  trapezoid: depth 190.79 ppt, T14 5.20 h (= 0.0293 P), flat fraction 0.25, measured on plain curve; wave-removed depth 190.28 ppt, plain depth 190.79 ppt
+  timed primaries: 7 good of 7 covered, in 2 sectors; line P=7.4044761+-0.0000071 d, T0=3510.30085 BTJD; timing rms 0.22 min, chi2/dof 0.3/5
+  O-C by sector, min (mean+-err, n): s54 +0.01+-0.91 (3); s81 -0.00+-0.48 (4)
+  depth by sector, ppt (mean+-err, n): s54 185.67+-1.39 (3); s81 187.96+-0.94 (4); event amplitude chi2_red 1.4
+  odd/even cycles: even [186.01, 1.06, 4], odd [188.68, 1.14, 3] (ppt, err, n); difference -1.7 sigma
+  events (cycle:sector:amp/err:good): -99:s54:0.96/0.01:Y -98:s54:1.00/0.01:Y -97:s54:0.96/0.01:Y 0:s81:0.98/0.01:Y 1:s81:0.99/0.01:Y 2:s81:0.99/0.01:Y 3:s81:0.98/0.01:Y
+  deepest other dip: phase 0.4976, depth 72.31 ppt, T14 7.80 h, S/N 166.3 (box z 147.5, noise of box z 2.4); counted as secondary: True; Gaia e and omega predict secondary at 0.490+-0.027
+  secondary phase by sector (phase+-err, n): s54 0.49699+-0.00012 (4); s81 0.49671+-0.00013 (2)
+  out-of-eclipse wave at the orbit: half range 1.55 ppt (cos1 -0.84, sin1 +0.03, cos2 +0.68, sin2 +0.02); brightening beside dip / depth = -0.003 (z -1.7)
+  orbit tie: photometric minus Gaia period = -1.29 sigma; epoch is -0.0093 cycles from Gaia conjunction A (error 0.0103, z -0.91); from the other conjunction -0.4996
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 0
+  primary fold, hours:ppt  -10.1:-0.1 -9.4:0.6 -8.8:0.6 -8.1:-0.8 -7.5:-2.2 -6.8:1.1 -6.2:-2.4 -5.5:-1.0 -4.9:-0.9 -4.2:0.6 -3.6:0.5 -2.9:-7.6 -2.3:-45.9 -1.6:-103.8 -1.0:-154.8 -0.3:-189.6 +0.3:-189.5 +1.0:-156.9 +1.6:-102.9 +2.3:-43.3 +2.9:-6.3 +3.6:-0.4 +4.2:-0.2 +4.9:-0.6 +5.5:-1.3 +6.2:-0.7 +6.8:-0.2 +7.5:-0.6 +8.1:-1.6 +8.8:-0.1 +9.4:-0.9 +10.1:-0.9
+  other-dip fold, hours:ppt  -14.9:2.3 -13.7:2.5 -12.3:2.3 -11.1:2.2 -9.8:2.4 -8.4:-0.7 -7.2:-0.7 -5.8:0.6 -4.5:0.7 -3.2:-12.0 -1.9:-42.9 -0.7:-64.5 +0.7:-60.9 +1.9:-36.7 +3.2:-6.6 +4.5:3.8 +5.8:3.2 +7.2:6.8 +8.4:1.2 +9.8:2.0 +11.1:1.5 +12.3:1.0 +13.7:1.7 +14.9:1.3
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -92.7 -0.6 -0.8 -0.0 -0.6 0.3 0.8 -0.4 0.9 0.0 0.3 -1.4 1.1 0.2 -0.7 0.4 -1.8 -0.6 0.8 1.2 2.1 2.6 -0.0 -0.7 -51.6 -30.3 4.5 2.2 1.3 1.5 -0.1 1.0 0.4 -0.2 -1.8 -0.4 0.3 0.6 0.5 -0.7 -2.2 -0.6 -0.4 0.8 0.8 1.0 0.2 -0.6 -0.5 -91.8
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even 1.3 2.5 -3.6 -53.2 -126.3 -184.5 -186.6 -128.9 -54.4 -3.5 0.2 -1.6 | odd -1.9 -0.9 -7.8 -56.2 -128.2 -183.6 -182.7 -130.0 -54.6 -4.7 -0.3 -0.6
+ASTRA FIT: status ok, tier strict, P=7.404473117, depth 190.95 ppt, T14 5.70 h, 7 primaries in 2 sectors, rms 0.88 min, secondary phase 0.4969 depth 67.97 ppt (S/N 148.5), mode wave, wave 5.71 ppt, brightening -0.004, fold S/N 391, odd/even 1.5 sigma; orbit dP -1.29 sigma, conj A dphi -0.0092 z -0.89
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 2 imaged sectors
+  s81: 4 events, missing-light peak S/N 427.1 (0.7 px from star pixel; S/N at star pixel 63.3), centre 19.4 arcsec from catalogue position, 55.1 from the star's own image (image is 36.1 from catalogue position); 3x3 aperture depth 28.3+-0.2 ppt
+  s54: fit failed
+  Astra s81 (scene): S/N 427.2, offset 1.52+-0.06 arcsec, pattern match to target 0.995 vs best rival 0.591, least target share 0.961, peak at global max True
+  Astra s54 (scene): S/N 247.5, offset 1.35+-0.09 arcsec, pattern match to target 0.992 vs best rival 0.534, least target share 0.938, peak at global max True
+  Gaia DR3 sources within 60 arcsec: 51; able to make the dip by eclipsing fully or less: 1: 52.8" G=10.9 (flux 5.321 of target, needs 0.23 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.15 arcsec)
+  VSX 83.0": ZTF J202051.15+132958.1 type EW P=0.281080200000 [ratio 0.0380]
+  VSX 94.8": Gaia DR3 1804825835664928768 type RS P=-
+  VSX 145.9": Gaia DR3 1804824697494543488 type E P=6.377600000000 [ratio 0.8613]
+  local table Kostov25-T2 23.2": same_id 0, TIC 51386111 
+  local table ASAS-SN 0.0": same_id 1, TIC  Type=EA Per=3.7020e+00 Prob=0.999
+  TESS: 1 DV products, ExoFOP: -
+  TCE P=7.40490 [= 1/1 of our P] depth 216.76 ppt dur 6.1 h MES 208
+  TCE P=3.70193 [= 1/2 of our P] depth 78.32 ppt dur 8.1 h MES 73
+  Gaia G epoch photometry: 68 visits, 2 in eclipse core, median deficit 190.03 ppt, scatter 1.56 ppt, result: repeat deficit
+PRIOR SIGNALS ON THIS STAR: ASAS-SN; TESS TCE at this period
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): confirmed | Astra's registered fits: on star 2, off 0, of which a capable neighbour fits as well 0, imaged 2; my pixel check: peak within 1.5 px in 1, farther in 0
+
+=== TIC 353769369 | rank 340 batch 17 | Tmag 11.36 | RA 67.0133 Dec 39.4058 | Gaia DR4 179670817138925952
+ASTRA SCREEN: hold; reason: brightening or unstable baseline beside the dip, wide and shallow, width inconsistent with detached eclipses; catalogue check: -; Gaia G visits: inconclusive; image fits 3, median offset 1.84 arcsec
+GAIA DR4 ORBIT: SB1 P=3.866355+-0.000436 d, e=0.260+-0.098, omega=346+-21 deg, K1=61.0 km/s; shortlist tag P (P2 = shortlist folded on half the orbit); TIC contamination ratio 0.204385146
+SECOND LOOK (independent of Astra's fit; orbit period fold):
+  points 6305 in sectors [19, 59, 86]; scatter 3.15 ppt per 10-min point
+  box search +-0.3% around Gaia P: S/N 30.1 at P=3.866104 (unrelated-period controls: median 9.8, max 13.0; at half the orbit 25.7; at twice 21.9)
+  trapezoid: depth 5.52 ppt, T14 14.40 h (= 0.1552 P), flat fraction 0.45, measured on wave-removed curve; wave-removed depth 5.52 ppt, plain depth 7.94 ppt
+  timed primaries: 13 good of 16 covered, in 3 sectors; line P=3.8659919+-0.0001664 d, T0=2929.51153 BTJD; timing rms 105.56 min, chi2/dof 780.7/11
+  O-C by sector, min (mean+-err, n): s19 -65.90+-12.74 (3); s59 +17.51+-4.15 (6); s86 -26.26+-6.56 (4)
+  depth by sector, ppt (mean+-err, n): s19 8.64+-0.51 (3); s59 7.73+-0.18 (6); s86 8.39+-0.37 (4); event amplitude chi2_red 5.4
+  odd/even cycles: even [7.75, 0.23, 6], odd [8.11, 0.22, 7] (ppt, err, n); difference -1.1 sigma
+  events (cycle:sector:amp/err:good): -287:s19:1.08/0.19:Y -286:s19:1.95/0.16:Y -285:s19:0.98/0.39:n -284:s19:1.54/0.14:Y -282:s19:0.65/0.26:n -4:s59:1.45/0.08:Y -3:s59:1.44/0.08:Y -2:s59:1.28/0.07:Y -1:s59:1.85/0.10:Y 0:s59:1.32/0.08:Y 1:s59:1.30/0.08:Y 183:s86:1.29/0.15:Y 184:s86:1.64/0.24:Y 185:s86:1.83/0.10:Y 186:s86:-1.62/0.18:n 189:s86:1.08/0.13:Y
+  deepest other dip: phase 0.5157, depth 1.13 ppt, T14 21.60 h, S/N 9.3 (box z 11.3, noise of box z 7.2); counted as secondary: False; Gaia e and omega predict secondary at 0.341+-0.060
+  out-of-eclipse wave at the orbit: half range 2.88 ppt (cos1 -0.16, sin1 +0.53, cos2 -0.90, sin2 +1.18); brightening beside dip / depth = 0.446 (z 27.5)
+  orbit tie: photometric minus Gaia period = -0.78 sigma; epoch is -0.0238 cycles from Gaia conjunction B (error 0.0394, z -0.60); from the other conjunction -0.3644
+  residual dips away from the eclipses (>=40 min, >=9 sigma): 2: t=3640.0766 ph=0.7989 17.56ppt 3.33h z=18.5 s86; t=1821.305 ph=0.3448 15.58ppt 3.67h z=10.2 s19
+  primary fold, hours:ppt  -27.9:0.1 -26.1:0.5 -24.3:-0.1 -22.5:0.2 -20.7:0.0 -18.9:-0.6 -17.1:-0.3 -15.3:0.2 -13.5:0.8 -11.7:-0.2 -9.9:-1.6 -8.1:-3.2 -6.3:-3.5 -4.5:-5.5 -2.7:-5.8 -0.9:-6.0 +0.9:-5.7 +2.7:-3.3 +4.5:-1.4 +6.3:0.4 +8.1:1.1 +9.9:-0.2 +11.7:0.1 +13.5:-0.3 +15.3:0.7 +17.1:-0.0 +18.9:-0.0 +20.7:0.4 +22.5:-0.7 +24.3:-0.1 +26.1:0.1 +27.9:0.1
+  other-dip fold, hours:ppt  -41.4:0.5 -37.8:0.1 -34.2:0.2 -30.6:-0.0 -27.0:-0.0 -23.4:-0.1 -19.8:-0.1 -16.2:0.2 -12.6:-0.4 -9.0:-1.1 -5.4:-1.9 -1.8:-1.1 +1.8:-0.2 +5.4:-1.7 +9.0:-0.2 +12.6:0.1 +16.2:0.0 +19.8:0.2 +23.4:0.0 +27.0:-0.4 +30.6:0.5 +34.2:-1.0 +37.8:-3.5 +41.4:-5.7
+  full orbit, 50 bins from phase 0, ppt (not wave-removed): -6.9 -3.9 -0.7 2.1 2.9 2.6 3.3 3.0 3.2 2.7 1.8 0.9 -0.1 -0.0 -0.6 -1.1 -1.0 -0.3 -0.7 -0.9 -0.5 -0.7 -0.9 -1.3 -0.7 1.0 1.3 -0.9 -1.7 -0.6 -0.1 0.1 0.5 0.6 0.8 1.5 1.3 1.4 1.2 0.2 -0.2 -0.3 -0.2 -1.7 -3.7 -5.8 -6.3 -8.4 -8.6 -8.1
+  parity folds at twice the period, +-1 T14, 12 bins, ppt: even 0.3 -1.5 -3.1 -4.7 -7.0 -7.5 -5.4 -2.3 -0.7 0.7 0.4 -1.0 | odd 1.0 -0.6 -2.8 -3.1 -4.2 -5.1 -4.8 -3.1 1.2 1.0 -1.0 0.9
+ASTRA FIT: status ok, tier hold, P=3.865920881, depth 8.82 ppt, T14 19.48 h, 13 primaries in 3 sectors, rms 114.05 min, secondary phase - depth - ppt (S/N -), mode plain, wave 0.00 ppt, brightening 0.751, fold S/N 40, odd/even -0.6 sigma; orbit dP -0.94 sigma, conj B dphi -0.0431 z -1.16
+PLACEMENT (my Gaussian fits to Astra's 11x11 images; 21 arcsec per pixel): 3 imaged sectors
+  s59: fit failed
+  s19: 3 events, missing-light peak S/N 10.7 (1.3 px from star pixel; S/N at star pixel 1.0), centre 29.6 arcsec from catalogue position, 62.9 from the star's own image (image is 33.4 from catalogue position); 3x3 aperture depth 0.8+-0.2 ppt
+  s86: 4 events, missing-light peak S/N 27.5 (1.9 px from star pixel; S/N at star pixel -2.6), centre 38.2 arcsec from catalogue position, 58.7 from the star's own image (image is 20.4 from catalogue position); 3x3 aperture depth 1.0+-0.1 ppt
+  Astra s59 (wcs): S/N 17.0, offset 0.23+-0.66 arcsec, pattern match to target 0.908 vs best rival 0.721, least target share 0.942, peak at global max True
+  Astra s19 (wcs): S/N 5.1, offset 1.84+-2.39 arcsec, pattern match to target 0.945 vs best rival 0.811, least target share 0.862, peak at global max True
+  Astra s86 (wcs): S/N 11.1, offset 84.19+-7.07 arcsec, pattern match to target 0.323 vs best rival 0.263, least target share 0.616, peak at global max True
+  Gaia DR3 sources within 60 arcsec: 25; able to make the dip by eclipsing fully or less: 3: 30.4" G=15.8 (flux 0.023 of target, needs 0.39 deep); 42.5" G=14.9 (flux 0.058 of target, needs 0.16 deep); 58.4" G=16.1 (flux 0.018 of target, needs 0.50 deep)
+CATALOGUES:
+  Gaia variability: DR3 eclipsing list 0, DR4 eclipsing list 0, DR3 class '', Gaia transit -; link to DR4 true (sep 0.10 arcsec)
+  VSX 42.2": Gaia DR3 179670065521049728 type ROT P=-
+  VSX 103.2": Gaia DR3 179670855795035008 type ROT P=-
+  SIMBAD 0.0": TYC 2883-1903-1 otype * (0 refs)
+  Gaia G epoch photometry: 60 visits, 10 in eclipse core, median deficit 3.38 ppt, scatter 2.94 ppt, result: inconclusive
+PRIOR SIGNALS ON THIS STAR: none found in the staged tables
+AUTOMATIC CHECK (my rules, for you to confirm or overturn): not an eclipse | dip 14.4 h wide (0.155 P), 5.5 ppt: continuous variation | Astra's registered fits: on star 2, off 1, of which a capable neighbour fits as well 0, imaged 3; my pixel check: peak within 1.5 px in 1, farther in 1
