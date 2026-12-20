@@ -1,0 +1,60 @@
+"""Light-travel fits for the December 19 additions whose primary eclipse times leave a line (additions_etv_sweep.py,
+p < 1e-6 and not one lone sector). Data: the sweep's sector means (additions-etv-sectors.csv), errors with a 0.3 min floor
+already in place. Models: a line; a parabola; a circular light-travel orbit on a grid of outer periods from 150 d to
+5 times the baseline (amplitude and phase linear at each period). Eccentric orbits are not fitted: with 4-15 sector
+means they follow anything. For each system: chi2 of each model, the best circular period, the semi-amplitude A, and
+the mass function f(m3) = (A c)^3 / P_out^2 in solar masses (a lower bound on the tertiary for a ~2 Msun pair is listed
+as m3_min_2msun). Aliases: the second-best local minimum of the period grid is listed when within dchi2 < 9.
+Prints additions-etv-ltt-output.txt and writes additions-etv-ltt.csv.
+Run from the repository root: python3 reviews/duet-findings/timing/additions_etv_ltt.py (numpy, pandas, scipy)."""
+import os, math
+import numpy as np, pandas as pd
+from scipy.optimize import brentq
+HERE = os.path.dirname(os.path.abspath(__file__))
+R = pd.read_csv(os.path.join(HERE, 'additions-etv-sweep.csv'), dtype={'tic': str})
+S = pd.read_csv(os.path.join(HERE, 'additions-etv-sectors.csv'), dtype={'tic': str}); S = S[S.oc_min.notna()]
+K = R[(R.p_line < 1e-6) & ~R.lone.astype(bool)]
+AU_MIN = 499.004784 / 60
+
+
+def lsq(y, e, X):
+    c, *_ = np.linalg.lstsq(X / e[:, None], y / e, rcond=None); return float(np.sum(((y - X @ c) / e) ** 2)), c
+
+
+def m3_min(f, m12):
+    if f > 90: return float("inf")
+    return brentq(lambda m: m ** 3 / (m12 + m) ** 2 - f, 1e-4, 1000)
+
+
+out = []
+for r in K.itertuples():
+    q = S[S.tic == r.tic].sort_values('btjd'); t = q.btjd.values; y = q.oc_min.values; e = q.err_min.values
+    x = (t - 3000) / 1000; one = np.ones_like(x); base = np.vstack([one, x]).T
+    c1, _ = lsq(y, e, base); c2, cq = lsq(y, e, np.vstack([one, x, x ** 2]).T)
+    span = t.max() - t.min(); grid = np.exp(np.linspace(math.log(150), math.log(5 * span), 4000))
+    chis = []
+    for P in grid:
+        ph = 2 * np.pi * t / P
+        chis.append(lsq(y, e, np.vstack([one, x, np.sin(ph), np.cos(ph)]).T)[0])
+    chis = np.array(chis); i = int(np.argmin(chis)); P = grid[i]
+    ph = 2 * np.pi * t / P; cc, cf = lsq(y, e, np.vstack([one, x, np.sin(ph), np.cos(ph)]).T)
+    A = math.hypot(cf[2], cf[3])                              # min
+    f = (A / AU_MIN) ** 3 / (P / 365.25) ** 2
+    # second local minimum
+    loc = [j for j in range(1, len(chis) - 1) if chis[j] < chis[j - 1] and chis[j] < chis[j + 1] and abs(math.log(grid[j] / P)) > 0.15]
+    alt = sorted(loc, key=lambda j: chis[j])[:1]
+    alias = f'{grid[alt[0]]:.0f} d (dchi2 {chis[alt[0]] - cc:.1f})' if alt and chis[alt[0]] - cc < 9 else ''
+    n = len(q); dof_c = n - 4
+    out.append(dict(review_id=r.review_id, tic=r.tic, P=r.P, depth_ppt=r.depth_ppt, n_sectors=n, span_yr=round(span / 365.25, 2),
+                    chi2_line=round(c1, 1), dof_line=n - 2, chi2_quad=round(c2, 1), dof_quad=n - 3,
+                    chi2_ltt=round(cc, 1), dof_ltt=dof_c, Pout_d=round(P), A_min=round(A, 2), f_m3=f, m3_min_2msun=m3_min(f, 2.0),
+                    Pout_at_edge=bool(i >= len(grid) - 5 or i <= 4), alias=alias,
+                    corr_pri_sec=r.corr_pri_sec, n_both=r.n_both, diff_range_min=r.diff_range_min))
+O = pd.DataFrame(out)
+O.to_csv(os.path.join(HERE, 'additions-etv-ltt.csv'), index=False, float_format='%.4g')
+pd.set_option('display.width', 250); pd.set_option('display.max_rows', 100)
+print(f'{len(O)} systems with timing beyond a line (p < 1e-6, not one lone sector)')
+cols = ['review_id', 'tic', 'P', 'n_sectors', 'span_yr', 'chi2_line', 'dof_line', 'chi2_quad', 'chi2_ltt', 'dof_ltt', 'Pout_d', 'A_min', 'f_m3', 'm3_min_2msun', 'Pout_at_edge', 'alias', 'corr_pri_sec', 'n_both']
+print(O[cols].to_string(index=False, float_format=lambda v: f'{v:.3g}'))
+good = O[(O.dof_ltt >= 2) & (O.chi2_ltt / O.dof_ltt.clip(lower=1) < 3) & ~O.Pout_at_edge]
+print(f'\ncircular light-travel orbit within the baseline, chi2/dof < 3 with >= 2 dof: {len(good)}: ' + ', '.join(good.review_id))
