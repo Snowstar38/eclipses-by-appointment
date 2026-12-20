@@ -6,7 +6,7 @@ For each predicted primary: raw flux (QLP SAP, quality 0, every sector to 98 on 
 to the star) within +-2.5 T14 of the prediction; a polynomial (order 1 and 2 both run) is fitted to the flanks only
 (0.7-2.5 T14 from the centre), the flux divided by it, and the review's trapezoid (its T14 and flat fraction) slid over
 +-0.4 T14 in 0.5-min steps with its depth free; error from delta chi2 = 1 after scaling to reduced chi2 1. QLP times in
-sectors 14-15, 80 and 85 are corrected with timing/time_offsets.py where it exists. Sector means are weighted means with
+sectors 14-15, 80 and 85 are corrected with timing/time_offsets.py (correction_min). Sector means are weighted means with
 the in-sector scatter as a floor; O-C against one line through all sectors, and the 2026 departure against the line
 through the QLP sectors alone (the quantity timing/fold-review-2026-offsets.csv gives).
 Run from the repository root: python3 reviews/duet-findings/timing/flank_retime.py TIC [TIC ...]
@@ -26,6 +26,9 @@ for r in csv.reader(open(os.path.join(DF, '..', '..', 'overview', 'systems.csv')
     if len(r) > 4 and r[1] not in H and r[1].isdigit(): H[r[1]] = {'ra_deg': r[3], 'dec_deg': r[4]}
 
 
+CLOCK = True   # QLP clock corrections on; flank_audit.py turns them off to compare like with like
+
+
 def curves(tic, ra, dec, qs, fs):
     out = []
     for s in qs:
@@ -33,9 +36,8 @@ def curves(tic, ra, dec, qs, fs):
         if not p: continue
         d = Q.read(p); t = np.asarray(d['TIME'], float); f = np.asarray(d['SAP_FLUX'], float); q = np.asarray(d['QUALITY'])
         ok = np.isfinite(t) & np.isfinite(f) & (q == 0); t, f = t[ok], f[ok]
-        if TO is not None and s in (14, 15, 80, 85):
-            try: t = t - TO.correction_min(int(tic), s, t) / 1440
-            except Exception: pass
+        if CLOCK and TO is not None and s in (14, 15, 80, 85):
+            t = t - TO.correction_min(np.full(len(t), s), t, ra, dec, tic=str(tic)) / 1440
         out.append((s, 'qlp', t, f / np.nanmedian(f)))
     for s in fs:
         L = FW.locate(s, ra, dec)

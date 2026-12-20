@@ -2,7 +2,7 @@
 is large next to its eclipse? For every candidate addition (R2021-R2920) whose review fold has harmonic out-of-eclipse
 light of at least 0.2 of its primary depth (larger of the first two harmonics; phot.json harm_amp_ppt) and eclipses in
 three or more sectors, each primary is re-timed with timing/flank_retime.py (baseline from the event's own flanks, raw
-flux, no detrending) and matched cycle by cycle with the review's time. Per sector: the weighted mean of (flank - review)
+flux, no detrending) and matched cycle by cycle with the review's time (both on QLP's own clock, no sector 14-15/80/85 correction). Per sector: the weighted mean of (flank - review)
 minus the star's overall mean, i.e. how far the review's detrended fit moved that whole sector. Stars with a sector moved
 by >= 3 min and >= 4 sigma are listed. Needs network (QLP on stpubdata, the full-frame cubes). Run from the repository root:
   python3 reviews/duet-findings/timing/flank_audit.py [processes] [all]
@@ -34,6 +34,7 @@ def one(arg):
     tic, r, ad = arg
     try:
         import flank_retime as F
+        F.CLOCK = False            # both on QLP's own clock: the comparison is of methods, not clocks
         res = F.run(tic, write=False)
     except Exception as ex:
         return tic, r, ad, None, repr(ex)
