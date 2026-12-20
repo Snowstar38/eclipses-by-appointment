@@ -5,9 +5,11 @@ already in place. Models: a line; a parabola; a circular light-travel orbit on a
 means they follow anything. For each system: chi2 of each model, the best circular period, the semi-amplitude A, and
 the mass function f(m3) = (A c)^3 / P_out^2 in solar masses (a lower bound on the tertiary for a ~2 Msun pair is listed
 as m3_min_2msun). Aliases: the second-best local minimum of the period grid is listed when within dchi2 < 9.
+Where QLP times both eclipses in the same sectors, n_both sectors give chi2_pri_both (primary shifts about a line)
+and chi2_sep_const (secondary minus primary about a constant, n_both - 1 dof): light travel raises the first only.
 Prints additions-etv-ltt-output.txt and writes additions-etv-ltt.csv.
 Run from the repository root: python3 reviews/duet-findings/timing/additions_etv_ltt.py (numpy, pandas, scipy)."""
-import os, math
+import os, math, json
 import numpy as np, pandas as pd
 from scipy.optimize import brentq
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -15,6 +17,20 @@ R = pd.read_csv(os.path.join(HERE, 'additions-etv-sweep.csv'), dtype={'tic': str
 S = pd.read_csv(os.path.join(HERE, 'additions-etv-sectors.csv'), dtype={'tic': str}); S = S[S.oc_min.notna()]
 K = R[(R.p_line < 1e-6) & ~R.lone.astype(bool)]
 AU_MIN = 499.004784 / 60
+SEP = json.load(open(os.path.join(HERE, 'additions-separation-sectors.json')))
+
+
+def both(tic):
+    """QLP sectors with both eclipses shifted (additions_separation_sectors.py): chi2 of the primary shifts about a line and of
+    secondary-minus-primary about a constant (0.3 min floor). Light travel moves the first and not the second."""
+    if tic not in SEP: return 0, np.nan, np.nan
+    d = pd.DataFrame([(r['tmid'], r['p'][0] * 1440, r['p'][1] * 1440, r['s'][0] * 1440, r['s'][1] * 1440) for r in SEP[tic]], columns=['t', 'p', 'ep', 's', 'es'])
+    d = d[(d.ep < 15) & (d.es < 15)]
+    if len(d) < 3: return len(d), np.nan, np.nan
+    x = (d.t - 3000) / 1000; e = np.hypot(d.ep, 0.3); w = e ** -2
+    cp = float(np.sum((d.p - np.polyval(np.polyfit(x, d.p, 1, w=1 / e), x)) ** 2 * w))
+    dd = d.s - d.p; ed = np.sqrt(d.ep ** 2 + d.es ** 2 + 0.09); wd = ed ** -2; mu = np.sum(wd * dd) / wd.sum()
+    return len(d), cp, float(np.sum((dd - mu) ** 2 * wd))
 
 
 def lsq(y, e, X):
@@ -49,12 +65,12 @@ for r in K.itertuples():
                     chi2_line=round(c1, 1), dof_line=n - 2, chi2_quad=round(c2, 1), dof_quad=n - 3,
                     chi2_ltt=round(cc, 1), dof_ltt=dof_c, Pout_d=round(P), A_min=round(A, 2), f_m3=f, m3_min_2msun=m3_min(f, 2.0),
                     Pout_at_edge=bool(i >= len(grid) - 5 or i <= 4), alias=alias,
-                    corr_pri_sec=r.corr_pri_sec, n_both=r.n_both, diff_range_min=r.diff_range_min))
+                    n_both=both(r.tic)[0], chi2_pri_both=both(r.tic)[1], chi2_sep_const=both(r.tic)[2]))
 O = pd.DataFrame(out)
 O.to_csv(os.path.join(HERE, 'additions-etv-ltt.csv'), index=False, float_format='%.4g')
 pd.set_option('display.width', 250); pd.set_option('display.max_rows', 100)
 print(f'{len(O)} systems with timing beyond a line (p < 1e-6, not one lone sector)')
-cols = ['review_id', 'tic', 'P', 'n_sectors', 'span_yr', 'chi2_line', 'dof_line', 'chi2_quad', 'chi2_ltt', 'dof_ltt', 'Pout_d', 'A_min', 'f_m3', 'm3_min_2msun', 'Pout_at_edge', 'alias', 'corr_pri_sec', 'n_both']
+cols = ['review_id', 'tic', 'P', 'n_sectors', 'span_yr', 'chi2_line', 'dof_line', 'chi2_quad', 'chi2_ltt', 'dof_ltt', 'Pout_d', 'A_min', 'f_m3', 'm3_min_2msun', 'Pout_at_edge', 'alias', 'n_both', 'chi2_pri_both', 'chi2_sep_const']
 print(O[cols].to_string(index=False, float_format=lambda v: f'{v:.3g}'))
 good = O[(O.dof_ltt >= 2) & (O.chi2_ltt / O.dof_ltt.clip(lower=1) < 3) & ~O.Pout_at_edge]
 print(f'\ncircular light-travel orbit within the baseline, chi2/dof < 3 with >= 2 dof: {len(good)}: ' + ', '.join(good.review_id))
