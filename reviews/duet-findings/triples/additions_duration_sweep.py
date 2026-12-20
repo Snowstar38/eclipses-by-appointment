@@ -5,14 +5,23 @@ out-of-eclipse light) are fitted together with an exposure-averaged trapezoid (f
 Noise is calibrated on sectors less than 40 d apart, where nothing physical changes; sectors within 60 d form an
 epoch, and a star is flagged when its epochs' T14 disagree at p < 1e-4 and by more than 5%.
 python3 additions_duration_sweep.py -> additions-duration-sweep.csv, additions-duration-sweep-output.txt
-(downloads about 1.8 GB of light curves to ~/.cache/eba-qlp-sweep)"""
+(downloads about 1.8 GB of light curves to ~/.cache/eba-qlp-sweep)
+The December 20 additions (R2921-R3284):  python3 additions_duration_sweep.py --table ../../2026-12-20-orbit-recheck/host-stars.csv
+  --sectors-from ../../2026-12-20-orbit-recheck/timing/phot.csv --tag dec20
+-> additions-duration-sweep-dec20.csv, additions-duration-sweep-dec20-output.txt"""
 import csv, os, numpy as np, multiprocessing as mp, json, warnings, urllib.request, concurrent.futures as cf
 from astropy.io import fits
 from scipy.optimize import least_squares
 from scipy.ndimage import median_filter
 warnings.filterwarnings('ignore')
 HERE=os.path.dirname(os.path.abspath(__file__)); CACHE=os.path.expanduser('~/.cache/eba-qlp-sweep')
-R=list(csv.DictReader(open(os.path.join(HERE,'..','..','2026-12-19-dr4-adjudication','host-stars.csv'),encoding='utf-8')))
+import sys
+TABLE=os.path.join(HERE,sys.argv[sys.argv.index('--table')+1]) if '--table' in sys.argv else os.path.join(HERE,'..','..','2026-12-19-dr4-adjudication','host-stars.csv')
+TAG='-'+sys.argv[sys.argv.index('--tag')+1] if '--tag' in sys.argv else ''
+R=list(csv.DictReader(open(TABLE,encoding='utf-8')))
+if '--sectors-from' in sys.argv:   # a table whose 'sectors' is a count: take the sector list from another file's sectors_data
+    SEC={r['tic']:r['sectors_data'] for r in csv.DictReader(open(os.path.join(HERE,sys.argv[sys.argv.index('--sectors-from')+1]),encoding='utf-8'))}
+    for r in R: r['sectors']=SEC.get(r['tic'],'')
 B='https://stpubdata.s3.amazonaws.com/mast/hlsp/qlp/'
 def get(j):
     tic,s=j; p=f'{CACHE}/{tic}-{s}.fits'
@@ -103,7 +112,7 @@ if __name__=='__main__':
         say(f"{a[0]} TIC {a[1]} P {a[2]:.3f} epochs {a[3]} chi2/dof {a[4]:.1f} span {a[5]*100:.0f}% | "+' '.join(f"{2014.0+ (e[0]+2457000-2456658.5)/365.25:.1f}:{e[1]:.2f}h/{e[3]:.0f}" for e in a[6]))
     
     
-    with open(os.path.join(HERE,'additions-duration-sweep.csv'),'w',newline='') as fo:
+    with open(os.path.join(HERE,f'additions-duration-sweep{TAG}.csv'),'w',newline='') as fo:
         W=csv.writer(fo); W.writerow(['review_id','tic','period_days','epochs','chi2_per_dof','T14_span_frac','epoch_btjd|T14_h|err_h|depth_ppt'])
         for a in out: W.writerow([a[0],a[1],round(a[2],6),a[3],round(a[4],2),round(a[5],3),' '.join(f"{e[0]:.1f}|{e[1]:.3f}|{e[2]:.3f}|{e[3]:.1f}" for e in a[6])])
-    open(os.path.join(HERE,'additions-duration-sweep-output.txt'),'w').write('\n'.join(OUT)+'\n')
+    open(os.path.join(HERE,f'additions-duration-sweep{TAG}-output.txt'),'w').write('\n'.join(OUT)+'\n')
