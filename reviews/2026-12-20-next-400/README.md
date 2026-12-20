@@ -1,0 +1,5 @@
+# S34EBs | 400 leads for Fable and Duet
+
+Start with [the ranked queue](queue.csv), [trial fits](trial/physical.csv) and [catalogue coverage](catalogs/coverage.csv). All 400 are awaiting review. The accepted catalogue is unchanged. Read IDs as strings. Strict, caution and hold are automatic timing and orbit checks only.
+
+The [light curves](curves) come in groups of 20 in rank order. Batch 01 covers ranks 1 through 20. From this directory run 'python refit.py --batch 1' or 'python refit.py --tic 251263280' with NumPy. No downloads are required. [Event and fold details](trial/fits.zip), [Gaia visits](trial/visits.csv) and [Gaia comparisons](trial/gaia-g.csv) are already computed. Check [earlier reports](catalogs/papers.csv), [survey matches](catalogs/matches.csv), [VSX](catalogs/variables.csv), [yearly periods and epochs](catalogs/obaf.csv), [TESS threshold crossings](catalogs/all-tces.csv) and [ExoFOP](catalogs/tess.csv). Blank checks are unresolved. Check neighbours, period aliases and source attribution before counting anything.
