@@ -1,5 +1,6 @@
 """Per-star QLP clock error in the faulty sectors (14, 15, 80, and the second orbits of 83 and 85), measured frame by frame against the full-frame cubes,
-for every December 19 addition with QLP eclipse times there (fold review phot.json events).
+for every December 19 addition with QLP eclipse times there (fold review phot.json events) and every catalogue row
+whose measurements.json has events there.
 QLP TIME minus the cube mid-time of the same frame, moved from the CCD's reference pixel to the star's direction; where the
 frame counts differ, QLP's CADENCENO is laid on the cube index at the best shift and the offset wrapped to half a cadence
 (these sectors' 1800-s and 200-s cadences are far longer than the errors, except s14-15's, where the wrap is checked
@@ -106,6 +107,18 @@ if __name__ == '__main__':
         d = json.load(open(f)); ev = pd.DataFrame(d['events'], columns=d['events_columns'])
         for s in sorted(set(ev[(ev.source == 'qlp') & ev.sector.isin(FAULTY) & (ev.used == 1)].sector)):
             jobs.append((h.tic, int(s), h.ra_deg, h.dec_deg))
+    # and every catalogue row whose measurements.json (the house's QLP eclipse times) has events in these sectors
+    import subprocess
+    sys.path.insert(0, HERE); from time_offsets import positions
+    pos, _ = positions(); have = {(j[0], j[1]) for j in jobs}
+    for f in subprocess.run(['git', 'ls-files', '*measurements.json'], capture_output=True, text=True).stdout.split():
+        try: d = json.load(open(f))
+        except Exception: continue
+        if not isinstance(d, dict) or not isinstance(d.get('events'), list): continue
+        t = str(d.get('tic'))
+        if t not in pos: continue
+        for s_ in sorted({x.get('sector') for x in d['events'] if isinstance(x, dict) and x.get('sector') in FAULTY}):
+            if (t, s_) not in have: have.add((t, s_)); jobs.append((t, int(s_), *pos[t]))
     print(f'{len(jobs)} star-sectors in sectors {FAULTY}', flush=True)
     with cf.ThreadPoolExecutor(8) as ex: R = [x for r in ex.map(lambda j: measure(*j), jobs) if r for x in r]
     R = pd.DataFrame(R).sort_values(['sector', 'camera', 'ccd', 'tic', 'orbit'])
