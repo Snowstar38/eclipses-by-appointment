@@ -2,7 +2,7 @@
 The physical model of r2347-model-best.json (r1, r2, J, L3; e sin w -0.004) is fitted to the 2018 light curves with one
 |cos i| for both sectors, e cos w 0.124 (the 2020-25 secondary intervals extrapolated) and one time shift for the
 primaries and one for the secondaries (each against the 2020-25 primary line, P 13.282375 d); depth then follows from
-|cos i| alone. Light curves: TESS-SPOC PDCSAP (30-min; QLP's 30-min SAP gives the same dips but holds fewer complete windows), quality 0, each eclipse window (+-0.5 d)
+|cos i| alone. Light curves: TESS-SPOC PDCSAP (30-min) and, as a check, QLP SAP (30-min), quality 0, each eclipse window (+-0.5 d)
 divided by a line fitted to its points 0.15-0.5 d from the predicted centre. Sector 1's TESS-SPOC and QLP scatter (pointing
 jitter, 6.9 ppt in the cubes) is kept but weighted by its own rms.
 Run from the repository root:  python3 reviews/duet-findings/triples/r2347_2018.py > reviews/duet-findings/triples/r2347-2018-output.txt"""
@@ -57,7 +57,7 @@ def fit(ev, fixed_ci=None, start=None):
 
 
 if __name__ == '__main__':
-    for prod in ('tess-spoc',):
+    for prod in ('tess-spoc', 'qlp'):
         ev = windows(prod)
         print(f'{prod}: {len(ev)} eclipse windows: ' + ', '.join(f"s{e['s']} {e['kind']}{e['n']} (rms {e['rms']*1e3:.2f} ppt)" for e in ev))
         for label, sel in (('sectors 1+2', lambda e: True), ('sector 1 only', lambda e: e['s'] == 1), ('sector 2 only', lambda e: e['s'] == 2)):
