@@ -1,0 +1,58 @@
+R2164 / TIC 97712001: 45 eclipse times (25 P, 20 S), sectors [6, 33, 43, 44, 45, 72, 87]
+Two bodies (Keplerian pair, light travel nil): chi2 155475 for 45 times, rms 63.8 min
+Coplanar three-body fits, M1 + M2 = 2.0 Msun held, q = m2/m1 scanned:
+  q 0.50: chi2   128.8  P2 82.87 d  e2 0.328  w2 57 deg  m3 0.71 Msun  e1 0.054
+  q 0.58: chi2    39.1  P2 82.86 d  e2 0.332  w2 54 deg  m3 0.69 Msun  e1 0.052
+  q 0.62: chi2    18.1  P2 82.86 d  e2 0.334  w2 52 deg  m3 0.67 Msun  e1 0.051
+  q 0.64: chi2    12.9  P2 82.86 d  e2 0.335  w2 52 deg  m3 0.66 Msun  e1 0.051
+  q 0.67: chi2    11.0  P2 82.86 d  e2 0.336  w2 51 deg  m3 0.65 Msun  e1 0.051
+  q 0.70: chi2    15.5  P2 82.86 d  e2 0.338  w2 50 deg  m3 0.64 Msun  e1 0.050
+  q 0.72: chi2    21.5  P2 82.85 d  e2 0.338  w2 50 deg  m3 0.63 Msun  e1 0.050
+  q 0.76: chi2    39.7  P2 82.85 d  e2 0.340  w2 49 deg  m3 0.62 Msun  e1 0.049
+  q 0.85: chi2    91.1  P2 82.77 d  e2 0.348  w2 46 deg  m3 0.58 Msun  e1 0.048
+  q 1.00: chi2   221.4  P2 82.78 d  e2 0.355  w2 46 deg  m3 0.53 Msun  e1 0.047
+  parabola through q 0.58-0.76: q = 0.668 +- 0.017 (delta chi2 = 1, with the 1-min floor), chi2 min 11.0
+Best (q 0.668, m1 1.199, m2 0.801): chi2 11.0 for 37 dof; P2 82.859 +- 0.011 d, e2 0.336 +- 0.001, w2 50.8 +- 0.9 deg, m3 0.653 +- 0.003 Msun (m3/(m1+m2) 0.326); inner at BTJD 2500: P1 osculating 5.97060, e1 0.0506, w1 25.7 deg
+  outer a 0.515 au, inner a 0.0813 au (both scale as (M/2 Msun)^1/3), a2/a1 6.33, P2/P1 13.83, outer periastron 0.342 au; Mardling-Aarseth limit a2/a1 > 5.75
+  residuals (min): +0.9 +0.6 -1.0 -0.1 +0.7 -0.3 +0.2 -0.3 -0.4 +0.4 +0.4 -0.1 +1.0 -0.5 -0.1 -0.0 +0.4 +0.1 -0.3 +0.5 +0.7 -0.1 -0.5 -0.7 +0.2 -0.0 -0.0 +0.7 -0.3 -0.4 -0.2 -0.7 -0.3 -0.5 -0.8 -0.8 -0.2 -0.4 -0.4 -0.7 +0.2 +0.1 +0.4 +0.7 +1.6; rms 0.54
+  dip: star 3 is 0.0015 au (sky) from star 1 at BTJD 2483.8409, in front (+0.354 au along the line of sight)
+  model inner orbit (osculating e, w) at BTJD: 1479: 0.041, 314 deg; 2214: 0.049, 9 deg; 2487: 0.039, 28 deg; 2512: 0.053, 30 deg; 2538: 0.052, 32 deg; 3275: 0.052, 87 deg; 3676: 0.046, 117 deg; 4100: 0.042, 151 deg
+Outer node turned 6 deg on the sky (q 0.66): chi2 12.4; the pair's sky offset at primary conjunction moves from -0.0063 au (1470) to +0.0056 au (3686), against R1 + R2 ~ 0.0098 au from the 5.5-h eclipses
+Star 3 lined up with an inner star (sky |dx| < 0.006 au) inside the observed sectors, coplanar model; distance = star 3 from the pair along the line of sight (+ toward us):
+  BTJD 1471.22 (1471.14-1471.30): star 3 behind star 2, closest 0.0006 au, -0.544 au
+  BTJD 1472.82 (1472.74-1472.90): star 3 behind star 1, closest 0.0004 au, -0.524 au
+  BTJD 2208.25 (2208.13-2208.37): star 3 behind star 2, closest 0.0004 au, -0.603 au
+  BTJD 2209.95 (2209.87-2210.03): star 3 behind star 1, closest 0.0002 au, -0.588 au
+  BTJD 2210.93 (2210.39-2211.39): star 3 behind star 2, closest 0.0007 au, -0.577 au
+  BTJD 2483.82 (2483.74-2483.92): star 3 in front of star 1, closest 0.0000 au, +0.354 au
+  BTJD 2485.02 (2484.96-2485.08): star 3 in front of star 2, closest 0.0003 au, +0.365 au
+  BTJD 2536.68 (2536.60-2536.74): star 3 behind star 2, closest 0.0008 au, -0.619 au
+  BTJD 2538.24 (2538.10-2538.36): star 3 behind star 1, closest 0.0001 au, -0.605 au
+  BTJD 3272.50 (3271.88-3274.48): star 3 behind star 1, closest 0.0000 au, -0.665 au
+  BTJD 3273.12 (3273.06-3273.18): star 3 behind star 2, closest 0.0001 au, -0.662 au
+  BTJD 3274.50 (3274.50-3274.52): star 3 behind star 1, closest 0.0050 au, -0.653 au
+  BTJD 3680.86 (3680.78-3680.94): star 3 behind star 2, closest 0.0002 au, -0.680 au
+  BTJD 3682.48 (3682.42-3682.48): star 3 behind star 1, closest 0.0024 au, -0.676 au
+  BTJD 3682.52 (3682.50-3682.64): star 3 behind star 1, closest 0.0004 au, -0.675 au
+Forecast BTJD 4394.8-5125.0 (2026-12-20 to 2028-12-19), P: model minus release ephemeris -147 to +45 min
+Forecast BTJD 4394.8-5125.0 (2026-12-20 to 2028-12-19), S: model minus release ephemeris -401 to -302 min
+Star 3 in front of an inner star in the same span (coplanar model, sky |dx| < 0.006 au; whether it eclipses depends on a tilt of order 1 deg):
+  BTJD 4459.32 (2027-02-22 19:40 UTC): star 3 in front of star 1, closest 0.0002 au
+  BTJD 4460.38 (2027-02-23 21:07 UTC): star 3 in front of star 2, closest 0.0000 au
+  BTJD 4540.96 (2027-05-15 11:02 UTC): star 3 in front of star 2, closest 0.0003 au
+  BTJD 4542.20 (2027-05-16 16:48 UTC): star 3 in front of star 1, closest 0.0005 au
+  BTJD 4623.86 (2027-08-06 08:38 UTC): star 3 in front of star 2, closest 0.0001 au
+  BTJD 4624.68 (2027-08-07 04:19 UTC): star 3 in front of star 1, closest 0.0004 au
+  BTJD 4705.84 (2027-10-27 08:09 UTC): star 3 in front of star 1, closest 0.0002 au
+  BTJD 4706.90 (2027-10-28 09:36 UTC): star 3 in front of star 2, closest 0.0006 au
+  BTJD 4788.58 (2028-01-18 01:55 UTC): star 3 in front of star 1, closest 0.0003 au
+  BTJD 4789.48 (2028-01-18 23:31 UTC): star 3 in front of star 2, closest 0.0023 au
+  BTJD 4789.54 (2028-01-19 00:57 UTC): star 3 in front of star 2, closest 0.0000 au
+  BTJD 4870.22 (2028-04-08 17:16 UTC): star 3 in front of star 2, closest 0.0007 au
+  BTJD 4871.44 (2028-04-09 22:33 UTC): star 3 in front of star 1, closest 0.0002 au
+  BTJD 4953.16 (2028-06-30 15:50 UTC): star 3 in front of star 2, closest 0.0008 au
+  BTJD 4953.78 (2028-07-01 06:43 UTC): star 3 in front of star 1, closest 0.0002 au
+  BTJD 5035.06 (2028-09-20 13:26 UTC): star 3 in front of star 1, closest 0.0001 au
+  BTJD 5036.20 (2028-09-21 16:48 UTC): star 3 in front of star 2, closest 0.0001 au
+  BTJD 5117.84 (2028-12-12 08:09 UTC): star 3 in front of star 1, closest 0.0007 au
+  BTJD 5118.62 (2028-12-13 02:52 UTC): star 3 in front of star 2, closest 0.0002 au
