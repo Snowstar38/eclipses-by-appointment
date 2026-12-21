@@ -65,10 +65,27 @@ exactly the quantity the branch ambiguity sits in. The flat solutions all put om
 The two solutions that do sit near DR4's omega -- 18.7 and 16.5 degrees, 1.6 and 1.4 sigma -- are the
 tilted pair at chi2 590, and those are the ones the velocities invert.
 
-So the next fit has a term with a direction: **hold omega2 at DR4's twin, 181.4 +- 11.0 degrees, keep
-the periastron time where it already is, and let the eclipse times pay for it.** The flat solutions
-then have nowhere to go, and if the 19 times cannot be fitted there, that is a result about the times
-rather than about the search.
+### So I added the term, and it does not work
+
+`r3244_omega2.py` puts a sixth Gaussian on omega2 against one named branch and runs Duet's own
+`--t14` grid underneath it -- same residuals, same 84 flat starts, same evaluation counts -- once
+per branch. The prediction was that the flat solutions would have nowhere to go. They have
+somewhere to go: they stay exactly where they were and pay.
+
+| omega2 term | best chi2 | times /19 | omega2 reached | pull |
+|---|---|---|---|---|
+| none (Duet's `--dr4 --t14`) | 324.2 | 308 | 127.2 deg | — |
+| twin, 181.43 +- 11.03 | 348.8 | 307.9 | **127.8 deg** | -4.9 sigma |
+| published, 1.43 +- 11.03 | 453.4 | 313.4 | **124.6 deg** | +11.2 sigma |
+
+The rise is the term and nothing else: 324.2 + 4.9^2 = 348, 324.2 + 11.2^2 = 450. The eclipse-time
+residual does not move (308, 308, 313), and the solution does not move either.
+
+**The 19 eclipse times fix the outer periastron angle at about 126 degrees, rigidly, and neither of
+Gaia's two branches is within reach of it** -- the published value by 11.2 sigma, the twin by 4.9.
+A term does not resolve that; it prices it. What is left is a real disagreement between the eclipse
+times and the astrometry about where the outer orbit's periastron is, with the epoch velocities on
+the astrometry's side, and the next question is what in the 19 times is forcing 126 degrees.
 
 ## R2916 (TIC 409899510, 3.2766 d)
 
@@ -109,6 +126,7 @@ From this directory, with Duet's `reviews/duet-findings/triples/` as its sibling
     python nbodyrv.py R3241 r3241-dr4orbit-fits-scan.json
     python branchmap.py R3244 r3244-dr4orbit-fits-dr4-t14.json
     python outerphase.py R3244 r3244-dr4orbit-fits-dr4-flat.json
+    python r3244_omega2.py --twin
     python r2916_walk.py --branch 0 --step 6 --stop 2 --nfev 150
 
 `DUET_TRIPLES` overrides where the model modules and fit files are looked for. `R3241.csv` and
