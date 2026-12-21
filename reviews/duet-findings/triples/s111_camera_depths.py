@@ -8,6 +8,7 @@ more with a scatter under 6% and a median of 10 ppt or more, and that is not in 
 Ingress fraction: a grid 0.05-0.50 on the row's strongest cube sector, then held for every sector.
   run      (network; numpy, scipy, astropy) writes s111-camera-depths-sectors.csv
   summary  writes s111-camera-depths.csv and s111-camera-depths-output.txt
+  followup ROW [ROW ...]  the same photometry for those rows in their QLP sectors and sectors 85-111 (s111-camera-depths-followup.csv)
 Run from the repository root."""
 import os, sys, csv, math, collections
 import numpy as np
@@ -71,7 +72,7 @@ def one(job):
         r = PB.fitsec(ev, T14, d0, bf, PC.cad(s))
         if r is None: continue
         (tc, dep, T), (etc, edep, eT), c2 = r
-        out.append(dict(row_id=k, tic=tic, sector=s, cam=cam, ccd=ccd, n_events=ev[3], f_ing=round(bf, 2), T14_h=round(T * 24, 4),
+        out.append(dict(row_id=k, tic=tic, sector=s, cam=cam, ccd=ccd, n_events=ev[3], f_ing=round(bf, 2), T14_h=round(T * 24, 4), T14_err_h=round(eT * 24 * math.sqrt(max(1, c2)), 4),
                         depth_ppt=round(dep * 1000, 2), depth_err_ppt=round(edep * 1000, 2), chi2nu=round(c2, 2)))
     return out
 
@@ -125,10 +126,43 @@ def summary():
         P_(f"camera {cam}: {len(o)} rows, weighted mean {m:.4f} +- {1/math.sqrt(ww.sum()):.4f} (chi2 {c2:.1f} for {len(o)-1}); " + ', '.join(f"{x['row_id']} {x['ratio']:.3f}" for x in o))
     a = [x for x in out if x['row_id'] == 'A110']
     if a: P_(f"A110 (tilting; not in the camera means): s111 {a[0]['s111_depth_ppt']} ppt, ratio to its own earlier mean {a[0]['ratio']}")
+    P_('')
+    P_('Durations: sector-111 T14 against the weighted mean of each row\'s earlier cube T14 (errors scaled by sqrt(chi2nu), with a')
+    P_('fractional floor set so that sectors of the same row before 111 scatter as their errors say):')
+    pairs = []
+    for k, v in Z.items():
+        b = [x for x in v if x['sector'] != '111']
+        for i in range(len(b)):
+            for j in range(i + 1, len(b)):
+                T1, T2 = float(b[i]['T14_h']), float(b[j]['T14_h']); e1, e2 = float(b[i]['T14_err_h']), float(b[j]['T14_err_h'])
+                pairs.append(((T1 - T2)/((T1 + T2)/2), math.hypot(e1, e2)/((T1 + T2)/2)))
+    pairs = np.array(pairs); fl = 0.0
+    for fl in np.arange(0, 0.05, 0.0005):
+        z = pairs[:, 0]/np.hypot(pairs[:, 1], fl*math.sqrt(2))
+        if 1.4826*np.median(np.abs(z)) <= 1: break
+    P_(f'  {len(pairs)} earlier sector pairs; floor {fl*100:.2f}% per sector')
+    flag = []
+    for k, v in sorted(Z.items()):
+        a = [x for x in v if x['sector'] == '111']; b = [x for x in v if x['sector'] != '111']
+        if not a or not b: continue
+        T = np.array([float(x['T14_h']) for x in b]); e = np.hypot([float(x['T14_err_h']) for x in b], fl*T); w = 1/e**2
+        m = (w*T).sum()/w.sum(); em = 1/math.sqrt(w.sum()); Ta = float(a[0]['T14_h']); ea = math.hypot(float(a[0]['T14_err_h']), fl*Ta)
+        z = (Ta - m)/math.hypot(ea, em)
+        if abs(z) > 3: flag.append(f"{k} {m:.3f} -> {Ta:.3f} h (z {z:+.1f}; depth ratio {[x['ratio'] for x in out if x['row_id'] == k][0]})")
+    P_('  |z| > 3: ' + ('; '.join(flag) if flag else 'none'))
     open(os.path.join(H, 's111-camera-depths-output.txt'), 'w').write('\n'.join(L) + '\n')
 
 
 if __name__ == '__main__':
     sys.path.insert(0, os.path.join(H, '..', 'ffi-pixels')); sys.path.insert(0, os.path.join(H, '..', 'novelty'))
     if sys.argv[1] == 'run': run(int(sys.argv[2]) if len(sys.argv) > 2 else 8)
+    elif sys.argv[1] == 'followup':
+        QS = collections.defaultdict(set)
+        for x in csv.DictReader(open(os.path.join(H, 'switch-search-sectors.csv'))): QS[x['row_id']].add(int(x['sector']))
+        J = [tuple(list(j[:6]) + [sorted(QS[j[0]] | set(j[6]))] + [j[7]]) for j in targets() if j[0] in sys.argv[2:]]
+        with Pool(4) as p: res = p.map(one, J, chunksize=1)
+        rows = [r for x in res for r in x]
+        with open(os.path.join(H, 's111-camera-depths-followup.csv'), 'w', newline='') as fh:
+            w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+        for r in rows: print(r['row_id'], r['sector'], f"camera {r['cam']} CCD {r['ccd']}, {r['n_events']} eclipses: T14 {r['T14_h']} +- {r['T14_err_h']} h, depth {r['depth_ppt']} +- {r['depth_err_ppt']} ppt")
     else: summary()
