@@ -1,0 +1,35 @@
+Stars: M1 = 1.25 Msun (TIC log g 4.35, R 1.24); f(m) = 0.0189 Msun (K1 28.6 km/s) -> m2 = 0.368 Msun; a = 19.48 Rsun
+  light curve: r1 = 0.0676 +- 0.0006, k = 0.273 +- 0.021 -> R1 = 1.32 Rsun, R2 = 0.36 +- 0.03 Rsun; first contact at b = 1.273 (cos i = 0.0860),
+  star 2 fully on the disc at b < 0.727 (cos i < 0.0491); central depth 86 ppt, T14 5.14 h; L2/L1 = 5.5 +- 0.5 ppt (TESS band)
+  e cos w = -0.0102 +- 0.0006 (secondary at phase 0.4935); e sin w = -0.027 +- 0.020 (secondary depth and width); Gaia: e cos w = -0.034, e sin w = -0.052 (+- 0.05)
+  cos i scale for e sin w = -0.027: x 0.948 (common to all epochs)
+Per sector: mean b, slope of b within the sector, cos i = b r1, i, tilt rate within the sector
+  s62 (2023.16, BTJD 3003.9, 4 primaries): b = 1.2127 +- 0.0043; db/dt = -0.698 +- 0.171 /yr; cos i = 0.08193 +- 0.00029; i = 85.300 deg; di/dt = +2.70 +- 0.66 deg/yr; depth 2.6 ppt, T14 1.56 h
+  s89 (2025.15, BTJD 3730.1, 4 primaries): b = 1.0850 +- 0.0014; db/dt = -0.230 +- 0.057 /yr; cos i = 0.07330 +- 0.00009; i = 85.796 deg; di/dt = +0.89 +- 0.22 deg/yr; depth 16.5 ppt, T14 2.69 h
+  s99 (2026.06, BTJD 4062.8, 3 primaries): b = 0.9939 +- 0.0014; db/dt = -0.368 +- 0.078 /yr; cos i = 0.06715 +- 0.00009; i = 86.150 deg; di/dt = +1.42 +- 0.30 deg/yr; depth 30.6 ppt, T14 3.21 h
+  s8 (2019.12): no eclipse deeper than about 1.5 ppt -> b > 1.23, cos i > 0.0831, i < 85.23 deg
+  s35 (2021.15): no eclipse deeper than about 1.5 ppt -> b > 1.23, cos i > 0.0831, i < 85.23 deg
+Between sectors:
+  s62 -> s89 (1.99 yr): db/dt = -0.0642 +- 0.0023 /yr; di/dt = +0.249 +- 0.009 deg/yr
+  s89 -> s99 (0.91 yr): db/dt = -0.1000 +- 0.0022 /yr; di/dt = +0.387 +- 0.008 deg/yr
+  a k error of +-0.021 moves every b together by about +-0.024 and leaves the differences within 15 %
+Timing:
+  s62: O - C against the s89-s99 line (P = 7.830429 d): +15.4 +- 3.7 min; period within the sector 7.83482 d
+  s89: O - C against the s89-s99 line (P = 7.830429 d): +0.1 +- 0.6 min; period within the sector 7.83001 d
+  s99: O - C against the s89-s99 line (P = 7.830429 d): +0.1 +- 0.5 min; period within the sector 7.83011 d
+  mean period s62 -> s89: 7.830313 d; s89 -> s99: 7.830430 d; difference +10.1 s; Gaia DR4 SB1 (2014.6-2020.0): 7.83113 +- 0.00108 d (+0.8 sigma from the eclipse period)
+Third body, analytic (M12 = 1.62 Msun, P1 = 7.8304 d):
+  mean tilt rate 2023.1-2026.0: 0.292 deg/yr; so P_node <= 1232 yr x sin(i_m) x |sin(phase)|
+  largest P2 (d) that can tilt the pair this fast, circular outer orbit, by m3 (Msun) and mutual inclination i_m:
+     m3     i_m= 5 i_m=10 i_m=20 i_m=30 i_m=45 i_m=60
+      0.1      116    162    222    258    277    258
+      0.2      159    223    306    355    381    355
+      0.4      213    299    410    476    512    476
+      0.7      263    369    506    588    632    588
+      1.0      296    416    570    661    710    661
+      1.5      332    466    639    742    797    742
+  timing amplitudes (min) for those bodies at P2 = 100, 300, 1000 d: light travel (i2 = 90), dynamical (factor 1, e2 = 0)
+     m3 0.2:    0.5 /  11.6     1.0 /   3.9     2.2 /   1.2
+     m3 0.4:    0.9 /  20.9     1.8 /   7.0     4.1 /   2.1
+     m3 0.7:    1.4 /  31.8     2.9 /  10.6     6.5 /   3.2
+     m3 1.0:    1.8 /  40.3     3.8 /  13.4     8.6 /   4.0
