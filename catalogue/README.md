@@ -1,6 +1,6 @@
 # Every accepted system in one table
 
-- [`systems-table.pdf`](systems-table.pdf): all 3,456 accepted eclipsing systems (2,599 confirmed, 857 probable) in one landscape table, with a first page explaining the columns, the discovery-method categories and the prior-flag columns.
+- [`systems-table.pdf`](systems-table.pdf): all 3,675 accepted eclipsing systems (2,731 confirmed, 944 probable) in one landscape table, with a first page explaining the columns, the discovery-method categories and the prior-flag columns.
 - [`systems-table.csv`](systems-table.csv): the same rows with more columns, for parsing. One row per system, keyed by `row_id` (the review ID used everywhere in this repository).
 - [`make_systems_table.py`](make_systems_table.py): regenerates both from the repository (`python3 catalogue/make_systems_table.py`; the PDF needs `reportlab`).
 
@@ -11,3 +11,5 @@ Where a later re-analysis replaced a row's period or duration, the correction is
 CSV columns: `row_id, confidence, tic, gaia_dr3_source_id, other_name, ra_deg, dec_deg, tess_mag, gaia_g_mag, eclipse_period_d, primary_depth_ppt, secondary_depth_ppt, primary_duration_h, gaia_orbit_type, gaia_orbit_period_d, gaia_eccentricity, gaia_K1_kms, method_category, method_detail, added, prior_ml_flag, prior_flag_detail, in_chopard_vilhem, notes, evidence, period_source, gaia_orbit_source`.
 
 This is a snapshot of work in progress and changes as the catalogue does.
+
+For the [400-field second look](../reviews/2026-12-20-second-look-screen/README.md), the prior column includes public candidate flags and pipeline signals. Read the detailed evidence for each host. Negative matches are limited by the recorded coverage.

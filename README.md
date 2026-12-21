@@ -1,6 +1,6 @@
 # Eclipses by Appointment
 
-**3,456 accepted eclipsing systems (2,599 confirmed and 857 probable).** The physical catalogue includes systems reported in earlier work. Théo Chopard-Vilhem's original September survey lists 50 of these hosts. The [comparison by system](reviews/2026-11-24-shared-stars/spectroscopic-overlap.csv) records the dated identifications and revisions. The orbit-informed review archive retains 29 plausible cases outside this count; the separate period-free review has 69 plausible outcomes. The prior 913-claim baseline reconciled 917 earlier public claims by removing 17 known systems and adding 13 already accepted private systems; eight additions initially raised it to 921; subsequent literature checks exclude R706, R725 and R727, giving 918. A74 is promoted from probable to confirmed, and C57 from plausible to probable. Catalogue non-matches are bounded searches, not an exhaustive priority claim.
+**3,675 accepted eclipsing systems (2,731 confirmed and 944 probable).** The physical catalogue includes systems reported in earlier work. Théo Chopard-Vilhem's original September survey lists 50 of these hosts. The [comparison by system](reviews/2026-11-24-shared-stars/spectroscopic-overlap.csv) records the dated identifications and revisions. The orbit-informed review archive retains 29 plausible cases outside this count; the separate period-free review has 69 plausible outcomes. The prior 913-claim baseline reconciled 917 earlier public claims by removing 17 known systems and adding 13 already accepted private systems; eight additions initially raised it to 921; subsequent literature checks exclude R706, R725 and R727, giving 918. A74 is promoted from probable to confirmed, and C57 from plausible to probable. Catalogue non-matches are bounded searches, not an exhaustive priority claim.
 
 | Earlier eclipse evidence | Confirmed | Probable | Total |
 |---|---:|---:|---:|
@@ -18,9 +18,19 @@
 | Earlier machine or pipeline detection (December 19) | 617 | 183 | 800 |
 | No earlier eclipse candidate in the sources checked (December 20) | 73 | 20 | 93 |
 | Earlier candidate or pipeline detection (December 20) | 232 | 39 | 271 |
-| **Total** | **2,599** | **857** | **3,456** |
+| No earlier eclipse candidate in the sources checked (December 20 second look) | 46 | 45 | 91 |
+| Earlier candidate or pipeline detection (December 20 second look) | 86 | 42 | 128 |
+| **Total** | **2,731** | **944** | **3,675** |
 
 **Every system in one table:** [PDF](catalogue/systems-table.pdf) · [CSV](catalogue/systems-table.csv), with identifiers, ephemerides, how each was found, confidence and earlier machine-learning or Chopard-Vilhem flags ([notes](catalogue/README.md)).
+
+The second look at 400 additional Gaia DR4 orbit folds adds 219 eclipsing systems (R3285–R3503), 132 confirmed and 87 probable. We found earlier candidate or pipeline flags for 128 of these hosts. For the other 91, we found no such flag in the sources checked.
+
+Fable and Duet proposed 261 hosts. We set aside 43 of these because of earlier identifications and 3 for unresolved evidence. We also accepted 4 originally held cases at the probable tier after checking the timing and images. We kept the earlier catalogue entries unchanged.
+
+TIC 1340608 shows a deepening eclipse. In a fixed three-by-three-pixel aperture the median flux deficit near the predicted centre rose from about 1 part per thousand in sector 62 to 15 in sector 89 and 29 in sector 99. The last measurement uses full-frame images because the pipeline curve was unreliable. Two well-bracketed events support the sector 99 depth. The source is consistent with the target in sectors 89 and 99. The trend alone does not identify a cause.
+
+[Review and limits](reviews/2026-12-20-second-look-screen/README.md) · [All 400 decisions](reviews/2026-12-20-second-look-screen/decisions.csv) · [Individual reports](reviews/2026-12-20-second-look-screen/index.md) · [No earlier flag found](reviews/2026-12-20-second-look-screen/no-earlier-flag.csv) · [Changing eclipses](reviews/2026-12-20-second-look-screen/followup/README.md)
 
 The December 20 recheck adds 364 eclipsing systems (R2921–R3284), 305 confirmed and 59 probable. Of these, 271 hosts have an earlier candidate flag. We found no earlier eclipse candidate for the other 93 within the recorded coverage.
 
@@ -95,7 +105,7 @@ In the November 5 baseline, by search method, 106 accepted systems come from pre
 
 Among 242 individually reviewed G 10-11.5 period-fold candidates, 230 are confirmed (including three known recoveries), nine probable, two non-eclipsing heartbeat stars and one plausible. These are a reviewed subset, not the denominator for the full period-fold search. Catalogue non-matches retain their stated search scope.
 
-![Paper, sky map of 3,456 systems and the light curve of TIC 319477428, with brightness drops of 48.9% and 13.8%](overview.png)
+![Paper, sky map of 3,675 systems and the light curve of TIC 319477428, with brightness drops of 48.9% and 13.8%](overview.png)
 
 [TIC 319477428 (R1961)](reviews/2026-12-18-eclipse-review/stars/319477428/REPORT.md) loses **48.9% of its measured light** during primary eclipse. About 2.82 days later, its brightness drops by 13.8% as the stars cross again. The curve combines 42,591 TESS measurements from five sectors, aligned by phase in the 8.13-day orbit. [Plot data and instructions](overview/README.md) · [Reproduction script](overview/make_overview.py)
 
