@@ -25,13 +25,16 @@ SECT = (10, 36, 37, 63, 64, 90, 99, 100, 111)
 J = [j for j in PC.targets() if j[0] == 'A110'][0]
 
 
-def one(s):
-    j = list(J); j[7] = [s]
+SEC_OFF = 11.13          # secondary 0.505 P after the primary (the sector-90 cube light)
+
+
+def one(s, off=0.0):
+    j = list(J); j[4] = J[4] + off; j[7] = [s]
     try: return PC.one(tuple(j))
     except Exception: return []
 
 
-def yr(s): return 2014.94 + (1338.5 + 27.4 * (s - 1)) / 365.25 - 1338.5 / 365.25 + 0.0
+def one_sec(s): return one(s, SEC_OFF)
 
 
 if __name__ == '__main__':
@@ -46,8 +49,17 @@ if __name__ == '__main__':
     print('A110 primary eclipse on the cubes, one photometry for every sector (errors scaled by sqrt(chi2nu)):')
     for x, tt, a, b, d, e, r in zip(s, t, T, eT, D, eD, rows):
         print(f'  sector {x:3d} ({tt:.2f}, camera {r["cam"]} CCD {r["ccd"]}, {r["n_events"]} eclipse(s)): T14 {a:.3f} +- {b:.3f} h, depth {d:.1f} +- {e:.1f} ppt')
+    with Pool(4) as p: rs = [r for x in p.map(one_sec, SECT) for r in x]
+    print('A110 secondary eclipse (0.505 P after the primary), same photometry and trapezoid (the primary\'s ingress fraction):')
+    for r in rs:
+        print(f'  sector {r["sector"]:3d} ({2018.57 + 27.4 * (r["sector"] - 1) / 365.25:.2f}, {r["n_events"]} eclipse(s)): T14 {float(r["T14_h"]):.3f} +- '
+              f'{float(r["T14_err_h"]) * math.sqrt(max(1.0, float(r["chi2nu"]))):.3f} h, depth {float(r["depth_ppt"]):.1f} ppt, centre {float(r["shift_min"]):+.1f} min')
+    ts = np.array([2018.57 + 27.4 * (r['sector'] - 1) / 365.25 for r in rs]); Ts = np.array([float(r['T14_h']) for r in rs])
+    es = np.array([float(r['T14_err_h']) * math.sqrt(max(1.0, float(r['chi2nu']))) for r in rs]); w = 1 / es**2
+    As = np.vstack([np.ones_like(ts), ts - 2023]).T; Cs = np.linalg.inv(As.T @ (As * w[:, None])); bs = Cs @ (As.T @ (w * Ts))
+    print(f'  secondary T14 line {bs[1] * 60:+.2f} +- {math.sqrt(Cs[1, 1]) * 60:.2f} min per yr, chi2 {float(((Ts - As @ bs)**2 * w).sum()):.1f} for {len(Ts) - 2}')
     A = np.vstack([np.ones_like(t), t - 2023]).T
-    for lab, y, e in (('T14 (h)', T, eT), ('depth (ppt)', D, eD)):
+    for lab, y, e in (('primary T14 (h)', T, eT), ('primary depth (ppt)', D, eD)):
         w = 1 / e**2; C = np.linalg.inv(A.T @ (A * w[:, None])); b = C @ (A.T @ (w * y)); c2 = float(((y - A @ b)**2 * w).sum())
         Q = np.vstack([np.ones_like(t), t - 2023, (t - 2023)**2]).T; Cq = np.linalg.inv(Q.T @ (Q * w[:, None])); bq = Cq @ (Q.T @ (w * y))
         c2q = float(((y - Q @ bq)**2 * w).sum())
