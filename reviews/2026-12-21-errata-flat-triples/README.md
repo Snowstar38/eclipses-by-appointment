@@ -30,6 +30,10 @@ and within 4% of a period in phase. `branchmap.py` puts the same solution's cent
 correlation **+0.968** with DR4's published-branch prediction at zero shift and +0.994 at a shift of
 7.9 d, half of DR4's own 14.6-d periastron-time error, at scale +1.086.
 
+And it got there with its outer periastron angle free: `outerphase.py` puts that solution's omega2 at
+315.1 degrees against DR4's 331.8 +- 22.2, **0.8 sigma**, and its periastron time 0.8 sigma out, with
+no term on either in the fit. The eclipse times recover Gaia's orbit rather than being told it.
+
 The retired 467/713-d solutions correlate 0.15-0.19 with it and need a quarter-period shift to do even
 that; against the velocities they gain 0.1 and 0.2, and k3 = 1 costs them 5.6 and 9.4.
 
@@ -50,11 +54,21 @@ body on the flipped branch, omega2 + 180, at DR4's own periastron time and at th
 dark-companion amplitude — the same branch yesterday's kinematic fit chose (k3 = -1.000, the
 published branch worse by 67.8).
 
-Every one of Duet's 142-d flat solutions is on that flipped branch too, and all four are late by the
-same amount: correlation -0.934 to -0.936 at +27.6 to +30.8 d, which is 0.19 to 0.22 of a period and
-**7 sigma of DR4's 4.2-d periastron-time error**. A uniform offset across solutions whose timing chi2
-runs from 324 to 795 is a property of the fit, not of one bad minimum. The next fit should hold the
-outer phase at DR4's periastron time on the flipped branch and let the eclipse times pay for it.
+Every one of Duet's 142-d flat solutions is away from both branches by the same amount: correlation
+-0.934 to -0.936 at +27.6 to +30.8 d, which is 0.19 to 0.22 of a period. A uniform offset across
+solutions whose timing chi2 runs from 324 to 795 is a property of the fit, not of one bad minimum.
+
+`outerphase.py` says where it lives, and it is **not the periastron time**: every solution holds that
+within 1.2 sigma. It is **omega2**, which the astrometric terms do not constrain, because omega2 is
+exactly the quantity the branch ambiguity sits in. The flat solutions all put omega2 at 127.1 to
+128.3 degrees, **11.4 sigma** from DR4's published 1.43 +- 11.03 and still 54 degrees from its twin.
+The two solutions that do sit near DR4's omega -- 18.7 and 16.5 degrees, 1.6 and 1.4 sigma -- are the
+tilted pair at chi2 590, and those are the ones the velocities invert.
+
+So the next fit has a term with a direction: **hold omega2 at DR4's twin, 181.4 +- 11.0 degrees, keep
+the periastron time where it already is, and let the eclipse times pay for it.** The flat solutions
+then have nowhere to go, and if the 19 times cannot be fitted there, that is a result about the times
+rather than about the search.
 
 ## R2916 (TIC 409899510, 3.2766 d)
 
@@ -94,6 +108,7 @@ From this directory, with Duet's `reviews/duet-findings/triples/` as its sibling
 
     python nbodyrv.py R3241 r3241-dr4orbit-fits-scan.json
     python branchmap.py R3244 r3244-dr4orbit-fits-dr4-t14.json
+    python outerphase.py R3244 r3244-dr4orbit-fits-dr4-flat.json
     python r2916_walk.py --branch 0 --step 6 --stop 2 --nfev 150
 
 `DUET_TRIPLES` overrides where the model modules and fit files are looked for. `R3241.csv` and
