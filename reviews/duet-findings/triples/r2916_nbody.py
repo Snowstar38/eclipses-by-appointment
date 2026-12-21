@@ -14,7 +14,9 @@ T14 of r2916-band.csv (11 values, primaries of sectors 8-111 and secondaries of 
 modelled as (P1/pi) sqrt(rho^2 - cos^2 i1(t)) with i1(t) the instantaneous inner inclination to the sky; and DR4's
 photocentre size, a0 = a2 (m3/M123 - beta) with beta = m3^4/(m3^4 + 2) the tertiary's light share, as one more datum
 (+-0.014 mas).
-pip install rebound numpy scipy pandas.  python3 r2916_nbody.py [--free-outer] [--checks: reuse the saved fits, rerun only the checks] -> r2916-nbody-output.txt, r2916-nbody.json"""
+With --trap the model durations are the trapezoid T14 that r2916_band.py's fit would report for that chord (r2916_trap.py's
+table, by rho, cos i/rho and cadence), so they are measured as the data are; outputs then carry -trap in their names.
+pip install rebound numpy scipy pandas.  python3 r2916_nbody.py [--free-outer] [--trap] [--checks: reuse the saved fits, rerun only the checks] -> r2916-nbody-output.txt, r2916-nbody.json"""
 import math, json, os, sys, multiprocessing as mp
 import numpy as np, pandas as pd, rebound
 from scipy.optimize import least_squares
@@ -30,6 +32,10 @@ CYC = np.where(KIND == 'P', np.round((TOB - T00) / P0), np.round((TOB - T00 - PH
 b = pd.read_csv(os.path.join(HERE, 'r2916-band.csv')); b = b[(b.sector > 8) | (b.kind == 'P')]
 YT = b.year.values; TT = b.T14_h.values / 24; ET = np.maximum(b.err_T14.values, 0.03) / 24
 TT_BT = (YT - 2014.0) * 365.25 + 2456658.5 - 2457000   # decimal year -> BTJD (sector mid-times)
+TRAP = '--trap' in sys.argv
+CADI = np.where(b.sector.values <= 26, 0, np.where(b.sector.values <= 55, 1, 2))
+if TRAP:
+    sys.path.insert(0, HERE); import r2916_trap; TRAPT14 = r2916_trap.interpolator()
 OUT = []
 def say(*a):
     s = ' '.join(str(x) for x in a); print(s, flush=True); OUT.append(s)
@@ -100,7 +106,7 @@ def resid(p, free_outer, branch):
     try: tm, cosi = model(p, free_outer, branch)
     except Exception: return np.full(len(TOB) + len(TT) + 1 + 4 * free_outer, 1e3)
     rt = (tm - TOB) / ERR
-    T14 = P1 / np.pi * np.sqrt(np.clip(rho ** 2 - cosi ** 2, 0, None)); rd = (T14 - TT) / ET
+    T14 = TRAPT14(P1, rho, cosi, CADI) if TRAP else P1 / np.pi * np.sqrt(np.clip(rho ** 2 - cosi ** 2, 0, None)); rd = (T14 - TT) / ET
     Mt = M1 + M2 + m3; a2 = (G * Mt * (P2 / (2 * np.pi)) ** 2) ** (1 / 3); beta = m3 ** 4 / (m3 ** 4 + M1 ** 4 + M2 ** 4)
     ra = [(a2 * (m3 / Mt - beta) * PLX - A0) / EA0]
     pr = [(P2 - P2D) / EP2, (e2 - E2D) / EE2, (w2 - W2D) / EW2, (Tp - TPD) / ETP] if free_outer else []
@@ -120,7 +126,7 @@ def fit(args):
 
 if __name__ == '__main__':
     free_outer = '--free-outer' in sys.argv
-    tag = '-free' if free_outer else ''
+    tag = ('-free' if free_outer else '') + ('-trap' if TRAP else '')
     # line-only reference: the pair alone (m3 -> tiny)
     starts = []
     rng = np.random.default_rng(7)
@@ -170,5 +176,5 @@ if __name__ == '__main__':
     keep = TT_BT.copy(); globals()['TT_BT'] = np.array([1500., 2230., 2975., 3704., 4060., 4400., 4800., 5170., 5530., 5900., 6630.])
     _, ci = model(xb, free_outer, best[2]); globals()['TT_BT'] = keep
     say('  best-fit |cos i1| and T14 (h): ' + ', '.join(f'{2014 + (t + 2457000 - 2456658.5) / 365.25:.1f}: {abs(c):.4f} / '
-        f'{P1 / np.pi * np.sqrt(max(rho ** 2 - c ** 2, 0)) * 24:.2f}' for t, c in zip([1500., 2230., 2975., 3704., 4060., 4400., 4800., 5170., 5530., 5900., 6630.], ci)))
+        f'{(TRAPT14(P1, rho, [c], [2])[0] if TRAP else P1 / np.pi * np.sqrt(max(rho ** 2 - c ** 2, 0))) * 24:.2f}' for t, c in zip([1500., 2230., 2975., 3704., 4060., 4400., 4800., 5170., 5530., 5900., 6630.], ci)))
     open(os.path.join(HERE, f'r2916-nbody{tag}-output.txt'), 'w').write('\n'.join(OUT) + '\n')
