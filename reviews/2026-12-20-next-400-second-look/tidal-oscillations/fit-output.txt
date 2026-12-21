@@ -1,0 +1,153 @@
+
+TIC 267288588  N = 19  sectors 10 11 37 64 99 100 111  (s10:qlp, s11:tess-spoc, s37:tess-spoc, s64:qlp, s99:cube, s100:cube, s111:cube)
+  orbit: Gaia 6.772404 +- 0.000474; photometric 6.772686 +- 0.000050 (8 shifts, chi2 4.4/6, errors x1.00); adopted photometric 6.7726857 +- 0.0000500; photometric - Gaia = +0.59 sigma
+  template shifts (sector, mean BTJD, tau min, err min, scale): s10 1576.5 -45 31 0.90; s11 1612.7 +7 22 0.79; s37 2314.1 -14 31 0.75; s37 2327.6 +29 27 0.86; s64 3054.3 -10 19 1.07; s99 4068.3 -22 30 1.32; s100 4087.2 -3 43 1.15; s111 4377.4 +22 44 0.75
+  pulsation: per-sector mean f 2.805805 +- 0.000251 c/d; coherent f 2.8054197 +- 0.0000022 (unique count)
+     comb f 2.8054197 +- 0.0000022  chi2 5.8/5  f*P - N = +0.00023
+  test: f_puls * P - N = +0.00023 +- 0.00014 (+1.60 sigma); per-sector frequencies only: +0.00283 +- 0.00171
+  phase of harmonic N against the ephemeris: drift -33.1 +- 21.0 deg over 2794 d (rms about the mean 13.4 deg); against each sector's own heartbeat: -31.8 +- 20.9 deg (rms 22.6, 7 sectors)
+  heartbeat (Kumar): S +0.61 ppt, i 44, omega 205, e 0.461, periastron phase 0.7346 (Gaia T_p propagated: 0.740 +- 0.034), chi2 88/47; its harmonic 19: 0.003 ppt against 1.763 observed
+  forcing peak N ~ 4.0 (e = 0.54); pseudo-synchronous rotation at 3.24 f_orb; other harmonics standing out: none
+  harmonic amplitudes, all sectors (k: ppt / sigma): 1:0.64/0.26 2:0.80/0.18 3:0.50/0.12 4:0.40/0.07 5:0.47/0.08 6:0.45/0.07 7:0.58/0.07 8:0.26/0.06 9:0.08/0.04 10:0.08/0.02 11:0.11/0.02 12:0.02/0.03 13:0.12/0.03 14:0.08/0.03 15:0.05/0.02 16:0.03/0.02 17:0.02/0.02 18:0.04/0.03 19:1.76/0.04 20:0.05/0.03 21:0.00/0.02 22:0.02/0.03 23:0.02/0.02 24:0.03/0.02 25:0.03/0.02 26:0.02/0.02 27:0.04/0.02
+ sector   product     n  amp_ppt  amp_err_ppt  f_free  f_free_err  psi_eph_deg  psi_err_deg  eph_err_deg  psi_loc_deg  psi_loc_err_deg    hNm1    hNp1
+     10       qlp   847  1.67053      0.03621 2.80506     0.00072        233.4      1.24886         10.7        264.7             21.8 0.01829 0.11877
+     11 tess-spoc   750  1.56342      0.02487 2.80529     0.00056        233.6      0.91664         10.5        228.5             15.6 0.05188 0.08727
+     37 tess-spoc  2858  1.58214      0.03106 2.80562     0.00065        226.8      1.12540      7.39311        219.5             14.2 0.07641 0.03873
+     64       qlp 10565  2.01462      0.03439 2.80601     0.00051        220.8      0.97799      7.47102        227.6             13.6 0.08537 0.05974
+     99      cube  8192  1.64442      0.04121 2.80626     0.00071        206.0      1.43597         12.4        221.4             21.4 0.08862 0.06577
+    100      cube 10819  1.77162      0.04349 2.80635     0.00073        202.5      1.40646         12.6        204.9             30.3 0.09158 0.03310
+    111      cube  4462  1.77850      0.03601 2.80706     0.00125        200.4      1.16016         14.5        185.1             31.1 0.04345 0.03990
+
+TIC 302048865  N = 13  sectors 56 83  (s56:qlp, s83:qlp)
+  orbit: Gaia 7.026976 +- 0.000131; photometric 7.026815 +- 0.000101 (2 shifts, chi2 0.0/0, errors x1.00); adopted photometric 7.0268150 +- 0.0001007; photometric - Gaia = -0.97 sigma
+  template shifts (sector, mean BTJD, tau min, err min, scale): s56 2839.8 +1 11 1.10; s83 3572.1 +1 10 0.93
+  pulsation: per-sector mean f 1.849920 +- 0.000493 c/d; coherent f 1.8486481 +- 0.0000120 (3 comb teeth allowed)
+     comb f 1.8486481 +- 0.0000120  chi2 0.8/0  f*P - N = -0.00989
+     comb f 1.8500138 +- 0.0000120  chi2 0.8/0  f*P - N = -0.00030
+     comb f 1.8513794 +- 0.0000120  chi2 0.8/0  f*P - N = +0.00930
+  test: f_puls * P - N = -0.00989 +- 0.00020 (-48.35 sigma); per-sector frequencies only: -0.00096 +- 0.00347
+  phase of harmonic N against the ephemeris: drift +11.1 +- 7.2 deg over 732 d (rms about the mean 5.6 deg); against each sector's own heartbeat: +11.1 +- 7.2 deg (rms 5.6, 2 sectors)
+  heartbeat (Kumar): S -0.33 ppt, i 55, omega 190, e 0.537, periastron phase 0.5140 (Gaia T_p propagated: 0.503 +- 0.007), chi2 105/35; its harmonic 13: 0.104 ppt against 0.363 observed
+  forcing peak N ~ 4.0 (e = 0.54); pseudo-synchronous rotation at 3.24 f_orb; other harmonics standing out: none
+  harmonic amplitudes, all sectors (k: ppt / sigma): 1:0.25/0.05 2:0.18/0.07 3:0.52/0.09 4:0.49/0.05 5:0.48/0.03 6:0.40/0.04 7:0.36/0.02 8:0.30/0.01 9:0.24/0.01 10:0.19/0.01 11:0.17/0.01 12:0.13/0.01 13:0.36/0.01 14:0.08/0.01 15:0.10/0.01 16:0.05/0.00 17:0.04/0.00 18:0.03/0.01 19:0.02/0.01 20:0.01/0.00 21:0.01/0.01
+ sector product     n  amp_ppt  amp_err_ppt  f_free  f_free_err  psi_eph_deg  psi_err_deg  eph_err_deg  psi_loc_deg  psi_loc_err_deg    hNm1    hNp1
+     56     qlp 10360  0.37891      0.00911 1.85016     0.00068        253.0      1.37809      5.27384        252.7          5.45090 0.12014 0.08807
+     83     qlp 10310  0.34756      0.00784 1.84965     0.00071        264.1      1.29205      4.57295        263.8          4.74325 0.11076 0.07705
+
+TIC 455246424  N = 12  sectors 61 88  (s61:tess-spoc, s88:qlp)
+  orbit: Gaia 5.454968 +- 0.000377; photometric 5.455530 +- 0.000306 (3 shifts, chi2 4.3/1, errors x2.08); adopted eclipses (R3411) 5.4553999 +- 0.0000054; photometric - Gaia = +1.16 sigma
+  template shifts (sector, mean BTJD, tau min, err min, scale): s61 2969.9 -64 32 0.83; s61 2982.4 +22 26 0.93; s88 3705.2 +9 20 0.98
+  pulsation: per-sector mean f 2.179449 +- 0.002454 c/d; coherent f 2.1699553 +- 0.0000366 (15 comb teeth allowed)
+     comb f 2.1699553 +- 0.0000366  chi2 0.1/0  f*P - N = -0.16203
+     comb f 2.1713267 +- 0.0000366  chi2 0.1/0  f*P - N = -0.15454
+     comb f 2.1726982 +- 0.0000366  chi2 0.1/0  f*P - N = -0.14706
+     comb f 2.1740696 +- 0.0000366  chi2 0.1/0  f*P - N = -0.13958
+     comb f 2.1754411 +- 0.0000366  chi2 0.1/0  f*P - N = -0.13210
+     comb f 2.1768126 +- 0.0000366  chi2 0.1/0  f*P - N = -0.12462
+     comb f 2.1781840 +- 0.0000366  chi2 0.1/0  f*P - N = -0.11713
+     comb f 2.1795555 +- 0.0000366  chi2 0.1/0  f*P - N = -0.10965
+     comb f 2.1809270 +- 0.0000366  chi2 0.1/0  f*P - N = -0.10217
+     comb f 2.1822984 +- 0.0000366  chi2 0.1/0  f*P - N = -0.09469
+     comb f 2.1836699 +- 0.0000366  chi2 0.1/0  f*P - N = -0.08721
+     comb f 2.1850413 +- 0.0000366  chi2 0.1/0  f*P - N = -0.07973
+  test: f_puls * P - N = -0.16203 +- 0.00020 (-799.32 sigma); per-sector frequencies only: -0.11023 +- 0.01351
+  phase of harmonic N against the ephemeris: drift +33.4 +- 8.6 deg over 729 d (rms about the mean 16.7 deg); against each sector's own heartbeat: +20.8 +- 17.8 deg (rms 10.4, 2 sectors)
+  heartbeat (Kumar): S -0.25 ppt, i 55, omega 229, e 0.619, periastron phase 0.0400 (Gaia T_p propagated: 0.040 +- 0.036), chi2 122/33; its harmonic 12: 0.254 ppt against 1.271 observed
+  forcing peak N ~ 3.3 (e = 0.49); pseudo-synchronous rotation at 2.71 f_orb; other harmonics standing out: none
+  harmonic amplitudes, all sectors (k: ppt / sigma): 1:0.35/0.15 2:0.49/0.15 3:0.62/0.16 4:0.23/0.07 5:0.20/0.08 6:0.69/0.10 7:0.38/0.07 8:0.59/0.10 9:0.46/0.10 10:0.29/0.27 11:0.09/0.46 12:1.27/0.16 13:0.38/0.07 14:0.19/0.08 15:0.29/0.09 16:0.22/0.08 17:0.09/0.04 18:0.26/0.07 19:0.10/0.06 20:0.10/0.10
+ sector   product    n  amp_ppt  amp_err_ppt  f_free  f_free_err  psi_eph_deg  psi_err_deg  eph_err_deg  psi_loc_deg  psi_loc_err_deg    hNm1    hNp1
+     61 tess-spoc 8318  1.20874      0.14527 2.13679     0.00443        342.8      6.88619      0.28788        350.3             13.1 0.07547 0.56955
+     88       qlp 8691  1.22902      0.10842 2.19830     0.00295         16.2      5.05486      0.28788         11.1             12.0 0.22403 0.59767
+
+TIC 35652883  N = 11  sectors 9 36 62 63 89 90 99 110 111  (s9:qlp, s36:qlp, s62:qlp, s63:qlp, s89:qlp, s90:qlp, s99:cube, s110:cube, s111:cube)
+  orbit: Gaia 4.234053 +- 0.000618; photometric 4.234345 +- 0.000567 (12 shifts, chi2 195.2/10, errors x4.42); adopted Gaia DR4 4.2340532 +- 0.0006184; photometric - Gaia = +0.35 sigma
+  template shifts (sector, mean BTJD, tau min, err min, scale): s9 1563.5 +1050 149 0.48; s36 2287.3 -344 159 0.58; s62 2995.3 -52 95 0.74; s62 3008.4 -1393 146 0.60; s63 3026.9 -51 72 0.68; s89 3728.1 +12 81 0.75; s89 3743.3 -53 71 1.14; s90 3753.9 -39 91 0.76; s90 3768.1 +82 90 0.79; s99 4068.3 +85 81 2.72; s110 4358.1 +175 96 0.99; s111 4377.4 -60 97 0.65
+  pulsation: per-sector mean f 2.597777 +- 0.000185 c/d; coherent f 2.5976557 +- 0.0000021 (unique count)
+     comb f 2.5976557 +- 0.0000021  chi2 2.6/7  f*P - N = -0.00139
+  test: f_puls * P - N = -0.00139 +- 0.00161 (-0.86 sigma); per-sector frequencies only: -0.00087 +- 0.00179
+  phase of harmonic N against the ephemeris: drift -71.9 +- 398.0 deg over 2821 d (rms about the mean 83.7 deg); against each sector's own heartbeat: +49.3 +- 117.8 deg (rms 84.8, 9 sectors)
+  heartbeat (Kumar): S -0.89 ppt, i 42, omega 309, e 0.273, periastron phase 0.2384 (Gaia T_p propagated: 0.178 +- 0.145), chi2 87/33; its harmonic 11: 0.002 ppt against 1.239 observed
+  forcing peak N ~ 2.1 (e = 0.34); pseudo-synchronous rotation at 1.71 f_orb; other harmonics standing out: none
+  harmonic amplitudes, all sectors (k: ppt / sigma): 1:0.79/0.11 2:0.46/0.12 3:0.27/0.14 4:0.35/0.05 5:0.20/0.04 6:0.04/0.03 7:0.07/0.04 8:0.02/0.05 9:0.04/0.03 10:0.10/0.05 11:1.24/0.04 12:0.04/0.05 13:0.03/0.03 14:0.06/0.02 15:0.06/0.02 16:0.02/0.02 17:0.02/0.02 18:0.04/0.02 19:0.02/0.01 20:0.03/0.02
+ sector product     n  amp_ppt  amp_err_ppt  f_free  f_free_err  psi_eph_deg  psi_err_deg  eph_err_deg  psi_loc_deg  psi_loc_err_deg    hNm1    hNp1
+      9     qlp   917  2.73299      0.04564 2.59830     0.00055        269.2      0.96139        245.2        307.5             97.0 0.09702 0.08628
+     36     qlp  2517  2.89441      0.05123 2.59789     0.00061        356.6      1.01473        144.5        219.8            103.0 0.05217 0.04378
+     62     qlp  9483  2.89718      0.05237 2.59758     0.00058         79.7      1.03581         47.8         10.8             51.6 0.11301 0.09567
+     63     qlp 10215  2.92201      0.04464 2.59788     0.00049         81.7      0.87546         44.4        114.9             46.9 0.03627 0.10282
+     89     qlp 10947  2.78120      0.04346 2.59746     0.00043        166.2      0.89528         51.9        182.1             34.8 0.13570 0.04284
+     90     qlp 10915  2.86281      0.03931 2.59765     0.00039        170.8      0.78686         55.9        156.4             41.7 0.04391 0.13061
+     99    cube  8192  2.25886      0.10618 2.59781     0.00134        204.6      2.69333         96.7        149.4             52.5 0.16163 0.15796
+    110    cube  9017  2.44356      0.04595 2.59787     0.00059        239.7      1.07757        137.4        126.2             62.3 0.03293 0.08347
+    111    cube  4465  2.30847      0.04505 2.59829     0.00121        241.3      1.11821        140.1        280.6             63.3 0.11793 0.10045
+
+TIC 348833346  N = 9  sectors 8 35 61 88 99  (s8:tess-spoc, s35:qlp, s61:tess-spoc, s88:qlp, s99:cube)
+  orbit: Gaia 3.147182 +- 0.000118; photometric 3.147226 +- 0.000025 (9 shifts, chi2 2.5/7, errors x1.00); adopted photometric 3.1472259 +- 0.0000249; photometric - Gaia = +0.36 sigma
+  template shifts (sector, mean BTJD, tau min, err min, scale): s8 1523.7 +10 21 1.21; s8 1539.1 -15 36 1.09; s35 2261.1 +37 35 1.15; s35 2276.1 +37 24 1.19; s61 2969.7 +20 19 1.12; s61 2982.5 +14 32 1.23; s88 3705.1 -60 305 0.76; s99 4052.8 +10 28 1.19; s99 4068.2 -19 60 0.83
+  pulsation: per-sector mean f 2.859960 +- 0.000280 c/d; coherent f 2.8597389 +- 0.0000033 (unique count)
+     comb f 2.8597389 +- 0.0000033  chi2 3.8/3  f*P - N = +0.00024
+  test: f_puls * P - N = +0.00024 +- 0.00007 (+3.40 sigma); per-sector frequencies only: +0.00094 +- 0.00088
+  phase of harmonic N against the ephemeris: drift -71.4 +- 20.7 deg over 2533 d (rms about the mean 25.6 deg); against each sector's own heartbeat: -71.7 +- 20.6 deg (rms 26.7, 5 sectors)
+  heartbeat (Kumar): S +1.37 ppt, i 33, omega 118, e 0.168, periastron phase 0.6665 (Gaia T_p propagated: 0.711 +- 0.040), chi2 45/31; its harmonic 9: 0.000 ppt against 1.477 observed
+  forcing peak N ~ 1.6 (e = 0.23); pseudo-synchronous rotation at 1.32 f_orb; other harmonics standing out: none
+  harmonic amplitudes, all sectors (k: ppt / sigma): 1:1.06/0.52 2:0.48/0.10 3:0.33/0.07 4:0.19/0.03 5:0.07/0.03 6:0.04/0.04 7:0.05/0.03 8:0.02/0.04 9:1.48/0.03 10:0.06/0.03 11:0.02/0.01 12:0.04/0.03 13:0.02/0.02 14:0.02/0.02 15:0.02/0.02 16:0.03/0.02 17:0.02/0.02 18:0.03/0.01 19:0.01/0.01 20:0.04/0.02
+ sector   product    n  amp_ppt  amp_err_ppt  f_free  f_free_err  psi_eph_deg  psi_err_deg  eph_err_deg  psi_loc_deg  psi_loc_err_deg    hNm1    hNp1
+      8 tess-spoc  783  1.42518      0.02575 2.86061     0.00060        353.6      1.04119         10.8        351.2             12.8 0.02568 0.00948
+     35       qlp 1937  1.57922      0.03162 2.85931     0.00067        333.3      1.14786      7.18795        306.7             14.1 0.01983 0.03977
+     61 tess-spoc 9194  1.47900      0.02020 2.86002     0.00045        313.5      0.78267      7.61371        300.5             11.7 0.02607 0.03733
+     88       qlp 9628  1.61572      0.07002 2.85916     0.00145        296.9      2.48321         11.6        339.9            217.9 0.06533 0.13011
+     99      cube 6546  1.48562      0.02942 2.85982     0.00066        281.5      1.13473         14.0        278.2             18.0 0.07255 0.06754
+
+TIC 419196489  N = 9  sectors 54 80  (s54:qlp, s80:qlp)
+  orbit: Gaia 1.932988 +- 0.000163; photometric 1.932875 +- 0.000021 (4 shifts, chi2 0.0/2, errors x1.00); adopted photometric 1.9328747 +- 0.0000209; photometric - Gaia = -0.69 sigma
+  template shifts (sector, mean BTJD, tau min, err min, scale): s54 2774.6 -1 16 0.93; s54 2787.9 +0 11 0.93; s80 3482.8 +1 10 1.02; s80 3498.2 -1 8 1.00
+  pulsation: per-sector mean f 4.653937 +- 0.000733 c/d; coherent f 4.6562863 +- 0.0000176 (4 comb teeth allowed)
+     comb f 4.6562863 +- 0.0000176  chi2 0.0/0  f*P - N = +0.00002
+     comb f 4.6548815 +- 0.0000176  chi2 0.0/0  f*P - N = -0.00270
+     comb f 4.6534768 +- 0.0000176  chi2 0.0/0  f*P - N = -0.00541
+     comb f 4.6520720 +- 0.0000176  chi2 0.0/0  f*P - N = -0.00813
+  test: f_puls * P - N = +0.00002 +- 0.00010 (+0.18 sigma); per-sector frequencies only: -0.00452 +- 0.00142
+  phase of harmonic N against the ephemeris: drift -2.6 +- 13.4 deg over 712 d (rms about the mean 1.3 deg); against each sector's own heartbeat: -2.6 +- 13.3 deg (rms 1.3, 2 sectors)
+  heartbeat (Kumar): S -0.57 ppt, i 76, omega 140, e 0.369, periastron phase 0.1412 (Gaia T_p propagated: 0.146 +- 0.125), chi2 93/31; its harmonic 9: 0.081 ppt against 1.512 observed
+  forcing peak N ~ 2.0 (e = 0.31); pseudo-synchronous rotation at 1.58 f_orb; other harmonics standing out: none
+  harmonic amplitudes, all sectors (k: ppt / sigma): 1:0.38/0.10 2:0.42/0.08 3:0.81/0.10 4:0.84/0.10 5:0.50/0.08 6:0.43/0.08 7:0.33/0.04 8:0.06/0.04 9:1.51/0.05 10:0.06/0.02 11:0.05/0.03 12:0.05/0.05 13:0.06/0.05 14:0.04/0.06 15:0.05/0.05 16:0.06/0.05 17:0.10/0.03 18:0.04/0.04 19:0.09/0.04 20:0.09/0.03
+ sector product    n  amp_ppt  amp_err_ppt  f_free  f_free_err  psi_eph_deg  psi_err_deg  eph_err_deg  psi_loc_deg  psi_loc_err_deg    hNm1    hNp1
+     54     qlp  931  1.34263      0.07907 4.65612     0.00179        196.4      3.39738         10.5        196.5             11.0 0.02451 0.01233
+     80     qlp 6919  1.53416      0.04166 4.65350     0.00080        193.8      1.55619      7.37341        193.9          7.51188 0.06632 0.06492
+
+TIC 289113974  N = 8  sectors 7 34 61 88 108 109 110 111  (s7:qlp, s34:qlp, s61:qlp, s88:qlp, s108:cube, s109:cube, s110:cube, s111:cube)
+  orbit: Gaia 6.650826 +- 0.001213; photometric 6.650981 +- 0.000057 (11 shifts, chi2 5.0/9, errors x1.00); adopted photometric 6.6509807 +- 0.0000568; photometric - Gaia = +0.13 sigma
+  template shifts (sector, mean BTJD, tau min, err min, scale): s7 1497.5 +1 44 0.83; s7 1510.6 -73 55 0.61; s34 2235.3 +23 52 0.62; s34 2247.7 -48 51 1.01; s61 2969.7 -22 36 0.98; s61 2982.4 -1 41 1.08; s88 3703.8 +30 40 0.87; s108 4305.1 +2 60 1.17; s109 4332.0 -41 28 1.43; s110 4358.1 -37 43 0.67; s111 4377.4 +8 45 0.61
+  pulsation: per-sector mean f 1.202815 +- 0.000726 c/d; coherent f 1.2028259 +- 0.0000076 (unique count)
+     comb f 1.2028259 +- 0.0000076  chi2 25.4/6  f*P - N = -0.00003
+  test: f_puls * P - N = -0.00003 +- 0.00009 (-0.33 sigma); per-sector frequencies only: -0.00010 +- 0.00483
+  phase of harmonic N against the ephemeris: drift +3.9 +- 13.2 deg over 2873 d (rms about the mean 7.7 deg); against each sector's own heartbeat: +3.3 +- 13.6 deg (rms 12.6, 8 sectors)
+  heartbeat (Kumar): S +1.10 ppt, i 34, omega 269, e 0.490, periastron phase 0.2202 (Gaia T_p propagated: 0.244 +- 0.080), chi2 66/31; its harmonic 8: 0.265 ppt against 1.276 observed
+  forcing peak N ~ 3.8 (e = 0.53); pseudo-synchronous rotation at 3.09 f_orb; other harmonics standing out: none
+  harmonic amplitudes, all sectors (k: ppt / sigma): 1:0.69/0.26 2:1.24/0.16 3:0.22/0.10 4:0.28/0.08 5:0.27/0.04 6:0.36/0.04 7:0.36/0.04 8:1.28/0.04 9:0.29/0.05 10:0.19/0.05 11:0.10/0.04 12:0.04/0.04 13:0.07/0.04 14:0.02/0.05 15:0.09/0.03 16:0.07/0.02 17:0.06/0.04 18:0.02/0.03 19:0.01/0.04 20:0.02/0.03
+ sector product     n  amp_ppt  amp_err_ppt  f_free  f_free_err  psi_eph_deg  psi_err_deg  eph_err_deg  psi_loc_deg  psi_loc_err_deg    hNm1    hNp1
+      7     qlp  1029  1.10849      0.06967 1.20538     0.00202        112.7      3.60464      7.73889        121.0             10.9 0.52292 0.25856
+     34     qlp  2695  1.63360      0.08711 1.20101     0.00183         96.7      3.05574      5.54230        100.8             11.3 0.34011 0.34396
+     61     qlp  8888  1.25936      0.06922 1.20316     0.00183        116.2      3.14915      4.04540        120.1          8.75993 0.57367 0.29004
+     88     qlp 11110  1.34161      0.07830 1.20253     0.00166        105.0      3.34407      4.08722         95.9             12.5 0.40860 0.24290
+    108    cube 10783  1.16430      0.13565 1.20251     0.00335         96.2      6.67532      5.28221         95.7             19.1 0.10440 0.54712
+    109    cube 11065  1.23352      0.07807 1.20259     0.00186        117.4      3.62642      5.35093        129.7          9.27983 0.49578 0.18622
+    110    cube  9019  1.28855      0.09583 1.20167     0.00232        112.3      4.26131      5.41869        123.5             13.6 0.57823 0.18603
+    111    cube  4465  1.25597      0.05609 1.20444     0.00276        108.3      2.55881      5.46933        105.8             13.8 0.47007 0.25884
+
+TIC 85290851  N = 3  sectors 19 25 52 59 73 86  (s19:qlp, s25:qlp, s52:qlp, s59:tess-spoc, s73:tess-spoc, s86:qlp)
+  orbit: Gaia 1.689469 +- 0.000050; photometric 1.689475 +- 0.000009 (11 shifts, chi2 12.8/9, errors x1.19); adopted photometric 1.6894749 +- 0.0000089; photometric - Gaia = +0.12 sigma
+  template shifts (sector, mean BTJD, tau min, err min, scale): s19 1822.7 -2 20 0.77; s19 1835.9 +4 12 1.51; s25 1989.6 +13 15 1.43; s25 2003.2 -23 14 1.06; s52 2724.9 +21 14 1.16; s52 2737.5 -25 13 1.08; s59 2917.7 -9 12 1.26; s59 2931.1 +24 14 0.81; s73 3300.3 -1 11 0.90; s86 3639.5 +3 15 1.07; s86 3651.5 -6 13 0.95
+  pulsation: per-sector mean f 1.776461 +- 0.000250 c/d; coherent f 1.7757411 +- 0.0000040 (unique count)
+     comb f 1.7757411 +- 0.0000040  chi2 2.9/4  f*P - N = +0.00007
+  test: f_puls * P - N = +0.00007 +- 0.00002 (+4.06 sigma); per-sector frequencies only: +0.00129 +- 0.00042
+  phase of harmonic N against the ephemeris: drift -26.4 +- 6.4 deg over 1821 d (rms about the mean 10.0 deg); against each sector's own heartbeat: -27.8 +- 5.4 deg (rms 10.1, 6 sectors)
+  heartbeat (Kumar): S +0.83 ppt, i 45, omega 40, e 0.300, periastron phase 0.1419 (Gaia T_p propagated: 0.118 +- 0.050), chi2 33/23; its harmonic 3: 0.536 ppt against 2.878 observed
+  forcing peak N ~ 1.7 (e = 0.25); pseudo-synchronous rotation at 1.40 f_orb; other harmonics standing out: none
+  harmonic amplitudes, all sectors (k: ppt / sigma): 1:0.24/0.02 2:0.56/0.04 3:2.88/0.07 4:0.37/0.02 5:0.23/0.01 6:0.07/0.01 7:0.07/0.01 8:0.05/0.01 9:0.02/0.01 10:0.01/0.00 11:0.00/0.01 12:0.01/0.01 13:0.00/0.01 14:0.00/0.00 15:0.01/0.01 16:0.01/0.01 17:0.00/0.00 18:0.00/0.00 19:0.00/0.00 20:0.00/0.00
+ sector   product    n  amp_ppt  amp_err_ppt  f_free  f_free_err  psi_eph_deg  psi_err_deg  eph_err_deg  psi_loc_deg  psi_loc_err_deg    hNm1    hNp1
+     19       qlp  869  3.16423      0.06804 1.77390     0.00071        217.7      1.23477      3.76748        216.5          4.61718 0.63301 0.42760
+     25       qlp  784  3.08587      0.05843 1.77640     0.00060        214.8      1.08726      3.31693        217.4          4.76141 0.72916 0.41429
+     52       qlp 3065  3.22461      0.05381 1.77637     0.00055        205.8      0.95638      2.15986        207.3          4.41735 0.62268 0.42954
+     59 tess-spoc 9504  2.78097      0.04222 1.77702     0.00048        202.6      0.86984      2.24724        200.6          4.12171 0.58919 0.35536
+     73 tess-spoc 6873  2.75011      0.05936 1.77784     0.00063        196.7      1.23664      2.87226        197.1          5.03041 0.52643 0.31891
+     86       qlp 5334  3.06344      0.10492 1.77603     0.00103        188.4      1.96234      3.75748        189.4          4.83882 0.49743 0.39269
