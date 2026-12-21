@@ -1,0 +1,24 @@
+A110 primary eclipse on the cubes, one photometry for every sector (errors scaled by sqrt(chi2nu)):
+  sector  10 (2019.25, camera 2 CCD 4, 1 eclipse(s)): T14 7.991 +- 0.199 h, depth 360.2 +- 1.6 ppt
+  sector  36 (2021.20, camera 2 CCD 3, 2 eclipse(s)): T14 7.962 +- 0.087 h, depth 327.6 +- 0.7 ppt
+  sector  63 (2023.22, camera 2 CCD 4, 1 eclipse(s)): T14 7.907 +- 0.039 h, depth 305.4 +- 0.5 ppt
+  sector  90 (2025.25, camera 2 CCD 4, 1 eclipse(s)): T14 7.760 +- 0.050 h, depth 256.8 +- 0.5 ppt
+  sector  99 (2025.92, camera 3 CCD 1, 2 eclipse(s)): T14 7.741 +- 0.046 h, depth 253.6 +- 0.4 ppt
+  sector 100 (2026.00, camera 2 CCD 4, 1 eclipse(s)): T14 7.729 +- 0.054 h, depth 253.4 +- 0.5 ppt
+  sector 111 (2026.82, camera 4 CCD 1, 1 eclipse(s)): T14 7.599 +- 0.057 h, depth 226.0 +- 0.5 ppt
+  T14 (h): line -0.0618 +- 0.0124 per yr, chi2 2.6 for 5; parabola chi2 0.8 for 4, curvature -0.0087 +- 0.0064 per yr^2
+  depth (ppt): line -17.5422 +- 0.1105 per yr, chi2 828.2 for 5; parabola chi2 541.1 for 4, curvature -1.0135 +- 0.0598 per yr^2
+
+chord model: rho = (R1 + R2)/a = 0.0473 +- 0.0005, cos i(2023.0) = 0.0055 +- 0.0041, d cos i/dt = +0.00218 +- 0.00081 per yr; chi2 0.7 for 4
+  residuals (h): -0.032 +0.005 +0.002 +0.019 -0.023 -0.018 +0.026
+  inclination moving 0.125 +- 0.046 deg per yr away from edge-on (i(2023.0) = 89.69 deg)
+  eclipses end (cos i = rho) in 2042.2 (68%: 2038.1-2050.3); T14 forecast 2027.5 7.54 h, 2028.5 7.41 h, 2030.0 7.16 h
+
+two stars, T14 and depth together: k 1.000 (at its bound), J 1.78, a/R1 42.1, b(2023.0) 0.302 +- 0.095, db/dt +0.0807 +- 0.0078 per yr (R1); chi2 7.5 for 9
+  T14 residuals (h) +0.019 +0.024 +0.001 +0.014 -0.025 -0.020 +0.030; depth residuals (ppt) -0.7 +5.7 -6.5 +4.8 -4.7 -5.8 +5.9
+  inclination moving 0.110 +- 0.011 deg per yr; eclipses end (b = 1 + k) in 2044.0; forecast T14 7.56, 7.43, 7.22 h and depth 219, 200, 173 ppt at 2027.5, 2028.5, 2030.0
+
+Gaia DR4 outer orbit P3 1076 d, e3 0.25: W0 = (3 pi/2) mu P1/P3^2 (1-e3^2)^-1.5 = 0.0361 mu rad/yr, mu = (m3/Mtot)(M12/Mtot)
+  pair 2.0 Msun: |di/dt| 0.00192 rad/yr needs mu >= 0.1064, i.e. m3 >= 0.28 Msun
+  pair 2.5 Msun: |di/dt| 0.00192 rad/yr needs mu >= 0.1064, i.e. m3 >= 0.34 Msun
+  pair 3.0 Msun: |di/dt| 0.00192 rad/yr needs mu >= 0.1064, i.e. m3 >= 0.41 Msun
