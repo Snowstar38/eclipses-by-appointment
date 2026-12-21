@@ -13,7 +13,7 @@ and z . (n3 x n1) = sin i3 sin dOmega, so the largest rate over the unknown node
 (P3 1076.47 d, e3 0.2495, a0 1.0666 +- 0.0206 mas, parallax 4.2167 mas) and a dark third star, which gives the least m3
 for that a0: a0/plx = a_rel m3/Mtot.
 Last, the k grid again on camera 2's five sectors alone (10, 36, 63, 90, 100: one camera, CCDs 3-4) and with a 5% depth floor,
-since sectors 99 and 111 fall on cameras 3 and 4.
+since sectors 99 and 111 fall on cameras 3 and 4; and all seven sectors with a free depth scale for cameras 3 and 4.
 Run from the repository root:  python3 reviews/duet-findings/triples/a110_l3.py > reviews/duet-findings/triples/a110-l3-output.txt"""
 import os, csv, math
 import numpy as np, batman
@@ -135,3 +135,18 @@ for lab, sel, floor in (('all seven sectors, 2% depth floor', lambda r: True, 0.
                 if best is None or r.cost < best.cost: best = r
         z = best.x; out.append(f'{2*best.cost:.1f}, {math.degrees(z[3]/z[1]/math.sqrt(1 - (z[2]/z[1])**2)):.3f}')
     print(f'  {lab}: ' + ' | '.join(out))
+
+print('  all seven, cameras 3 and 4 with free depth scales (camera 2 the reference), 2% floor: k, chi2, di/dt, scale cam 3, scale cam 4')
+cam = np.array([r['cam'] for r in rows])
+for kk in (0.7, 0.8, 0.9, 1.0):
+    best = None
+    for J0 in (0.5, 1.0, 1.8):
+        for b0 in (0.1, 0.4, 0.8, 1.2):
+            def f(z):
+                mT, mD = phys([kk] + list(z[:4]), t, 0); sc = np.where(cam == '3', z[4], np.where(cam == '4', z[5], 1.0))
+                return np.r_[(mT - T)/eT, (mD*sc - D)/eD]
+            try: r = least_squares(f, [J0, 30.0, b0, 0.03, 1.0, 1.0], bounds=([0.05, 5, 0, -0.3, 0.5, 0.5], [5, 80, 3, 0.3, 1.5, 1.5]))
+            except Exception: continue
+            if best is None or r.cost < best.cost: best = r
+    z = best.x
+    print(f'    {kk:.1f}  {2*best.cost:5.1f}  {math.degrees(z[3]/z[1]/math.sqrt(1 - (z[2]/z[1])**2)):.3f}  {z[4]:.3f}  {z[5]:.3f}')
