@@ -1,0 +1,60 @@
+1. Eclipse times. Template: depth 83.0 ppt, first to last contact (2 percent of depth) 4.80 h, V-shaped
+   tspoc  n 6: P 18.2081664 +- 0.0000038, T0 3486.93230, chi2 4.1/4; O-C (min) [0.53, 0.01, -0.31, -0.33, -0.64, 0.29] at cycles [-81, -80, -60, -59, 0, 1]; depth [82.8, 82.6, 82.6, 83.4, 84.1, 81.9]
+   cube3  n 6: P 18.2081663 +- 0.0000041, T0 3486.93235, chi2 3.2/4; O-C (min) [0.35, 0.1, -0.52, 0.71, -1.07, 0.21] at cycles [-81, -80, -60, -59, 0, 1]; depth [83.3, 83.9, 83.2, 80.3, 94.8, 83.9]
+   cube5  n 6: P 18.2081741 +- 0.0000051, T0 3486.93258, chi2 4.9/4; O-C (min) [0.2, 0.39, -0.66, 0.84, -3.87, 0.27] at cycles [-81, -80, -60, -59, 0, 1]; depth [76.2, 77.3, 75.4, 74.5, 99.2, 76.4]
+   qlp    n 6: P 18.2081630 +- 0.0000046, T0 3486.93207, chi2 7.3/4; O-C (min) [0.32, 0.16, -0.51, 0.16, -2.17, 0.55] at cycles [-81, -80, -60, -59, 0, 1]; depth [90.2, 90.0, 87.7, 85.2, 91.8, 87.6]
+   without the scattered-light event: P 18.2081675 +- 0.0000041; products differ by up to 11.0e-6 d
+   period by epoch: sectors 26-40 (2020.4-2021.5) 18.208147 +- 0.000013; sector 40 to 80 (2021.5-2024.6) 18.208174 +- 0.000008
+   lost-light centroid minus aperture-light centroid (cube, arcsec): [2.4, 2.3, 2.7, 2.4, 5.3, 3.6]
+2. Gaia DR4 G: 183 visits, 2014.82 to 2020.04, median G 11.03, robust scatter 1.98 ppt
+   visits within 3.5 h of an eclipse centre on the TESS line (BTJD, year, cycle, hours from centre, deficit ppt, TESS template ppt):
+     391.4125 2016.01 -170 -3.16 -5.0 -0.1
+     391.4865 2016.01 -170 -1.38 +43.4 42.9
+     391.6627 2016.01 -170 +2.85 -12.7 0.1
+     446.1543 2016.16 -167 -0.34 +83.5 80.5
+     446.2283 2016.16 -167 +1.44 +41.9 39.2
+     1301.9707 2018.50 -120 +0.44 +68.3 78.3
+     1575.1071 2019.25 -105 +0.77 +71.6 68.1
+     1575.1811 2019.25 -105 +2.55 +0.9 0.6
+   free period and epoch: P_G 18.20816 +- 0.00021 d, eclipse at 919.5808 (cycle -141), +0.00 +- 0.12 h from the TESS line; G depth / TESS depth 1.036; rms 8.4 ppt
+   chi2 in units of the residual variance: best 179, no eclipse 487; minima within 30 of the best (P, delta): [(18.20816, 0.0)]
+   period fixed at the TESS value: eclipse +0.00 +- 0.10 h from the TESS line (3 sigma -0.29 to +0.29 h)
+   bootstrap over visits (200): P_G 18.20826 +- 0.00068 d, epoch +- 0.43 h
+3. Second eclipse: TESS-SPOC SAP, primaries and the sector 80 scattered-light stretch (3484.4-3489.0) masked, 1.5 d running median removed
+   2 h boxes: 3369 tested, median error 0.39 ppt; deepest (ppt, sector, BTJD, phase): [(1.3, 26, 2010.43, 0.91), (1.16, 40, 2397.51, 0.169), (1.15, 26, 2012.24, 0.01)]
+   4 h boxes: 1667 tested, median error 0.27 ppt; deepest (ppt, sector, BTJD, phase): [(1.23, 26, 2016.2, 0.227), (1.08, 26, 2010.45, 0.911), (0.99, 26, 2016.24, 0.229)]
+   6 h boxes: 1098 tested, median error 0.22 ppt; deepest (ppt, sector, BTJD, phase): [(1.2, 40, 2411.79, 0.952), (1.17, 40, 2411.85, 0.956), (1.04, 40, 2411.72, 0.949)]
+   phase coverage in 0.001 bins: never 16, once 45, twice 59, three or more passes 880
+   fold in 0.01-phase (4.4 h) bins: lowest -0.69 ppt at phase 0.345, rms 0.14 ppt; phases 0.10-0.22 (Gaia other conjunction 0.140 +- 0.020): [0.27, -0.1, 0.0, -0.09, -0.05, -0.02, -0.22, -0.13, 0.09, -0.03, 0.07, -0.03]
+4. Shape (288 points at 10 min; limb darkening 0.32, 0.22): companion light L2, radius ratio k -> impact parameter b (R1), speed (R1/d), (a/R1) g, rms ppt
+   M dwarf     L2 0.01 k 0.26: b 0.592, speed 11.38, (a/R1) g 33.0, rms 3.63
+   M dwarf     L2 0.01 k 0.28: b 0.704, speed 10.52, (a/R1) g 30.5, rms 1.65
+   M dwarf     L2 0.01 k 0.30: b 0.760, speed 10.26, (a/R1) g 29.7, rms 1.08
+   M dwarf     L2 0.01 k 0.32: b 0.803, speed 10.12, (a/R1) g 29.3, rms 0.95
+   M dwarf     L2 0.01 k 0.35: b 0.858, speed 10.02, (a/R1) g 29.0, rms 0.89
+   M dwarf     L2 0.01 k 0.40: b 0.935, speed 9.98, (a/R1) g 28.9, rms 0.86
+   M dwarf     L2 0.01 k 0.50: b 1.068, speed 10.08, (a/R1) g 29.2, rms 0.85
+   M dwarf     L2 0.01 k 0.60: b 1.189, speed 10.26, (a/R1) g 29.7, rms 0.85
+   K dwarf     L2 0.30 k 0.60: b 1.117, speed 10.92, (a/R1) g 31.7, rms 0.83
+   K dwarf     L2 0.30 k 0.80: b 1.347, speed 11.43, (a/R1) g 33.1, rms 0.85
+   equal stars L2 1.00 k 0.80: b 1.205, speed 12.68, (a/R1) g 36.8, rms 0.82
+   equal stars L2 1.00 k 1.00: b 1.430, speed 13.33, (a/R1) g 38.6, rms 0.84
+   equal stars L2 1.00 k 1.20: b 1.646, speed 13.98, (a/R1) g 40.5, rms 0.86
+   Gaia SB2: K1 22.9 km/s, e 0.623: f(m) 0.0109 Msun; g at conjunction A 1.04, at B 1.52
+     M1 1.1: M2 0.27 Msun for an edge-on orbit, a 32.4 Rsun; a/R1 27.0, 23.1, 19.0 for R1 = 1.2, 1.4, 1.7 Rsun; edge-on twin stars would give K1 = 67 km/s
+     M1 1.3: M2 0.30 Msun for an edge-on orbit, a 34.1 Rsun; a/R1 28.4, 24.4, 20.1 for R1 = 1.2, 1.4, 1.7 Rsun; edge-on twin stars would give K1 = 71 km/s
+     M1 1.5: M2 0.33 Msun for an edge-on orbit, a 35.6 Rsun; a/R1 29.7, 25.5, 21.0 for R1 = 1.2, 1.4, 1.7 Rsun; edge-on twin stars would give K1 = 75 km/s
+5. Gaia orbit: P 18.20806 +- 0.00197, e 0.623 +- 0.034, omega 342.4 +- 5.8 deg, T_p BTJD 939.442 +- 0.067; TESS - Gaia period +0.05 sigma
+   eclipse nearest T_p on the TESS line (and on the Gaia G fit, same to 0.0 h): 937.7890 = T_p -1.6527 d = -0.0908 cycles
+   conjunction A: true anomaly +107.6 deg, T_p +1.717 d, BTJD 941.159 +- 0.307, separation 0.754 a; eclipse - conjunction -3.370 d = -0.1851 cycles = -11.0 sigma
+     sensitivity -0.0363 d per degree of omega, -0.0593 d per 0.01 of e, +1 d per day of T_p. With T_p and e kept: omega = 195.8 deg (-146.7 deg, -25.1 sigma); the other conjunction is then 0.138 cycles later at 0.71 of this separation
+     with omega and e kept: T_p -3.370 d (-50.3 sigma); the other conjunction is 0.860 cycles later at 0.68 of this separation
+     nearest point of Gaia's error ellipsoid with this conjunction on the eclipse: 34.9 sigma (P 18.22135, e 0.950, omega 325.7, T_p 937.615; shifts [6.7, 9.7, -2.9, -27.3] sigma); other conjunction 0.989 cycles later at 0.30 of this separation
+   conjunction B: true anomaly -72.4 deg, T_p -0.835 d, BTJD 938.607 +- 0.111, separation 0.515 a; eclipse - conjunction -0.818 d = -0.0449 cycles = -7.3 sigma
+     sensitivity -0.0173 d per degree of omega, +0.0333 d per 0.01 of e, +1 d per day of T_p. With T_p and e kept: omega = 15.8 deg (+33.3 deg, +5.7 sigma); the other conjunction is then 0.138 cycles later at 0.71 of this separation
+     with omega and e kept: T_p -0.818 d (-12.2 sigma); the other conjunction is 0.140 cycles later at 1.46 of this separation
+     nearest point of Gaia's error ellipsoid with this conjunction on the eclipse: 5.6 sigma (P 18.21161, e 0.502, omega 0.7, T_p 939.582; shifts [1.8, -3.6, 3.1, 2.1] sigma); other conjunction 0.194 cycles later at 0.99 of this separation
+   a real change of omega by 33 deg between Gaia (mean epoch 2017.5) and TESS (mean 2022.5) needs 6.7 deg/yr; general relativity gives 0.0035 deg/yr (1.6 Msun)
+   and would have moved the eclipse by 0.045 cycles = 19.6 h against a fixed period; the Gaia G eclipses sit +0.0 +- 0.4 h from the TESS line
+   reference epoch check: with T_p counted from J2016.0 instead of J2017.5 the eclipse would fall -0.0011 cycles from periastron and +0.0448 from conjunction B (no better); five other SB2 orbits of this batch pass the phase test on J2017.5
+6. Mid-eclipse 2027, barycentric UTC (BTJD), +- 1 min; 83 ppt, 4.8 h: 2027-01-10 01:09 (4415.549); 2027-01-28 06:08 (4433.757); 2027-02-15 11:08 (4451.965); 2027-03-05 16:08 (4470.173); 2027-03-23 21:08 (4488.381); 2027-04-11 02:07 (4506.590); 2027-04-29 07:07 (4524.798); 2027-05-17 12:07 (4543.006); 2027-06-04 17:07 (4561.214); 2027-06-22 22:06 (4579.422); 2027-07-11 03:06 (4597.630); 2027-07-29 08:06 (4615.839); 2027-08-16 13:06 (4634.047); 2027-09-03 18:05 (4652.255); 2027-09-21 23:05 (4670.463); 2027-10-10 04:05 (4688.671); 2027-10-28 09:05 (4706.879); 2027-11-15 14:05 (4725.088); 2027-12-03 19:04 (4743.296); 2027-12-22 00:04 (4761.504); 2028-01-09 05:04 (4779.712)
