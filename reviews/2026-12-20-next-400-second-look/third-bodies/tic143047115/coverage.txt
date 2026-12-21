@@ -1,0 +1,12 @@
+TIC 143047115 (RA 167.665202, Dec -9.278182): TESS full-frame cube coverage, sectors 1-111
+(ffi_wcs.locate on every camera/CCD cube of every sector; science pixels columns 52-2083, rows 8-2039, 0-based)
+
+sector  camera ccd  column   row     frames  cadence  span (BTJD, star-centred)   eclipses of conjunction B inside
+36      1      4    1170.1   1328.6  3477    600 s    2280.91-2305.99             2285.987, 2299.856
+63      1      4    1865.2   1056.7  11190   200 s    3014.37-3040.90             3021.491, 3035.354
+100     1      3    403.7    894.2   11174   200 s    4073.99-4100.47             4076.169, 4090.048
+
+No other sector holds the star. Near miss: sector 9 (2019-03), camera 1: the star's position maps to column 2127 of
+CCD 3 and column -39 of CCD 4, i.e. into the gap between the two CCDs (35 pixels past the last science column), so there
+is no 2019 photometry. Sectors 8, 10, 35, 37, 62, 64 put it more than 500 pixels off any CCD. QLP exists for 36, 63, 100
+only (Astra's pack); QLP dropped the second sector-36 eclipse (frames flagged around a momentum dump), the cube has it.
