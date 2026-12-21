@@ -150,3 +150,27 @@ for kk in (0.7, 0.8, 0.9, 1.0):
             if best is None or r.cost < best.cost: best = r
     z = best.x
     print(f'    {kk:.1f}  {2*best.cost:5.1f}  {math.degrees(z[3]/z[1]/math.sqrt(1 - (z[2]/z[1])**2)):.3f}  {z[4]:.3f}  {z[5]:.3f}')
+
+# camera 4's depth scale as measured on steady eclipsers (s111_camera_depths.py): rows on camera 4 in sector 111 with two or
+# more earlier cube sectors agreeing to chi2/dof < 10, their sector-111 depth over their 2025-26 mean, weighted with a 1% floor
+SC = list(csv.DictReader(open(os.path.join(H, 's111-camera-depths.csv'))))
+st = [x for x in SC if x['cam'] == '4' and x['row_id'] != 'A110' and int(x['earlier_n']) >= 2 and float(x['earlier_chi2nu']) < 10]
+rv = np.array([float(x['ratio']) for x in st]); er = np.hypot([float(x['ratio_err']) for x in st], 0.01); ww = 1/er**2
+S4, ES4 = (ww*rv).sum()/ww.sum(), 1/math.sqrt(ww.sum())
+print(f'  camera 4 scale held near the steady eclipsers\' {S4:.4f} +- {ES4:.4f} ({len(st)} rows: ' + ', '.join(x["row_id"] for x in st) +
+      '), camera 3 free, 2% floor: k, chi2 (with the prior term), di/dt, scale cam 3, scale cam 4')
+for kk in (0.7, 0.8, 0.9, 1.0):
+    best = None
+    for J0 in (0.5, 1.0, 1.8):
+        for b0 in (0.1, 0.4, 0.8, 1.2):
+            def f(z):
+                mT, mD = phys([kk] + list(z[:4]), t, 0); sc = np.where(cam == '3', z[4], np.where(cam == '4', z[5], 1.0))
+                return np.r_[(mT - T)/eT, (mD*sc - D)/eD, (z[5] - S4)/ES4]
+            try: r = least_squares(f, [J0, 30.0, b0, 0.03, 1.0, 1.0], bounds=([0.05, 5, 0, -0.3, 0.5, 0.5], [5, 80, 3, 0.3, 1.5, 1.5]))
+            except Exception: continue
+            if best is None or r.cost < best.cost: best = r
+    z = best.x
+    print(f'    {kk:.1f}  {2*best.cost:5.1f}  {math.degrees(z[3]/z[1]/math.sqrt(1 - (z[2]/z[1])**2)):.3f}  {z[4]:.3f}  {z[5]:.3f}')
+    tf = np.array([2018.57 + 27.4*(113.5 - 1)/365.25, 2028.0, 2030.0]); fT, fD = phys([kk] + list(z[:4]), tf, 0)
+    print(f'         forecast (camera-2 depth scale) T14 / depth at {tf[0]:.2f} (sectors 113-114), 2028.0, 2030.0: ' +
+          ', '.join(f'{a:.2f} h / {b:.0f} ppt' for a, b in zip(fT, fD)))
