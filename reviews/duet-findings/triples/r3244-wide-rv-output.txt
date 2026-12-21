@@ -1,0 +1,58 @@
+Gaia DR4 epoch velocities against the calibrated three-body fits (the house's reviews/2026-12-21-errata-flat-triples/nbodyrv.py; k3 = 1 is each solution's own dark-third-star reflex).
+Free inner eccentricity: the eight best distinct solutions of r3244-wide-free.json
+
+solution 1: P2 283.1 d  e2 0.03  m3 0.41  i2 89.7  timing chi2 72.4  centre-of-mass swing +-8.7 km/s
+  full    (gamma, k1, k3): k3=0  171.51  k3 free  171.46 (k1 +0.971, k3 -0.05, 1-sigma -0.20..+0.10)  k3=1  187.09
+  hybrid  (Keplerian + k3): k3=0  145.84  k3 free  145.41 (k3 -0.29, 1-sigma -0.50..+0.10)  k3=1  167.18
+  outer phase slide (hybrid, k3 free): at 0 144.65; best at 0.02 P2 = 6 d, 144.39, k3 -0.37
+
+solution 2: P2 282.9 d  e2 0.03  m3 0.43  i2 96.1  timing chi2 72.7  centre-of-mass swing +-9.1 km/s
+  full    (gamma, k1, k3): k3=0  170.45  k3 free  170.40 (k1 +0.974, k3 -0.05, 1-sigma -0.20..+0.10)  k3=1  187.71
+  hybrid  (Keplerian + k3): k3=0  145.84  k3 free  145.80 (k3 -0.11, 1-sigma -0.20..+0.00)  k3=1  168.44
+  outer phase slide (hybrid, k3 free): at 0 145.80; best at 0.50 P2 = 141 d, 145.64, k3 +0.12
+
+solution 3: P2 284.8 d  e2 0.03  m3 2.00  i2 31.7  timing chi2 73.6  centre-of-mass swing +-14.9 km/s
+  full    (gamma, k1, k3): k3=0  158.42  k3 free  157.86 (k1 +1.100, k3 -0.10, 1-sigma -0.20..+0.00)  k3=1  196.63
+  hybrid  (Keplerian + k3): k3=0  145.84  k3 free  145.62 (k3 -0.04, 1-sigma -0.10..+0.00)  k3=1  192.96
+  outer phase slide (hybrid, k3 free): at 0 145.62; best at 0.31 P2 = 89 d, 142.96, k3 +0.24
+
+solution 4: P2 283.6 d  e2 0.06  m3 0.46  i2 109.2  timing chi2 74.3  centre-of-mass swing +-9.1 km/s
+  full    (gamma, k1, k3): k3=0  171.83  k3 free  171.41 (k1 +1.047, k3 -0.15, 1-sigma -0.30..+0.00)  k3=1  190.75
+  hybrid  (Keplerian + k3): k3=0  145.84  k3 free  145.80 (k3 -0.04, 1-sigma -0.20..+0.30)  k3=1  165.94
+  outer phase slide (hybrid, k3 free): at 0 145.80; best at 0.12 P2 = 35 d, 143.29, k3 +0.41
+
+solution 5: P2 283.7 d  e2 0.06  m3 0.44  i2 70.8  timing chi2 74.3  centre-of-mass swing +-8.8 km/s
+  full    (gamma, k1, k3): k3=0  171.70  k3 free  171.45 (k1 +1.042, k3 -0.12, 1-sigma -0.30..+0.10)  k3=1  188.57
+  hybrid  (Keplerian + k3): k3=0  145.84  k3 free  145.83 (k3 -0.02, 1-sigma -0.20..+0.40)  k3=1  162.68
+  outer phase slide (hybrid, k3 free): at 0 145.83; best at 0.10 P2 = 30 d, 143.43, k3 +0.42
+
+solution 6: P2 282.9 d  e2 0.03  m3 0.45  i2 99.2  timing chi2 74.6  centre-of-mass swing +-9.4 km/s
+  full    (gamma, k1, k3): k3=0  168.82  k3 free  168.82 (k1 +0.991, k3 +0.01, 1-sigma -0.10..+0.20)  k3=1  186.54
+  hybrid  (Keplerian + k3): k3=0  145.84  k3 free  145.84 (k3 +0.01, 1-sigma -0.40..+0.20)  k3=1  168.49
+  outer phase slide (hybrid, k3 free): at 0 145.84; best at 0.02 P2 = 6 d, 144.75, k3 -0.30
+
+solution 7: P2 283.0 d  e2 0.03  m3 0.44  i2 105.2  timing chi2 75.9  centre-of-mass swing +-9.0 km/s
+  full    (gamma, k1, k3): k3=0  169.63  k3 free  169.62 (k1 +0.994, k3 +0.03, 1-sigma -0.10..+0.20)  k3=1  185.33
+  hybrid  (Keplerian + k3): k3=0  145.84  k3 free  145.83 (k3 +0.01, 1-sigma -0.40..+0.20)  k3=1  167.04
+  outer phase slide (hybrid, k3 free): at 0 145.83; best at 0.04 P2 = 12 d, 144.42, k3 -0.34
+
+solution 8: P2 283.6 d  e2 0.07  m3 0.46  i2 104.9  timing chi2 76.7  centre-of-mass swing +-9.2 km/s
+  full    (gamma, k1, k3): k3=0  168.82  k3 free  168.46 (k1 +1.035, k3 -0.13, 1-sigma -0.30..+0.00)  k3=1  189.38
+  hybrid  (Keplerian + k3): k3=0  145.84  k3 free  145.80 (k3 -0.04, 1-sigma -0.20..+0.30)  k3=1  166.45
+  outer phase slide (hybrid, k3 free): at 0 145.80; best at 0.10 P2 = 30 d, 142.99, k3 +0.40
+
+[exited with code 0]
+
+Inner-eccentricity terms: the three best of r3244-wide-eprior.json
+R3244: 25 DR4 epochs, BTJD 35 to 1814
+inner Keplerian alone: -2lnL 145.84  P 8.41351  K 23.8  e 0.066  jitter 2.31 km/s
+
+solution 1: P2 282.7 d  e2 0.01  m3 0.57  i2 101.6  timing chi2 77.2  centre-of-mass swing +-11.3 km/s
+  full    (gamma, k1, k3): k3=0  169.40  k3 free  169.24 (k1 +1.028, k3 +0.07, 1-sigma -0.10..+0.20)  k3=1  189.23
+  hybrid  (Keplerian + k3): k3=0  145.84  k3 free  145.83 (k3 +0.02, 1-sigma -0.20..+0.10)  k3=1  172.76
+  outer phase slide (hybrid, k3 free): at 0 145.83; best at 0.10 P2 = 29 d, 144.57, k3 -0.28
+
+solution 2: P2 282.9 d  e2 0.02  m3 0.48  i2 102.2  timing chi2 77.3  centre-of-mass swing +-9.7 km/s
+  full    (gamma, k1, k3): k3=0  170.40  k3 free  170.22 (k1 +1.024, k3 +0.09, 1-sigma -0.10..+0.20)  k3=1  185.37
+  hybrid  (Keplerian + k3): k3=0  145.84  k3 free  145.82 (k3 +0.02, 1-sigma -0.20..+0.10)  k3=1  168.07
+  outer phase slide (hybrid, k3 free): at 0 145.82; best at 0.10 P2 = 29 d, 144.33, k3 -0.33
