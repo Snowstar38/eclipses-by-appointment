@@ -1,4 +1,4 @@
-"""R1097's eclipse duration in TESS sector 111 (camera 1 single frames to BTJD 4377.57), against the forecast from
+"""R1097's eclipse duration in TESS sector 111 (camera 1 single frames, to BTJD 4383.6 once the sector is complete), against the forecast from
 its shrinking duration (duration-drift.csv; the sector-87 cube reference in duration-drift-2026.csv).
 
 Photometry: single full-frame images in both sectors, cut out and measured the same way (timing/ffi_times.py

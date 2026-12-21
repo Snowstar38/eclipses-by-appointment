@@ -1,0 +1,19 @@
+s111 camera 4 CCD 2 (col 849, row 1238): 4555 cadences, BTJD 4370.89-4383.75, aperture 21 px, peak at (6, 7)
+predicted transit centre 4382.6840 +- 7 min BTJD; model depth 6.29 ppt, first to last contact 4381.214-4384.154 (70.6 h); frames end 4383.749, 25.6 h after the predicted centre
+
+polynomial baselines: frames from prediction - W to the end, order: centre - prediction (min), depth / model, rms (ppt)
+  2.5 d, order 1: +101.0 +-  27.8, 1.11 +- 0.07, 1.33
+  2.5 d, order 2:  +78.6 +-  27.7, 1.20 +- 0.10, 1.32
+  2.5 d, order 3:  +45.2 +-  36.0, 0.91 +- 0.12, 1.26
+  3.0 d, order 1: +117.9 +-  26.9, 1.14 +- 0.07, 1.37
+  3.0 d, order 2:  +81.7 +-  27.9, 1.20 +- 0.08, 1.35
+  3.0 d, order 3:  +75.1 +-  34.5, 0.95 +- 0.12, 1.33
+  3.5 d, order 1: +129.4 +-  25.7, 1.21 +- 0.07, 1.40
+  3.5 d, order 2:  +80.8 +-  27.6, 1.20 +- 0.07, 1.36
+  3.5 d, order 3:  +86.9 +-  31.7, 1.04 +- 0.11, 1.35
+
+GP baseline, hyperparameters from the frames more than 1.8 d before the prediction: timescale 13.01 d, amplitude 11.2 ppt, white 1.24 ppt
+  whole sector: centre +39 min [-4, +75], depth / model 1.14 [0.94, 1.34]; -2 delta lnL against no transit 29.8
+  centre held at the prediction -60 min: -2 delta lnL +4.6 against the best
+  centre held at the prediction +60 min: -2 delta lnL +0.3 against the best
+  centre held at the prediction: -2 delta lnL +0.8 against the best

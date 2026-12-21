@@ -72,4 +72,19 @@ for tic, (PER, eP, T0, eT0, T14, TI, DA) in EPH.items():
     P_(f'  over the 9 choices: centre {np.median(cs):.4f} (range {cs.min():.4f}-{cs.max():.4f}), {(np.median(cs) - pred) * 1440:+.0f} min from the prediction '
        f'(error {sc * 1440:.0f} min from the fits and half the range, prediction {ep * 1440:.0f} min; z {(np.median(cs) - pred) / np.hypot(sc, ep):+.2f}); '
        f'depth {np.median(ds) * 1e3:.2f} ppt (range {ds.min() * 1e3:.2f}-{ds.max() * 1e3:.2f}) against {DA}')
+    gp = np.diff(tt); gi = np.where(gp > 0.1)[0]
+    P_('  gaps in the frames: ' + (', '.join(f'{tt[j]:.3f}-{tt[j + 1]:.3f} ({(tt[j] - pred) * 24:+.1f} to {(tt[j + 1] - pred) * 24:+.1f} h from the predicted centre)' for j in gi) or 'none'))
+    loc = []
+    for W in (1.0, 1.5, 2.0):          # local baselines: the bins within T14/2 + W of the prediction, a line or a parabola in time
+        sel = np.abs(tt - pred) < T14 / 2 + W
+        if np.sum(sel & inside) < 10 or np.sum(sel & ~inside) < 20: continue
+        z, yv = tt[sel], ff[sel]
+        for deg in (1, 2):
+            X = np.vstack([(z - pred) ** j for j in range(deg + 1)]).T
+            def resl(q):
+                m = 1 - trap(z, q[0], q[1]); A = X * m[:, None]; return A @ np.linalg.lstsq(A, yv, rcond=None)[0] - yv
+            bl = min((least_squares(resl, [pred + dt, DA / 1e3]) for dt in np.arange(-0.2, 0.21, 0.05)), key=lambda r: r.cost)
+            s2 = 2 * bl.cost / (len(z) - 3 - deg); e = np.sqrt(np.diag(np.linalg.pinv(bl.jac.T @ bl.jac)) * s2)
+            loc.append(f'+-{W:.1f} d deg {deg}: {(bl.x[0] - pred) * 1440:+.0f} +- {e[0] * 1440:.0f} min, {bl.x[1] * 1e3:.1f} ppt, rms {np.sqrt(s2) * 1e3:.1f}')
+    P_('  local baselines (T14/2 + W around the prediction): ' + ('; '.join(loc) if loc else 'too few frames on one side'))
 open('reviews/duet-findings/yield/giants-s111-output.txt', 'w').write('\n'.join(OUT) + '\n')

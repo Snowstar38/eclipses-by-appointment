@@ -2,7 +2,7 @@
 
 Sector means of the primary times in sectors 6, 33 (SPOC 2-min) and 87 (QLP), measured as in the ETV sweeps
 (etv_sweep_band10.one, i.e. ruwe_all_sectors per target; the same numbers as etv-sweep-short-sectors.csv), and sector
-111's camera-1 primary timed on the single full-frame images (paper-text/s111-table-a1b.csv). Each sector mean sits at
+111's camera-1 primaries timed on the single full-frame images (paper-text/s111-table-a1b.csv). Each sector mean sits at
 its mean cycle. A line and a parabola in cycle number are fitted with the stated errors; the line through the first
 three is carried to sector 111.
 
@@ -18,8 +18,12 @@ r['sectors'] = [6, 33, 87]
 _, (small, eph, nev), _ = B.one(r); sm = small[small.kind == 'pri']
 N = list((sm.btjd.values - eph['t0']) / eph['P']); T = list(eph['t0'] + np.array(N) * eph['P'] + sm.oc_min.values / 1440)
 E = list(sm.err_min.values / 1440); lab = [f's{int(s)}' for s in sm.sector]
-s = pd.read_csv('reviews/duet-findings/paper-text/s111-table-a1b.csv'); s = s[s.label == 'A168'].iloc[0]
-N.append(round((s.t_btjd - eph['t0']) / eph['P'])); T.append(s.t_btjd); E.append(s.err_min / 1440); lab.append('s111')
+s = pd.read_csv('reviews/duet-findings/paper-text/s111-table-a1b.csv'); s = s[s.label == 'A168']
+n1 = np.round((s.t_btjd.values - eph['t0']) / eph['P']); o1 = s.t_btjd.values - eph['t0'] - n1 * eph['P']; w1 = 1 / (s.err_min.values / 1440) ** 2
+P_(f'sector 111 primaries: ' + ', '.join(f'cycle {int(n)} O - C {o * 1440:+.2f} +- {1440 / np.sqrt(w):.2f} min' for n, o, w in zip(n1, o1, w1)) +
+   f'; chi2 about their mean {np.sum(w1 * (o1 - np.sum(w1 * o1) / np.sum(w1)) ** 2):.2f} for {len(o1) - 1}')
+nb = np.sum(w1 * n1) / np.sum(w1); N.append(nb); T.append(eph['t0'] + nb * eph['P'] + np.sum(w1 * o1) / np.sum(w1))
+E.append(1 / np.sqrt(np.sum(w1))); lab.append('s111')
 N, T, E = map(np.array, (N, T, E)); W = 1 / E ** 2
 P_(f'A168 primaries: ' + ', '.join(f'{l} BTJD {x:.5f} +- {e * 1440:.2f} min (cycle {n:.2f})' for l, x, e, n in zip(lab, T, E, N)))
 for deg, name in ((1, 'line'), (2, 'parabola')):

@@ -1,4 +1,4 @@
-"""R423 and R371 primary times in TESS sector 111 (late November 2026), from the single calibrated full-frame images
+"""R423 and R371 primary times in TESS sector 111 (2026 November 26 to December 9), from the single calibrated full-frame images
 on MAST's public bucket, with timing/ffi_times.py's method unchanged (tess-point position refined by a centroid,
 1.5-px aperture, symmetric profile fitted per sector). Sector 111's frames arrive on the bucket a few days at a time
 and carry no WCS yet; the times use what is listed when the script runs (the listing is cached in ~/.cache/eba-ffi,
