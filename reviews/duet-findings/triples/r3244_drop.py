@@ -64,12 +64,8 @@ def seeds():
     return xs
 
 
-QE = None
-
-
 def quad_wrap():
     """make D.F take 13 parameters: the 12 of the three-body model and q, which moves the observed times by -q (E/200)^2 min"""
-    global QE
     F12 = D.F
     def F13(p, dr4):
         tob = N.TOB

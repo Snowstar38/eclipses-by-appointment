@@ -17,7 +17,7 @@ from multiprocessing import Pool
 def job(j):
     j = list(j); j[7] = [111]
     try: return PC.one(tuple(j))
-    except Exception as e: return []
+    except Exception: return []
 
 
 if __name__ == '__main__':
