@@ -6,10 +6,14 @@ third light L3 diluting every depth: free, and on a grid 0-0.6 with the rest ref
 runs to its bound of 1, held on a grid 0.7-1.3 with J, a/R1, b and db/dt refitted (L3 = 0), the tilt rate at each. The tilt rate
 di/dt = (db/dt) / (a/R1) / sqrt(1 - (b/(a/R1))^2) and its error come from the fit's full covariance (a/R1 included),
 the errors scaled by sqrt(chi2/dof) where that exceeds 1.
-DR4 budget: quadrupole nodal precession of the inner orbit, di/dt <= (3 pi/2)(m3/Mtot) P1/P3^2 (1 - e3^2)^-1.5 x 1/2
-(cos j sin j <= 1/2; a rebound integration of this triple reproduces the formula to 0.3%), with DR4's NSS Orbital row
+DR4 budget: quadrupole nodal precession of the inner orbit, d(cos i1)/dt = (3 pi/2)(m3/Mtot) P1/P3^2 (1 - e3^2)^-1.5
+cos j (z . (n3 x n1)) (precession_rate_check.py reproduces the rate to 0.3%). With the pair edge-on, cos j = sin i3 cos dOmega
+and z . (n3 x n1) = sin i3 sin dOmega, so the largest rate over the unknown node difference is that rate x sin^2(i3)/2
+(0.469 at DR4's i3 = 104.4 deg; 1/2 with i3 unknown), with DR4's NSS Orbital row
 (P3 1076.47 d, e3 0.2495, a0 1.0666 +- 0.0206 mas, parallax 4.2167 mas) and a dark third star, which gives the least m3
 for that a0: a0/plx = a_rel m3/Mtot.
+Last, the k grid again on camera 2's five sectors alone (10, 36, 63, 90, 100: one camera, CCDs 3-4) and with a 5% depth floor,
+since sectors 99 and 111 fall on cameras 3 and 4.
 Run from the repository root:  python3 reviews/duet-findings/triples/a110_l3.py > reviews/duet-findings/triples/a110-l3-output.txt"""
 import os, csv, math
 import numpy as np, batman
@@ -97,8 +101,9 @@ print(f'  di/dt over k with delta chi2 <= 1: {min(p[2] for p in okk):.3f}-{max(p
 KMIN = min(p[2] for p in ok4)
 
 P3, e3, a0, ea0, plx = 1076.47, 0.2495, 1.0666, 0.0206, 4.2167
-K = 1.5*math.pi*P1/P3**2*(1 - e3**2)**-1.5*365.25*0.5
-print(f'\nDR4 budget: largest di/dt = {math.degrees(K):.4f} (m3/Mtot) deg/yr at the best geometry')
+i3 = 104.403; GEO = math.sin(math.radians(i3))**2/2
+K = 1.5*math.pi*P1/P3**2*(1 - e3**2)**-1.5*365.25*GEO
+print(f'\nDR4 budget: largest di/dt = {math.degrees(K):.4f} (m3/Mtot) deg/yr at the best node difference (geometry factor sin^2 i3/2 = {GEO:.3f})')
 for M12 in (2.05, 2.35):
     def a1(m3): return ((M12 + m3)*(P3/365.25)**2)**(1/3)*m3/(M12 + m3)
     lo = [m for m in np.linspace(0.01, 2, 20000) if a1(m) >= (a0 - ea0)/plx][0]
@@ -110,3 +115,23 @@ for M12 in (2.05, 2.35):
           f'the L3 = 0 rate {d0:.3f} +- {e0:.3f} sits {(d0 - rmax)/e0:.1f} sigma above it and needs m3 >= {need(d0):.3f}; '
           f'the L3-free rate {df:.3f} +- {ef:.3f} sits {(df - rmax)/ef:.1f} sigma above; '
           f'the k profile reaches {KMIN:.3f} within delta chi2 4')
+
+
+print('\nVariants, k held (chi2, di/dt deg/yr at k 0.7, 0.8, 0.9, 1.0):')
+for lab, sel, floor in (('all seven sectors, 2% depth floor', lambda r: True, 0.02), ('all seven, 5% floor', lambda r: True, 0.05),
+                        ('camera 2 only (five sectors), 2% floor', lambda r: r['cam'] == '2', 0.02), ('camera 2 only, 5% floor', lambda r: r['cam'] == '2', 0.05)):
+    rr = [r for r in rows if sel(r)]
+    sv = np.array([int(r['sector']) for r in rr]); tv = 2018.57 + 27.4*(sv - 1)/365.25
+    Tv = np.array([float(r['T14_h']) for r in rr]); eTv = np.array([float(r['T14_err_h'])*math.sqrt(max(1, float(r['chi2nu']))) for r in rr])
+    Dv = np.array([float(r['depth_ppt']) for r in rr]); eDv = np.hypot([float(r['depth_err_ppt']) for r in rr], floor*Dv)
+    out = []
+    for kk in (0.7, 0.8, 0.9, 1.0):
+        best = None
+        for J0 in (0.5, 1.0, 1.8):
+            for b0 in (0.1, 0.4, 0.8, 1.2):
+                f = lambda z: np.r_[(phys([kk] + list(z), tv, 0)[0] - Tv)/eTv, (phys([kk] + list(z), tv, 0)[1] - Dv)/eDv]
+                try: r = least_squares(f, [J0, 30.0, b0, 0.03], bounds=([0.05, 5, 0, -0.3], [5, 80, 3, 0.3]))
+                except Exception: continue
+                if best is None or r.cost < best.cost: best = r
+        z = best.x; out.append(f'{2*best.cost:.1f}, {math.degrees(z[3]/z[1]/math.sqrt(1 - (z[2]/z[1])**2)):.3f}')
+    print(f'  {lab}: ' + ' | '.join(out))
