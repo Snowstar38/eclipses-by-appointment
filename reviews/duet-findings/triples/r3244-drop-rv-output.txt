@@ -1,0 +1,26 @@
+Gaia DR4 epoch velocities against the best leave-one-pair-out solutions (solution 1 = without sectors 28-29, 2 = without 95-96, 3 = without 1-2, 4 = without 68-69), errata's nbodyrv.py run as:
+  DUET_TRIPLES=reviews/duet-findings/triples python3 reviews/2026-12-21-errata-flat-triples/nbodyrv.py R3244 reviews/duet-findings/triples/r3244-drop-leaveout.json
+(nbodyrv.py writes its json beside itself; that copy is not kept here)
+
+R3244: 25 DR4 epochs, BTJD 35 to 1814
+inner Keplerian alone: -2lnL 145.84  P 8.41351  K 23.8  e 0.066  jitter 2.31 km/s
+
+solution 1: P2 142.1 d  e2 0.40  m3 0.27  i2 90.5  timing chi2 20.3  centre-of-mass swing +-8.3 km/s
+  full    (gamma, k1, k3): k3=0  171.86  k3 free  161.82 (k1 +0.995, k3 -0.69, 1-sigma -0.90..-0.50)  k3=1  195.50
+  hybrid  (Keplerian + k3): k3=0  145.84  k3 free  126.87 (k3 -0.73, 1-sigma -0.80..-0.60)  k3=1  179.20
+  outer phase slide (hybrid, k3 free): at 0 126.87; best at 0.08 P2 = 12 d, 104.23, k3 -1.07
+
+solution 2: P2 142.5 d  e2 0.38  m3 0.28  i2 87.9  timing chi2 41.2  centre-of-mass swing +-8.6 km/s
+  full    (gamma, k1, k3): k3=0  160.72  k3 free  158.34 (k1 +1.058, k3 +0.32, 1-sigma +0.20..+0.50)  k3=1  168.39
+  hybrid  (Keplerian + k3): k3=0  145.84  k3 free  144.36 (k3 +0.18, 1-sigma +0.10..+0.30)  k3=1  158.65
+  outer phase slide (hybrid, k3 free): at 0 144.36; best at 0.17 P2 = 24 d, 118.99, k3 +0.94
+
+solution 3: P2 142.0 d  e2 0.27  m3 0.31  i2 92.3  timing chi2 254.8  centre-of-mass swing +-8.9 km/s
+  full    (gamma, k1, k3): k3=0  160.90  k3 free  160.84 (k1 +1.060, k3 -0.05, 1-sigma -0.20..+0.10)  k3=1  178.33
+  hybrid  (Keplerian + k3): k3=0  145.84  k3 free  145.82 (k3 +0.02, 1-sigma -0.10..+0.10)  k3=1  165.87
+  outer phase slide (hybrid, k3 free): at 0 145.82; best at 0.23 P2 = 33 d, 110.58, k3 +0.90
+
+solution 4: P2 142.9 d  e2 0.30  m3 0.30  i2 87.7  timing chi2 188.2  centre-of-mass swing +-8.6 km/s
+  full    (gamma, k1, k3): k3=0  162.51  k3 free  158.91 (k1 +1.030, k3 +0.39, 1-sigma +0.20..+0.50)  k3=1  167.40
+  hybrid  (Keplerian + k3): k3=0  145.84  k3 free  143.15 (k3 +0.32, 1-sigma +0.20..+0.50)  k3=1  158.09
+  outer phase slide (hybrid, k3 free): at 0 143.15; best at 0.15 P2 = 21 d, 117.45, k3 +0.90
