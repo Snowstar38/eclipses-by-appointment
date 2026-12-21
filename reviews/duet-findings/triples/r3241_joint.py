@@ -8,7 +8,9 @@ radial velocity -v_z; nbodyrv.py's convention), the 9-km/s jitter that the inner
 and k1 (the blended RVS line's share of star 1's motion) solved linearly at each step. k3 = 1 (a dark third star; the fit)
 and k3 free (a check). Starts: the eight dr4-flat solutions (r3241-dr4orbit-fits-dr4-flat.json), 300 evaluations each.
 Run from the repository root:  python3 reviews/duet-findings/triples/r3241_joint.py > reviews/duet-findings/triples/r3241-joint-output.txt
-Writes r3241-joint.json next to this script."""
+Writes r3241-joint.json next to this script.
+  --errors   local (Laplace) errors at the joint best, from r3241-joint.json:
+             python3 reviews/duet-findings/triples/r3241_joint.py --errors >> reviews/duet-findings/triples/r3241-joint-output.txt"""
 import os, sys, csv, math, json, multiprocessing as mp
 import numpy as np
 from scipy.optimize import least_squares
@@ -78,7 +80,7 @@ def describe(x, tag):
           f'e1 {e1:.4f}, i1 {x[4]:.3f}')
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and '--errors' not in sys.argv:
     S = json.load(open(os.path.join(HERE, 'r3241-dr4orbit-fits-dr4-flat.json')))
     print(f'R3241 joint fit: {len(N.TOB)} eclipse times, tilt epochs, DR4 astrometry, {len(TV)} DR4 epoch velocities '
           f'(BTJD {TV.min():.0f} to {TV.max():.0f}; errors + 9 km/s jitter), pair {N.M1} + {N.M2} Msun')
@@ -89,3 +91,20 @@ if __name__ == '__main__':
     x = res[0][0]; ks = np.arange(0.4, 1.71, 0.02); c = np.array([np.sum(rv_resid(x, k)[0]**2) for k in ks]); ok = ks[c <= c.min() + 1]
     print(f'Velocity amplitude at the joint best: k3 {ks[c.argmin()]:.2f} (1 sigma {ok.min():.2f}-{ok.max():.2f}); k3 = 0 costs {np.sum(rv_resid(x, 0.0)[0]**2) - c.min():.1f}, k3 = 1 {np.sum(rv_resid(x, 1.0)[0]**2) - c.min():.2f}')
     json.dump([dict(x=x, chi2=c) for x, c in res], open(os.path.join(HERE, 'r3241-joint.json'), 'w'), indent=1)
+
+
+if __name__ == '__main__' and '--errors' in sys.argv:
+    # Laplace errors at the joint best: Jacobian of the residuals, covariance inv(J^T J) scaled by chi2/dof where above 1,
+    # derived elements by drawing from that Gaussian (a local approximation; no walk over the posterior)
+    x = json.load(open(os.path.join(HERE, 'r3241-joint.json')))[0]['x']
+    r = least_squares(F, np.clip(x, np.array(N.LO) + 1e-9, np.array(N.HI) - 1e-9), bounds=(N.LO, N.HI), x_scale=N.XS, max_nfev=3)
+    Jm = r.jac; chi2 = float(np.sum(r.fun**2)); dof = len(r.fun) - len(x); sc = max(1.0, chi2/dof)
+    C = np.linalg.pinv(Jm.T @ Jm)*sc
+    rng = np.random.default_rng(5); d = rng.multivariate_normal(r.x, C, 20000)
+    e2 = d[:, 6]**2 + d[:, 7]**2; w2 = np.degrees(np.arctan2(d[:, 7], d[:, 6])) % 360; m3 = 10**d[:, 9]
+    mu = np.degrees(np.arccos(np.clip(np.cos(np.radians(d[:, 4]))*np.cos(np.radians(d[:, 10])) + np.sin(np.radians(d[:, 4]))*np.sin(np.radians(d[:, 10]))*np.cos(np.radians(d[:, 11])), -1, 1)))
+    e1 = d[:, 1]**2 + d[:, 2]**2
+    print(f'\nLaplace errors at the joint best (chi2 {chi2:.1f} for {dof} dof, covariance x {sc:.2f}); median (16-84%):')
+    for nm, v, f in (('P2 (d)', d[:, 5], '.2f'), ('e2', e2, '.3f'), ('omega2 (deg)', w2, '.1f'), ('m3 (Msun)', m3, '.3f'), ('i2 (deg)', d[:, 10], '.2f'),
+                     ('mutual (deg)', mu, '.2f'), ('e1', e1, '.4f'), ('i1 (deg)', d[:, 4], '.3f')):
+        a, b, c = np.percentile(v, [16, 50, 84]); print(f'  {nm:13s} {b:{f}} ({a:{f}} to {c:{f}})')
