@@ -1,0 +1,27 @@
+R3241: 44 DR4 epochs, BTJD -109 to 1814
+inner Keplerian alone: -2lnL 366.12  P 11.14399  K 46.5  e 0.040  jitter 8.99 km/s
+
+solution 1: P2 237.2 d  e2 0.19  m3 0.70  i2 94.1  timing chi2 115.4  centre-of-mass swing +-13.3 km/s
+  full    (gamma, k1, k3): k3=0  372.59  k3 free  361.17 (k1 +0.981, k3 +0.91, 1-sigma +0.70..+1.10)  k3=1  361.33
+  hybrid  (Keplerian + k3): k3=0  366.12  k3 free  360.03 (k3 +0.77, 1-sigma +0.50..+1.00)  k3=1  360.77
+  outer phase slide (hybrid, k3 free): at 0 360.03; best at 0.04 P2 = 10 d, 358.70, k3 +0.75
+
+solution 2: P2 713.3 d  e2 0.25  m3 1.22  i2 115.6  timing chi2 522.0  centre-of-mass swing +-12.9 km/s
+  full    (gamma, k1, k3): k3=0  383.84  k3 free  383.74 (k1 +0.929, k3 +0.12, 1-sigma -0.20..+0.40)  k3=1  389.35
+  hybrid  (Keplerian + k3): k3=0  366.12  k3 free  366.12 (k3 -0.02, 1-sigma -0.20..+0.20)  k3=1  379.11
+  outer phase slide (hybrid, k3 free): at 0 366.12; best at 0.27 P2 = 193 d, 365.60, k3 +0.34
+
+solution 3: P2 713.4 d  e2 0.25  m3 1.22  i2 115.6  timing chi2 522.0  centre-of-mass swing +-13.0 km/s
+  full    (gamma, k1, k3): k3=0  383.79  k3 free  383.69 (k1 +0.929, k3 +0.12, 1-sigma -0.20..+0.40)  k3=1  389.34
+  hybrid  (Keplerian + k3): k3=0  366.12  k3 free  366.12 (k3 -0.02, 1-sigma -0.20..+0.20)  k3=1  379.14
+  outer phase slide (hybrid, k3 free): at 0 366.12; best at 0.27 P2 = 193 d, 365.61, k3 +0.34
+
+solution 4: P2 467.4 d  e2 0.12  m3 1.03  i2 62.3  timing chi2 522.0  centre-of-mass swing +-12.7 km/s
+  full    (gamma, k1, k3): k3=0  385.37  k3 free  385.21 (k1 +0.969, k3 -0.14, 1-sigma -0.50..+0.20)  k3=1  394.63
+  hybrid  (Keplerian + k3): k3=0  366.12  k3 free  365.22 (k3 -0.25, 1-sigma -0.50..+0.00)  k3=1  380.57
+  outer phase slide (hybrid, k3 free): at 0 365.22; best at 0.38 P2 = 175 d, 364.00, k3 +0.48
+
+solution 5: P2 361.4 d  e2 0.35  m3 2.05  i2 54.8  timing chi2 1337.1  centre-of-mass swing +-22.0 km/s
+  full    (gamma, k1, k3): k3=0  371.83  k3 free  371.75 (k1 +0.930, k3 -0.05, 1-sigma -0.20..+0.10)  k3=1  402.22
+  hybrid  (Keplerian + k3): k3=0  366.12  k3 free  365.96 (k3 +0.08, 1-sigma -0.10..+0.20)  k3=1  382.80
+  outer phase slide (hybrid, k3 free): at 0 365.96; best at 0.12 P2 = 45 d, 364.54, k3 +0.21

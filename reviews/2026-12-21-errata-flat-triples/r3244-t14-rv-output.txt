@@ -1,0 +1,19 @@
+R3244: 25 DR4 epochs, BTJD 35 to 1814
+inner Keplerian alone: -2lnL 145.84  P 8.41351  K 23.8  e 0.066  jitter 2.31 km/s
+
+solution 1: P2 142.7 d  e2 0.27  m3 0.30  i2 87.9  timing chi2 324.2  centre-of-mass swing +-8.6 km/s
+  full    (gamma, k1, k3): k3=0  160.62  k3 free  158.43 (k1 +1.050, k3 +0.30, 1-sigma +0.10..+0.40)  k3=1  169.10
+  hybrid  (Keplerian + k3): k3=0  145.84  k3 free  144.12 (k3 +0.20, 1-sigma +0.10..+0.40)  k3=1  160.05
+  outer phase slide (hybrid, k3 free): at 0 144.12; best at 0.17 P2 = 24 d, 114.78, k3 +0.92
+
+solution 2: P2 142.8 d  e2 0.34  m3 0.26  i2 105.7  timing chi2 590.4  centre-of-mass swing +-7.6 km/s
+  full    (gamma, k1, k3): k3=0  161.10  k3 free  133.90 (k1 +1.004, k3 -1.01, 1-sigma -1.10..-0.90)  k3=1  188.91
+  hybrid  (Keplerian + k3): k3=0  145.84  k3 free  112.20 (k3 -1.09, 1-sigma -1.20..-1.00)  k3=1  176.50
+  outer phase slide (hybrid, k3 free): at 0 112.20; best at 0.02 P2 = 3 d, 109.65, k3 -1.13
+C:\Home\Opus 5\made\r3241-r3244-dr4\nbodyrv.py:85: RuntimeWarning: overflow encountered in exp
+  s = np.sqrt(e ** 2 + np.exp(2 * lnj)); z = r / s
+
+solution 3: P2 142.9 d  e2 0.34  m3 0.26  i2 74.5  timing chi2 592.0  centre-of-mass swing +-7.6 km/s
+  full    (gamma, k1, k3): k3=0  161.31  k3 free  135.71 (k1 +1.007, k3 -0.98, 1-sigma -1.10..-0.80)  k3=1  189.06
+  hybrid  (Keplerian + k3): k3=0  145.84  k3 free  112.94 (k3 -1.08, 1-sigma -1.20..-1.00)  k3=1  176.81
+  outer phase slide (hybrid, k3 free): at 0 112.94; best at 0.02 P2 = 3 d, 109.78, k3 -1.13
