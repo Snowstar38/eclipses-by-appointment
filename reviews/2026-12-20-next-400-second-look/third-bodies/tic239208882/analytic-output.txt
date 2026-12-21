@@ -1,0 +1,21 @@
+masses (no spectroscopic temperature is staged; star 1 is taken on the main sequence, M ~ R in solar units near 1 Msun):
+  cube: r1 0.0347 r2 0.0095 -> (1+q) rho1 = 1.10 rho_sun; with q = 0.28: rho1 0.86; main sequence M1 ~ 1.08 Msun, a = 31.1 Rsun, R1 = 1.08, R2 = 0.29 Rsun
+  qlp: r1 0.0341 r2 0.0094 -> (1+q) rho1 = 1.16 rho_sun; with q = 0.28: rho1 0.90; main sequence M1 ~ 1.05 Msun, a = 30.8 Rsun, R1 = 1.05, R2 = 0.29 Rsun
+  tess-spoc: r1 0.0323 r2 0.0088 -> (1+q) rho1 = 1.37 rho_sun; with q = 0.28: rho1 1.07; main sequence M1 ~ 0.97 Msun, a = 30.0 Rsun, R1 = 0.97, R2 = 0.26 Rsun
+Gaia K1 20.42 km/s with the photometric e = 0.245: f(m) = 0.0138 Msun; M1 0.9 -> M2 0.265 (q 0.295); M1 1.0 -> M2 0.283 (q 0.283); M1 1.1 -> M2 0.300 (q 0.273); M1 1.2 -> M2 0.316 (q 0.264); 
+  an M dwarf of 0.27-0.30 Msun has R ~ 0.28-0.31 Rsun, as R2 = k R1 = 0.273 R1 gives for R1 ~ 1.0-1.1: adopted M1 = 1.00, M2 = 0.28 Msun, a = 0.141 au
+apsidal advance per year: general relativity 0.0022 deg, tides of star 1 (k2 = 0.01) 0.00002 deg  -> apsidal period > 160804 yr
+
+measured geometry by sector and product:
+  cube: e cos w -0.2489 -0.2384 -0.2434 | e sin w +0.010 -0.011 -0.028 | e 0.2491 0.2386 0.2451 | w 177.8 182.6 186.6 | dw s46->s72 +8.9 deg in 1.94 yr; d(e cos w) s46->s49 +0.0105 in 89 d, s49->s72 -0.0050 in 620 d
+  qlp: e cos w -0.2489 -0.2380 -0.2434 | e sin w -0.007 -0.017 -0.041 | e 0.2490 0.2386 0.2469 | w 181.5 184.1 189.6 | dw s46->s72 +8.1 deg in 1.94 yr; d(e cos w) s46->s49 +0.0108 in 89 d, s49->s72 -0.0054 in 620 d
+  tess-spoc: e cos w -0.2484 -0.2376 -0.2420 | e sin w -0.061 -0.082 -0.108 | e 0.2558 0.2514 0.2650 | w 193.8 199.1 204.1 | dw s46->s72 +10.2 deg in 1.94 yr; d(e cos w) s46->s49 +0.0108 in 89 d, s49->s72 -0.0044 in 620 d
+
+at w ~ 185 deg the eclipse times depend on e, not w: dt_primary = +(P/pi) de, dt_secondary = -(P/pi) de; de = -0.0107 gives -84 and +84 min,
+  which is the observed pattern between s46 and s49 (primaries -66/-81 min early against the s46-s72 line, secondaries +86 min): the pair lost 0.0107 of eccentricity in 85 d and regained half by s72
+  GR + tides cannot change e at all; a coplanar circular third body changes e each outer orbit by about (15/8) e (m3/M)(P1/P2)^2 x O(1):
+    P2 100 d: need (m3/M) ~ 0.39 for an amplitude of 0.005 (M = m1 + m2 + m3); secular apsidal rate per (m3/M) = 0.1: 16.9 deg/yr; dynamical delay amplitude per (m3/M) = 0.1: 67 min
+    P2 150 d: need (m3/M) ~ 0.89 for an amplitude of 0.005 (M = m1 + m2 + m3); secular apsidal rate per (m3/M) = 0.1: 7.5 deg/yr; dynamical delay amplitude per (m3/M) = 0.1: 45 min
+    P2 250 d: need (m3/M) ~ 2.46 for an amplitude of 0.005 (M = m1 + m2 + m3); secular apsidal rate per (m3/M) = 0.1: 2.7 deg/yr; dynamical delay amplitude per (m3/M) = 0.1: 27 min
+    P2 400 d: need (m3/M) ~ 6.31 for an amplitude of 0.005 (M = m1 + m2 + m3); secular apsidal rate per (m3/M) = 0.1: 1.1 deg/yr; dynamical delay amplitude per (m3/M) = 0.1: 17 min
+  so the outer orbit must be short (roughly P2 < 400 d) and either massive or eccentric (periastron passages kick e by (1 - e2)^-3 more)

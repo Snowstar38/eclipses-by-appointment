@@ -1,0 +1,30 @@
+
+== tess-spoc: chi2 2002 for 2005 points, 22 parameters; r1 0.0323 +- 0.0009  r2 0.0088 +- 0.0003  k 0.273  J 0.085 +- 0.003
+  s46: cos i 0.0231 +- 0.0013 (i 88.68)  e cos w -0.2484 +- 0.0006  e sin w -0.0612 +- 0.0291  e 0.256 +- 0.007  w 193.8 +- 6.4  b_pri 0.71 b_sec 0.63  secondary phase 0.34323
+  s49: cos i 0.0230 +- 0.0013 (i 88.68)  e cos w -0.2376 +- 0.0006  e sin w -0.0823 +- 0.0289  e 0.251 +- 0.009  w 199.1 +- 6.3  b_pri 0.73 b_sec 0.62  secondary phase 0.34970
+  s72: cos i 0.0227 +- 0.0012 (i 88.70)  e cos w -0.2420 +- 0.0008  e sin w -0.1080 +- 0.0298  e 0.265 +- 0.011  w 204.1 +- 6.0  b_pri 0.73 b_sec 0.59  secondary phase 0.34659
+
+== qlp: chi2 2001 for 2004 points, 22 parameters; r1 0.0341 +- 0.0013  r2 0.0094 +- 0.0004  k 0.274  J 0.084 +- 0.004
+  s46: cos i 0.0259 +- 0.0021 (i 88.52)  e cos w -0.2489 +- 0.0005  e sin w -0.0067 +- 0.0374  e 0.249 +- 0.001  w 181.5 +- 8.6  b_pri 0.72 b_sec 0.71  secondary phase 0.34321
+  s49: cos i 0.0257 +- 0.0020 (i 88.52)  e cos w -0.2380 +- 0.0004  e sin w -0.0170 +- 0.0388  e 0.239 +- 0.003  w 184.1 +- 9.3  b_pri 0.72 b_sec 0.70  secondary phase 0.34988
+  s72: cos i 0.0258 +- 0.0020 (i 88.52)  e cos w -0.2434 +- 0.0005  e sin w -0.0413 +- 0.0420  e 0.247 +- 0.007  w 189.6 +- 9.6  b_pri 0.74 b_sec 0.68  secondary phase 0.34645
+
+== cube: chi2 2002 for 2005 points, 22 parameters; r1 0.0347 +- 0.0005  r2 0.0095 +- 0.0001  k 0.273  J 0.087 +- 0.003
+  s46: cos i 0.0265 +- 0.0007 (i 88.48)  e cos w -0.2489 +- 0.0004  e sin w +0.0097 +- 0.0147  e 0.249 +- 0.001  w 177.8 +- 3.4  b_pri 0.71 b_sec 0.72  secondary phase 0.34319
+  s49: cos i 0.0266 +- 0.0007 (i 88.48)  e cos w -0.2384 +- 0.0003  e sin w -0.0108 +- 0.0147  e 0.239 +- 0.001  w 182.6 +- 3.5  b_pri 0.73 b_sec 0.71  secondary phase 0.34968
+  s72: cos i 0.0266 +- 0.0006 (i 88.47)  e cos w -0.2434 +- 0.0003  e sin w -0.0283 +- 0.0093  e 0.245 +- 0.001  w 186.6 +- 2.2  b_pri 0.74 b_sec 0.70  secondary phase 0.34652
+
+mid-times by product (BTJD; err min), and differences from TESS-SPOC (min):
+  s46 primary     0  tess-spoc 2555.79484 +- 0.56   qlp  +0.49 +- 0.63   cube  -0.08 +- 0.53
+  s46 secondary   0  tess-spoc 2561.66776 +- 5.37   qlp  -0.27 +- 6.95   cube  -1.15 +- 5.98
+  s46 primary     1  tess-spoc 2572.90542 +- 0.47   qlp  -0.05 +- 0.57   cube  -0.11 +- 0.51
+  s49 primary     5  tess-spoc 2641.26968 +- 0.64   qlp  +0.28 +- 0.70   cube  -0.22 +- 0.63
+  s49 secondary   5  tess-spoc 2647.24720 +- 4.41   qlp  +4.81 +- 5.87   cube  -0.46 +- 4.78
+  s49 primary     6  tess-spoc 2658.36302 +- 0.51   qlp  +0.36 +- 0.64   cube  +0.32 +- 0.51
+  s49 secondary   6  tess-spoc 2664.35504 +- 7.64   qlp -11.28 +- 9.99   cube  -1.54 +- 7.97
+  s72 secondary  41  tess-spoc 3262.99364 +- 5.37   qlp  -9.30 +- 7.99   cube  +1.70 +- 6.47
+  s72 primary    42  tess-spoc 3274.16689 +- 0.78   qlp  -1.51 +- 1.14   cube  -0.82 +- 0.88
+  s72 secondary  42  tess-spoc 3280.09345 +- 4.89   qlp  -2.61 +- 6.81   cube  -4.59 +- 5.62
+  tess-spoc: primary spacing s46 17.11057 d, s49 17.09334 d, difference +24.8 min; s49->s72 mean 17.10566 d; O-C of the s72 primary against the s46-s49 line +10.94 h
+  qlp: primary spacing s46 17.11020 d, s49 17.09339 d, difference +24.2 min; s49->s72 mean 17.10563 d; O-C of the s72 primary against the s46-s49 line +10.89 h
+  cube: primary spacing s46 17.11056 d, s49 17.09372 d, difference +24.2 min; s49->s72 mean 17.10564 d; O-C of the s72 primary against the s46-s49 line +10.91 h
