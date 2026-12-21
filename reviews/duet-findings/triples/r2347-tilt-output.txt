@@ -1,0 +1,53 @@
+g-band third light with J 1.032: 0.003
+  ASAS-SN 2019.0: depth 48 +- 26 ppt, left out (error > 25%)
+  ASAS-SN 2019.5 (2019.69): depth 73 +- 6 ppt -> |cos i| 0.0662 +- 0.0012
+  ASAS-SN 2020.0 (2020.31): depth 125 +- 10 ppt -> |cos i| 0.0559 +- 0.0018
+  ASAS-SN 2020.5 (2020.71): depth 169 +- 10 ppt -> |cos i| 0.0480 +- 0.0018
+  ASAS-SN 2021.0 (2021.22): depth 244 +- 11 ppt -> |cos i| 0.0348 +- 0.0020
+  ASAS-SN 2021.5 (2021.73): depth 305 +- 6 ppt -> |cos i| 0.0229 +- 0.0013
+  ASAS-SN 2022.0: depth 331 +- 18 ppt against the flat bottom 328: |cos i| below about 0.012
+  ASAS-SN 2022.5: depth 329 +- 6 ppt against the flat bottom 328: |cos i| below about 0.012
+  ASAS-SN 2023.0: depth 310 +- 9 ppt against the flat bottom 328: |cos i| below about 0.012
+  ASAS-SN 2023.5: depth 339 +- 12 ppt against the flat bottom 328: |cos i| below about 0.012
+  ASAS-SN 2024.0: depth 536 +- 154 ppt, left out (error > 25%)
+  ASAS-SN 2024.5 (2024.79): depth 258 +- 6 ppt -> |cos i| 0.0324 +- 0.0010
+  ASAS-SN 2025.0 (2025.37): depth 183 +- 43 ppt -> |cos i| 0.0455 +- 0.0075
+  ASAS-SN 2025.5 (2025.69): depth 142 +- 8 ppt -> |cos i| 0.0526 +- 0.0014
+  ASAS-SN 2026.0 (2026.28): depth 89 +- 10 ppt -> |cos i| 0.0627 +- 0.0020
+  ASAS-SN 2026.5: depth 45 +- 12 ppt, left out (error > 25%)
+
+  source    date     |cos i|
+  TESS     2018.60   0.0893 +- 0.0008
+  TESS     2018.67   0.0882 +- 0.0005
+  ASAS-SN  2019.69   0.0662 +- 0.0012
+  ASAS-SN  2020.31   0.0559 +- 0.0018
+  TESS     2020.64   0.0458 +- 0.0010
+  ASAS-SN  2020.71   0.0480 +- 0.0018
+  ASAS-SN  2021.22   0.0348 +- 0.0020
+  ASAS-SN  2021.73   0.0229 +- 0.0013
+  TESS     2023.64   0.0089 +- 0.0010
+  ASAS-SN  2024.79   0.0324 +- 0.0010
+  ASAS-SN  2025.37   0.0455 +- 0.0075
+  TESS     2025.62   0.0513 +- 0.0010
+  ASAS-SN  2025.69   0.0526 +- 0.0014
+  ASAS-SN  2026.28   0.0627 +- 0.0020
+  TESS     2026.38   0.0670 +- 0.0030
+
+2023.6 taken as cos i +0.0089 (the eclipses cannot tell the sign):
+  degree 1: chi2 380.0 for 13; d(cos i)/dt at 2020.6/2023.6/2026.4 -0.0194 -0.0194 -0.0194 per yr; eclipses end 2027.84 (2027.65-2028.04); residuals +0.1 +0.6 -1.5 -0.1 -3.9 -0.2 -1.8 -4.3 +17.5 -1.5 -0.5 -4.3 -3.1 -1.5 -1.8
+     forecast |cos i| (TESS-band primary depth) 2026.9/2027.2/2027.5/2027.8/2028.1: 0.072 (44) 0.078 (24) 0.083 (10) 0.089 (1) 0.095 (0)
+  degree 2: chi2 359.2 for 12; d(cos i)/dt at 2020.6/2023.6/2026.4 -0.0186 -0.0203 -0.0218 per yr; eclipses end 2027.53 (2027.22-2027.94); residuals +1.1 +2.1 -2.2 -0.9 -5.7 -1.2 -2.8 -6.1 +15.9 -1.8 -0.4 -3.1 -2.1 -0.2 -0.8
+     forecast |cos i| (TESS-band primary depth) 2026.9/2027.2/2027.5/2027.8/2028.1: 0.076 (30) 0.083 (11) 0.089 (1) 0.096 (0) 0.103 (0)
+     quadratic term -0.00027 +- 0.00033 per yr^2 (-0.8 sigma)
+
+2023.6 taken as cos i -0.0089 (the eclipses cannot tell the sign):
+  degree 1: chi2 28.5 for 13; d(cos i)/dt at 2020.6/2023.6/2026.4 -0.0199 -0.0199 -0.0199 per yr; eclipses end 2027.61 (2027.56-2027.66); residuals +0.4 +1.2 -0.9 +0.5 -2.6 +0.5 -1.0 -3.0 +2.3 +1.5 +0.0 -0.8 -0.4 +0.5 -0.5
+     forecast |cos i| (TESS-band primary depth) 2026.9/2027.2/2027.5/2027.8/2028.1: 0.076 (30) 0.082 (13) 0.088 (2) 0.094 (0) 0.100 (0)
+  degree 2: chi2 25.6 for 12; d(cos i)/dt at 2020.6/2023.6/2026.4 -0.0202 -0.0196 -0.0190 per yr; eclipses end 2027.73 (2027.61-2027.86); residuals -0.0 +0.7 -0.6 +0.8 -2.0 +0.9 -0.6 -2.3 +2.9 +1.6 -0.0 -1.2 -0.8 -0.0 -0.8
+     forecast |cos i| (TESS-band primary depth) 2026.9/2027.2/2027.5/2027.8/2028.1: 0.074 (35) 0.080 (18) 0.086 (5) 0.091 (0) 0.097 (0)
+     quadratic term +0.00010 +- 0.00009 per yr^2 (+1.2 sigma)
+
+Three-body joint fit (r2347-nbody-asassn.json) at the same dates: 0.068 (57) 0.071 (48) 0.077 (27) 0.079 (19) 0.084 (9)
+The same with a 3-min floor on the TESS times (r2347-nbody-asassn-floor.json):   0.072 (43) 0.075 (32) 0.082 (13) 0.086 (6) 0.091 (0)
+
+Sector 104 cube primaries / sectors 95-96 cube primaries: 0.538; with 2025.6 at |cos i| 0.0513 that puts 2026.41 at 0.0645 (0.0637-0.0653 for +-5% in the ratio); the straight line gives 0.0662, the three-body joint fit 0.0619, with the 3-min floor 0.0642
