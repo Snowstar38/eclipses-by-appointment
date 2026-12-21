@@ -1,0 +1,31 @@
+A110 primary eclipse, seven cube sectors (a110-tilt-sectors.csv), two stars with third light
+  L3 = 0 (a110_tilt.py): k 1.000 J 1.78 a/R1 42.1 b(2023) 0.302 db/dt +0.0807/yr; chi2 7.5 for 9; di/dt 0.110 deg/yr, +- 0.011 from db/dt alone, +- 0.007 with the full covariance
+  L3 free: L3 0.404 +- 0.020, k 1.000 J 0.66 a/R1 42.1 b(2023) 0.302; chi2 7.5 for 8; di/dt 0.110 +- 0.007 deg/yr (full covariance)
+  L3 grid (rest refitted): L3, chi2, di/dt deg/yr, error (full covariance), k, a/R1
+    0.00     7.5  0.110  0.007  1.000  42.1
+    0.05     7.5  0.110  0.007  1.000  42.1
+    0.10     7.5  0.110  0.007  1.000  42.1
+    0.20     7.5  0.110  0.007  1.000  42.1
+    0.30     7.5  0.110  0.007  1.000  42.1
+    0.40     7.5  0.110  0.007  1.000  42.1
+    0.50     7.5  0.110  0.007  1.000  42.1
+    0.60     7.5  0.110  0.007  1.000  42.1
+  within delta-chi2 4 of the best grid point: L3 0.00-0.60, di/dt 0.103-0.117 deg/yr (1-sigma envelope)
+  k held (L3 = 0; J, a/R1, b, db/dt refitted): k, chi2, delta chi2, di/dt deg/yr, a/R1, b(2023)
+    0.70    13.3    5.8  0.0869   34.4  0.496
+    0.75    11.4    3.9  0.0913   35.8  0.454
+    0.80     9.9    2.4  0.0952   37.2  0.414
+    0.85     8.9    1.4  0.0989   38.5  0.378
+    0.90     8.3    0.8  0.1024   39.7  0.345
+    0.95     7.9    0.4  0.1063   40.9  0.316
+    1.00     7.5    0.0  0.1099   42.1  0.302
+    1.05     8.1    0.6  0.1076   42.9  0.359
+    1.10     9.1    1.6  0.1050   43.7  0.418
+    1.15    10.5    3.0  0.1023   44.4  0.478
+    1.20    12.2    4.7  0.0994   45.1  0.540
+    1.30    15.8    8.3  0.0932   46.5  0.668
+  di/dt over k with delta chi2 <= 1: 0.102-0.110; <= 4: 0.091-0.110 deg/yr (k = 1 gives the largest rate)
+
+DR4 budget: largest di/dt = 1.0328 (m3/Mtot) deg/yr at the best geometry
+  pair 2.05 Msun: dark m3 0.212 (0.208-0.216) drives at most 0.0968 deg/yr; the L3 = 0 rate 0.110 +- 0.007 sits 1.9 sigma above it and needs m3 >= 0.244; the L3-free rate 0.110 +- 0.007 sits 1.9 sigma above; the k profile reaches 0.091 within delta chi2 4
+  pair 2.35 Msun: dark m3 0.232 (0.227-0.236) drives at most 0.0927 deg/yr; the L3 = 0 rate 0.110 +- 0.007 sits 2.5 sigma above it and needs m3 >= 0.280; the L3-free rate 0.110 +- 0.007 sits 2.5 sigma above; the k profile reaches 0.091 within delta chi2 4

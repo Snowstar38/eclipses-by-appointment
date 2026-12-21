@@ -151,7 +151,7 @@ def model(ndraw=4000, seed=1):
     """Likelihood of each row's DR4 outer inclination i3 AND its measured drift as a function of the mutual inclination.
     The eclipsing pair's orbit normal lies in the sky plane (i1 = 90); the outer normal sits at imut from it with a uniform
     azimuth phi: cos i3 = sin(imut) sin(phi), and the inner normal, precessing about the outer one, moves at
-    d i1/dt = dOmega/dt sin(imut) cos(phi), with dOmega/dt = (3 pi/2)(m3/Mtot)(M12/Mtot) P1/P3^2 (1-e3^2)^-1.5 cos(imut)."""
+    d i1/dt = dOmega/dt sin(imut) cos(phi), with dOmega/dt = (3 pi/2)(m3/Mtot) P1/P3^2 (1-e3^2)^-1.5 cos(imut)."""
     rng = np.random.default_rng(seed)
     dr4 = {x['row_id']: x for x in csv.DictReader(open(DR4)) if x['inclination'] and x['nss_solution_type'] != 'OrbitalAlternative'
            and x['eclipse_period_d'] and float(x['period']) > 20 * float(x['eclipse_period_d'])}
@@ -164,7 +164,7 @@ def model(ndraw=4000, seed=1):
     pr = lambda *a: lines.append(' '.join(str(z) for z in a))
     pr('Rows:', len(S), '(DR4 outer orbit with inclination, P3 > 20 P1, >= 2 strong QLP sectors); drift errors x', infl)
     pr('Model: i1 = 90; outer normal at imut, azimuth phi uniform: cos i3 = sin(imut) sin(phi);')
-    pr('  d i1/dt = W0 cos(imut) sin(imut) cos(phi), W0 = (3 pi/2)(m3/Mtot)(M12/Mtot) P1/P3^2 (1-e3^2)^-1.5;')
+    pr('  d i1/dt = W0 cos(imut) sin(imut) cos(phi), W0 = (3 pi/2)(m3/Mtot) P1/P3^2 (1-e3^2)^-1.5;')
     pr('  d ln T14/dt = (P1/(pi T14)) x/sqrt(1-x^2) d i1/dt, x = b/(1+k) uniform 0-%.2f;' % XB + ' M12 = 2.0, m3/Mtot uniform %.2f-%.2f;' % Q3)
     pr('  DR4 i3 error floored at 1 deg.')
     pr('')
@@ -187,7 +187,7 @@ def model(ndraw=4000, seed=1):
                 REPL.append((x['row_id'], round(float(x['drift_pct_yr']), 2), round(dc * sc, 2), round(e, 2)))
         obs[x['row_id']] = (o, e)
         q3 = rng.uniform(Q3[0], Q3[1], ndraw); Mt = 2.0 / (1 - q3); xb = rng.uniform(0, XB, ndraw)
-        W0 = 1.5 * math.pi * q3 * (2.0 / Mt) * P1 / P3 ** 2 * (1 - e3 ** 2) ** -1.5 * 365.25
+        W0 = 1.5 * math.pi * q3 * P1 / P3 ** 2 * (1 - e3 ** 2) ** -1.5 * 365.25
         geo = 100 * (P1 / (math.pi * T14)) * xb / np.sqrt(1 - xb ** 2)
         phi = rng.uniform(0, 2 * math.pi, ndraw)
         lg, ld = [], []
@@ -242,7 +242,7 @@ def model(ndraw=4000, seed=1):
             # keep phi consistent with the observed i3
             q3 = rng.uniform(Q3[0], Q3[1], 3000); xb = rng.uniform(0, XB, 3000)
             ci = np.clip(math.cos(i3o) / np.sin(im), -1, 1); phi = np.arcsin(ci); phi = np.where(rng.random(3000) < 0.5, phi, math.pi - phi)
-            W0 = 1.5 * math.pi * q3 * (1 - q3) * P1 / P3 ** 2 * (1 - e3 ** 2) ** -1.5 * 365.25
+            W0 = 1.5 * math.pi * q3 * P1 / P3 ** 2 * (1 - e3 ** 2) ** -1.5 * 365.25
             r = np.abs(100 * W0 * np.cos(im) * np.sin(im) * np.cos(phi) * (P1 / (math.pi * T14)) * xb / np.sqrt(1 - xb ** 2))
             pk = float((np.abs(r + rng.normal(0, e, 3000)) > 3 * e).mean()); n += pk; ps.append(pk)
         dist = np.array([1.0])
@@ -256,7 +256,7 @@ def model(ndraw=4000, seed=1):
         k = x['row_id']; d = dr4[k]
         P1, P3, e3 = float(x['P1']), float(x['P3']), min(float(x['e3']), 0.95); T14 = float(x['T14_h']) / 24
         i3 = math.radians(float(d['inclination']))
-        W0 = 1.5 * math.pi * 0.2 * 0.8 * P1 / P3 ** 2 * (1 - e3 ** 2) ** -1.5 * 365.25
+        W0 = 1.5 * math.pi * 0.2 * P1 / P3 ** 2 * (1 - e3 ** 2) ** -1.5 * 365.25
         best = 0
         for a in np.arange(0.5, 90, 0.5):
             im = math.radians(a); s_ = math.cos(i3) / math.sin(im)

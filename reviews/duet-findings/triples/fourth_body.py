@@ -1,7 +1,7 @@
 """What closer body could tilt R1602's eclipsing pair (and R1066's), and what it would show in timing and radial velocity.
 
 For a fourth body on a circular orbit of period P4 about the pair (pair mass M12 = 2.0 Msun), the secular (quadrupole)
-node rate is W = (3 pi/2)(m4/Mt)(M12/Mt) P1/P4^2 (1-e4^2)^-1.5 cos(imut); the pair's inclination moves at
+node rate is W = (3 pi/2)(m4/Mt) P1/P4^2 (1-e4^2)^-1.5 cos(imut); the pair's inclination moves at
 W sin(imut) cos(phi), at most W/2, and d ln T14/dt = (P1/(pi T14)) x/sqrt(1-x^2) d i1/dt with x = b/(1+k)
 (precession_budget.py's model). This gives the least m4 that drives the measured drift, at each P4, for x = 0.5 and 0.9.
 That body's light-travel semi-amplitude (sin i4 = 1), the order of its physical delay ((1/2 pi)(m4/Mt) P1^2/P4), and the
@@ -129,7 +129,7 @@ def need(P1, T14, drift, P4, x, e4=0.0):
     W = 2 * di                                             # cos(imut) sin(imut) cos(phi) <= 1/2
     k = 1.5 * math.pi * P1 / P4 ** 2 * (1 - e4 ** 2) ** -1.5 * 365.25
     m = 0.0
-    for _ in range(200): m = W * (M12 + m) ** 2 / (k * M12)   # W = k (m4/Mt)(M12/Mt)
+    for _ in range(200): m = W * (M12 + m) / k   # W = k m4/Mt
     return m
 
 

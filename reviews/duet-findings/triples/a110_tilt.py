@@ -9,7 +9,7 @@ year the eclipse ends (c = rho). The chord alone leaves the depths out, so secon
 u 0.4, 0.25; radius ratio k, surface-brightness ratio J, a/R1, the impact parameter b moving linearly in time; e taken as 0)
 fitted to the seven T14 and the seven depths together, depths with a 2% floor for the cameras' and apertures' dilution.
 Last, the nodal-precession rate Gaia DR4's outer orbit can drive (quadrupole,
-W0 = (3 pi/2)(m3/Mtot)(M12/Mtot) P1/P3^2 (1 - e3^2)^-1.5, times cos j sin j cos phi <= 1/2) for the mass it needs.
+W0 = (3 pi/2)(m3/Mtot) P1/P3^2 (1 - e3^2)^-1.5, times cos j sin j cos phi <= 1/2) for the mass it needs.
 DR4's outer orbit is from precession-budget.csv (Orbital: P3 1076.5 d, e3 0.25, i3 104.4, significance 51.8).
 Run from the repository root (network on first run; numpy, scipy, astropy):
   python3 reviews/duet-findings/triples/a110_tilt.py > reviews/duet-findings/triples/a110-tilt-output.txt
@@ -118,9 +118,9 @@ if __name__ == '__main__':
     P3, e3 = 1076.47, 0.2495
     di_rad = min(q[2] / math.sqrt(1 - q[1]**2), dip)
     print(f'\nGaia DR4 outer orbit P3 {P3:.0f} d, e3 {e3:.2f}: W0 = (3 pi/2) mu P1/P3^2 (1-e3^2)^-1.5 = {1.5*math.pi*P1/P3**2*(1-e3**2)**-1.5*365.25:.4f} mu rad/yr, '
-          f'mu = (m3/Mtot)(M12/Mtot)')
+          f'mu = m3/Mtot')
     for M12 in (2.0, 2.5, 3.0):
         need = abs(di_rad) / (0.5 * 1.5 * math.pi * P1 / P3**2 * (1 - e3**2)**-1.5 * 365.25)
-        roots = [m for m in np.linspace(0.01, 5, 5000) if abs(m / (M12 + m) * M12 / (M12 + m) - need) < 2e-4]
+        roots = [need * M12 / (1 - need)] if need < 1 else []
         print(f'  pair {M12} Msun: |di/dt| {abs(di_rad):.5f} rad/yr needs mu >= {need:.4f}, i.e. m3 >= {roots[0]:.2f} Msun' if roots else
               f'  pair {M12} Msun: needs mu >= {need:.4f}, beyond any m3')
