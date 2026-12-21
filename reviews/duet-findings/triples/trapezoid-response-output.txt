@@ -1,0 +1,21 @@
+Trapezoid T14 (precession_budget.run: window 1.6 T14, line baseline, ingress fraction from the 0.05-0.50 grid, held)
+against the contact-to-contact chord; quadratic limb darkening 0.4, 0.25; P1 10 d, a/R1 15.
+R = d ln T_trap/dt over the budget's factor (P1/(pi T_trap)) x/sqrt(1-x^2) di/dt; mean of R over x uniform 0-0.95 per k:
+  200s  k 0.2: ratio 0.933-0.981; R at x 0.3/0.5/0.7/0.85/0.95 = 1.39/1.49/1.10/0.95/0.95; drift-weighted mean R 1.16
+  200s  k 0.3: ratio 0.918-0.961; R at x 0.3/0.5/0.7/0.85/0.95 = 1.57/1.50/0.93/0.92/0.94; drift-weighted mean R 1.08
+  200s  k 0.5: ratio 0.889-0.959; R at x 0.3/0.5/0.7/0.85/0.95 = 1.54/0.84/0.87/0.91/0.94; drift-weighted mean R 0.97
+  200s  k 0.6: ratio 0.881-0.958; R at x 0.3/0.5/0.7/0.85/0.95 = 0.63/0.73/0.85/0.91/0.94; drift-weighted mean R 0.87
+  200s  k 0.8: ratio 0.860-0.957; R at x 0.3/0.5/0.7/0.85/0.95 = 0.37/0.70/0.85/0.91/0.94; drift-weighted mean R 0.78
+  200s  k 1.0: ratio 0.859-0.957; R at x 0.3/0.5/0.7/0.85/0.95 = 0.37/0.70/0.85/0.91/0.94; drift-weighted mean R 0.76
+  10min k 0.2: ratio 0.933-0.981; R at x 0.3/0.5/0.7/0.85/0.95 = 1.40/1.49/1.10/0.95/0.95; drift-weighted mean R 1.16
+  10min k 0.3: ratio 0.917-0.961; R at x 0.3/0.5/0.7/0.85/0.95 = 1.57/1.50/0.93/0.92/0.94; drift-weighted mean R 1.08
+  10min k 0.5: ratio 0.889-0.959; R at x 0.3/0.5/0.7/0.85/0.95 = 1.54/0.84/0.87/0.91/0.94; drift-weighted mean R 0.97
+  10min k 0.6: ratio 0.881-0.958; R at x 0.3/0.5/0.7/0.85/0.95 = 0.64/0.73/0.85/0.91/0.94; drift-weighted mean R 0.87
+  10min k 0.8: ratio 0.860-0.957; R at x 0.3/0.5/0.7/0.85/0.95 = 0.37/0.70/0.85/0.91/0.94; drift-weighted mean R 0.78
+  10min k 1.0: ratio 0.859-0.956; R at x 0.3/0.5/0.7/0.85/0.95 = 0.37/0.70/0.85/0.91/0.94; drift-weighted mean R 0.76
+  30min k 0.2: ratio 0.932-0.981; R at x 0.3/0.5/0.7/0.85/0.95 = 1.41/1.50/1.10/0.95/0.96; drift-weighted mean R 1.17
+  30min k 0.3: ratio 0.915-0.960; R at x 0.3/0.5/0.7/0.85/0.95 = 1.60/1.51/0.93/0.92/0.95; drift-weighted mean R 1.09
+  30min k 0.5: ratio 0.888-0.959; R at x 0.3/0.5/0.7/0.85/0.95 = 1.55/0.84/0.87/0.91/0.94; drift-weighted mean R 0.97
+  30min k 0.6: ratio 0.880-0.958; R at x 0.3/0.5/0.7/0.85/0.95 = 0.64/0.73/0.85/0.91/0.94; drift-weighted mean R 0.87
+  30min k 0.8: ratio 0.860-0.957; R at x 0.3/0.5/0.7/0.85/0.95 = 0.36/0.70/0.85/0.90/0.94; drift-weighted mean R 0.78
+  30min k 1.0: ratio 0.859-0.957; R at x 0.3/0.5/0.7/0.85/0.95 = 0.37/0.70/0.85/0.91/0.94; drift-weighted mean R 0.76

@@ -7,7 +7,8 @@ depth/err >= 10 and >= 50% in-box coverage.
 
   fetch    QLP light curves of those sectors (ffi-pixels/qlp_lc.py cache)
   run      per-sector trapezoid T14 (exposure-averaged, ingress fraction from the strongest sector), drift by weighted line
-  model    secular (quadrupole) precession on the DR4 outer orbit: inner node rate, d i1/dt, d ln T14/dt;
+  model    (PB_TRAP=1: trapezoid response, precession-budget-trap-output.txt)
+           secular (quadrupole) precession on the DR4 outer orbit: inner node rate, d i1/dt, d ln T14/dt;
            Monte Carlo of the expected drifts for isotropic and near-coplanar mutual inclinations against the measured ones
 Outputs: precession-budget-sectors.csv, precession-budget.csv, precession-budget-output.txt (model)."""
 import csv, sys, os, math, collections
@@ -145,6 +146,19 @@ def run():
 
 Q3 = tuple(float(v) for v in os.environ.get('PB_Q3', '0.10,0.35').split(','))
 XB = float(os.environ.get('PB_XMAX', '0.95'))
+TRAP = bool(os.environ.get('PB_TRAP'))
+
+
+def trap_R(xb, rng):
+    """PB_TRAP=1: the drift of a trapezoid T14 measured as run() measures it, over the chord's, at scaled impact xb and a
+    radius ratio drawn uniform 0.2-1.0 (trapezoid-response.csv, trapezoid_response.py)"""
+    g = [r for r in csv.DictReader(open(os.path.join(H, 'trapezoid-response.csv'))) if r['cadence'] == '200s']
+    ks = sorted({float(r['k']) for r in g}); xs = sorted({float(r['x']) for r in g})
+    tab = {(float(r['k']), float(r['x'])): float(r['R']) for r in g}
+    M = np.array([[tab[(k, x)] for x in xs] for k in ks])
+    kk = rng.uniform(0.2, 1.0, len(xb))
+    rx = np.array([np.interp(xb, xs, M[i]) for i in range(len(ks))])
+    return np.array([np.interp(kk[j], ks, rx[:, j]) for j in range(len(xb))])
 
 
 def model(ndraw=4000, seed=1):
@@ -189,6 +203,7 @@ def model(ndraw=4000, seed=1):
         q3 = rng.uniform(Q3[0], Q3[1], ndraw); Mt = 2.0 / (1 - q3); xb = rng.uniform(0, XB, ndraw)
         W0 = 1.5 * math.pi * q3 * P1 / P3 ** 2 * (1 - e3 ** 2) ** -1.5 * 365.25
         geo = 100 * (P1 / (math.pi * T14)) * xb / np.sqrt(1 - xb ** 2)
+        if TRAP: geo = geo * trap_R(xb, rng)
         phi = rng.uniform(0, 2 * math.pi, ndraw)
         lg, ld = [], []
         for a in cen:
@@ -244,6 +259,7 @@ def model(ndraw=4000, seed=1):
             ci = np.clip(math.cos(i3o) / np.sin(im), -1, 1); phi = np.arcsin(ci); phi = np.where(rng.random(3000) < 0.5, phi, math.pi - phi)
             W0 = 1.5 * math.pi * q3 * P1 / P3 ** 2 * (1 - e3 ** 2) ** -1.5 * 365.25
             r = np.abs(100 * W0 * np.cos(im) * np.sin(im) * np.cos(phi) * (P1 / (math.pi * T14)) * xb / np.sqrt(1 - xb ** 2))
+            if TRAP: r = r * trap_R(xb, rng)
             pk = float((np.abs(r + rng.normal(0, e, 3000)) > 3 * e).mean()); n += pk; ps.append(pk)
         dist = np.array([1.0])
         for pk in ps: dist = np.convolve(dist, [1 - pk, pk])
@@ -270,7 +286,7 @@ def model(ndraw=4000, seed=1):
         pr(f"  {k:6s} P1 {P1:8.3f} P3 {P3:7.0f} e3 {e3:.2f} i3 {float(d['inclination']):6.1f} drift {float(x['drift_pct_yr']):+7.2f} +- {e:5.2f}"
            f"  max(0.5) {rmax:7.2f}  imut {rg(Ld[k]):>6s} (i3 alone {rg(Lg[k])})")
     if os.environ.get('PB_Q3') or os.environ.get('PB_XMAX'): print('\n'.join(lines[:22])); return
-    open(os.path.join(H, 'precession-budget-output.txt'), 'w').write('\n'.join(lines) + '\n')
+    open(os.path.join(H, 'precession-budget-trap-output.txt' if TRAP else 'precession-budget-output.txt'), 'w').write('\n'.join(lines) + '\n')
     print('\n'.join(lines))
 
 

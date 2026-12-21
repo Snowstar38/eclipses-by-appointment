@@ -41,6 +41,7 @@ def kepler_M(nu, e):
 
 NP = 11   # P1, a1, b1, Tc, i1, P2, a2, b2, T2, lm3, S
 class Model:
+    dur_map = None   # optional (chord T14, b/(R1+R2)) -> T14 as the data measure it (r952_trap.py)
     def __init__(self, tilt=False): self.tilt = tilt
     def masses(self, i1):
         M = MSIN3/math.sin(math.radians(i1))**3; return M*K2i/(K1+K2i), M*K1/(K1+K2i)
@@ -96,6 +97,7 @@ class Model:
                 while b < len(ts)-1 and inn[b+1]: b += 1
                 f = lambda i0, i1_: ts[i0] + (S - rho[i0])/(rho[i1_] - rho[i0])*(ts[i1_] - ts[i0]) if i0 >= 0 and i1_ < len(ts) else ts[max(min(i0, len(ts)-1), 0)]
                 dur = f(b, b+1) - f(a-1, a) if a > 0 and b < len(ts)-1 else np.nan
+                if self.dur_map is not None and np.isfinite(dur): dur = self.dur_map(dur, rho[k]/S)
             zc = self.com(s2)[0]   # pair centre of mass toward +z: light arrives earlier
             sim = s2
             out.append((j, found - zc/C, dur))
@@ -172,8 +174,9 @@ def forecast(M, p, t0, t1):
             s2 = M.build(p); s2.integrate(tc - 0.45, exact_finish_time=1); ts = np.arange(tc - 0.45, tc + 0.45, 0.005); rho = []
             for tt in ts:
                 s2.integrate(tt, exact_finish_time=1); r = M.rel(s2); rho.append(math.hypot(r[0], r[1]))
-            inn = np.array(rho) < S
-            out.append((tc, kind, inn.sum()*0.005*24))
+            inn = np.array(rho) < S; du = inn.sum()*0.005*24
+            if M.dur_map is not None and du > 0: du = M.dur_map(du, min(rho)/S)
+            out.append((tc, kind, du))
         t += dt; x0 = x1
     return out
 
