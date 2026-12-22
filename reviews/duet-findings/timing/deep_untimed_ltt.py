@@ -2,12 +2,14 @@
 R1831 and the rest that pass): line plus A sin + B cos of 2 pi t/P3 on a grid of P3 from 1 to 40 yr (as
 additions_dec20_etv_sweep.ltt_grid), sector errors with the sweep's 0.5-min floor. Prints the best P3, the half-amplitude,
 chi2 against the line's and parabola's, the P3 range within chi2 4 of the best, and the smallest third-body mass a
-circular orbit at that half-amplitude needs for a 2-Msun pair (a12 sin i = A c)."""
+circular orbit at that half-amplitude needs for a 2-Msun pair (a12 sin i = A c). With the argument band30, the same for
+the 30-100 ppt sweep (etv-sweep-band30-untimed*.csv)."""
 import os, sys, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from additions_dec20_etv_sweep import ltt_grid, fitpoly
 HERE = os.path.dirname(os.path.abspath(__file__))
-D = pd.read_csv(os.path.join(HERE, 'etv-sweep-deep-untimed.csv')); S = pd.read_csv(os.path.join(HERE, 'etv-sweep-deep-untimed-sectors.csv'))
+TAG = 'etv-sweep-band30-untimed' if len(sys.argv) > 1 and sys.argv[1] == 'band30' else 'etv-sweep-deep-untimed'
+D = pd.read_csv(os.path.join(HERE, TAG + '.csv')); S = pd.read_csv(os.path.join(HERE, TAG + '-sectors.csv'))
 D = D[(D.chi2r_lin > 4) & (D.n_sectors >= 5) & ~D.lone_jump.astype(bool)]
 AU_MIN = 0.120242
 def m3min(a, P, M12=2.0):
