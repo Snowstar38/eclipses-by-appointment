@@ -24,6 +24,8 @@ STARS = {
     # tic, P1 (d), M1, M2 (Msun; M2 from DR4 SB1 f(m) at i 90 deg), width ratio Tp/Ts (triple_events.py trapezoids),
     # epoch EP (BTJD), starting e cos w and e sin w (secondary phase and width ratio)
     'R3164': dict(tic=370237418, P1=13.46106, M1=1.1, M2=0.69, WR=7.19/5.42, EP=1300.0, ecw=-0.14, esw=-0.14),
+    # R3124: e 0.42 from DR4's velocities, so the two eclipses sit at different separations and their width ratio is not a
+    # speed ratio; r3124_joint.py drops it and fits the velocities instead
     'R3124': dict(tic=327712844, P1=11.77678, M1=1.1, M2=0.57, WR=5.64/3.85, EP=1300.0, ecw=-0.26, esw=-0.19),
     # R2215: no DR4 orbit in the table; near-equal depths (22 and 19 ppt), masses taken 1.3 + 1.2; its grazing 17-21-h
     # eclipses make the width ratio a poor speed ratio, so it is not used
