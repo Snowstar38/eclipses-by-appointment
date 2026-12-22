@@ -84,3 +84,10 @@ print(f'\ninner period < 3 d: {a.loud.sum()}/{len(a)} ({a.loud.mean():.1%}); 3-3
 for lo, hi in ((0, 11.5), (11.5, 12.5), (12.5, 13.5), (13.5, 30)):
     x = a[(a.g >= lo) & (a.g < hi)]; y = b[(b.g >= lo) & (b.g < hi)]
     print(f'  G {lo}-{hi}: < 3 d {x.loud.mean():.1%} of {len(x)}, 3-30 d {y.loud.mean():.1%} of {len(y)}')
+print('\nfiner inner-period bins (clean rows), and the rate by eclipse depth (a blend or a variability-induced mover would grow with the')
+print('light change or with shallow, diluted eclipses):')
+for lo, hi in ((0, 1), (1, 2), (2, 3), (3, 5), (5, 10), (10, 20), (20, 50), (50, 100)):
+    k = m[(m.P >= lo) & (m.P < hi)]; print(f'  {lo:>3}-{hi:<3} d: {k.loud.mean():5.1%} of {len(k)}')
+m['dep'] = pd.to_numeric(m.primary_depth_ppt, errors='coerce')
+for lab, k in (('P < 1 d', m[m.P < 1]), ('1-3 d', m[(m.P >= 1) & (m.P < 3)]), ('3-30 d', m[(m.P >= 3) & (m.P < 30)])):
+    print(f'  {lab:8s}' + '; '.join(f'depth {a}-{b} ppt {k[(k.dep >= a) & (k.dep < b)].loud.mean():.0%} of {((k.dep >= a) & (k.dep < b)).sum()}' for a, b in ((0, 30), (30, 100), (100, 2000))))
