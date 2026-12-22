@@ -1,0 +1,63 @@
+pm chi2 >= 23 by the inner (Gaia or eclipse) period:
+      0-3      d:   575 rows, 14.6%; without a DR4 acceleration/orbit/timing flag  6.9%
+      3-10     d:  1555 rows,  7.8%; without a DR4 acceleration/orbit/timing flag  3.7%
+     10-30     d:   999 rows,  8.2%; without a DR4 acceleration/orbit/timing flag  4.4%
+     30-100    d:   168 rows, 11.9%; without a DR4 acceleration/orbit/timing flag  8.6%
+    100-100000 d:    23 rows, 34.8%; without a DR4 acceleration/orbit/timing flag 33.3%
+
+315 catalogue rows with pm chi2 >= 23: DR4 acceleration 73, DR4 outer orbit 82, astrometry from an NSS solution (bit 11) 91, timing departure 70; none of these: 110
+  of the 110 new: timing swept and steady 32, never swept 78; in the house epoch test 13; confirmed 66
+  their DR4 RUWE: median 2.58, >= 1.4 in 77 of 95 with a RUWE
+row_id confidence       tic  gaia_dr3_source_id  eclipse_period_d      g  dr4_ruwe  chi2_corrected   acc  outer  bit11  timing  swept  epoch_test
+ R1379  confirmed 422423178 2705688040516539392          1.892029 13.540       NaN          3855.0 False  False  False   False   True       False
+  R918  confirmed 389214285 5380306425052701824          4.617818 16.370       NaN          2602.1 False  False  False   False  False       False
+ R2067  confirmed  35014820  118628753358326912         16.615041 11.908  3.539706           738.6 False  False  False   False   True        True
+ R1530   probable 154643129 4541720421358331264          5.861600 11.410  2.150075           656.7 False  False  False   False  False        True
+ R1985  confirmed 233437362 1512293826425542016          8.487717 12.001  4.134907           645.5 False  False  False   False  False        True
+  R814   probable 149847663 5089212645744372992         31.546878 11.643  4.151428           573.6 False  False  False   False  False        True
+   A87  confirmed 463896609 5258656806462084096          2.236673  9.114  4.652235           571.5 False  False  False   False   True        True
+ R1838   probable 400211922 3450822676910426496          1.346702 13.625       NaN           561.0 False  False  False   False  False       False
+ R2755   probable 156673070 3675711528214803456         10.978263 11.768  3.636051           510.3 False  False  False   False  False        True
+ R1116  confirmed 298780636 2154792484044169856          0.572397 13.830  4.938750           494.3 False  False  False   False  False       False
+ R2273  confirmed 174200080 1938652171885500928         10.224735 12.431  1.426263           428.2 False  False  False   False   True        True
+ R3171  confirmed 387533847   21265860551494016          9.766930 12.327  5.465927           405.6 False  False  False   False   True        True
+ R1209  confirmed  86381053 1063320176052088576          9.225781 13.850  1.460407           330.4 False  False  False   False  False       False
+ R3466   probable 248698405 6913928367578825600         15.314388 11.972  7.942615           325.3 False  False  False   False  False        True
+ R1373  confirmed 415389543 3304821001759737216          6.390891 13.438  2.395277           323.1 False  False  False   False  False        True
+ R1081  confirmed 154485413 1692892219059476224          9.304888 11.452  4.643568           304.4 False  False  False   False   True        True
+ R1025   probable 139378616  327551355799370368          3.930484 11.230  1.926398           281.8 False  False  False   False  False        True
+ R2689  confirmed 372730144  802127409305817344          6.406045 11.815  2.445440           277.5 False  False  False   False  False        True
+  R393  confirmed 251798466 4234971451904627968          9.060515 11.936  6.404595           277.4 False  False  False   False  False       False
+   A88  confirmed 302351416  856255301585891840         13.957448  9.825  2.166318           272.7 False  False  False   False  False       False
+ R2705   probable  25632613 1846839991729908352         13.285139 12.233  9.124215           262.8 False  False  False   False  False       False
+  R781  confirmed 140777703  552205598812022400         25.067515 11.939  3.438227           257.8 False  False  False   False   True       False
+  R769   probable 295351347 5877803074100848640               NaN 11.225  1.554169           247.4 False  False  False   False  False       False
+ R1048   probable 716673676 3344895451810955264          5.650772 11.312  2.811942           203.1 False  False  False   False  False       False
+ R1600   probable 301193698 2644775886612257024          0.961288 13.158  3.988515           203.0 False  False  False   False  False       False
+   C41  confirmed 447566809 5914794459151428096         19.647018 12.835  3.149573           200.9 False  False  False   False  False       False
+ R3239   probable 185763020 5639195856686294016          4.668659 12.034  1.019313           195.8 False  False  False   False   True       False
+ R1732   probable  47056924 3820494635244729216         20.532455 13.799  1.551581           171.8 False  False  False   False  False       False
+ R1829  confirmed 247400978   88552987169562624         24.884386 12.138  2.508663           169.9 False  False  False   False  False       False
+  R455  confirmed 339368119  287971617259251968          4.812365 12.176 13.070967           157.0 False  False  False   False  False       False
+ R1650   probable  82619295  462308974074847232          1.254253 13.697  1.058018           143.4 False  False  False   False  False       False
+ R3216  confirmed 455184818 3077512292863059072          8.058615 10.652  2.612340           136.2 False  False  False   False  False       False
+ R1103  confirmed 245380652 6068464471976912768         11.736069  7.689  3.954859           136.1 False  False  False   False  False       False
+  R482  confirmed 408189324 2969339250844920832          4.393646 12.209  1.487103           131.1 False  False  False   False  False       False
+ R1907  confirmed 381629237 6057838207527891840          6.717067  9.328  1.517936           129.0 False  False  False   False  False       False
+  A123  confirmed  78448518 2925765055286049664         11.874406 10.934  1.390951           119.1 False  False  False   False   True       False
+  R957  confirmed 381344468  288694821031050624         39.429548 10.916       NaN           109.1 False  False  False   False   True       False
+ R1226  confirmed 117446938 1855320357421097984          2.959888  9.643 19.457542           102.0 False  False  False   False   True       False
+ R3493   probable 420400079 6095169921489076736         19.141095 12.441  2.904219            88.3 False  False  False   False  False       False
+ R1077  confirmed 147020894 5366798649827289344          2.362831 12.735  2.625744            87.6 False  False  False   False   True       False
+
+new candidates with >= 4 timed sectors over >= 1 yr: 32; eclipse-time curvature above 4 sigma in 3:
+row_id  n_sectors  span_yr  tau2_min_yr2  err    z
+ R1081         10      4.5          0.83 0.08 10.4
+ R2067          6      5.0          0.80 0.15  5.3
+ R1137          4      2.2         15.25 3.28  4.6
+
+inner period < 3 d: 84/575 (14.6%); 3-30 d: 203/2554 (7.9%); Fisher p 1.5e-06
+  G 0-11.5: < 3 d 14.4% of 167, 3-30 d 11.2% of 597
+  G 11.5-12.5: < 3 d 12.0% of 200, 3-30 d 8.7% of 1017
+  G 12.5-13.5: < 3 d 15.7% of 159, 3-30 d 4.9% of 831
+  G 13.5-30: < 3 d 22.4% of 49, 3-30 d 6.4% of 109
