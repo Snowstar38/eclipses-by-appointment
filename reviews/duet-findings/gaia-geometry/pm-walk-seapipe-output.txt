@@ -1,0 +1,83 @@
+walk sources 3320; SEAPipe astrometry 57 (code 31 in DR4: 57)
+loud (chi2 >= 23): SEAPipe 19/57 (33%), others 296/3263 (9%); Fisher p 4.8e-07
+SEAPipe among renamed: 32; SEAPipe with |dG| > 0.3: 2; clean SEAPipe 25
+as published (clean rows): P < 3 d 75/542 (13.8%), 3-30 d 181/2487 (7.3%), Fisher p 1.9e-06; P < 1 d 34% of 56
+SEAPipe set aside (clean rows): P < 3 d 72/532 (13.5%), 3-30 d 178/2472 (7.2%), Fisher p 4.2e-06; P < 1 d 33% of 54
+renamed same-star rows kept, SEAPipe set aside: P < 3 d 77/555 (13.9%), 3-30 d 192/2518 (7.6%), Fisher p 5.5e-06; P < 1 d 33% of 61
+SEAPipe by inner period: < 3 d 20 of 57 (35%); all walk rows 17%
+timing link, additions (all): departures loud 24/54, steady loud 30/723; odds ratio 18.5, p 2.3e-16
+timing link, additions (SEAPipe set aside): departures loud 24/53, steady loud 28/717; odds ratio 20.4, p 5.3e-17
+
+rows with a SEAPipe companion: P < 3 d 20/632 (3.16%), 3-30 d 39/2842 (1.37%); Fisher p 2.7e-03
+  G 0-11.5: < 3 d 8/145 (5.5%), 3-30 d 13/552 (2.4%)
+  G 11.5-12.5: < 3 d 1/179 (0.6%), 3-30 d 9/1017 (0.9%)
+  G 12.5-13.5: < 3 d 1/128 (0.8%), 3-30 d 5/830 (0.6%)
+  G 13.5-30: < 3 d 1/32 (3.1%), 3-30 d 2/76 (2.6%)
+comoving only: P < 3 d 10/632, 3-30 d 28/2842; Fisher p 1.4e-01
+SEAPipe rows by catalogue confidence: {'confirmed': 39, 'probable': 23}
+
+SEAPipe companions: 62 rows; separation 160-1630 mas (median 389); projected 34-1203 au (median 198); dG median 2.3
+comoving at face value (|dpm| < 2 mas/yr, |dplx| < 1 mas): 40 of 59; loud walk among comoving 25%, others 39%
+row_id confidence  eclipse_period_d  companion_sep_mas  proj_au    dG   dplx    dpm  comoving  chi2_corrected
+  R903  confirmed          4.780537              160.5     34.0  0.78  0.037  3.448     False             NaN
+ R1088  confirmed          5.963966              160.7    114.0  0.21  0.707  1.110      True             NaN
+ R1852   probable          2.748182              177.0     57.0  1.83 -0.050  0.724      True             1.9
+ R2017   probable          2.162003              190.0    198.0  2.92  0.492  2.251     False            23.9
+ R1020   probable          4.784940              199.3     80.0  0.71 -0.126  1.503      True             NaN
+ R1096  confirmed         12.480462              201.1      NaN   NaN    NaN    NaN     False            27.2
+  R818  confirmed         29.843858              215.9    114.0  2.06  0.770  0.608      True             9.9
+  R785   probable          1.409178              217.8    283.0  3.13  0.015  0.232      True            45.2
+  A156  confirmed          5.702293              223.8     77.0  3.06 -0.783  2.870     False            16.1
+  R927  confirmed          1.915047              229.2    131.0  1.30  0.707  0.117      True             2.7
+ R1379  confirmed          1.892029              245.2      NaN   NaN    NaN    NaN     False          3855.0
+  R913  confirmed          4.060049              250.3    113.0  2.01  0.434  1.135      True             5.9
+  R957  confirmed         39.429548              261.6     75.0  1.26  0.324  4.694     False           109.1
+   C02  confirmed          3.996919              270.4    154.0  2.60  0.246  0.415      True            20.7
+  R078  confirmed          6.982067              276.5     85.0  3.21  0.694  1.205      True             3.0
+  R872  confirmed          6.586507              281.6    509.0  1.63  0.712  0.444      True             0.8
+  R876  confirmed          3.057013              282.6    401.0  1.47  0.496  0.075      True             9.1
+  R918  confirmed          4.617818              285.6      NaN   NaN    NaN    NaN     False          2602.1
+  R816   probable         37.216476              286.1    155.0  3.28  0.701  0.312      True             2.7
+  R197  confirmed         17.911123              301.5    194.0  3.47  0.160  0.312      True            20.7
+  R021  confirmed          3.063416              313.6    247.0  2.31  0.205  0.349      True            80.3
+  R778   probable          1.137191              316.0     42.0  1.36  0.219  0.237      True            29.9
+ R1050  confirmed         22.043600              326.2    180.0  1.70  0.035  0.898      True            12.8
+ R1037   probable         18.750400              335.1    510.0  0.51  0.046  0.288      True            10.0
+  R943   probable          1.879547              344.2    167.0  1.96  0.278  0.577      True             2.8
+ R1559   probable          3.669826              346.0     67.0  0.87  0.217  1.956      True             NaN
+ R1371  confirmed          1.224709              348.3    188.0  3.69  0.707  2.413     False            11.1
+  R861  confirmed          2.208865              357.5     88.0  3.71  0.837  3.573     False             0.0
+ R1614   probable          4.782638              361.5    184.0  2.91  0.585  0.637      True            10.3
+ R1980  confirmed         12.571882              379.8    229.0  5.08  0.855  1.805      True            11.9
+ R1054  confirmed          6.440882              386.5   1076.0  1.77  0.475  0.266      True            23.4
+ R2014   probable          5.315847              391.2    403.0  1.43  0.195  0.543      True            23.6
+ R1787   probable          5.927834              395.3    536.0  0.40 -0.017  0.551      True             NaN
+  R057  confirmed          4.480835              412.5    137.0  3.93  0.951  0.427      True            10.6
+   A41  confirmed         23.536540              430.5    142.0  4.75  2.041  1.891     False            25.6
+ R1780   probable          8.547931              445.8    269.0  0.28 -0.109  0.197      True            72.8
+ R1171  confirmed          4.699139              459.9     84.0  2.61 -0.099  0.946      True             0.9
+ R1569   probable          1.855972              460.9    279.0  2.27  0.072  0.781      True             4.7
+ R1442  confirmed          0.878847              470.0    132.0  1.18  0.095  0.595      True             4.3
+ R2796   probable          2.968926              470.4    134.0  1.12 -0.028  2.010     False            39.5
+ R1107  confirmed          4.193370              470.4    174.0  4.95  1.302  1.649     False             0.9
+  R992   probable          1.156843              508.6    324.0  4.16  2.893  4.052     False            36.5
+ R1144  confirmed          5.949142              531.9   1098.0  1.36  0.340  0.377      True             7.1
+ R2485  confirmed          2.301868              566.5    202.0  2.36  0.151  1.451      True            12.7
+ R2117  confirmed          7.177478              580.0    358.0  2.79  0.296  1.316      True            36.5
+ R1098  confirmed          0.658925              588.3    163.0  2.16  0.273  1.855      True            50.9
+ R1557   probable          3.120035              605.0    167.0  2.97  0.664  2.776     False             6.5
+  R320  confirmed         17.288718              706.6    383.0  4.28  2.773  0.780     False            17.6
+ R2127  confirmed         16.462494              723.5    509.0  3.47 -0.361  7.184     False             5.0
+ R1154  confirmed          5.872420              755.9    380.0  4.12  0.873  0.646      True             8.8
+ R2713   probable          4.645575              758.4    889.0  4.48  0.735  0.645      True             0.8
+ R1838   probable          1.346702              770.3    420.0  2.29 -1.814  1.000     False           561.0
+ R1114  confirmed          1.059838              780.2    184.0  4.29  0.537  1.502      True             8.6
+ R1165  confirmed          2.332175              804.1    350.0  2.74  0.191  0.313      True             0.9
+ R1700   probable          2.222505              810.2    354.0 -0.06  1.098  2.847     False             2.6
+ R2215  confirmed         17.638775              886.8   1203.0  2.28  1.661  0.418     False            13.4
+ R1080  confirmed          0.782448              971.7    547.0  3.66  0.650  0.418      True           106.4
+ R2881   probable          2.665708             1046.9    452.0  0.85 -0.906 15.801     False             0.8
+ R1350  confirmed          1.830734             1074.9    500.0  3.64  1.375  1.628     False             1.8
+   A35  confirmed         20.289728             1323.7    407.0  3.44 -0.189  1.806      True             9.1
+ R2760   probable          4.451052             1416.3    798.0  1.23 -0.132  0.712      True             0.2
+ R2884   probable          9.471519             1630.2    295.0  0.94  0.993  2.318     False            63.3
