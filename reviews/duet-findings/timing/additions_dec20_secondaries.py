@@ -5,7 +5,7 @@ Per star, the method of r3271_secondaries.py: QLP SAP flux of every sector up to
 one trapezoid per eclipse type fitted to the folded windows (house P, T0, T14 and secondary phase from
 reviews/2026-12-20-orbit-recheck/timing/stars/<TIC>.json), then each event's centre with the shape held; per-sector
 weighted means (error the larger of formal and scatter/sqrt(n)). Then the secondary sector means against the
-primary ones: sec = a pri + b. Light travel gives a = +1; apsidal motion moves the two eclipses oppositely (a < 0, -1
+primary ones: sec = a pri + b. The primary sector means are also compared with the sweep's (additions-dec20-etv-sectors.csv). Light travel gives a = +1; apsidal motion moves the two eclipses oppositely (a < 0, -1
 for a nearly circular orbit). Reported: a with its error, and chi2 with a held at +1 and at -1.
 Run from the repository root:  python3 reviews/duet-findings/timing/additions_dec20_secondaries.py > reviews/duet-findings/timing/additions-dec20-secondaries-output.txt
 Needs numpy, scipy, astropy. Downloads to ~/.cache/dec20-qlp."""
@@ -79,6 +79,9 @@ def sector_times(ws, T14):
 
 
 def main():
+    import pandas as pd
+    house = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'additions-dec20-etv-sectors.csv'))
+    agree = []
     print('Secondaries against primaries for the December 20 timing departures (QLP SAP, sectors <= 98)')
     for name, tic in STARS:
         d = json.load(open(os.path.join(ROOT, '2026-12-20-orbit-recheck', 'timing', 'stars', f'{tic}.json')))
@@ -92,6 +95,9 @@ def main():
         if len(wp) < 3 or len(wsec) < 3: print(f'\n{name}: too few windows'); continue
         sp, pp = sector_times(wp, T14); ss, ps = sector_times(wsec, T14)
         print(f'\n{name} (TIC {tic}): P {P:.5f}, secondary phase {ph2:.4f}; primary {sp[1]*1e3:.0f} ppt, secondary {ss[1]*1e3:.0f} ppt')
+        for k in pp:
+            g = house[(house.tic == tic) & (house.sector == k)]
+            if len(g): agree.append(pp[k][0] - float(g.oc_min.values[0]))
         common = [k for k in pp if k in ps]
         for k in common:
             print(f'   s{k:3d}: primary {pp[k][0]:+6.1f} +- {pp[k][1]:.1f} ({pp[k][2]}), secondary {ps[k][0]:+6.1f} +- {ps[k][1]:.1f} ({ps[k][2]})')
@@ -106,6 +112,9 @@ def main():
         print(f'   secondary = a x primary + b over {len(common)} sectors (primary range {x.max() - x.min():.1f} min): '
               f'a {ab:+.2f} ({ok.min():+.2f} to {ok.max():+.2f}), chi2 {c.min():.1f}; at a = +1 (light travel) {chi(1.0):.1f}, '
               f'at a = -1 (apsidal) {chi(-1.0):.1f}, for {len(common) - 1} dof')
+    a = np.array(agree)
+    print(f'\nPrimary sector means here minus the house sweep\'s (additions-dec20-etv-sectors.csv): {len(a)} sectors, '
+          f'median {np.median(a):+.2f} min, rms {np.sqrt(np.mean((a - np.median(a))**2)):.2f}, largest {np.abs(a - np.median(a)).max():.1f}')
 
 
 if __name__ == '__main__':
