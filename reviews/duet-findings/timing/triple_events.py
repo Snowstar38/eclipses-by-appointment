@@ -14,7 +14,9 @@ import numpy as np, pandas as pd
 from scipy.optimize import least_squares
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from additions_dec20_secondaries import light, trap, windows, ROOT
-STARS = {'R3164': 370237418, 'R3124': 327712844}
+STARS = {'R3164': 370237418, 'R3124': 327712844, 'R2215': 137544508}
+DEC19 = {'R2215'}   # December 19 additions: ephemeris from the fold review's phot.json, QLP clock-fault sectors left out
+BADCLOCK = {14, 15, 80, 83, 85}
 CUBES = {'R3124': [101, 102, 103, 104]}   # 2026 sectors past QLP on the bucket: full-frame cubes
 
 
@@ -37,10 +39,15 @@ def events(ws, T14, P, T0, kind, phase):
 
 def main(name):
     tic = STARS[name]
-    d = json.load(open(os.path.join(ROOT, '2026-12-20-orbit-recheck', 'timing', 'stars', f'{tic}.json')))
-    P, T0, T14 = d['P'], d['T0'], d['T14_h']/24; ph2 = d['secondary_fit']['phase']
-    secs = sorted(set(int(e['sector']) for e in d['events'] if e.get('good') and int(e['sector']) <= 98)
-                  | set(int(s) for s in d['sectors_with_eclipse'] if int(s) <= 98))
+    if name in DEC19:
+        d = json.load(open(os.path.join(ROOT, '2026-12-19-dr4-fold-review', 'stars', str(tic), 'phot.json')))
+        P, T0, T14 = d['P'], d['T0'], d['T14_h']/24; ph2 = d['secondary_fit']['phase']
+        secs = sorted(set(int(s) for s in d['sectors_data'] if int(s) <= 98) - BADCLOCK)
+    else:
+        d = json.load(open(os.path.join(ROOT, '2026-12-20-orbit-recheck', 'timing', 'stars', f'{tic}.json')))
+        P, T0, T14 = d['P'], d['T0'], d['T14_h']/24; ph2 = d['secondary_fit']['phase']
+        secs = sorted(set(int(e['sector']) for e in d['events'] if e.get('good') and int(e['sector']) <= 98)
+                      | set(int(s) for s in d['sectors_with_eclipse'] if int(s) <= 98))
     t, y, s = light(tic, secs)
     sp, ep = events(windows(t, y, s, P, T0, T14, 0.0), T14, P, T0, 'pri', 0.0)
     ss, es = events(windows(t, y, s, P, T0, T14, ph2), T14, P, T0, 'sec', ph2)
