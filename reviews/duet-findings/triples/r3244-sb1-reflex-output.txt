@@ -1,0 +1,13 @@
+R3244: Gaia DR4 epoch velocities (25 valid, BTJD 35-1814) and the 142-d reflex
+reflex w(t) of the joint fit at the epochs: -10.4 to +6.0 km/s (rms 5.7)
+DR4 SB1: P 8.411969 +- 0.001814 d (-3.9 sigma from the eclipses' 8.419009), e 0.166 +- 0.080, K 24.5
+  A  Keplerian alone                                      -2lnL  145.84  P 8.41351 (  -7.9 min)  e 0.066  K  23.8  k3 +0.00  jitter 2.3 km/s
+  B  + reflex, k3 = 1                                     -2lnL  105.36  P 8.41916 (  +0.2 min)  e 0.000  K  21.4  k3 +1.00  jitter 0.0 km/s
+  C  + k3 reflex, k3 free                                 -2lnL  105.28  P 8.41915 (  +0.2 min)  e 0.008  K  21.4  k3 +1.02  jitter 0.0 km/s
+  D  circular at the eclipse period + reflex (k3 = 1)     -2lnL  105.41  P 8.41901 (  +0.0 min)  e 0.000  K  21.4  k3 +1.00  jitter 0.0 km/s
+  E  circular at the eclipse period, no reflex            -2lnL  157.48  P 8.41901 (  +0.0 min)  e 0.000  K  23.4  k3 +0.00  jitter 3.9 km/s
+  reflex in (A -> B): -2lnL -40.47; with a circular orbit at the eclipse period (E -> D): -52.06
+
+300 simulated sets: circular inner orbit at the eclipse period, K 23.8, noise = epoch errors + 2.3 km/s (t, nu 4), fitted as A
+  with the reflex     : fitted e median 0.098 (16-84% 0.046-0.152), e >= 0.166 in 10%; P offset median -6.2 min (16-84% -9.0 to -3.0), offset <= DR4's -10.1 min in 6%; both in 1.7%
+  no reflex (control) : fitted e median 0.049 (16-84% 0.019-0.079), e >= 0.166 in 0%; P offset median +0.2 min (16-84% -1.4 to +1.5), offset <= DR4's -10.1 min in 0%; both in 0.0%
