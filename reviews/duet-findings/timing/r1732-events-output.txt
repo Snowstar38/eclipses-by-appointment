@@ -1,0 +1,25 @@
+templates (200-s sectors): primary width 4.00 h, depth 342 ppt; secondary 2.80 h, 356 ppt
+line through the 7 primaries: P 20.53294 d, T0 6.8040; O-C below against it (secondaries against it + phase)
+sector kind cycle        BTJD err_min  O-C_min   phase scale
+     8  pri    74  1526.22682    1.16    -20.6  0.9993  0.97
+    35  pri   110  2265.54173    0.68    165.5  0.0056  1.03
+    35  sec   110  2273.88033    0.59      nan  0.4117  1.03
+    62  sec   145  2992.96867    0.23      nan  0.4329  1.02
+    62  pri   146  3004.57438    0.31    -54.9  0.9981  1.02
+    62  sec   146  3013.52005    0.26      nan  0.4338  1.02
+    89  pri   181  3723.27887    0.32     19.7  0.0007  0.99
+    89  sec   181  3732.49353    0.34      nan  0.4494  0.96
+    89  pri   182  3743.78862    0.28    -13.7  0.9995  0.99
+    99  pri   197  4051.81253    0.44     29.3  0.0010  0.91
+    99  pri   198  4072.34160    0.59     23.7  0.0008  0.89
+
+secondary phase after the preceding primary in the same sector (e cos w ~ (pi/2)(phase - 0.5)):
+  sector 35: secondary cycle 110 at 0.4061 of the period after the primary at BTJD 2265.542 (e cos w -0.1475)
+  sector 62: secondary cycle 145 at 0.4348 of the period after the primary at BTJD 3004.574 (e cos w -0.1025)
+  sector 62: secondary cycle 146 at 0.4357 of the period after the primary at BTJD 3004.574 (e cos w -0.1010)
+  sector 89: secondary cycle 181 at 0.4488 of the period after the primary at BTJD 3723.279 (e cos w -0.0805)
+
+estimates: |e sin w| 0.176 from the widths, e 0.21; e cos w moves +0.067 in 4.0 yr -> dw/dt 5.5 deg/yr, apsidal period 66 yr (GR and tides for a 20.5-d pair: centuries or more)
+  m3/M 0.20: third body on P2 ~ 273 d; dynamical timing amplitude ~ 71 min
+  m3/M 0.33: third body on P2 ~ 352 d; dynamical timing amplitude ~ 92 min
+  m3/M 0.50: third body on P2 ~ 431 d; dynamical timing amplitude ~ 112 min
