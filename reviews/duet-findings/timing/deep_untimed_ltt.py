@@ -8,7 +8,7 @@ import os, sys, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from additions_dec20_etv_sweep import ltt_grid, fitpoly
 HERE = os.path.dirname(os.path.abspath(__file__))
-TAG = 'etv-sweep-band30-untimed' if len(sys.argv) > 1 and sys.argv[1] == 'band30' else 'etv-sweep-deep-untimed'
+TAG = f'etv-sweep-{sys.argv[1]}-untimed' if len(sys.argv) > 1 and sys.argv[1] in ('band30', 'band10') else 'etv-sweep-deep-untimed'
 D = pd.read_csv(os.path.join(HERE, TAG + '.csv')); S = pd.read_csv(os.path.join(HERE, TAG + '-sectors.csv'))
 D = D[(D.chi2r_lin > 4) & (D.n_sectors >= 5) & ~D.lone_jump.astype(bool)]
 AU_MIN = 0.120242

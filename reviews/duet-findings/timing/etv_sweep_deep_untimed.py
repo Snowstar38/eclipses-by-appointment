@@ -7,7 +7,8 @@ sector-level statistics (reduced chi2 about a line and a parabola with a 0.5-min
 Needs numpy, pandas, astropy, tess-point. Network. Run from the repository root (six workers):
   python3 reviews/duet-findings/timing/etv_sweep_deep_untimed.py > reviews/duet-findings/timing/etv-sweep-deep-untimed-output.txt
 Writes timing/etv-sweep-deep-untimed-sectors.csv and etv-sweep-deep-untimed.csv. With the argument band30 it times the
-30-100 ppt rows instead and writes etv-sweep-band30-untimed*.csv (> etv-sweep-band30-untimed-output.txt)."""
+30-100 ppt rows instead and writes etv-sweep-band30-untimed*.csv (> etv-sweep-band30-untimed-output.txt); band10 the
+10-30 ppt rows (etv-sweep-band10-untimed*.csv)."""
 import os, sys, io, glob, contextlib, concurrent.futures as cf
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -15,15 +16,16 @@ import ruwe_all_sectors as R
 import etv_sweep_untimed as U
 from tess_stars2px import tess_stars2px_function_entry as T2P
 OUT = 'reviews/duet-findings/timing/'
-BAND = len(sys.argv) > 1 and sys.argv[1] == 'band30'   # primaries of 30-100 ppt instead of >= 100
-TAG = 'etv-sweep-band30-untimed' if BAND else 'etv-sweep-deep-untimed'
+ARG = sys.argv[1] if len(sys.argv) > 1 else ''
+LO, HI = {'band30': (30, 100), 'band10': (10, 30)}.get(ARG, (100, 1e9))   # primary depth range, ppt
+TAG = f'etv-sweep-{ARG}-untimed' if ARG in ('band30', 'band10') else 'etv-sweep-deep-untimed'
 BADQLP = {14, 15, 80, 83, 85}
 
 
 def targets():
     timed = set()
     for f in glob.glob(OUT + '*sweep*.csv') + glob.glob(OUT + '*sectors*.csv') + [OUT + 'etv-summary.csv']:
-        if 'deep-untimed' in f or 'band30-untimed' in f: continue
+        if 'untimed' in f and ('deep' in f or 'band30' in f or 'band10' in f): continue
         try: d = pd.read_csv(f, dtype=str)
         except Exception: continue
         for c in ('review_id', 'row_id', 'tic'):
@@ -32,7 +34,7 @@ def targets():
     t = t[~t.row_id.isin(timed) & ~t.tic.isin(timed)].copy()
     for c in ('eclipse_period_d', 'primary_depth_ppt', 'ra_deg', 'dec_deg'):
         t[c] = pd.to_numeric(t[c], errors='coerce')
-    t = t[t.eclipse_period_d.notna() & ((t.primary_depth_ppt >= 30) & (t.primary_depth_ppt < 100) if BAND else (t.primary_depth_ppt >= 100))]
+    t = t[t.eclipse_period_d.notna() & (t.primary_depth_ppt >= LO) & (t.primary_depth_ppt < HI)]
     o = T2P(t.tic.astype(int).values, t.ra_deg.values, t.dec_deg.values)
     sec = pd.DataFrame({'tic': o[0], 's': o[3]}); sec = sec[sec.s <= 110]
     g = sec.groupby('tic').s.agg(lambda x: sorted(set(int(v) for v in x)))
@@ -56,7 +58,7 @@ def one(row):
 
 
 def main():
-    t = targets(); print(f'{len(t)} targets: accepted, depth {"30-100" if BAND else ">= 100"} ppt, period tabled, >= 4 sectors, in no timing file here', flush=True)
+    t = targets(); print(f'{len(t)} targets: accepted, depth {LO:g}-{HI:g} ppt, period tabled, >= 4 sectors, in no timing file here', flush=True)
     rows, secs = [], []
     with cf.ProcessPoolExecutor(6) as ex:
         for rid, res, note in ex.map(one, [r for _, r in t.iterrows()]):
