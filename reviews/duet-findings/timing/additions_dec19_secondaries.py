@@ -3,16 +3,18 @@ one sector) and which that sweep could not test with secondaries (corr_pri_sec e
 the primaries (light travel) or against them (apsidal motion)?
 The method and functions of additions_dec20_secondaries.py, with each star's ephemeris, T14 and secondary phase from
 the fold review (reviews/2026-12-19-dr4-fold-review/stars/<TIC>/phot.json: P, T0, T14_h, secondary_fit), for stars
-whose secondary the fold review detected. QLP SAP flux, sectors <= 98 that the fold review used, less QLP's clock-fault sectors 14, 15, 80, 83 and 85
+whose secondary the fold review detected. QLP SAP flux, every sector to 98 that tess-point (0.9.5.post1) puts the star in, less QLP's clock-fault sectors 14, 15, 80, 83 and 85
 (an offset there moves both eclipses alike and would read as light travel).
 Run from the repository root:  python3 reviews/duet-findings/timing/additions_dec19_secondaries.py > reviews/duet-findings/timing/additions-dec19-secondaries-output.txt
-Needs numpy, pandas, scipy, astropy."""
+Needs numpy, pandas, scipy, astropy, tess-point."""
 import os, sys, json
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import additions_dec20_secondaries as S
+from tess_stars2px import tess_stars2px_function_entry
 ROOT = os.path.join(HERE, '..', '..')
 FR = os.path.join(ROOT, '2026-12-19-dr4-fold-review', 'stars')
+CAT = pd.read_csv(os.path.join(ROOT, '..', 'catalogue', 'systems-table.csv')).set_index('tic')
 BADCLOCK = {14, 15, 80, 83, 85}     # QLP clock faults (time_offsets.py): a sector's offset would move both eclipses alike
 
 
@@ -28,8 +30,9 @@ def main():
         sf = d.get('secondary_fit') or {}
         if not d.get('secondary_detected') or not sf.get('phase'):
             print(f'\n{r.review_id} (TIC {r.tic}): no secondary detected in the fold review'); continue
-        ev = pd.DataFrame(d['events'], columns=d['events_columns'])
-        secs = sorted(set(int(s) for s in ev[ev.used == 1].sector if int(s) <= 98 and int(s) not in BADCLOCK))
+        c = CAT.loc[int(r.tic)]
+        obs = tess_stars2px_function_entry(int(r.tic), float(c.ra_deg), float(c.dec_deg))[3]
+        secs = sorted(set(int(x) for x in obs if int(x) <= 98 and int(x) not in BADCLOCK))
         L = S.light(int(r.tic), secs)
         if L is None: print(f'\n{r.review_id}: no QLP light curve'); continue
         t, y, s = L; P, T0, T14 = d['P'], d['T0'], d['T14_h']/24; ph2 = sf['phase']
@@ -40,6 +43,9 @@ def main():
         print(f'\n{r.review_id} (TIC {r.tic}): P {P:.5f}, secondary phase {ph2:.4f} ({sf.get("depth_ppt", 0):.1f} ppt); {len(common)} sectors with both')
         for k in common:
             print(f'   s{k:3d}: primary {pp[k][0]:+6.1f} +- {pp[k][1]:.1f} ({pp[k][2]}), secondary {ps[k][0]:+6.1f} +- {ps[k][1]:.1f} ({ps[k][2]})')
+        for k in sorted(set(pp) ^ set(ps)):
+            a, b = pp.get(k), ps.get(k)
+            print(f'   s{k:3d}: ' + (f'primary {a[0]:+6.1f} +- {a[1]:.1f} ({a[2]}) only' if a else f'secondary {b[0]:+6.1f} +- {b[1]:.1f} ({b[2]}) only'))
         if len(common) < 3: continue
         x = np.array([pp[k][0] for k in common]); ex = np.array([pp[k][1] for k in common])
         yv = np.array([ps[k][0] for k in common]); ey = np.array([ps[k][1] for k in common])
