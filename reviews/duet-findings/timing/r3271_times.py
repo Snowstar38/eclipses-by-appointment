@@ -6,7 +6,9 @@ good == True) against its own linear ephemeris (P, T0 there). Per sector: weight
 scatter of the sector's eclipses against their formal errors (chi2 per eclipse inside the sector). Fits to the sector
 means: a line (the ephemeris refitted) and a parabola, with each sector's error inflated by the square root of its
 own within-sector reduced chi2 where that exceeds 1. A third body moves whole sectors; underestimated per-eclipse
-errors scatter eclipses inside a sector.
+errors scatter eclipses inside a sector. Clock check: the per-sector O-C of the other additions within 8 deg on the sky
+(timing/additions-etv-sectors.csv, positions from catalogue/systems-table.csv) in the same sectors, whose medians a
+clock fault would move along with R3271's.
 Run from the repository root:  python3 reviews/duet-findings/timing/r3271_times.py > reviews/duet-findings/timing/r3271-times-output.txt
 Needs numpy, pandas, scipy."""
 import os, json
@@ -47,7 +49,22 @@ def main():
             c1, d1, _ = fit(t, s.oc.values, e, 1); c2, d2, cq = fit(t, s.oc.values, e, 2)
             print(f'   sector means, {lab}: line chi2 {c1:.1f}/{d1} (p {C2.sf(c1, d1):.1e}), parabola {c2:.1f}/{d2} (p {C2.sf(c2, d2):.1e}, '
                   f'curvature {2*cq[0]:+.2f} min/yr^2); range of means {s.oc.max() - s.oc.min():.1f} min')
+        if name == 'R3271': clock(tic, s)
         print()
+
+
+def clock(tic, s):
+    cat = pd.read_csv(os.path.join(ROOT, '..', 'catalogue', 'systems-table.csv')).set_index('tic')
+    sec = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'additions-etv-sectors.csv'))
+    ra, de = np.radians(cat.loc[tic, ['ra_deg', 'dec_deg']].astype(float).values)
+    q = sec[sec.tic.isin(cat.index) & (sec.tic != tic) & sec.oc_min.notna()].copy()
+    a2 = np.radians(cat.loc[q.tic, 'ra_deg'].values.astype(float)); d2 = np.radians(cat.loc[q.tic, 'dec_deg'].values.astype(float))
+    q['sep'] = np.degrees(np.arccos(np.clip(np.sin(de)*np.sin(d2) + np.cos(de)*np.cos(d2)*np.cos(ra - a2), -1, 1)))
+    q = q[q.sep < 8]
+    print('   clock check, additions within 8 deg in the same sectors (median O-C, min):')
+    for _, r in s.iterrows():
+        g = q[q.sector == r.sector]
+        print(f'     s{int(r.sector):3d}: R3271 {r.oc:+6.1f}; {len(g)} neighbours, median {g.oc_min.median():+.2f}' if len(g) else f'     s{int(r.sector):3d}: no neighbour')
 
 
 if __name__ == '__main__':
