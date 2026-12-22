@@ -15,7 +15,7 @@ import numpy as np
 from scipy.optimize import least_squares
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 ARGS = sys.argv[1:]
-sys.argv = [sys.argv[0]] + [a for a in ARGS if a in ('--pos', '--uniform')]
+sys.argv = [sys.argv[0]] + [a for a in ARGS if a in ('--pos', '--uniform', '--frame')]
 import r2347_astrometry as G
 sys.argv = [sys.argv[0]]
 import r2347_fourth as F
@@ -75,7 +75,7 @@ def main():
     best = {}
     for P4, z, c in out:
         if P4 not in best or c < best[P4][1]: best[P4] = (z, c)
-    tag = ('-pos' if '--pos' in ARGS else '') + ('-uniform' if '--uniform' in ARGS else '')
+    tag = ('-pos' if '--pos' in ARGS else '') + ('-uniform' if '--uniform' in ARGS else '') + ('-frame' if '--frame' in ARGS else '')
     print('Fourth body fitted to the eclipse times and Gaia DR2/DR3/DR4 proper motions together '
           f"({'with' if '--pos' in ARGS else 'without'} the DR3/DR4 positions; sampling {'uniform' if '--uniform' in ARGS else 'DR4 velocity transits'}):")
     print(' P4 (yr)  total   times   astrometry   B (min)  tc (yr)   cos i   i (deg)  Omega   m4 (Msun)  sep (au)   RV k free         RV chi2 k=1   times+astr+RV(k=1)')

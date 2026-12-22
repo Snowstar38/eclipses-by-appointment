@@ -22,6 +22,7 @@ floor for the frames.
 
 Mass of the fourth body: a1 = c B / sin i is the triple's orbit about the quadruple's centre of mass; with the
 triple at 2.45 Msun (1.28 + 0.87 + 0.30), m4^3/(M + m4)^2 = a1^3/P4^2.
+--frame puts DR3 on DR4's frame with the house walk's rotation (gaia-geometry/pm-walk-corrected.csv) and its error inflation.
 Run from the repository root:  python3 reviews/duet-findings/triples/r2347_astrometry.py > reviews/duet-findings/triples/r2347-astrometry-output.txt
 Needs numpy, pandas."""
 import os, sys, json, math
@@ -40,6 +41,9 @@ for a in sys.argv[1:]:
     if a.startswith('--f='): F_PHOT = float(a[4:])
     if a.startswith('--floor='): FLOOR = float(a[8:])
 UNIFORM = '--uniform' in sys.argv
+FRAME = '--frame' in sys.argv   # DR3's proper motion moved onto DR4's frame with the house walk's per-magnitude rotation
+                                 # (gaia-geometry/pm-walk-corrected.csv: shift = raw DR4-DR3 minus corrected), and DR3/DR4
+                                 # errors scaled by the walk's inflation (inflated over formal DR4-DR3 error), no extra floor
 USEPOS = '--pos' in sys.argv
 
 # releases: span (BTJD) and reference epoch (BTJD); proper motions, errors and positions from r2347-gaia-astrometry.csv
@@ -51,6 +55,15 @@ for _k, (_t0, _t1, _tr, _fl) in SPAN.items():
     _r = _GA.loc[_k]
     REL[_k] = dict(t0=_t0, t1=_t1, tref=_tr, pm=(float(_r.pmra), float(_r.pmdec)), e=(float(_r.pmra_error), float(_r.pmdec_error)), floor=_fl)
     if not pd.isna(_r.ra): REL[_k]['pos'] = (float(_r.ra), float(_r.dec))
+if FRAME:
+    _w = pd.read_csv(os.path.join(HERE, '..', 'gaia-geometry', 'pm-walk-corrected.csv'))
+    _w = _w[_w.gaia_dr3_source_id == 4709090898834807936].iloc[0]
+    _raw = np.subtract(REL['DR4']['pm'], REL['DR3']['pm']); _cor = np.array([_w.dpmra_corrected, _w.dpmdec_corrected])
+    _sh = _raw - _cor
+    _ef = np.hypot(REL['DR3']['e'], REL['DR4']['e']); _k = np.array([_w.err_pmra_inflated, _w.err_pmdec_inflated])/_ef
+    REL['DR3']['pm'] = tuple(float(v) for v in np.add(REL['DR3']['pm'], _sh))
+    for _r in ('DR3', 'DR4'): REL[_r]['e'] = tuple(float(v) for v in np.multiply(REL[_r]['e'], _k)); REL[_r]['floor'] = 0.0
+    FRAME_NOTE = f'DR3 shifted by {_sh[0]:+.4f}, {_sh[1]:+.4f} mas/yr onto DR4\'s frame; DR3/DR4 errors x{_k[0]:.2f}, x{_k[1]:.2f}'
 
 RV = pd.read_csv(os.path.join(HERE, 'r2347-dr4-rv.csv'))
 RV = RV[RV.rv_validity_flag.astype(str).str.lower() == 'true']
@@ -183,6 +196,7 @@ def main():
     print(f"Gaia proper motions of 4709090898834807936 (mas/yr): DR2 {REL['DR2']['pm']}, DR3 {REL['DR3']['pm']}, DR4 {REL['DR4']['pm']}")
     print(f"Sampling: {'uniform 10-d' if UNIFORM else 'DR4 epoch-velocity transit times'}; samples DR2/DR3/DR4 = {OPS['DR2']['n']}/{OPS['DR3']['n']}/{OPS['DR4']['n']}; "
           f"photocentre factor f {F_PHOT}; positions {'used' if USEPOS else 'not used'}")
+    if FRAME: print(FRAME_NOTE)
     print('234-d third star wobble, rms offsets per release (pos x, y mas; pm x, y mas/yr): ' +
           '; '.join(f"{k} " + ' '.join(f'{v:.3f}' for v in WOB[k]) for k in REL))
     c0, x0 = chi2_linear(D)
@@ -225,7 +239,7 @@ def main():
     for (k, kind, j), d, p, e in zip(ROWS, D, pred, E):
         print(f"    {k} {kind} {'xy'[j]}: {d:+9.3f} {p:+9.3f} {(d - p)/e:+6.2f}")
     print(f"  system proper motion {x[0]:+.3f}, {x[1]:+.3f} mas/yr")
-    tag = ('-uniform' if UNIFORM else '') + ('-pos' if USEPOS else '') + (f'-f{F_PHOT:g}' if F_PHOT != 1.0 else '') + (f'-floor{FLOOR:g}' if FLOOR != 0.02 else '')
+    tag = ('-uniform' if UNIFORM else '') + ('-pos' if USEPOS else '') + (f'-f{F_PHOT:g}' if F_PHOT != 1.0 else '') + (f'-floor{FLOOR:g}' if FLOOR != 0.02 else '') + ('-frame' if FRAME else '')
     json.dump(res, open(os.path.join(HERE, f'r2347-astrometry{tag}.json'), 'w'), indent=1)
 
 

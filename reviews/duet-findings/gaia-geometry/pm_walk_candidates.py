@@ -28,6 +28,11 @@ m['acc'] = m.has_dr4_acceleration_solution.fillna(0).astype(int) == 1
 m['outer'] = m.row_id.isin(outer); m['timing'] = m.row_id.isin(dep); m['swept'] = m.row_id.isin(swept)
 m['epoch_test'] = m.gaia_dr3_source_id.isin(scan)
 m['bit11'] = (m.dr4_astrometric_params.fillna(0).astype(int) & 2048) > 0
+# DR4 counterpart checks: a renamed source (DR4 id != DR3 id) or a G that differs from the catalogue's by > 0.3 mag
+m['renamed'] = m.dr4_source_id != m.gaia_dr3_source_id
+m['dG'] = (m.g - m.gaia_g_mag).round(3)
+m['clean'] = ~m.renamed & ~(m.dG.abs() > 0.3)
+print(f'DR4 renamed {m.renamed.sum()} of {len(m)}; walk chi2 >= 23 in {(m[m.renamed].chi2_corrected >= 23).mean():.0%} of them against {(m[~m.renamed].chi2_corrected >= 23).mean():.0%} of the rest')
 # inner-orbit check: Gaia period bins
 P = m.gaia_orbit_period_d.fillna(m.eclipse_period_d)
 print('pm chi2 >= 23 by the inner (Gaia or eclipse) period:')
@@ -39,9 +44,10 @@ F['known'] = F.acc | F.outer | F.timing | F.bit11
 print(f'\n{len(F)} catalogue rows with pm chi2 >= 23: DR4 acceleration {F.acc.sum()}, DR4 outer orbit {F.outer.sum()}, '
       f'astrometry from an NSS solution (bit 11) {F.bit11.sum()}, timing departure {F.timing.sum()}; none of these: {(~F.known).sum()}')
 N = F[~F.known]
+print(f'  of the {len(N)} new: renamed in DR4 {N.renamed.sum()}, G off the catalogue by > 0.3 mag {(N.dG.abs() > 0.3).sum()}; clean {N.clean.sum()} ({(N.clean & (N.confidence == "confirmed")).sum()} confirmed)')
 print(f'  of the {len(N)} new: timing swept and steady {N.swept.sum()}, never swept {(~N.swept).sum()}; in the house epoch test {N.epoch_test.sum()}; confirmed {(N.confidence == "confirmed").sum()}')
 print(f'  their DR4 RUWE: median {N.dr4_ruwe.median():.2f}, >= 1.4 in {(N.dr4_ruwe >= 1.4).sum()} of {N.dr4_ruwe.notna().sum()} with a RUWE')
-cols = ['row_id', 'confidence', 'tic', 'gaia_dr3_source_id', 'eclipse_period_d', 'g', 'dr4_ruwe', 'chi2_corrected', 'acc', 'outer', 'bit11', 'timing', 'swept', 'epoch_test']
+cols = ['row_id', 'confidence', 'tic', 'gaia_dr3_source_id', 'dr4_source_id', 'eclipse_period_d', 'g', 'dG', 'dr4_ruwe', 'chi2_corrected', 'acc', 'outer', 'bit11', 'timing', 'swept', 'epoch_test', 'renamed', 'clean']
 F.sort_values('chi2_corrected', ascending=False)[cols].to_csv(os.path.join(HERE, 'pm-walk-candidates.csv'), index=False)
 print(N.sort_values('chi2_corrected', ascending=False)[cols].head(40).to_string(index=False))
 
@@ -54,7 +60,7 @@ for f in glob.glob(os.path.join(TIM, '*etv*sectors.csv')):
     if 'kind' in d: d = d[d.kind == 'pri']
     d = d[['review_id', 'btjd', 'oc_min', 'err_min']].dropna(); d['src'] = os.path.basename(f); S.append(d)
 S = pd.concat(S); res = []
-for rid in N[N.swept].row_id:
+for rid in N[N.swept & N.clean].row_id:
     d = S[S.review_id == rid]
     if len(d) and d.src.nunique() > 1: d = d[d.src == d.src.iloc[0]]
     if len(d) < 4 or np.ptp(d.btjd) < 365: continue
@@ -65,12 +71,13 @@ for rid in N[N.swept].row_id:
     res.append((rid, len(d), round(np.ptp(t), 1), round(2*b[2], 2), round(2*np.sqrt(C[2, 2]*sc), 2)))
 res = pd.DataFrame(res, columns=['row_id', 'n_sectors', 'span_yr', 'tau2_min_yr2', 'err'])
 res['z'] = (res.tau2_min_yr2/res.err).round(1)
-print(f'\nnew candidates with >= 4 timed sectors over >= 1 yr: {len(res)}; eclipse-time curvature above 4 sigma in {(res.z.abs() > 4).sum()}:')
+print(f'\nclean new candidates with >= 4 timed sectors over >= 1 yr: {len(res)}; eclipse-time curvature above 4 sigma in {(res.z.abs() > 4).sum()}:')
 print(res[res.z.abs() > 4].sort_values('z', key=abs, ascending=False).to_string(index=False))
 
 # do short inner periods carry more tertiaries (Tokovinin 2006)? walk chi2 >= 23 at P < 3 d against 3-30 d, matched in G
 from scipy.stats import fisher_exact
-m['P'] = P; m['loud'] = m.chi2_corrected >= 23
+m['P'] = P; m = m[m.clean]; m['loud'] = m.chi2_corrected >= 23
+print('\n(clean rows only below)')
 a = m[m.P < 3]; b = m[(m.P >= 3) & (m.P < 30)]
 print(f'\ninner period < 3 d: {a.loud.sum()}/{len(a)} ({a.loud.mean():.1%}); 3-30 d: {b.loud.sum()}/{len(b)} ({b.loud.mean():.1%}); '
       f'Fisher p {fisher_exact([[a.loud.sum(), (~a.loud).sum()], [b.loud.sum(), (~b.loud).sum()]], alternative="greater")[1]:.1e}')

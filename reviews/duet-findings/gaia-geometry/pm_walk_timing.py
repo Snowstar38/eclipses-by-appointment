@@ -25,6 +25,11 @@ for thr in (9.21, 23, 50):
     c = (~J.depart & (J.chi2_corrected >= thr)).sum(); d = (~J.depart).sum()
     OR, p = fisher_exact([[a, b - a], [c, d - c]], alternative='greater')
     print(f'  pm chi2 >= {thr:5.2f}: departures {a}/{b} ({a/b:.0%}), steady {c}/{d} ({c/d:.0%}); odds ratio {OR:.1f}, one-sided Fisher p {p:.1e}')
+Jc = J.merge(m[['row_id', 'dr4_source_id', 'gaia_g_mag']], on='row_id')
+Jc = Jc[(Jc.dr4_source_id == Jc.merge(cat[['row_id', 'gid']], on='row_id').gid.astype('int64').values) & ~((Jc.g - Jc.gaia_g_mag).abs() > 0.3)]
+a = (Jc.depart & (Jc.chi2_corrected >= 23)).sum(); b = Jc.depart.sum(); c = (~Jc.depart & (Jc.chi2_corrected >= 23)).sum(); d = (~Jc.depart).sum()
+print(f'  same, DR4 counterpart kept its id and G within 0.3 mag ({len(Jc)}): departures {a}/{b} ({a/b:.0%}), steady {c}/{d} ({c/d:.0%}); '
+      f'odds ratio {fisher_exact([[a, b - a], [c, d - c]], alternative="greater")[0]:.1f}, p {fisher_exact([[a, b - a], [c, d - c]], alternative="greater")[1]:.1e}')
 u = mannwhitneyu(J.chi2_corrected[J.depart], J.chi2_corrected[~J.depart], alternative='greater')
 print(f'  median pm chi2: departures {J.chi2_corrected[J.depart].median():.1f}, steady {J.chi2_corrected[~J.depart].median():.1f}; Mann-Whitney p {u.pvalue:.1e}')
 # graded: timing significance bins
