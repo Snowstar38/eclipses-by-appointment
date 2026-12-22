@@ -4,7 +4,8 @@ epoch-astrometry acceleration (house run82, errata's epochbatch.py: epoch-accele
 The grid and the walk are pm_walk_ltt_orbits.py's (P3 1.5-40 yr, e 0-0.8, w and Tp steps; cos i and Omega scanned; dark third
 body, so the photocentre is the pair's centre). New here: each orbit and orientation also predicts the acceleration a single
 quadratic takes up over DR4's window (2014.569-2020.054, even sampling), compared with the measured vector. Parallax: the
-epoch fit's own (DR4 epochs). Rows: every candidate timed in >= 5 sectors over > 1 yr (pm-walk-accel-los.csv).
+epoch fit's own (DR4 epochs). Rows: every candidate timed in >= 5 sectors over > 1 yr (the timing file with the most sectors). With ACC_SCAN=epoch-acceleration-scan.csv
+the same fit runs on the house's first 24 epoch-tested sources (writes pm-walk-accel-orbits-scan24.csv).
 For each row: P3 ranges within chi2 4 of the best for the times alone and for times + walk + acceleration, |cos i|, e,
 the third body's minimum mass (pair 2 Msun; orientations needing a dark third body above 3 Msun excluded) and the chi2 of each part at the joint best.
 Run from the repository root:  python3 reviews/duet-findings/gaia-geometry/pm_walk_accel_orbits.py [row ...]"""
@@ -69,8 +70,10 @@ def star(g, obs, err, acc, aerr, plx, bit11):
 def main():
     walk = pd.read_csv(os.path.join(HERE, 'pm-walk-corrected.csv'))
     cat = pd.read_csv(os.path.join(ROOT, 'catalogue/systems-table.csv'))[['row_id', 'gaia_dr3_source_id']]
-    acc = pd.read_csv(os.path.join(HERE, 'epoch-acceleration-82.csv'))
-    los = pd.read_csv(os.path.join(HERE, 'pm-walk-accel-los.csv'))
+    SCAN = os.environ.get('ACC_SCAN', 'epoch-acceleration-82.csv')   # or epoch-acceleration-scan.csv (house's first 24)
+    acc = pd.read_csv(os.path.join(HERE, SCAN))
+    if 'row_id' not in acc:
+        acc = acc.merge(cat.rename(columns={'gaia_dr3_source_id': 'source_id'}), on='source_id')
     S = []
     for f in sorted(glob.glob(os.path.join(TIM, '*etv*sectors.csv'))):
         d = pd.read_csv(f)
@@ -79,12 +82,13 @@ def main():
         d = d[['review_id', 'btjd', 'oc_min', 'err_min']].dropna(); d['src'] = os.path.basename(f); S.append(d)
     S = pd.concat(S)
     only = sys.argv[1:]
-    todo = los[(los.n_sectors >= 5) & los.tau2_los.notna()].row_id
     rows = []
-    for rid in todo:
+    for rid in acc.row_id:
         if only and rid not in only: continue
-        r = los[los.row_id == rid].iloc[0]
-        g = S[(S.review_id == rid) & (S.src == r.src)].sort_values('btjd')
+        d = S[S.review_id == rid]
+        if not len(d): continue
+        k = d.groupby('src').size().idxmax(); g = d[d.src == k].sort_values('btjd')
+        if len(g) < 5 or np.ptp(g.btjd) < 365: continue
         a = acc[acc.row_id == rid].iloc[0]
         wr = walk[walk.gaia_dr3_source_id == int(cat[cat.row_id == rid].gaia_dr3_source_id.iloc[0])]
         if not len(wr): continue
@@ -111,7 +115,8 @@ def main():
                          abs_cosi=f'{np.abs(cig).min():.2f}-{np.abs(cig).max():.2f}' if len(cig) else 'none', m3_min=round(mmin, 2),
                          best=f'P3 {b.P3:.1f} e {b.e:.1f} cosi {b.cosi:.2f}'))
         print(pd.DataFrame(rows[-1:]).to_string(index=False, header=len(rows) == 1), flush=True)
-    pd.DataFrame(rows).to_csv(os.path.join(HERE, 'pm-walk-accel-orbits.csv' if not only else '/tmp/pm-walk-accel-orbits-test.csv'), index=False)
+    out = 'pm-walk-accel-orbits.csv' if SCAN == 'epoch-acceleration-82.csv' else 'pm-walk-accel-orbits-scan24.csv'
+    pd.DataFrame(rows).to_csv(os.path.join(HERE, out) if not only else '/tmp/pm-walk-accel-orbits-test.csv', index=False)
 
 
 if __name__ == '__main__':
