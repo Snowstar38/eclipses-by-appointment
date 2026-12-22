@@ -11,6 +11,7 @@ Modes:  python3 r1732_nbody.py            two-body and steady-apsidal references
                                           starts each, 120-1500 d), free polish from the best, forecast (r1732-nbody-best.json)
         python3 r1732_nbody.py scan       P2 300-540 d seeded from the best solution and then from neighbours
         python3 r1732_nbody.py scan fine  the same, P2 393-403 d in 1-d steps
+        python3 r1732_nbody.py spread     forecast 2026 Dec - 2027 Mar from the best and the leave-one-out fits near 398 d
         python3 r1732_nbody.py passages   where star 3 lines up with the pair in the best flat solution, 2019-2028
         python3 r1732_nbody.py leaveout   each sector's events left out, refitted from the best seeds, left-out events predicted
 pip install rebound numpy scipy astropy. Profile about 25 min on 4 cores; scan and leaveout about 10-20 min each."""
@@ -231,6 +232,21 @@ if __name__ == '__main__':
                 pr.append(f'{kk} {(t - y[0])*1440:+.1f} min ({(t - y[0])/e:+.1f} sigma)')
             say(f'Sector {s} left out: chi2 {c:.1f} on the rest; {describe(x)}; left-out events, observed minus predicted: ' + '; '.join(pr))
         open(os.path.join(HERE, 'r1732-nbody-leaveout-output.txt'), 'w').write('\n'.join(OUT) + '\n')
+    elif mode == 'spread':
+        from astropy.time import Time
+        best = json.load(open(os.path.join(HERE, 'r1732-nbody-best.json')))
+        with mp.Pool(3) as pool: res = pool.map(leave_job, [(s, best['p']) for s in (8, 35, 99)])
+        sols = [('all sectors', best['p'])] + [(f'sector {s} left out', x) for s, c, x in res if abs(x[4] - 398) < 5]
+        say('Forecast spread: primaries and secondaries 2026 December to 2027 March from the best fit and from the leave-one-sector-out '
+            'fits that stay at P2 396-400 d:')
+        tab = {}
+        for lab, x in sols:
+            for t, k, _ in conj(build(x), 4390.0, 4480.0): tab.setdefault((k, round(t/20.53)), []).append((lab, t))
+        for (k, _), v in sorted(tab.items(), key=lambda kv: kv[1][0][1]):
+            ts = np.array([t for _, t in v]); t0 = [t for lab, t in v if lab == 'all sectors']
+            if not t0: continue
+            say(f'  {k} {Time(t0[0] + 2457000, format="jd").iso[:16]} UTC; others ' + ', '.join(f'{(t - t0[0])*1440:+.0f}' for lab, t in v if lab != 'all sectors') + ' min')
+        open(os.path.join(HERE, 'r1732-nbody-spread-output.txt'), 'w').write('\n'.join(OUT) + '\n')
     elif mode == 'passages':
         from astropy.time import Time
         x = json.load(open(os.path.join(HERE, 'r1732-nbody-best.json')))['p']
