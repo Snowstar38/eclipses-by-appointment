@@ -10,8 +10,7 @@ Solutions: R2347, the slow-term fit (r2347-quad-pernight.json, best of 'free') a
 (r2347-nbody-asassn-floor.json); R3241, every fit with DR4's terms within 20 of the best in chi2
 (r3241-dr4orbit-fits-dr4-flat.json); R3244, the joint fit of all sectors (r3244-joint-leaveout.json, '-1', M1 1.2) and 12 draws from the second half of
 its posterior chain (r3244-posterior-chain.npz, each with its own M1 and r3244_posterior.m2).
-Over a century the fourth body of R2347 (r2347_fourth.py) is left out; it changes the triple's orbit on a much longer
-timescale than the 234-d star changes the pair's.
+R2347's fourth body (r2347_fourth.py) is left out here; r2347_quadruple.py integrates it as a body.
 Run from the repository root:  python3 reviews/duet-findings/triples/eclipse_seasons.py > reviews/duet-findings/triples/eclipse-seasons-output.txt
 Writes eclipse-seasons.csv (system, solution, year, cos_i, primary, secondary). Needs numpy, pandas, rebound."""
 import os, sys, json, math
