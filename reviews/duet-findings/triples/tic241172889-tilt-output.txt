@@ -14,3 +14,14 @@ tilt: chi2 879.2 for 877 points; r1 0.0432 r2 0.0261 (r1+r2 0.0693) J 0.194 L3 0
 dilution: chi2 928.3; r1 0.0329 r2 0.0327 J 0.174 |cos i| 0.0476, third light s20/s47/s60 0.000 / 0.463 / 0.547
 
 tilt against dilution (same parameters, common per-eclipse errors): delta chi2 +49.1
+/root/repo/reviews/duet-findings/triples/tic241172889_tilt.py:139: RuntimeWarning: invalid value encountered in scalar divide
+  (n0, t0), (n1, t1) = pr[0], pr[-1]; Pp = (t1 - t0)/(n1 - n0)
+primaries s20 and s47: P nan d; secondaries of s20 and s47 on a line: P 12.710221 d, phase after the primary nan; sector 60 secondaries -23.6, -21.7 min from that line
+primaries Dec 2026 - Apr 2027 on the s20-s47 primary line (the sector-60 secondaries suggest up to about half an hour earlier):
+Traceback (most recent call last):
+  File "/root/repo/reviews/duet-findings/triples/tic241172889_tilt.py", line 157, in <module>
+    main()
+    ~~~~^^
+  File "/root/repo/reviews/duet-findings/triples/tic241172889_tilt.py", line 147, in main
+    n = int(np.ceil((4396.0 - t0)/Pp))
+ValueError: cannot convert float NaN to integer

@@ -132,6 +132,24 @@ def main():
             print(f'\ndilution: chi2 {c:.1f}; r1 {x[0]:.4f} r2 {x[1]:.4f} J {x[2]:.3f} |cos i| {x[3]:.4f}, third light s20/s47/s60 '
                   + ' / '.join(f'{v:.3f}' for v in x[4:7]))
     print(f'\ntilt against dilution (same parameters, common per-eclipse errors): delta chi2 {res["dilution"] - res["tilt"]:+.1f}')
+    # timing and a forecast of the 2026-27 primaries from the tilt fit's mid-times
+    x = out['tilt'][0].x; tm = x[8:]
+    pr = [(e['cycle'], tm[i]) for i, e in enumerate(ev) if e['kind'] == 'P']
+    se = [(e['cycle'], tm[i], e['sector']) for i, e in enumerate(ev) if e['kind'] == 'S']
+    (n0, t0), (n1, t1) = pr[0], pr[-1]; Pp = (t1 - t0)/(n1 - n0)
+    s12 = [(n, t) for n, t, s in se if s in (20, 47)]; A = np.c_[np.ones(len(s12)), [n for n, _ in s12]]
+    cs = np.linalg.lstsq(A, np.array([t for _, t in s12]), rcond=None)[0]
+    print(f'primaries s20 and s47: P {Pp:.6f} d; secondaries of s20 and s47 on a line: P {cs[1]:.6f} d, phase after the primary '
+          f'{((cs[0] - t0) % Pp)/Pp:.4f}; sector 60 secondaries ' + ', '.join(f'{(t - cs[0] - cs[1]*n)*1440:+.1f}' for n, t, s in se if s == 60) + ' min from that line')
+    cf = json.load(open(os.path.join(HERE, 'tic241172889-tilt' + ('-spoc' if SPOC else '') + '.json')))['line']
+    print('primaries Dec 2026 - Apr 2027 on the s20-s47 primary line (the sector-60 secondaries suggest up to about half an hour earlier):')
+    from astropy.time import Time
+    n = int(np.ceil((4396.0 - t0)/Pp))
+    while t0 + n*Pp < 4516.0:
+        t = t0 + n*Pp; y = 2014.94 + t/365.25; ci = cf[0] + cf[1]*(y - 2022)
+        dP = 1e3*(1 - M.flux(np.array([0.0]), 'P', ci, ECW, x[7], x[0], x[1], x[2], x[3], 1e-6)[0])
+        print(f'  BTJD {t:.3f} = {Time(t + 2457000.0, format="jd", scale="tdb").utc.iso[:16]} UTC: |cos i| {ci:.4f}, depth {dP:.0f} ppt, T14 {T14(ci, x[7], x[0], x[1]):.2f} h')
+        n += 1
     # observed per-sector trapezoid-free durations would need their own fit; the model's are printed above
 
 
