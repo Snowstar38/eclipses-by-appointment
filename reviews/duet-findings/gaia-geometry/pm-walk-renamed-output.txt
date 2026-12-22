@@ -26,3 +26,30 @@ row_id confidence       tic       dr4_source_id  eclipse_period_d      g     dG 
  R2017   probable 234608684 3124209861665203968          2.162003 11.511    NaN       NaN            23.9  False     True
  R2014   probable 265298387  454768493273872640          5.315847 12.490    NaN       NaN            23.6  False     True
  R1054  confirmed  10823084 5617955181831238656          6.440882 12.981  0.086       NaN            23.4   True     True
+
+eclipse times of the returning rows (>= 4 sectors over > 1 yr: 12 of 23):
+row_id  n_sectors                                 src  span_yr  line_p  tau2  tau2_err   z
+ R1116         38 epoch-accel-renamed-etv-sectors.csv      5.2   0.760 -0.03      0.05 0.6
+  R455          0                                 NaN      NaN     NaN   NaN       NaN NaN
+  R957          4        etv-sweep-band30-sectors.csv      3.1   0.084 -0.19      0.77 0.2
+ R1226          4        etv-sweep-band05-sectors.csv      2.1   0.900  1.88     13.21 0.1
+ R1077          5        etv-sweep-band30-sectors.csv      6.0   0.840 -0.02      0.10 0.2
+  R717          4        etv-sweep-band20-sectors.csv      5.0   0.840 -0.21      0.43 0.5
+  R034          3 epoch-accel-renamed-etv-sectors.csv      NaN     NaN   NaN       NaN NaN
+  R021          5       etv-sweep-nodepth-sectors.csv      5.0   0.690  0.55      0.66 0.8
+  R002          0                                 NaN      NaN     NaN   NaN       NaN NaN
+ R1146          5        etv-sweep-band30-sectors.csv      3.0   0.230  0.35      0.19 1.8
+ R1051          4       etv-sweep-untimed-sectors.csv      2.1   0.650 -1.01      1.10 0.9
+ R1220          6 epoch-accel-renamed-etv-sectors.csv      4.5   0.190  0.43      0.29 1.5
+ R1543         10 epoch-accel-renamed-etv-sectors.csv      NaN     NaN   NaN       NaN NaN
+ R1128          0                                 NaN      NaN     NaN   NaN       NaN NaN
+ R1529          2 epoch-accel-renamed-etv-sectors.csv      NaN     NaN   NaN       NaN NaN
+ R1781          6 epoch-accel-renamed-etv-sectors.csv      6.0   0.042  0.00      0.19 0.0
+  R992          1 epoch-accel-renamed-etv-sectors.csv      NaN     NaN   NaN       NaN NaN
+  R319          6 epoch-accel-renamed-etv-sectors.csv      3.0   0.160 -0.05      1.19 0.0
+  R778          3         etv-sweep-short-sectors.csv      NaN     NaN   NaN       NaN NaN
+ R1004          0                                 NaN      NaN     NaN   NaN       NaN NaN
+ R2017          0                                 NaN      NaN     NaN   NaN       NaN NaN
+ R2014          3 epoch-accel-renamed-etv-sectors.csv      NaN     NaN   NaN       NaN NaN
+ R1054          6       etv-sweep-shallow-sectors.csv      6.0   0.170  0.12      0.22 0.5
+line p < 1e-3: ; curvature > 4 sigma: 

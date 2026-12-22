@@ -7,7 +7,8 @@ sectors (tess-point, to sector 110). QLP is left out in sectors 14, 15, 80, 83, 
 time_offsets.py). Per sector: primary O-C means (ruwe_all_sectors.sector_means).
 Needs numpy, pandas, astropy, tess-point. Network. Run from the repository root (four workers):
   python3 reviews/duet-findings/timing/epoch_accel_timing.py
-Writes timing/epoch-accel-etv-sectors.csv and epoch-accel-etv.csv."""
+Writes timing/epoch-accel-etv-sectors.csv and epoch-accel-etv.csv. With the argument 'renamed', times the 23 renamed
+same-star candidates of gaia-geometry/pm-walk-candidates-revised.csv instead and writes epoch-accel-renamed-etv*.csv."""
 import os, sys, io, glob, contextlib, concurrent.futures as cf
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -18,11 +19,19 @@ OUT = 'reviews/duet-findings/timing/'
 BADQLP = {14, 15, 80, 83, 85}
 
 
+RENAMED = len(sys.argv) > 1 and sys.argv[1] == 'renamed'
+TAG = 'epoch-accel-renamed-etv' if RENAMED else 'epoch-accel-etv'
+
+
 def targets():
-    a = pd.read_csv('reviews/duet-findings/gaia-geometry/epoch-acceleration-82.csv')
+    if RENAMED:   # the 23 renamed same-star walk candidates (gaia-geometry/pm_walk_renamed.py), not in the epoch test yet
+        F = pd.read_csv('reviews/duet-findings/gaia-geometry/pm-walk-candidates-revised.csv')
+        a = F[F.renamed & F.same_star & ~(F.acc | F.outer | F.timing | F.bit11) & ~(F.dG.abs() > 0.3)]
+    else:
+        a = pd.read_csv('reviews/duet-findings/gaia-geometry/epoch-acceleration-82.csv')
     timed = set()
     for f in glob.glob(OUT + '*etv*sectors.csv'):
-        if f.endswith('epoch-accel-etv-sectors.csv'): continue
+        if os.path.basename(f).startswith('epoch-accel'): continue
         d = pd.read_csv(f)
         if not {'review_id', 'btjd'} <= set(d.columns): continue
         if 'kind' in d: d = d[d.kind == 'pri']
@@ -67,8 +76,8 @@ def main():
             sm, eph, nev = res; secs.append(sm)
             rows.append(dict(review_id=rid, n_sectors=len(sm), n_events=nev, P_fit=eph['P'], note=''))
             print(f'  {rid}: {len(sm)} sectors, {nev} events', flush=True)
-    pd.concat(secs).to_csv(OUT + 'epoch-accel-etv-sectors.csv', index=False, float_format='%.6g')
-    pd.DataFrame(rows).to_csv(OUT + 'epoch-accel-etv.csv', index=False, float_format='%.6g')
+    pd.concat(secs).to_csv(OUT + TAG + '-sectors.csv', index=False, float_format='%.6g')
+    pd.DataFrame(rows).to_csv(OUT + TAG + '.csv', index=False, float_format='%.6g')
 
 
 if __name__ == '__main__':
