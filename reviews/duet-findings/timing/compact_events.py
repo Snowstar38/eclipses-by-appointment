@@ -1,9 +1,12 @@
 """Per-eclipse times from TESS's full-frame cubes for the catalogue rows whose Gaia DR4 outer orbit is compact (outer period
 under twenty eclipse periods) and that no timing here has followed eclipse by eclipse: R1485 (TIC 357041465, 4.800 d; DR4
 Orbital 78.59 d, i 91 +- 6 deg), R902 (TIC 292951454, 4.578 d; Orbital 47.73 d, i 75.5 +- 8.1 deg) and R1026 (TIC 155675618,
-3.238 d; AstroSpectroSB1 58.38 d, e 0.33, i 93.4 +- 1.9 deg, significance 33). The method is r1155_events.py's: each sector's
+3.238 d; AstroSpectroSB1 58.38 d, e 0.33, i 93.4 +- 1.9 deg, significance 33), R2102 (TIC 60551295, 13.343 d; Orbital
+363.50 d, i 99 +- 6 deg, significance 11.1) and R2964 (TIC 62321464, 3.698 d; DR4 outer period 99.35 d from the house's
+census, significance 16.1). The method is r1155_events.py's: each sector's
 3x3 cube light curve (cube_retime.cube_lc), windows centred on the dip itself, one trapezoid per eclipse kind and camera, each
-eclipse's centre fitted with that shape held. The primary epoch and the secondary's phase are found on the first sector by
+eclipse's centre fitted with that shape held; a kind whose trapezoid on a camera is under 2 ppt deep, and an event with no
+finite error, is not timed. The primary epoch and the secondary's phase are found on the first sector by
 folding at the tabled period (deepest 2-h bin; deepest bin more than 0.15 in phase from it). An event more than 60 min from
 the median of its kind's events within two cycles is a window centred on the wrong dip and is dropped, worst first. Light
 curves are cached in cube-lc-cache/ (not in the repo).
@@ -22,9 +25,11 @@ sys.argv = argv
 from additions_dec20_secondaries import trap  # noqa: E402
 CFG = {'R1485': (179.566042, -78.577528, 4.799513, [11, 12, 38, 39, 65, 66, 93]),
        'R902': (107.654329, 2.508532, 4.5779489, [7, 33, 87, 111]),
-       'R1026': (281.689289, -25.885927, 3.237947, [92])}
+       'R1026': (281.689289, -25.885927, 3.237947, [92]),
+       'R2102': (112.796968, -45.555171, 13.3430761, [35, 8, 61, 87, 89]),   # folded on 35: sector 8's gap hides a secondary
+       'R2964': (79.64676, 24.589503, 3.69784208, [43, 44, 45, 71])}
 HW, OUT = 0.45, 0.17
-CACHE = os.path.join(HERE, 'cube-lc-cache')
+CACHE = os.environ.get("CUBE_CACHE", os.path.join(HERE, "cube-lc-cache"))
 RA = DEC = P = T0 = PH2 = None
 
 
@@ -96,8 +101,11 @@ def main(name):
                 xs = np.concatenate([w['x'] - b.x[0] for w, b in zip(g, cen)]); ys = np.concatenate([w['y'] for w in g])
                 sh = least_squares(lambda p: trap(xs, *p) - ys, sh).x; sh[0] = 0.0
             print(f'  {kind} camera {cam}: {len(g)} eclipses, trapezoid depth {sh[1]*1e3:.1f} ppt, T14 {sh[2]*24:.2f} h, ingress {sh[3]*24:.2f} h')
+            if sh[1] < 0.002:   # a kind this shallow on a camera is noise, not an eclipse (R2964's secondaries)
+                print(f'  {kind} camera {cam}: depth {sh[1]*1e3:.1f} ppt, under 2 ppt: not timed'); continue
             for w, b in zip(g, cen):
                 jj = float((b.jac.T @ b.jac)[0, 0]); err = np.std(b.fun)/np.sqrt(jj)*1440 if jj > 0 else np.inf
+                if not np.isfinite(err): continue
                 rows.append(dict(kind=kind, sector=w['sector'], cycle=w['cycle'], btjd=w['c'] + b.x[0], err_min=err, camera=cam,
                                  depth=sh[1]))
     rows.sort(key=lambda r: r['btjd'])

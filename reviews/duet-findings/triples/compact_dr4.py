@@ -4,6 +4,10 @@ orbit's node about the line of sight free in steps (OUTER_NODE: 0 is coplanar pr
 step is the mutual inclination when both are edge-on).
   R1026 (TIC 155675618; 3.238 d; sector 92 only): DR4 AstroSpectroSB1 P 58.383 +- 0.027 d, e 0.329 +- 0.027,
         omega 213.4 +- 6.3, T_peri -27.75 +- 0.94 d from 2016.0, i 93.4 +- 1.9, a0 0.513 +- 0.015 mas, parallax 6.568 mas.
+  R2102 (TIC 60551295; 13.343 d; sectors 35, 61, 87, 89): DR4 Orbital P 363.50 +- 0.43 d, e 0.151 +- 0.023,
+        omega 86.2 +- 8.0, T_peri -99.5 +- 7.2 d, i 99.3 +- 6.3, a0 0.797 +- 0.072 mas, parallax 3.892 mas.
+  R2964 (TIC 62321464; 3.698 d; primaries in sectors 43-45 and 71): the house's census of new DR4 outer solutions gives
+        P 99.354 d, e 0.284, significance 16.1, and no further elements here.
   R1485 (TIC 357041465; 4.800 d; sectors 38, 39, 65, 66, 93): DR4 Orbital P 78.59 +- 0.23 d, e 0.21 +- 0.23,
         omega 190 +- 62, T_peri -21.0 +- 13.2 d, i 91.1 +- 6.1, a0 0.064 +- 0.007 mas, parallax 2.083 mas.
 Modes (python3 compact_dr4.py <row> <mode>):
@@ -13,8 +17,10 @@ Modes (python3 compact_dr4.py <row> <mode>):
   forecast  (R1026) every fixed-mode solution within chi2 4 of the best, its primaries in TESS sector 116 (nominal BTJD
           4492-4519; tess-point puts R1026 in 92, 116, 133 and 134) against the two-body pair carried forward, and its outer
           conjunctions with the third body in front;
-  limit   (R902) DR4's period held, e2, omega, the outer phase and the pair free (8 starts over e2 0-0.6 and the outer
+  limit   (R902, R2964) DR4's period held, e2, omega, the outer phase and the pair free (8 starts over e2 0-0.6 and the outer
           phase) at each third mass on a grid and node 0 and 180 deg: the least chi2 each third mass allows;
+  joint   (R2102) all nine parameters free with DR4's P, e, T_peri and omega (mod 180 deg) as Gaussian priors, at the
+          nodes in NODES (default 180), 6 starts each from the free run's best at that node and from DR4's elements;
   free    all nine parameters free (DR4 as the start only), 6 starts each from the best fixed solution at that node (or the
           best node) and, where an earlier free run's best exists, from it; at the best node, 0 deg and any listed in the
           environment variable NODES; reports the outer orbit each finds against DR4's. R1485's free run was made
@@ -37,6 +43,10 @@ DR4S = {
                   a0=0.06354, ea0=0.00696, plx=2.08275),
     'R902': dict(P=47.73367, eP=0.15917, e=0.17582, ee=0.25846, w=144.881, ew=79.012, Tp=389.0 - 4.55726, eTp=9.84024,
                  a0=0.23587, ea0=0.04135, plx=2.15861),
+    'R2102': dict(P=363.50417, eP=0.42726, e=0.15098, ee=0.02323, w=86.214, ew=7.980, Tp=389.0 - 99.52755, eTp=7.19527,
+                  a0=0.79675, ea0=0.07198, plx=3.89205),
+    # R2964: only the period and eccentricity of the house's census of new DR4 outer solutions (significance 16.1); limit mode only
+    'R2964': dict(P=99.3539, eP=None, e=0.283786, ee=None, w=None, ew=None, Tp=None, eTp=None, a0=None, ea0=None, plx=2.30645),
 }
 DR4 = DR4S[ROW]
 NF = int(os.environ.get('NFEV', 150))
@@ -104,25 +114,62 @@ def lim_job(a):
     return node, m3, 2*r.cost
 
 
+def resid_joint(p):
+    r = E.resid(p); o = outer(p)
+    if o is None or not np.all(np.isfinite(r)): return np.full(len(E.TOB) + 4, 1e3)
+    dw = ((o['w'] - DR4['w'] + 90) % 180) - 90
+    return np.r_[r, (o['P'] - DR4['P'])/DR4['eP'], (o['e'] - DR4['e'])/DR4['ee'], (o['Tp'] - DR4['Tp'])/DR4['eTp'], dw/DR4['ew']]
+
+
+def joint_job(a):
+    node, p0 = a; E.OUTER_NODE = math.radians(node)
+    try: r = least_squares(resid_joint, np.clip(p0, np.array(E.LO) + 1e-9, np.array(E.HI) - 1e-9), bounds=(E.LO, E.HI), x_scale=E.XS, max_nfev=NF*2)
+    except Exception: return node, None, None
+    return node, 2*r.cost, list(r.x)
+
+
 def main():
     out = {}
-    m3d = dark_m3()
-    print(f'{ROW}: {len(E.TOB)} eclipse times ({(E.KIND == "P").sum()} P, {(E.KIND == "S").sum()} S), sectors {sorted(set(E.SEC.tolist()))}; '
-          f'pair {E.M1} + {E.M2} Msun; DR4 P {DR4["P"]:.3f} d, e {DR4["e"]:.3f}, omega {DR4["w"]:.1f}, T_peri BTJD {DR4["Tp"]:.2f}; '
-          f'dark third body from DR4\'s photocentre orbit: m3 {m3d:.3f} Msun')
+    m3d = dark_m3() if DR4['a0'] is not None else None
+    head = (f'{ROW}: {len(E.TOB)} eclipse times ({(E.KIND == "P").sum()} P, {(E.KIND == "S").sum()} S), sectors {sorted(set(E.SEC.tolist()))}; '
+            f'pair {E.M1} + {E.M2} Msun; DR4 P {DR4["P"]:.3f} d, e {DR4["e"]:.3f}')
+    if DR4['Tp']: head += f', omega {DR4["w"]:.1f}, T_peri BTJD {DR4["Tp"]:.2f}'
+    print(head + '; ' + (f'dark third body from DR4\'s photocentre orbit: m3 {m3d:.3f} Msun' if m3d else 'no DR4 photocentre size here'))
     c2, x2 = E.two_body(); out['two_body'] = dict(chi2=c2, x=[float(v) for v in x2])
     print(f'two bodies (Keplerian pair): chi2 {c2:.1f} for {len(E.TOB)} times ({len(E.TOB) - 4} dof)', flush=True)
-    if MODE == 'limit':
+    if MODE == 'joint':
+        fr = json.load(open(os.path.join(HERE, f'{ROW.lower()}-dr4-free.json')))['free']
+        nodes = [int(v) for v in os.environ.get('NODES', '180').split(',') if v]
+        rng = np.random.default_rng(13); jobs = []
+        for node in nodes:
+            fb = [z for z in fr if z['node'] == node]
+            for i in range(6):
+                if fb and i % 2 == 0: p0 = np.array(fb[0]['x']); p0[7] += 0.3*rng.normal()*(i > 0)
+                else:
+                    br = 'pair' if i % 4 == 1 else 'third'
+                    p0 = np.array(list(x2[:4]) + outer_params(br) + [math.log10(m3d)]); p0[8] += 0.1*rng.normal()
+                jobs.append((node, p0))
+        with mp.Pool(4) as pool: rr = pool.map(joint_job, jobs)
+        out['joint'] = []
+        for node in nodes:
+            c, x = min([(c, x) for n, c, x in rr if n == node and c is not None], key=lambda z: z[0])
+            E.OUTER_NODE = math.radians(node); o = outer(x); ct = float(np.sum(E.resid(x)**2))
+            print(f"  node {node:3d}: total {c:.1f}, times chi2 {ct:.1f} for {len(E.TOB)}; P2 {o['P']:.2f} d (DR4 {DR4['P']:.2f}), e2 {o['e']:.3f} "
+                  f"(DR4 {DR4['e']:.3f}), omega3 {o['w']:.1f} (DR4 {DR4['w']:.1f} mod 180), T_peri {o['Tp']:.1f} (DR4 {DR4['Tp']:.1f}), "
+                  f"m3 {o['m3']:.3f} Msun, dark-third photocentre {o['a0']:.3f} mas (DR4 {DR4['a0']:.3f})", flush=True)
+            out['joint'].append(dict(node=node, total=c, times_chi2=ct, x=[float(v) for v in x], **o))
+    elif MODE == 'limit':
+        M3GRID = (0.05, 0.1, 0.2, 0.4) + ((m3d,) if m3d else (0.8,))
         rng = np.random.default_rng(7); jobs = []
         for node in (0, 180):
-            for m3 in (0.05, 0.1, 0.2, 0.4, m3d):
+            for m3 in M3GRID:
                 for i in range(8):
                     e2 = 0.6*i/7; w = rng.uniform(-math.pi, math.pi); l2 = rng.uniform(-math.pi, math.pi)
                     jobs.append((node, m3, list(x2[:4]) + [DR4['P'], math.sqrt(e2)*math.cos(w), math.sqrt(e2)*math.sin(w), l2, math.log10(m3)]))
         with mp.Pool(4) as pool: rr = pool.map(lim_job, jobs)
         out['limit'] = []
         for node in (0, 180):
-            for m3 in (0.05, 0.1, 0.2, 0.4, m3d):
+            for m3 in M3GRID:
                 c = min(r[2] for r in rr if r[0] == node and r[1] == m3)
                 print(f'  node {node:3d}: m3 {m3:.3f} Msun{" (dark third from DR4 a0)" if m3 == m3d else ""}: least chi2 {c:.1f} '
                       f'for {len(E.TOB)} times', flush=True)

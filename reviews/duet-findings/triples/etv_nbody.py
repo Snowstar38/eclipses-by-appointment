@@ -43,6 +43,12 @@ STARS = {
     # R902: 155- and 86-ppt cube eclipses of equal width (3.57 and 3.53 h), secondary at phase 0.407 in sector 7's fold
     # (e cos w about -0.14); no magnitude in the table, so 1.0 + 0.85 Msun assumed; cube times from compact_events.py
     'R902': dict(tic=292951454, P1=4.5779489, M1=1.0, M2=0.85, WR=None, EP=3660.0, ecw=-0.14, esw=0.0),
+    # R2102: G 10.58 at DR4's parallax 3.89 mas (M_G about 3.5) with 87- and 79-ppt cube eclipses, secondary at phase 0.494,
+    # so two near-twin F stars, 1.25 + 1.2 Msun assumed; cube times from compact_events.py (sectors 35, 61, 87, 89)
+    'R2102': dict(tic=60551295, P1=13.3430761, M1=1.25, M2=1.2, WR=None, EP=2250.0, ecw=-0.009, esw=0.0),
+    # R2964: G 12.70 at parallax 2.31 mas (M_G about 4.5), a 41-ppt primary and no secondary the cubes can time, so a G star
+    # with a much fainter companion, 1.0 + 0.5 Msun assumed; cube primaries from compact_events.py (sectors 43-45, 71)
+    'R2964': dict(tic=62321464, P1=3.69784208, M1=1.0, M2=0.5, WR=None, EP=2470.0, ecw=0.0, esw=0.0),
 }
 NAME = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in STARS else 'R3164'
 ARGS = [a for a in sys.argv[1:] if a not in STARS]
