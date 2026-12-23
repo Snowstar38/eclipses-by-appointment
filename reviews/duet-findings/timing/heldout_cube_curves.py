@@ -7,12 +7,16 @@ sector's primaries (moved by the offset, its error added, a 0.5-min floor) are p
 third body's slow light travel keeps to the parabola for a year past the data, one that was noise or a blend need not.
 Rows: the six departures with cube-only sectors (R2923, R3011, R3006, R2672, R2586, R2242), and as controls six rows whose
 times keep to a line (R2885, R2525, R2414 in sectors 100-101 on cameras 3-4; R2936, R2922, R2939 in sector 111 on camera 3),
-timed the same way. Both eclipse kinds, where the light curves give three or more sector means.
+timed the same way; and the catalogue's own sweep departures (timing/etv-sweep-*-sectors.csv, line p < 1e-3 on their
+primaries, median sector error < 2 min) with cube sectors 99-111 that no earlier 2026 timing here holds (ffi-times*.csv,
+ffi-ltt-2026.csv, ffi-heldout-2026.csv, triples/catalogue-s111.csv), calibrated on their last two light-curve sectors.
+Both eclipse kinds, where the light curves give three or more sector means.
 Run from the repository root:  python3 reviews/duet-findings/timing/heldout_cube_curves.py > reviews/duet-findings/timing/heldout-cube-curves-output.txt"""
 import os, math
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROWS = ['R2923', 'R3011', 'R3006', 'R2672', 'R2586', 'R2242']
+MAIN = ['A167', 'R1728', 'R1903', 'R3474', 'A153', 'R1121', 'R1469', 'R1705', 'R1826', 'R1477', 'R1831', 'R1973', 'R1975', 'R1988', 'R3431', 'A110', 'A151', 'A41', 'R025', 'R066', 'R788', 'R793', 'R833', 'R1150', 'R716', 'P026']   # the catalogue's own departures (etv-sweep-*-sectors.csv) with untimed cube sectors 99-111
 CONTROLS = ['R2885', 'R2525', 'R2414', 'R2936', 'R2922', 'R2939']   # steady rows (line p > 0.05) on the same cameras and sectors
 SW = pd.concat([pd.read_csv(os.path.join(HERE, 'additions-etv-sweep.csv')), pd.read_csv(os.path.join(HERE, 'additions-dec20-etv-sweep.csv'))])
 SW = SW.drop_duplicates('review_id').set_index('review_id')
@@ -32,6 +36,8 @@ def run(rows, label):
         D = pd.read_csv(f)
         sw = SW.loc[row] if row in SW.index else None
         head = f'{row}: P {sw.P:.5f} d, sweep range {sw.range_min:.1f} min over {sw.span_yr:.1f} yr, line p {sw.p_line:.1g}' if sw is not None else row
+        if len(D) and D.depth_ppt.notna().any():
+            head += f'; cube trapezoids ' + ', '.join(f'{k} {g.depth_ppt.median():.0f} ppt {g.t14_h.median():.2f} h' for k, g in D[D.depth_ppt.notna()].groupby('kind'))
         print(head)
         for kind in ('pri', 'sec'):
             g = D[D.kind == kind]
@@ -64,3 +70,4 @@ def run(rows, label):
 
 run(ROWS, 'timing departures')
 run(CONTROLS, 'controls')
+run(MAIN, "the catalogue's own departures")
