@@ -9,7 +9,8 @@ cube sectors are put on the light curves' scale with that offset (its error adde
   cube    : cube means only (no offset needed; sector 13 has no cube primary).
 Models: a line; a line + DR4's light-travel curve at k = 1 and at k free (k scales the photocentre orbit: k > 1 a pair
 moving further than the light centre, k < 0 a luminous third star); a line + DR4's curve with its periastron time free;
-a line + circular light travel on a grid of outer periods 600-6,000 d. Errors get a 0.5-min floor.
+a line + circular light travel on a grid of outer periods 600-6,000 d; and that circular term together with DR4's curve
+(k = 1 held, and k free), for a fourth body beside DR4's: does DR4's orbit belong to the eclipsing pair? Errors get a 0.5-min floor.
 Run from the repository root:  python3 reviews/duet-findings/triples/r3091_ltt.py > reviews/duet-findings/triples/r3091-ltt-output.txt"""
 import os, sys, math
 import numpy as np, pandas as pd
@@ -68,6 +69,18 @@ for name, (t, y, s, secs) in sets.items():
     print(f'  circular light travel (line + sinusoid, {len(t) - 4} dof): best P3 {prof[i, 0]:.0f} d chi2 {cm:.1f}, half-amplitude '
           f'{prof[i, 2]:.1f} min; within chi2 +4: {ok[:, 0].min():.0f}-{ok[:, 0].max():.0f} d (half-amplitude {ok[:, 2].min():.1f}-{ok[:, 2].max():.1f} min); '
           f'at DR4\'s {cen["P_out"]:.0f} d: chi2 {np.interp(cen["P_out"], prof[:, 0], prof[:, 1]):.1f}')
+    for lab, kfix in (('k = 1 held', 1.0), ('k free', None)):
+        bb = (np.inf, 0, 0, 0)
+        for P3 in grid:
+            for ph in np.arange(0, 1, 0.01):
+                sn = np.sin(2*np.pi*(t/P3 - ph))
+                if kfix is None:
+                    cc, chi, _ = wls(np.column_stack([X0, sn, L]), y, s); kk = cc[-1]
+                else:
+                    cc, chi, _ = wls(np.column_stack([X0, sn]), y - kfix*L, s); kk = kfix
+                if chi < bb[0]: bb = (chi, P3, kk, ph)
+        print(f'  circular term plus DR4 curve, {lab}: best chi2 {bb[0]:.1f} at P3 {bb[1]:.0f} d, k {bb[2]:+.2f} '
+              f'(without DR4 curve {cm:.1f})')
     seg = [(a, b) for a, b in ((600, 1500), (1500, 2500), (2500, 4000), (4000, 6000))]
     print('  by outer-period range, best chi2: ' + '; '.join(f'{a}-{b} d {prof[(prof[:, 0] >= a) & (prof[:, 0] <= b), 1].min():.1f}' for a, b in seg))
     # what the half-amplitude means for the pair's orbit about the triple's centre
