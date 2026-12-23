@@ -1,6 +1,6 @@
 """R1155 (TIC 412945441, Gaia DR3 6064395523066141568): its 17 TESS eclipse times (timing/r1155-events.csv) against
 Gaia DR4's Orbital solution (P 218.150 +- 0.353 d, e 0.264 +- 0.044, omega 330.9 +- 12.1 deg, T_peri -64.73 +- 7.27 d
-from 2016.0, i 90.9 +- 1.3 deg, a0 0.383 +- 0.010 mas at parallax 2.158 mas, significance 37.6;
+from J2017.5 = BTJD 936.875, i 90.9 +- 1.3 deg, a0 0.383 +- 0.010 mas at parallax 2.158 mas, significance 37.6;
 triples/dr4-older-outer-orbits.csv), with etv_nbody.py's coplanar edge-on three-body model (pair 1.3 + 1.2 Msun held; third mass allowed up to 5 Msun).
   times    all nine parameters free, started from DR4's outer orbit on both omega branches (the tertiary's omega = DR4's
            or DR4's + 180 deg; an astrometric orbit's omega carries that ambiguity for the timing) and from etv_nbody's
@@ -18,8 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 argv = sys.argv; sys.argv = ['etv_nbody.py', 'R1155']
 import etv_nbody as E  # noqa: E402
 sys.argv = argv
-DR4 = dict(P=218.14967, eP=0.35298, e=0.26420, ee=0.04383, w=330.875, ew=12.074, Tp=389.0 - 64.73237, eTp=7.2704,
-           a0=0.38261, ea0=0.01018, plx=2.15825)   # Tp in BTJD (Gaia's reference epoch J2016.0 = BTJD 389.0)
+DR4 = dict(P=218.14967, eP=0.35298, e=0.26420, ee=0.04383, w=330.875, ew=12.074, Tp=936.875 - 64.73237, eTp=7.2704,
+           a0=0.38261, ea0=0.01018, plx=2.15825)   # Tp in BTJD (DR4's reference epoch J2017.5 = BTJD 936.875)
 NF = int(os.environ.get('NFEV', 200))
 E.HI[8] = 0.7   # log m3 up to 5 Msun (etv_nbody's 2.5-Msun cap is reached by the times-only fit)
 
@@ -81,11 +81,15 @@ def show(tag, r):
 
 if __name__ == '__main__':
     base = json.load(open(os.path.join(HERE, 'r1155-nbody-best.json')))['p']
+    # the previous run's two best solutions of each mode are started from too (r1155-dr4.json, if present), so a rerun keeps
+    # the times-only 225-d basin that random starts about DR4's orbit can miss
+    _pf = os.path.join(HERE, 'r1155-dr4.json'); PREV = json.load(open(_pf)) if os.path.exists(_pf) else {}
     rng = np.random.default_rng(3); out = {}
     print(f'R1155: {len(E.TOB)} eclipse times; DR4 outer orbit P {DR4["P"]:.2f} d, e {DR4["e"]:.3f}, omega {DR4["w"]:.1f}, T_peri BTJD {DR4["Tp"]:.1f}')
     for mode, f in (('times', E.resid), ('joint', resid_joint)):
         print(f'{mode} fits:')
-        jobs = [(start(br, rng, base), mode, br) for br in (0, 1) for k in range(12)] + [(np.array(base), mode, 'profile')]
+        jobs = [(start(br, rng, base), mode, br) for br in (0, 1) for k in range(12)] + [(np.array(base), mode, 'profile')] + \
+               [(np.array(z['x']), mode, 'previous') for z in PREV.get(mode, [])[:2]]
         with mp.Pool(4) as pool: rr = pool.map(job, jobs)
         res = [(2*r.cost, br, r) for (r, br) in rr if r is not None]
         res.sort(key=lambda z: z[0])

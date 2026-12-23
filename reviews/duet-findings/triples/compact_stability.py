@@ -31,7 +31,7 @@ def load(name):
             m = importlib.import_module('r1732_nbody'); return m.build(J('r1732-nbody-best.json')['p']), 'r1732-nbody-best.json'
         if name in ('R3164', 'R3124', 'R2215', 'R1155'):
             sys.argv = ['x', name]; m = importlib.import_module('etv_nbody'); importlib.reload(m)
-            if name == 'R1155': p, lab = J('r1155-dr4.json')['times'][0]['x'], 'r1155-dr4.json times-only best'
+            if name == 'R1155': p, lab = J('r1155-gaia.json')['1.0_1.0']['x'], 'r1155-gaia.json (times + Gaia priors, pair 1.3 + 1.2)'
             elif name == 'R3164': p, lab = J('r3164-joint-coplanar.json')['joint']['p'], 'r3164-joint-coplanar.json joint (times + RVs + DR4 priors)'
             elif name == 'R3124': p, lab = J('r3124-joint-best.json')['p'], 'r3124-joint-best.json (long-period family edge)'
             else: p, lab = J('r2215-nbody-best.json')['p'], 'r2215-nbody-best.json'
