@@ -14,8 +14,8 @@ Modes (python3 compact_dr4.py <row> <mode>):
   fixed   DR4's P, e, T_peri and omega held exactly, on both omega branches (the third body's omega = DR4's + 180 deg, as if
           DR4 measured the pair, or = DR4's, as if it measured the third star); the pair and log m3 free; for every node
           step 0-330 deg (30-deg steps), and with m3 also held at the dark-third value DR4's photocentre gives;
-  forecast  (R1026) every fixed-mode solution within chi2 4 of the best, its primaries in TESS sector 116 (nominal BTJD
-          4492-4519; tess-point puts R1026 in 92, 116, 133 and 134) against the two-body pair carried forward, and its outer
+  forecast  (R1026) every fixed-mode solution within chi2 4 of the best, its primaries in the row's next TESS sector
+          (R1026: sector 116, nominal BTJD 4492-4519; tess-point) against the two-body pair carried forward, and its outer
           conjunctions with the third body in front;
   limit   (R902, R2964) DR4's period held, e2, omega, the outer phase and the pair free (8 starts over e2 0-0.6 and the outer
           phase) at each third mass on a grid and node 0 and 180 deg: the least chi2 each third mass allows;
@@ -177,17 +177,17 @@ def main():
     elif MODE == 'forecast':
         fx = json.load(open(os.path.join(HERE, f'{ROW.lower()}-dr4-fixed.json')))['fixed']
         ok = {k: v for k, v in fx.items() if v['x'] is not None}
-        cb = min(v['chi2'] for v in ok.values()); W = (4492.0, 4519.0)
+        cb = min(v['chi2'] for v in ok.values()); W = {'R1026': (4492.0, 4519.0)}[ROW]
         sim2 = E.build(x2); ref = [z[0] for t0 in np.arange(*W, 2.0) for z in E.conj(sim2, t0, t0 + 2.0) if z[1] == 'P']
-        print(f'two-body primaries in sector 116: {len(ref)}, first BTJD {ref[0]:.4f}')
+        print(f'two-body primaries in BTJD {W[0]:.0f}-{W[1]:.0f}: {len(ref)}, first BTJD {ref[0]:.4f}')
         out['forecast'] = {}
         for k in sorted(ok, key=lambda k: ok[k]['chi2']):
             if ok[k]['chi2'] > cb + 4: continue
             x = ok[k]['x']; E.OUTER_NODE = math.radians(int(k.split('|')[0])); sim = E.build(x)
             ev = [z[0] for t0 in np.arange(*W, 2.0) for z in E.conj(sim, t0, t0 + 2.0) if z[1] == 'P']
             d = [(t - min(ref, key=lambda r: abs(r - t)))*1440 for t in ev]
-            print(f'  {k} (chi2 {ok[k]["chi2"]:.1f}, e1 {x[1]**2 + x[2]**2:.3f}, m3 {10**x[8]:.2f}): s116 primaries {min(d):+.1f} to {max(d):+.1f} min '
-                  f'from the two-body pair; first BTJD {ev[0]:.4f}', flush=True)
+            print(f'  {k} (chi2 {ok[k]["chi2"]:.1f}, e1 {x[1]**2 + x[2]**2:.3f}, m3 {10**x[8]:.2f}): primaries {min(d):+.1f} to {max(d):+.1f} min '
+                  f'from the two-body pair; ' + ', '.join(f'{t:.4f}' for t in ev), flush=True)
             out['forecast'][k] = dict(chi2=ok[k]['chi2'], s116_primaries=ev, offset_min=d)
     elif MODE == 'fixed':
         jobs = [(n, br, x2, None) for n in NODES for br in ('pair', 'third')] + \
