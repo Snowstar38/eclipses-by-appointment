@@ -1,6 +1,6 @@
 """Build the master table of every accepted eclipsing system.
 
-Writes catalogue/systems-table.csv (one row per accepted system, 3,675 rows at
+Writes catalogue/systems-table.csv (one row per accepted system, 4,030 rows at
 the time of writing) and catalogue/systems-table.pdf (the same table, landscape,
 with a header page). Every value is copied from a file already in this
 repository; nothing is queried online and nothing is imputed. Where the
@@ -91,6 +91,7 @@ METHOD = {
     'Gaia DR4 spectroscopic-orbit period fold': 'Gaia-orbit period fold',
     'Archival photometric screening of short Gaia spectroscopic orbits': 'Gaia-orbit period fold',
     'conjunction_windows': 'Appointment windows',
+    'Gaia DR4 spectroscopic conjunction windows': 'Appointment windows',
     'Gaia spectroscopic conjunction windows': 'Appointment windows',
     'Faint-band conjunction and raw-event screening': 'Appointment windows',
     'Gaia epoch photometry at spectroscopic conjunctions': 'Appointment windows',
@@ -105,7 +106,7 @@ METHOD = {
 METHOD_DETAIL_FIX = {'conjunction_windows': 'Gaia spectroscopic conjunction windows (G 11-11.5, P 20-60 d)'}
 
 CATEGORY_TEXT = [
-    ('Appointment windows', 'A Gaia DR3 spectroscopic orbit predicts when an eclipse can happen (the conjunctions); TESS (or Gaia epoch photometry) is checked at those times. Includes the faint-band conjunction and raw-event screen.'),
+    ('Appointment windows', 'A Gaia DR3 or DR4 spectroscopic orbit predicts when an eclipse can happen (the conjunctions); TESS (or Gaia epoch photometry) is checked at those times. Includes the faint-band conjunction and raw-event screen.'),
     ('Gaia-orbit period fold', 'TESS light curves of stars with a Gaia DR3 or DR4 spectroscopic orbit are folded on the Gaia period and searched for repeating dips.'),
     ('Edge-on Gaia astrometric orbit', 'Stars whose Gaia DR3 astrometric orbit is close to edge-on, searched for eclipses.'),
     ('Period-free dip screening', 'Repeated dips found without assuming a period (mixed-method harvest), then followed up individually.'),
@@ -202,7 +203,7 @@ for f in iglob('reviews/**/gaia-nss.json'):
         if isinstance(x, dict):
             add_nss(x.get('source_id'), x.get('period'), x.get('eccentricity'), x.get('nss_solution_type'), x.get('semi_amplitude_primary'), f)
 for f in iglob('**/*.csv'):
-    if f.startswith(('reviews/2026-12-20-orbit-recheck/', 'reviews/2026-12-20-next-400/', 'reviews/2026-12-20-next-400-second-look/', 'reviews/2026-12-20-second-look-screen/')) or 'release-sha256' in f or f.startswith('catalogue/') or 'dr4' in f.lower():
+    if f.startswith(('reviews/2026-12-20-orbit-recheck/', 'reviews/2026-12-20-next-400/', 'reviews/2026-12-20-next-400-second-look/', 'reviews/2026-12-20-second-look-screen/', 'reviews/2026-12-23-long-appointments/', 'reviews/duet-findings/gaia-geometry/epoch-acceleration-short-orbit-controls')) or 'release-sha256' in f or f.startswith('catalogue/') or 'dr4' in f.lower():
         continue
     try:
         with open(f, encoding='utf-8-sig', errors='replace', newline='') as fh:
@@ -224,6 +225,8 @@ gve = {r['review_id']: r for r in rows('reviews/duet-findings/gaia-geometry/gaia
 # ---------------------------------------------------------------- photometry, keyed by TIC
 tmag, gmag = {}, {}
 for f, tk, col, store in [
+    ('reviews/2026-12-23-long-appointments/host-stars.csv', 'tic', 'tess_mag', tmag),
+    ('reviews/2026-12-23-long-appointments/host-stars.csv', 'tic', 'gaia_g_mag', gmag),
     ('reviews/2026-12-20-second-look-screen/host-stars.csv', 'tic', 'tess_mag', tmag),
     ('reviews/2026-12-20-second-look-screen/host-stars.csv', 'tic', 'gaia_g_mag', gmag),
     ('reviews/2026-12-20-orbit-recheck/host-stars.csv', 'tic', 'tess_mag', tmag),
@@ -299,7 +302,7 @@ for f, pk in [('reviews/2026-11-22-eclipse-review/host-stars.csv', 'adopted_peri
               ('reviews/2026-11-24-fable-shortlist/host-stars.csv', 'period_days'),
               ('reviews/2026-11-24-mixed-method-154/host-stars.csv', 'period_days'),
               ('reviews/2026-12-06-dr4-orbit-fold/host-stars.csv', 'period_days'),
-              ('reviews/2026-12-13-dr4-orbit-fold/host-stars.csv', 'period_days'), ('reviews/2026-12-18-eclipse-review/host-stars.csv', 'period_days'), ('reviews/2026-12-19-dr4-adjudication/host-stars.csv', 'period_days'), ('reviews/2026-12-20-orbit-recheck/host-stars.csv', 'period_days'), ('reviews/2026-12-20-second-look-screen/host-stars.csv', 'period_days')]:
+              ('reviews/2026-12-13-dr4-orbit-fold/host-stars.csv', 'period_days'), ('reviews/2026-12-18-eclipse-review/host-stars.csv', 'period_days'), ('reviews/2026-12-19-dr4-adjudication/host-stars.csv', 'period_days'), ('reviews/2026-12-20-orbit-recheck/host-stars.csv', 'period_days'), ('reviews/2026-12-20-second-look-screen/host-stars.csv', 'period_days'), ('reviews/2026-12-23-long-appointments/host-stars.csv', 'period_days')]:
     for x in rows(f):
         HOST_TABLES[x['review_id']] = (x, pk, f)
 
@@ -454,7 +457,7 @@ PRIOR = {
 NOV24_PRIOR = {}
 for f in ['reviews/2026-11-24-expanded-search/host-stars.csv', 'reviews/2026-11-24-fable-paired-review/host-stars.csv',
           'reviews/2026-11-24-fable-shortlist/host-stars.csv', 'reviews/2026-11-24-mixed-method-154/host-stars.csv',
-          'reviews/2026-12-06-dr4-orbit-fold/host-stars.csv', 'reviews/2026-12-13-dr4-orbit-fold/host-stars.csv', 'reviews/2026-12-18-eclipse-review/host-stars.csv', 'reviews/2026-12-19-dr4-adjudication/host-stars.csv', 'reviews/2026-12-20-orbit-recheck/host-stars.csv', 'reviews/2026-12-20-second-look-screen/host-stars.csv']:
+          'reviews/2026-12-06-dr4-orbit-fold/host-stars.csv', 'reviews/2026-12-13-dr4-orbit-fold/host-stars.csv', 'reviews/2026-12-18-eclipse-review/host-stars.csv', 'reviews/2026-12-19-dr4-adjudication/host-stars.csv', 'reviews/2026-12-20-orbit-recheck/host-stars.csv', 'reviews/2026-12-20-second-look-screen/host-stars.csv', 'reviews/2026-12-23-long-appointments/host-stars.csv']:
     for x in rows(f):
         if x.get('prior_evidence'):
             NOV24_PRIOR[x['review_id']] = x['prior_evidence']
@@ -485,7 +488,7 @@ def build():
         elif rid in gve:
             v = gve[rid]
             gtype, gP, ge, gsrc = v['nss_type'], fmt(v['gaia_period_days'], 5), fmt(v['gaia_ecc'], 3), 'reviews/duet-findings/gaia-geometry/gaia-vs-eclipse.csv'
-        if rid in HOST_TABLES and HOST_TABLES[rid][2] in ('reviews/2026-12-20-orbit-recheck/host-stars.csv', 'reviews/2026-12-20-second-look-screen/host-stars.csv'):
+        if rid in HOST_TABLES and HOST_TABLES[rid][2] in ('reviews/2026-12-20-orbit-recheck/host-stars.csv', 'reviews/2026-12-20-second-look-screen/host-stars.csv', 'reviews/2026-12-23-long-appointments/host-stars.csv'):
             h, _, gsrc = HOST_TABLES[rid]
             gtype, gP, ge, gK = h['dr4_solution'], fmt(h['dr4_period_days'], 5), fmt(h['dr4_e'], 3), fmt(h['dr4_K1'], 2)
         m = measurements(a)
@@ -514,6 +517,8 @@ def build():
         cn = correction_note(rid)
         if cn:
             notes.append(cn)
+        if rid in HOST_TABLES and HOST_TABLES[rid][0].get('reference_eclipse') == 'shallower':
+            notes.append('Depth and duration in the primary columns describe the shallower eclipse, which sets the epoch')
         if rid in WRONG_HOST:
             notes.append(WRONG_HOST_NOTE)
         if rid in UNRECONCILED:
