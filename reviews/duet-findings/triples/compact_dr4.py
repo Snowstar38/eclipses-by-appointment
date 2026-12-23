@@ -3,11 +3,11 @@ timing/compact_events.py) against DR4's outer orbit, with etv_nbody.py's three-b
 orbit's node about the line of sight free in steps (OUTER_NODE: 0 is coplanar prograde, 180 deg coplanar retrograde, so the
 step is the mutual inclination when both are edge-on).
   R1026 (TIC 155675618; 3.238 d; sector 92 only): DR4 AstroSpectroSB1 P 58.383 +- 0.027 d, e 0.329 +- 0.027,
-        omega 213.4 +- 6.3, T_peri -27.75 +- 0.94 d from 2016.0, i 93.4 +- 1.9, a0 0.513 +- 0.015 mas, parallax 6.568 mas.
+        omega 213.4 +- 6.3, T_peri -27.75 +- 0.94 d from J2017.5 (BTJD 936.875), i 93.4 +- 1.9, a0 0.513 +- 0.015 mas, parallax 6.568 mas.
   R2102 (TIC 60551295; 13.343 d; sectors 35, 61, 87, 89): DR4 Orbital P 363.50 +- 0.43 d, e 0.151 +- 0.023,
         omega 86.2 +- 8.0, T_peri -99.5 +- 7.2 d, i 99.3 +- 6.3, a0 0.797 +- 0.072 mas, parallax 3.892 mas.
   R2260 (TIC 165597503; 10.665 d): DR4 Orbital P 406.70 +- 1.57 d, e 0.204 +- 0.048, omega 263.0 +- 12.4, T_peri +74.0 +- 14.1 d
-        from 2016.0, i 93.4 +- 1.9, a0 0.360 +- 0.011 mas, parallax 1.840 mas.
+        from J2017.5, i 93.4 +- 1.9, a0 0.360 +- 0.011 mas, parallax 1.840 mas.
   R2964 (TIC 62321464; 3.698 d; primaries in sectors 43-45 and 71): the house's census of new DR4 outer solutions gives
         P 99.354 d, e 0.284, significance 16.1, and no further elements here.
   R1485 (TIC 357041465; 4.800 d; sectors 38, 39, 65, 66, 93): DR4 Orbital P 78.59 +- 0.23 d, e 0.21 +- 0.23,
@@ -38,16 +38,17 @@ ROW = sys.argv[1]; MODE = sys.argv[2] if len(sys.argv) > 2 else 'fixed'
 argv = sys.argv; sys.argv = ['etv_nbody.py', ROW]
 import etv_nbody as E  # noqa: E402
 sys.argv = argv
+J2017_5 = 936.875   # DR4 t_periastron counts from J2017.5 = BTJD 936.875 (DR3's from J2016.0)
 DR4S = {
-    'R1026': dict(P=58.38261, eP=0.02674, e=0.32927, ee=0.02717, w=213.366, ew=6.348, Tp=389.0 - 27.74672, eTp=0.93684,
+    'R1026': dict(P=58.38261, eP=0.02674, e=0.32927, ee=0.02717, w=213.366, ew=6.348, Tp=J2017_5 - 27.74672, eTp=0.93684,
                   a0=0.51324, ea0=0.01533, plx=6.56797),
-    'R1485': dict(P=78.59044, eP=0.23112, e=0.20535, ee=0.23444, w=190.302, ew=61.778, Tp=389.0 - 20.96263, eTp=13.1654,
+    'R1485': dict(P=78.59044, eP=0.23112, e=0.20535, ee=0.23444, w=190.302, ew=61.778, Tp=J2017_5 - 20.96263, eTp=13.1654,
                   a0=0.06354, ea0=0.00696, plx=2.08275),
-    'R902': dict(P=47.73367, eP=0.15917, e=0.17582, ee=0.25846, w=144.881, ew=79.012, Tp=389.0 - 4.55726, eTp=9.84024,
+    'R902': dict(P=47.73367, eP=0.15917, e=0.17582, ee=0.25846, w=144.881, ew=79.012, Tp=J2017_5 - 4.55726, eTp=9.84024,
                  a0=0.23587, ea0=0.04135, plx=2.15861),
-    'R2102': dict(P=363.50417, eP=0.42726, e=0.15098, ee=0.02323, w=86.214, ew=7.980, Tp=389.0 - 99.52755, eTp=7.19527,
+    'R2102': dict(P=363.50417, eP=0.42726, e=0.15098, ee=0.02323, w=86.214, ew=7.980, Tp=J2017_5 - 99.52755, eTp=7.19527,
                   a0=0.79675, ea0=0.07198, plx=3.89205),
-    'R2260': dict(P=406.70380, eP=1.56662, e=0.20405, ee=0.04792, w=262.977, ew=12.393, Tp=389.0 + 74.04531, eTp=14.06859,
+    'R2260': dict(P=406.70380, eP=1.56662, e=0.20405, ee=0.04792, w=262.977, ew=12.393, Tp=J2017_5 + 74.04531, eTp=14.06859,
                   a0=0.36005, ea0=0.01074, plx=1.83988),
     # R2964: only the period and eccentricity of the house's census of new DR4 outer solutions (significance 16.1); limit mode only
     'R2964': dict(P=99.3539, eP=None, e=0.283786, ee=None, w=None, ew=None, Tp=None, eTp=None, a0=None, ea0=None, plx=2.30645),

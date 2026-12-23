@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 argv = sys.argv; sys.argv = ['etv_nbody.py', 'R1485']
 import etv_nbody as E  # noqa: E402
 sys.argv = argv
-DR4 = dict(P=78.59044, eP=0.23112, Tp=389.0 - 20.96263, eTp=13.1654, a0=0.06354, ea0=0.00696, plx=2.08275)
+DR4 = dict(P=78.59044, eP=0.23112, Tp=936.875 - 20.96263, eTp=13.1654, a0=0.06354, ea0=0.00696, plx=2.08275)
 SECTORS = {38: (2333.9, 2360.6), 39: (2361.8, 2389.7), 65: (3068.7, 3096.6), 66: (3097.7, 3124.2), 93: (3829.9, 3856.0)}
 d = json.load(open(os.path.join(HERE, 'r1485-dr4-free.json')))
 b = min(d['free'], key=lambda z: z['chi2']); x = b['x']; E.OUTER_NODE = math.radians(b['node'])

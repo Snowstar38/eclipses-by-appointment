@@ -1,6 +1,6 @@
 """R2586 (TIC 394578194, 5.84 d): its eclipse times with TESS's 2026 cube sectors 100-101, which jump +11 to +16 min
 after six years of sector means within +-3 min, against Gaia DR4's Orbital solution for the star (dr4-additions-outer-orbits.csv:
-P 2,304 +- 176 d, e 0.35, T_p BTJD 821.6 = 389.0 + t_periastron, omega 185.7, i 86.2, a0 2.30 mas at parallax 2.70 mas, so a
+P 2,304 +- 176 d, e 0.35, T_p BTJD 1369.5 = 936.875 + t_periastron (DR4 counts from J2017.5), omega 185.7, i 86.2, a0 2.30 mas at parallax 2.70 mas, so a
 photocentre light-travel half-amplitude of about 7 min) and against free light travel.
 Input: timing/r2586-cube-vs-lc.csv (timing/cube_vs_lc_sectors.py R2586 65,93,100,101): light-curve sector means for
 sectors 11-93 and cube means for 100-101 moved by each kind's cube-minus-light-curve offset (sectors 65 and 93), primaries
@@ -14,7 +14,7 @@ import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from dr4_outer_ltt import delay, wls
 G = pd.read_csv(os.path.join(HERE, 'dr4-additions-outer-orbits.csv')).set_index('row_id').loc['R2586']
-R = dict(P_out=float(G.period), e=float(G.eccentricity), t_peri_btjd=389.0 + float(G.t_periastron), omega=float(G.arg_periastron),
+R = dict(P_out=float(G.period), e=float(G.eccentricity), t_peri_btjd=936.875 + float(G.t_periastron), omega=float(G.arg_periastron),
          i=float(G.inclination), a0_mas=float(G.semi_major_axis), plx=float(G.parallax))
 D = pd.read_csv(os.path.join(HERE, '..', 'timing', 'r2586-cube-vs-lc.csv'))
 P = float(pd.read_csv(os.path.join(HERE, '..', '..', '..', 'catalogue', 'systems-table.csv')).set_index('row_id').loc['R2586', 'eclipse_period_d'])
