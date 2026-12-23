@@ -1,0 +1,74 @@
+coplanar, fixed LD: chi2 4449.7 for 4293 points (20 free + 2 linear per eclipse); formal errors scaled by chi2/dof
+       R1    1.0750 +- 0.0052
+       R2    1.0624 +- 0.0051
+        J    1.0323 +- 0.0038
+    delta    0.0529 +- 0.0182
+    L3_s8    0.4180 +- 0.0064
+   L3_s35    0.3517 +- 0.0046
+   L3_s62    0.3697 +- 0.0039
+   L3_s89    0.4321 +- 0.0042
+   L3_s99    0.5722 +- 0.0052
+  per eclipse: sector kind BTJD  shift(min)  chi2/N  model half-depth width (h)  model depth (no L3)
+     8 pri   1526.225   -2.17   0.91   3.840  0.337
+    35 pri   2265.544   -1.50   1.37   3.898  0.358
+    35 sec   2273.891   +2.23   0.95   3.005  0.368
+    62 pri   3004.576   -2.23   0.97   3.974  0.355
+    62 sec   2992.969   +0.77   1.02   2.928  0.364
+    62 sec   3013.525   +0.92   1.08   2.957  0.364
+    89 pri   3723.282   -1.53   0.95   4.090  0.339
+    89 pri   3743.789   -2.05   1.02   4.090  0.339
+    89 sec   3732.495   +1.96   1.11   2.870  0.349
+    99 pri   4051.811   -2.60   0.97   4.109  0.309
+    99 pri   4072.340   -1.53   1.15   4.109  0.309
+coplanar, shared linear LD free: chi2 4448.2 for 4293 points (21 free + 2 linear per eclipse); formal errors scaled by chi2/dof
+       R1    1.0724 +- 0.0064
+       R2    1.0549 +- 0.0076
+        J    1.0312 +- 0.0040
+    delta    0.0738 +- 0.0240
+       u1    0.4502 +- 0.0649
+    L3_s8    0.4032 +- 0.0119
+   L3_s35    0.3373 +- 0.0109
+   L3_s62    0.3550 +- 0.0110
+   L3_s89    0.4166 +- 0.0117
+   L3_s99    0.5551 +- 0.0129
+  per eclipse: sector kind BTJD  shift(min)  chi2/N  model half-depth width (h)  model depth (no L3)
+     8 pri   1526.225   -2.18   0.90   3.840  0.337
+    35 pri   2265.544   -1.47   1.37   3.907  0.358
+    35 sec   2273.891   +2.27   0.94   2.986  0.368
+    62 pri   3004.576   -2.24   0.97   3.974  0.354
+    62 sec   2992.969   +0.75   1.02   2.928  0.365
+    62 sec   3013.525   +0.94   1.08   2.947  0.365
+    89 pri   3723.282   -1.56   0.95   4.099  0.339
+    89 pri   3743.789   -2.02   1.02   4.090  0.339
+    89 sec   3732.495   +1.95   1.10   2.870  0.349
+    99 pri   4051.811   -2.57   0.97   4.109  0.308
+    99 pri   4072.340   -1.55   1.15   4.109  0.308
+stretch test on the coplanar solution: chi2 4449.7 -> 4436.2 with eleven free widths (k = model width / solution's, sector 62's first eclipse of each kind held at 1)
+     8 pri   1526.225  k 0.9948 +- 0.0062  (-0.8 sigma)
+    35 pri   2265.544  k 0.9944 +- 0.0062  (-0.9 sigma)
+    35 sec   2273.891  k 1.0015 +- 0.0069  (+0.2 sigma)
+    62 sec   2992.969  k 1.0000 +- 0.0000  (+0.0 sigma)
+    62 pri   3004.576  k 1.0000 +- 0.0000  (+0.0 sigma)
+    62 sec   3013.525  k 1.0065 +- 0.0060  (+1.1 sigma)
+    89 pri   3723.282  k 0.9967 +- 0.0057  (-0.6 sigma)
+    89 sec   3732.495  k 1.0000 +- 0.0063  (+0.0 sigma)
+    89 pri   3743.789  k 1.0004 +- 0.0055  (+0.1 sigma)
+    99 pri   4051.811  k 1.0079 +- 0.0052  (+1.5 sigma)
+    99 pri   4072.340  k 0.9951 +- 0.0055  (-0.9 sigma)
+  pri: weighted mean k 0.9987; trend +0.10 +- 0.09 %/yr; chi2 about 1 5.0 for 6 (reference held out)
+  sec: weighted mean k 1.0029; trend -0.05 +- 0.23 %/yr; chi2 about 1 1.2 for 3 (reference held out)
+frozen shapes (every eclipse given sector 62's geometry of its kind): chi2 4819.9
+stretch test on the frozen shapes: chi2 4819.9 -> 4435.3 with eleven free widths (k = model width / solution's, sector 62's first eclipse of each kind held at 1)
+     8 pri   1526.225  k 0.9435 +- 0.0059  (-9.6 sigma)
+    35 pri   2265.544  k 0.9677 +- 0.0060  (-5.4 sigma)
+    35 sec   2273.891  k 1.0182 +- 0.0069  (+2.6 sigma)
+    62 sec   2992.969  k 1.0000 +- 0.0000  (+0.0 sigma)
+    62 pri   3004.576  k 1.0000 +- 0.0000  (+0.0 sigma)
+    62 sec   3013.525  k 1.0140 +- 0.0060  (+2.3 sigma)
+    89 pri   3723.282  k 1.0203 +- 0.0058  (+3.5 sigma)
+    89 sec   3732.495  k 0.9776 +- 0.0062  (-3.6 sigma)
+    89 pri   3743.789  k 1.0251 +- 0.0056  (+4.5 sigma)
+    99 pri   4051.811  k 1.0350 +- 0.0052  (+6.7 sigma)
+    99 pri   4072.340  k 1.0239 +- 0.0056  (+4.2 sigma)
+  pri: weighted mean k 1.0048; trend +1.27 +- 0.09 %/yr; chi2 about 1 216.3 for 6 (reference held out)
+  sec: weighted mean k 1.0026; trend -1.05 +- 0.23 %/yr; chi2 about 1 25.3 for 3 (reference held out)

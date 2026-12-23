@@ -8,9 +8,8 @@ the chi2 curvature with the residual rms), and each event's k is set against the
 to the mean over the template sectors 62 and 89 of the same kind. The model's width is chord/speed: the speed v and the
 stars' separation r at conjunction come from the integration (both orbits edge-on there), and the chord is
 sqrt(1 - b^2) with b = c r for one constant c = cos i / (R1 + R2) for the pair's actual small tilt, fitted (c = 0 is width
-~ 1/v alone, which r1732_nbody.py's width datum assumes). Then the same widths against tilted outer orbits: the pair at sky
-inclination cos i 0.01-0.045, the outer normal at mutual j 0-10 deg and 12 azimuths, the width sqrt(RS^2 - y^2)/|vx| at each
-event's conjunction (y the stars' sky offset across the orbit), RS fitted per configuration.
+~ 1/v alone, which r1732_nbody.py's width datum assumes). The full light-curve fit of the same eclipses, and tilted
+outer orbits, are in r1732_photodyn.py.
 Run from the repository root (network):  python3 reviews/duet-findings/triples/r1732_widths.py > reviews/duet-findings/triples/r1732-widths-output.txt"""
 import os, sys, json, math
 import numpy as np
@@ -123,71 +122,6 @@ def main():
             ep = math.sqrt(sum(r['ek']**2 for r in p))/len(p); es = math.sqrt(sum(r['ek']**2 for r in q))/len(q)
             print(f"  sector {s}: primary/secondary width ratio {4.00*kp/(2.80*ks_):.3f} +- {4.00*kp/(2.80*ks_)*math.hypot(ep/kp, es/ks_):.3f}; "
                   f"model {4.00*mp/(2.80*ms):.3f}")
-    tilt_scan(rows, best)
-
-
-
-
-def _tilt_one(a):
-    """one tilted configuration: widths ~ sqrt(RS^2 - y^2)/|vx| at each event's conjunction (y the sky offset across the
-    orbit, vx the sky speed), for the inner orbit at sky inclination i1 and the outer normal at mutual j, azimuth psi"""
-    import types
-    i1, j, psi, evs, best = a
-    E = types.SimpleNamespace(G=N.G, M1=N.M1, M2=N.M2, EP=N.EP)
-    import compact_shape as CS
-    n1 = np.array([0.0, -math.sin(i1), math.cos(i1)]); e1 = np.array([1.0, 0.0, 0.0]); e2 = np.cross(n1, e1)
-    jr, pr = math.radians(j), math.radians(psi)
-    n2 = math.cos(jr)*n1 + math.sin(jr)*(math.cos(pr)*e1 + math.sin(pr)*e2)
-    sim, _ = CS.build(E, best, i1, n2); out = []
-    for tm, kind in evs:
-        t = tm - 0.8; sim.integrate(t, exact_finish_time=1); s0 = N.state(sim); got = None
-        while t < tm + 0.8:
-            sim.integrate(t + 0.01, exact_finish_time=1); s1 = N.state(sim)
-            if np.sign(s0[0]) != np.sign(s1[0]):
-                u = s0[0]/(s0[0] - s1[0]); f = lambda k: s0[k] + u*(s1[k] - s0[k])
-                if ('P' if f(2) > 0 else 'S') == kind: got = (abs(f(4)), abs(f(1))); break
-            t += 0.01; s0 = s1
-        out.append(got)
-    return i1, j, psi, out
-
-
-def tilt_scan(rows, best):
-    """chi2 of the eleven widths for tilted outer orbits; RS (au) and the template reference fitted per configuration"""
-    import multiprocessing as mp
-    evs = [(r['tm'], 'P' if r['kind'] == 'pri' else 'S') for r in rows]
-    a1 = ((N.M1 + N.M2)*(best[0]/365.25)**2)**(1/3)
-    jobs = []
-    for cosi in (0.01, 0.02, 0.03, 0.045):
-        for j in (0.0, 0.5, 1.0, 2.0, 3.0, 5.0, 10.0):
-            for psi in (range(0, 360, 30) if j > 0 else [0]):
-                jobs.append((math.acos(cosi), j, psi, evs, best))
-    with mp.Pool(4) as pool: res = pool.map(_tilt_one, jobs)
-    K = np.array([r['k'] for r in rows]); EK = np.array([r['ek'] for r in rows]); kinds = [r['kind'] for r in rows]
-    tmpl = np.array([r['sector'] in (62, 89) for r in rows])
-    table = []
-    for i1, j, psi, out in res:
-        if any(o is None for o in out): continue
-        y = np.array([o[0] for o in out]); v = np.array([o[1] for o in out]); bestc = (np.inf, None)
-        for RS in np.linspace(y.max()*1.01, y.max()*4, 120):
-            w = np.sqrt(RS*RS - y*y)/v; km = np.empty_like(w)
-            for kd in ('pri', 'sec'):
-                m = np.array([k == kd for k in kinds]); km[m] = w[m]/w[m & tmpl].mean()
-            c2 = float((((K - km)/EK)**2).sum())
-            if c2 < bestc[0]: bestc = (c2, RS)
-        table.append(dict(cosi=math.cos(i1), j=j, psi=psi, chi2=bestc[0], RS_rsun=bestc[1]*215.032 if bestc[1] else None,
-                          b=float(y.mean()/bestc[1]) if bestc[1] else None))
-    print(f"\ntilted outer orbit (the coplanar solution's elements; pair a = {a1*215.032:.1f} Rsun): best chi2 of the 11 widths over the")
-    print("radius sum, for each mutual inclination j (12 azimuths) and the pair's sky inclination (cos i at the epoch)")
-    for cosi in (0.01, 0.02, 0.03, 0.045):
-        line = []
-        for j in (0.0, 0.5, 1.0, 2.0, 3.0, 5.0, 10.0):
-            g = [t for t in table if abs(t['cosi'] - cosi) < 1e-9 and t['j'] == j]
-            if g: line.append(f"j {j:g}: {min(t['chi2'] for t in g):6.1f}")
-        print(f"  cos i {cosi:.3f}: " + '; '.join(line))
-    b = min(table, key=lambda t: t['chi2'])
-    print(f"best: cos i {b['cosi']:.3f}, j {b['j']:g}, psi {b['psi']}, chi2 {b['chi2']:.1f}, R1+R2 {b['RS_rsun']:.2f} Rsun, mean b {b['b']:.2f}")
-    return table
-
 
 if __name__ == '__main__':
     main()
