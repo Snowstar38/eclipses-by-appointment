@@ -6,7 +6,8 @@ P -7 / S -24 min (TESS-SPOC) and P -6 / S -11 min (QLP). This script puts each m
 and secondaries (-126, -125) in that same frame, so the clock part (mean of P and S) and the secondary-minus-primary part
 (the inner orbit's e cos w, i.e. its apsidal phase) are compared separately.
 Solutions: Earthshine's 234.5-d joint fit (r2347-nbody-earthshine.json), the 3-min-floor fit (r2347-nbody-asassn-floor.json),
-the q-free and q-held fits of r2347-quad.json and r2347-quad-pernight.json.
+the q-free and q-held fits of r2347-quad.json and r2347-quad-pernight.json, and the 3-min-floor refits with other pair masses
+(r2347-nbody-asassn-masses.json).
 --fit  refits with the 2018 secondary-minus-primary interval as one more datum (S-P -11 +- 10 min in this frame, the
        mean of the two pipelines with half their spread added to an 8-min timing error), on errata's per-night ASAS-SN times
        (r2347_quad.py --pernight), q free and q held at 0, from the saved per-night fits; writes r2347-2018-split-fit.json.
@@ -94,12 +95,20 @@ for f, tag in (('r2347-quad.json', 'half-year shifts'), ('r2347-quad-pernight.js
     for g in sorted(d['grid'], key=lambda o: o['q']):
         rows.append((f'q held, {tag}', g['p'][:12], g['q'], g['chi2']))
 
+import r2347_nbody as NB
+M0 = (NB.M1, NB.M2)
+for o in json.load(open(os.path.join(HERE, 'r2347-nbody-asassn-masses.json'))):
+    rows.append((f'3-min floor, masses {o["m1"]} + {o["m2"]}', o['x'], 0.0, o['chi2'], (o['m1'], o['m2'])))
+rows = [r if len(r) == 5 else r + (M0,) for r in rows]
+
 print('Sector-2 2018 eclipses in r2347_2018.py\'s frame (min). Seen: ' +
       '; '.join(f'{k} P {p:+.0f} S {s:+.0f} (clock {(p + s)/2:+.1f}, S-P {s - p:+.0f})' for k, (p, s) in SEEN.items()))
 print(f'{"solution":34s} {"q":>6s} {"chi2":>7s} {"P":>7s} {"S":>7s} {"clock":>7s} {"S-P":>7s}   S-P minus seen (SPOC, QLP)')
 out = []
-for name, x, q, c in rows:
+for name, x, q, c, ms in rows:
+    NB.M1, NB.M2 = ms
     r = split(x, q)
+    NB.M1, NB.M2 = M0
     if r is None: print(f'{name:34s} model failed'); continue
     p, s = r
     dsp = [(s - p) - (ss - pp) for pp, ss in SEEN.values()]
