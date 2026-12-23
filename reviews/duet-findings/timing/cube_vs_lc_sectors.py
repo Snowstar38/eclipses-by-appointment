@@ -1,5 +1,5 @@
-"""Cube-against-light-curve timing, sector by sector, for one row of the house's census (dr4-outer-ltte.csv): every
-listed sector is timed on the full-frame cube (cube_retime.cube_lc photometry, each event with its own trapezoid shape,
+"""Cube-against-light-curve timing, sector by sector, for one catalogue row: every
+listed sector is timed (period from catalogue/systems-table.csv) on the full-frame cube (cube_retime.cube_lc photometry, each event with its own trapezoid shape,
 triple_events.events) and its cube O-C mean is set against the light curves' sector mean (timing/ruwe_all_sectors) for the
 same sector, primaries and secondaries apart. A steady cube-minus-light-curve offset is the two methods' different centre
 (trapezoid against template); one that changes from sector to sector is a timing error in one of them, which then also
@@ -19,9 +19,8 @@ import triple_events as TE
 from additions_dec20_secondaries import windows
 from dr4_outer_ltt import delay
 from tess_stars2px import tess_stars2px_function_entry as s2p, tess_stars2px_reverse_function_entry as p2s
-cen = pd.read_csv(D + 'triples/dr4-outer-ltte.csv').set_index('row_id').loc[ROW].to_dict()
 h = pd.read_csv('catalogue/systems-table.csv').set_index('row_id').loc[ROW]
-TIC, RA, DEC = int(cen['tic']), float(h.ra_deg), float(h.dec_deg)
+TIC, RA, DEC = int(h.tic), float(h.ra_deg), float(h.dec_deg)
 out = []; say = lambda s: (print(s, flush=True), out.append(s))
 _meta, _loc = CR.FW.cube_meta, CR.FW.locate
 def locate(s_, ra, dec):
@@ -35,7 +34,7 @@ def meta(s_, cam, ccd):
         rc = p2s(s_, cam, ccd, 1024.0, 1024.0); m = dict(m); m['wcs'] = dict(m['wcs'], CRVAL1=rc[0], CRVAL2=rc[1])
     return m
 CR.FW.cube_meta, CR.FW.locate = meta, locate
-ev, eph = R.run(ROW, TIC, float(cen['P_ecl']))
+ev, eph = R.run(ROW, TIC, float(h.eclipse_period_d))
 P, t0, ph2, T14 = eph['P'], eph['t0'], eph['sec_phase'], eph['D']
 sm = R.sector_means(ev)
 say(f'{ROW} (TIC {TIC}): P {P:.7f} T0 {t0:.5f} secondary phase {ph2:.4f} (snr {eph["sec_snr"]:.0f}); light-curve sector means:')
