@@ -1,5 +1,6 @@
 """Coplanar three-body fits of every TESS eclipse time, primaries and secondaries, for eclipsing pairs whose
-secondaries swing differently from their primaries (R3164, R3124; timing/additions-dec20-secondaries-output.txt; R2215, additions-dec19-secondaries-output.txt),
+secondaries swing differently from their primaries (R3164, R3124; timing/additions-dec20-secondaries-output.txt; R2215, additions-dec19-secondaries-output.txt; R1155,
+timing/r1155_events.py),
 by the method of r1732_nbody.py: Newtonian integration (rebound IAS15), both orbits edge-on and coplanar (sky plane
 x-y, observer at +z), light travel of the pair's centre of mass included, primary eclipse = star 2 (the less massive)
 in front, plus the primary-to-secondary width ratio as one datum (half-width ~ 1/sky speed; sigma 0.08). Times from
@@ -30,6 +31,9 @@ STARS = {
     # R2215: no DR4 orbit in the table; near-equal depths (22 and 19 ppt), masses taken 1.3 + 1.2; its grazing 17-21-h
     # eclipses make the width ratio a poor speed ratio, so it is not used
     'R2215': dict(tic=137544508, P1=17.63877, M1=1.3, M2=1.2, WR=None, EP=1800.0, ecw=-0.114, esw=0.107),
+    # R1155: no spectroscopic orbit; 165 and 112 ppt eclipses of near-equal width at M_T about 2.2 (parallax 2.16 mas),
+    # so two similar F stars, 1.3 + 1.2 Msun assumed; cube times from timing/r1155_events.py (sectors 65, 99-102)
+    'R1155': dict(tic=412945441, P1=15.7434, M1=1.3, M2=1.2, WR=None, EP=3050.0, ecw=0.005, esw=0.0),
 }
 NAME = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in STARS else 'R3164'
 ARGS = [a for a in sys.argv[1:] if a not in STARS]
