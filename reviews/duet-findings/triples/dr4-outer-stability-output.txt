@@ -1,0 +1,23 @@
+232 DR4 outer-orbit rows (204 catalogue rows); significance median 21.3
+under the lenient limit (no mass or tilt makes a stable triple): 4; under the strict one only: 2; above both: 226
+rows under the strict limit:
+  A110 [spectroscopic second Keplerian, SB2SB1] P1 22.040 d, P2 48.2 d (P2/P1 2.19), e2 0.943 +- 0.020, significance 53.0: limits 708.9 (lenient) and 1285.0 (strict), margins 0.00 / 0.00; no e2 passes
+  R2126 [astrometric (additions), Orbital] P1 18.980 d, P2 13.5 d (P2/P1 0.71), e2 0.184 +- 0.284, significance 5.3: limits 4.4 (lenient) and 8.0 (strict), margins 0.16 / 0.09; no e2 passes
+  R2101 [astrometric (additions), Orbital] P1 9.037 d, P2 24.3 d (P2/P1 2.69), e2 0.560 +- 0.296, significance 5.1: limits 15.8 (lenient) and 28.7 (strict), margins 0.17 / 0.09; no e2 passes
+  R1222 [astrometric (older rows), Orbital] P1 5.942 d, P2 121.5 d (P2/P1 20.45), e2 0.647 +- 0.109, significance 7.8: limits 24.4 (lenient) and 44.2 (strict), margins 0.84 / 0.46; passes the lenient limit only for e2 <= 0.61
+  R1923 [house census of new DR4 outer solutions, ] P1 1.721 d, P2 287.8 d (P2/P1 167.23), e2 0.862 +- nan, significance 9.1: limits 141.5 (lenient) and 256.6 (strict), margins 1.18 / 0.65; passes the lenient limit only for e2 <= 0.87
+  R1773 [astrometric (older rows), OrbitalPoorlyConstrained] P1 14.403 d, P2 831.5 d (P2/P1 57.73), e2 0.752 +- 0.280, significance 1.9: limits 47.6 (lenient) and 86.3 (strict), margins 1.21 / 0.67; passes the lenient limit only for e2 <= 0.78
+astrometric rows: significance 10th percentile 2.9, median 18.5
+numerical check of the rows within 25% of the strict limit that the lenient limit lets through or nearly (MEGNO; ~2 regular):
+  R1222 e2 0.647 (i_mut 0/60/120/180): q 0.1: 13.6 402.4 762.8 2.0; q 0.3: 5.4 46.6 1065.7 2.0; q 0.5: 18.9 29.0 1362.3 2.0
+  R1222 e2 0.538 (i_mut 0/60/120/180): q 0.1: 2.0 740.2 -518.4 2.0; q 0.3: 2.0 1253.2 130.5 2.0; q 0.5: 2.0 1413.2 200.3 2.0
+  R1222 e2 0.756: outer periastron 1.88 a1, inside 2.5 a1, so close encounters a fixed-step WHFast run cannot follow; not integrated (the orbit is not a lasting triple there)
+  R1923 e2 0.862 (i_mut 0/60/120/180): q 0.1: 2.0 2497.9 -4755.7 2.0; q 0.3: 2.0 2678.3 1401.3 2.0; q 0.5: 2.0 3191.9 1112.3 2.0
+  R1773 e2 0.752 (i_mut 0/60/120/180): q 0.1: 2.0 788.9 19262.0 2.0; q 0.3: 2.0 458.1 1015.5 2.0; q 0.5: 53.3 1188.4 623.3 2.0
+  R1773 e2 0.472 (i_mut 0/60/120/180): q 0.1: 2.0 2.0 826.3 2.0; q 0.3: 2.0 2.2 56.4 2.0; q 0.5: 2.0 7.3 57.7 2.0
+  R1773 e2 0.950: outer periastron 0.77 a1, inside 2.5 a1, so close encounters a fixed-step WHFast run cannot follow; not integrated (the orbit is not a lasting triple there)
+R1222 with IAS15 (1,500 outer orbits; MEGNO, then the pair's a1 in au from 0.0809 and e1 from 0 at the end):
+  e2 0.647, q 0.1, i_mut   0: MEGNO 47.35, a1 0.0765, e1 0.235
+  e2 0.647, q 0.3, i_mut   0: MEGNO 8.96, a1 0.0680, e1 0.423
+  e2 0.538, q 0.3, i_mut   0: MEGNO 2.00, a1 0.0809, e1 0.004
+  e2 0.647, q 0.3, i_mut 180: MEGNO 2.00, a1 0.0809, e1 0.001
