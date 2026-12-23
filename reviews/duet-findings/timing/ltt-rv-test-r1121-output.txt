@@ -1,0 +1,9 @@
+R1121: 27 DR4 epoch velocities, BTJD 223-1756 (median error 2.20 km/s, scaled by 1.86); eclipse ephemeris T0 1612.67305, P 5.5123344 d; 12 timing points
+  inner orbit only: chi2 26.4 for 24; systemic +35.19, sine -21.97 +- 1.02, cosine -2.54 +- 1.10 km/s (the inner orbit at the eclipses' phase)
+  inner + line + parabola: chi2 22.0 for 22; slope +0.35 +- 0.57 km/s/yr, curvature -0.92 +- 0.46 km/s/yr^2 (at BTJD 1000)
+  timing: best light-travel chi2 3.5 (line alone 321.8); 63800 trial orbits within +4, P3 2900-8000 d
+  each timing orbit's predicted velocity curve (k = 1, nothing fitted but the systemic velocity and inner orbit): chi2 22.4 / 29.9 / 598.1 (min / median / max) for 24, against 26.4 with no outer orbit
+    best: P3 6600 d, e 0.2, omega 120, A -42.6 min (timing chi2 7.4); with k free k 1.04 +- 0.52
+    19990 of 63800 predicted curves fit better than no outer orbit; k free over the family: median 0.21, share with |k - 1| < 2 sigma 0.49
+  timing + velocities: best chi2 27.0 at P3 5700 d, e 0.5, omega 225, A +61.6 min (timing 4.2, velocities 22.8); within +4: P3 3600-8000 d, e 0.0-0.9, |A| 18-78 min
+    minimum third-body mass over those (pair 2 Msun, edge-on): 0.82-4.00 Msun
