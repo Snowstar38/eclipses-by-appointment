@@ -5,7 +5,10 @@ same sector, primaries and secondaries apart. A steady cube-minus-light-curve of
 (trapezoid against template); one that changes from sector to sector is a timing error in one of them, which then also
 enters any fit of the light-curve sector means.
 Run from the repository root: python3 reviews/duet-findings/timing/cube_vs_lc_sectors.py R3091 1,13,27,67,94,95,102,103
-Writes timing/<row>-cube-vs-lc-output.txt and <row>-cube-vs-lc.csv.
+Writes timing/<row>-cube-vs-lc-output.txt and <row>-cube-vs-lc.csv, and the per-eclipse times behind both:
+<row>-cube-events.csv (each cube eclipse: sector, kind, integer cycle on this ephemeris, BTJD, error, O-C) and
+<row>-lc-events.csv (each light-curve eclipse as ruwe_all_sectors.run timed it, with the same integer cycle), so that no
+epoch has to be recovered from a sector mean's averaged cycle.
 """
 import os, sys, math
 import numpy as np, pandas as pd
@@ -89,4 +92,7 @@ for kind in ('pri', 'sec'):
     w = 1/g.diff_err**2; m = float(np.sum(w*g['diff'])/w.sum()); c2 = float(np.sum(w*(g['diff'] - m)**2))
     say(f' {kind}: cube - lc weighted mean {m:+.2f} min, chi2 about it {c2:.1f} for {len(g) - 1} (a steady offset fits if near dof)')
 T.to_csv(D + f'timing/{ROW.lower()}-cube-vs-lc.csv', index=False)
+cb.assign(cycle=cb.cycle.astype(int), P=P, T0=t0, sec_phase=ph2).to_csv(D + f'timing/{ROW.lower()}-cube-events.csv', index=False)
+_ev = pd.DataFrame(ev) if not isinstance(ev, pd.DataFrame) else ev.copy()
+_ev.to_csv(D + f'timing/{ROW.lower()}-lc-events.csv', index=False)
 open(D + f'timing/{ROW.lower()}-cube-vs-lc-output.txt', 'w').write('\n'.join(out) + '\n')
