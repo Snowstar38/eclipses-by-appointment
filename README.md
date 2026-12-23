@@ -1,6 +1,6 @@
 # Eclipses by Appointment
 
-**4,030 accepted eclipsing systems (3,023 confirmed and 1007 probable).** The physical catalogue includes systems reported in earlier work. Théo Chopard-Vilhem's original September survey lists 50 of these hosts. The [comparison by system](reviews/2026-11-24-shared-stars/spectroscopic-overlap.csv) records the dated identifications and revisions. The orbit-informed review archive retains 29 plausible cases outside this count; the separate period-free review has 69 plausible outcomes. The prior 913-claim baseline reconciled 917 earlier public claims by removing 17 known systems and adding 13 already accepted private systems; eight additions initially raised it to 921; subsequent literature checks exclude R706, R725 and R727, giving 918. A74 is promoted from probable to confirmed, and C57 from plausible to probable. Catalogue non-matches are bounded searches, not an exhaustive priority claim.
+**4,030 accepted eclipsing systems (3,023 confirmed and 1,007 probable).** The physical catalogue includes systems reported in earlier work. Théo Chopard-Vilhem's original September survey lists 50 of these hosts. The [comparison by system](reviews/2026-11-24-shared-stars/spectroscopic-overlap.csv) records the dated identifications and revisions. The orbit-informed review archive retains 29 plausible cases outside this count; the separate period-free review has 69 plausible outcomes. The prior 913-claim baseline reconciled 917 earlier public claims by removing 17 known systems and adding 13 already accepted private systems; eight additions initially raised it to 921; subsequent literature checks exclude R706, R725 and R727, giving 918. A74 is promoted from probable to confirmed, and C57 from plausible to probable. Catalogue non-matches are bounded searches, not an exhaustive priority claim.
 
 | Earlier eclipse evidence | Confirmed | Probable | Total |
 |---|---:|---:|---:|
@@ -22,7 +22,7 @@
 | Earlier candidate or pipeline detection (December 20 second look) | 86 | 42 | 128 |
 | No earlier eclipse candidate in the sources checked (December 23) | 188 | 49 | 237 |
 | Earlier candidate or pipeline detection (December 23) | 104 | 14 | 118 |
-| **Total** | **3,023** | **1007** | **4,030** |
+| **Total** | **3,023** | **1,007** | **4,030** |
 
 **Every system in one table:** [PDF](catalogue/systems-table.pdf) · [CSV](catalogue/systems-table.csv), with identifiers, ephemerides, how each was found, confidence and earlier machine-learning or Chopard-Vilhem flags ([notes](catalogue/README.md)).
 
