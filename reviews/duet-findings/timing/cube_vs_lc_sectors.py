@@ -42,7 +42,8 @@ for _, q in sm.sort_values(['sector', 'kind']).iterrows():
     say(f'  s{int(q.sector)} {q.kind} {q["product"]}: {q.oc_min:+.2f} +- {q.err_min:.2f} min')
 rows = []
 for SEC in SECS:
-    lc = CR.cube_lc(SEC, RA, DEC)
+    try: lc = CR.cube_lc(SEC, RA, DEC)
+    except ValueError as err: lc = None; say(f' sector {SEC}: {err}')
     if lc is None: say(f' sector {SEC}: no cube photometry'); continue
     t, y = lc[0], lc[1]; s = np.full(len(t), SEC)
     for kind, ph in (('pri', 0.0), ('sec', ph2)):
