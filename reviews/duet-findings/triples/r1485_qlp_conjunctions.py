@@ -1,6 +1,6 @@
 """R1485 (TIC 357041465): QLP's detrended light curves (KSPSAP_FLUX, or DET_FLUX from the sectors where QLP renamed it; quality 0) around the outer conjunctions that the best
-three-body solution puts inside TESS sectors (r1485-outer-output.txt: BTJD 2350.88 in sector 38 with the third star in front,
-3109.12 in 66 behind, 3846.38 in 93 in front), with every inner eclipse (timing/r1485-events.csv carried on at 4.799513 d,
+three-body solution puts inside TESS sectors (r1485-outer-output.txt: BTJD 2350.62 in sector 38 with the third star in front,
+3109.62 in 66 behind, 3847.88 in 93 in front), with every inner eclipse (timing/r1485-events.csv carried on at 4.799513 d,
 +-0.12 d) masked, in 3-h bins within 2.5 d, and the sector's own 3-h-bin scatter for scale. A third star crossing the pair
 dims it for hours; a pair crossing the third star (behind) takes that star's share of the light away for as long.
 QLP files from the public TESS bucket (https://stpubdata.s3.amazonaws.com/mast/hlsp/qlp/).
@@ -10,7 +10,7 @@ import numpy as np
 from astropy.io import fits
 HERE = os.path.dirname(os.path.abspath(__file__))
 TIC = 357041465; P = 4.799513
-CONJ = [(38, 2350.88, 'third star in front'), (66, 3109.12, 'third star behind'), (93, 3846.38, 'third star in front')]
+CONJ = [(38, 2350.62, "third star in front"), (66, 3109.62, "third star behind"), (93, 3847.88, "third star in front")]
 ev = list(csv.DictReader(open(os.path.join(HERE, '..', 'timing', 'r1485-events.csv'))))
 ecl = np.array([float(r['btjd']) for r in ev])
 for s, tc, what in CONJ:
