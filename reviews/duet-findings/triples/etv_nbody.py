@@ -34,6 +34,15 @@ STARS = {
     # R1155: no spectroscopic orbit; 165 and 112 ppt eclipses of near-equal width at M_T about 2.2 (parallax 2.16 mas),
     # so two similar F stars, 1.3 + 1.2 Msun assumed; cube times from timing/r1155_events.py (sectors 65, 99-102)
     'R1155': dict(tic=412945441, P1=15.7434, M1=1.3, M2=1.2, WR=None, EP=3050.0, ecw=0.005, esw=0.0),
+    # R1026: G 12.82 at Gaia DR4's parallax 6.57 mas (M_G 6.9 for the whole system) and V-shaped 2.3-h eclipses, so two
+    # K dwarfs, 0.7 + 0.6 Msun assumed; cube times from timing/compact_events.py (sector 92 only)
+    'R1026': dict(tic=155675618, P1=3.237947, M1=0.7, M2=0.6, WR=None, EP=3800.0, ecw=0.0, esw=0.0),
+    # R1485: G 12.45 at DR4's parallax 2.08 mas (M_G about 4.0), 63- and 9.5-ppt eclipses of equal width with the secondary
+    # at phase 0.509, so an F/G primary and a K companion, 1.15 + 0.75 Msun assumed; cube times from timing/compact_events.py
+    'R1485': dict(tic=357041465, P1=4.799513, M1=1.15, M2=0.75, WR=None, EP=2330.0, ecw=0.014, esw=0.0),
+    # R902: 155- and 86-ppt cube eclipses of equal width (3.57 and 3.53 h), secondary at phase 0.407 in sector 7's fold
+    # (e cos w about -0.14); no magnitude in the table, so 1.0 + 0.85 Msun assumed; cube times from compact_events.py
+    'R902': dict(tic=292951454, P1=4.5779489, M1=1.0, M2=0.85, WR=None, EP=3660.0, ecw=-0.14, esw=0.0),
 }
 NAME = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in STARS else 'R3164'
 ARGS = [a for a in sys.argv[1:] if a not in STARS]
@@ -57,13 +66,15 @@ OUT = []
 def say(*a):
     s = ' '.join(str(x) for x in a); print(s, flush=True); OUT.append(s)
 
+OUTER_NODE = 0.0   # outer orbit's node about the line of sight, radians: both orbits edge-on, mutual inclination = OUTER_NODE
+
 def build(p):
     P1, a1, b1, l1, P2, a2, b2, l2, lm3 = p
     e1 = a1*a1 + b1*b1; e2 = a2*a2 + b2*b2
     if e1 >= 0.8 or e2 >= 0.95: return None
     sim = rebound.Simulation(); sim.G = G; sim.integrator = 'ias15'
     sim.add(m=M1); sim.add(m=M2, P=P1, e=e1, omega=math.atan2(b1, a1), l=l1, inc=math.pi/2, Omega=0.0)
-    sim.add(m=10**lm3, P=P2, e=e2, omega=math.atan2(b2, a2), l=l2, inc=math.pi/2, Omega=0.0)
+    sim.add(m=10**lm3, P=P2, e=e2, omega=math.atan2(b2, a2), l=l2, inc=math.pi/2, Omega=OUTER_NODE)
     sim.move_to_com(); sim.t = EP; return sim
 
 def state(sim):
