@@ -3,7 +3,7 @@ under twenty eclipse periods) and that no timing here has followed eclipse by ec
 Orbital 78.59 d, i 91 +- 6 deg), R902 (TIC 292951454, 4.578 d; Orbital 47.73 d, i 75.5 +- 8.1 deg) and R1026 (TIC 155675618,
 3.238 d; AstroSpectroSB1 58.38 d, e 0.33, i 93.4 +- 1.9 deg, significance 33), R2102 (TIC 60551295, 13.343 d; Orbital
 363.50 d, i 99 +- 6 deg, significance 11.1) and R2964 (TIC 62321464, 3.698 d; DR4 outer period 99.35 d from the house's
-census, significance 16.1). The method is r1155_events.py's: each sector's
+census, significance 16.1) and R2260 (TIC 165597503, 10.665 d; Orbital 406.70 d, i 93.4 +- 1.9 deg, significance 33.5). The method is r1155_events.py's: each sector's
 3x3 cube light curve (cube_retime.cube_lc), windows centred on the dip itself, one trapezoid per eclipse kind and camera, each
 eclipse's centre fitted with that shape held; a kind whose trapezoid on a camera is under 2 ppt deep, and an event with no
 finite error, is not timed. The primary epoch and the secondary's phase are found on the first sector by
@@ -27,7 +27,8 @@ CFG = {'R1485': (179.566042, -78.577528, 4.799513, [11, 12, 38, 39, 65, 66, 93])
        'R902': (107.654329, 2.508532, 4.5779489, [7, 33, 87, 111]),
        'R1026': (281.689289, -25.885927, 3.237947, [92]),
        'R2102': (112.796968, -45.555171, 13.3430761, [35, 8, 61, 87, 89]),   # folded on 35: sector 8's gap hides a secondary
-       'R2964': (79.64676, 24.589503, 3.69784208, [43, 44, 45, 71])}
+       'R2964': (79.64676, 24.589503, 3.69784208, [43, 44, 45, 71]),
+       'R2260': (227.205532, 57.482647, 10.66497349, [49, 50, 76, 77, 16, 22, 23])}
 HW, OUT = 0.45, 0.17
 CACHE = os.environ.get("CUBE_CACHE", os.path.join(HERE, "cube-lc-cache"))
 RA = DEC = P = T0 = PH2 = None

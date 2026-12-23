@@ -49,6 +49,9 @@ STARS = {
     # R2964: G 12.70 at parallax 2.31 mas (M_G about 4.5), a 41-ppt primary and no secondary the cubes can time, so a G star
     # with a much fainter companion, 1.0 + 0.5 Msun assumed; cube primaries from compact_events.py (sectors 43-45, 71)
     'R2964': dict(tic=62321464, P1=3.69784208, M1=1.0, M2=0.5, WR=None, EP=2470.0, ecw=0.0, esw=0.0),
+    # R2260: G 12.96 at DR4's parallax 1.84 mas (M_G about 4.3), 74- and 5-ppt eclipses, so an F/G primary and a K
+    # companion, 1.15 + 0.7 Msun assumed; cube times from compact_events.py
+    'R2260': dict(tic=165597503, P1=10.66497349, M1=1.15, M2=0.7, WR=None, EP=2630.0, ecw=-0.044, esw=0.0),
 }
 NAME = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in STARS else 'R3164'
 ARGS = [a for a in sys.argv[1:] if a not in STARS]

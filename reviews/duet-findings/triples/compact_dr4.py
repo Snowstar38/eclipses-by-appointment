@@ -6,6 +6,8 @@ step is the mutual inclination when both are edge-on).
         omega 213.4 +- 6.3, T_peri -27.75 +- 0.94 d from 2016.0, i 93.4 +- 1.9, a0 0.513 +- 0.015 mas, parallax 6.568 mas.
   R2102 (TIC 60551295; 13.343 d; sectors 35, 61, 87, 89): DR4 Orbital P 363.50 +- 0.43 d, e 0.151 +- 0.023,
         omega 86.2 +- 8.0, T_peri -99.5 +- 7.2 d, i 99.3 +- 6.3, a0 0.797 +- 0.072 mas, parallax 3.892 mas.
+  R2260 (TIC 165597503; 10.665 d): DR4 Orbital P 406.70 +- 1.57 d, e 0.204 +- 0.048, omega 263.0 +- 12.4, T_peri +74.0 +- 14.1 d
+        from 2016.0, i 93.4 +- 1.9, a0 0.360 +- 0.011 mas, parallax 1.840 mas.
   R2964 (TIC 62321464; 3.698 d; primaries in sectors 43-45 and 71): the house's census of new DR4 outer solutions gives
         P 99.354 d, e 0.284, significance 16.1, and no further elements here.
   R1485 (TIC 357041465; 4.800 d; sectors 38, 39, 65, 66, 93): DR4 Orbital P 78.59 +- 0.23 d, e 0.21 +- 0.23,
@@ -14,8 +16,8 @@ Modes (python3 compact_dr4.py <row> <mode>):
   fixed   DR4's P, e, T_peri and omega held exactly, on both omega branches (the third body's omega = DR4's + 180 deg, as if
           DR4 measured the pair, or = DR4's, as if it measured the third star); the pair and log m3 free; for every node
           step 0-330 deg (30-deg steps), and with m3 also held at the dark-third value DR4's photocentre gives;
-  forecast  (R1026) every fixed-mode solution within chi2 4 of the best, its primaries in the row's next TESS sector
-          (R1026: sector 116, nominal BTJD 4492-4519; tess-point) against the two-body pair carried forward, and its outer
+  forecast  (R1026, R2260) every fixed-mode solution within chi2 4 of the best, its primaries in the row's next TESS
+          sectors (R1026: sector 116, nominal BTJD 4492-4519; R2260: sectors 121-123, BTJD 4629-4711; tess-point) against the two-body pair carried forward, and its outer
           conjunctions with the third body in front;
   limit   (R902, R2964) DR4's period held, e2, omega, the outer phase and the pair free (8 starts over e2 0-0.6 and the outer
           phase) at each third mass on a grid and node 0 and 180 deg: the least chi2 each third mass allows;
@@ -45,6 +47,8 @@ DR4S = {
                  a0=0.23587, ea0=0.04135, plx=2.15861),
     'R2102': dict(P=363.50417, eP=0.42726, e=0.15098, ee=0.02323, w=86.214, ew=7.980, Tp=389.0 - 99.52755, eTp=7.19527,
                   a0=0.79675, ea0=0.07198, plx=3.89205),
+    'R2260': dict(P=406.70380, eP=1.56662, e=0.20405, ee=0.04792, w=262.977, ew=12.393, Tp=389.0 + 74.04531, eTp=14.06859,
+                  a0=0.36005, ea0=0.01074, plx=1.83988),
     # R2964: only the period and eccentricity of the house's census of new DR4 outer solutions (significance 16.1); limit mode only
     'R2964': dict(P=99.3539, eP=None, e=0.283786, ee=None, w=None, ew=None, Tp=None, eTp=None, a0=None, ea0=None, plx=2.30645),
 }
@@ -177,7 +181,7 @@ def main():
     elif MODE == 'forecast':
         fx = json.load(open(os.path.join(HERE, f'{ROW.lower()}-dr4-fixed.json')))['fixed']
         ok = {k: v for k, v in fx.items() if v['x'] is not None}
-        cb = min(v['chi2'] for v in ok.values()); W = {'R1026': (4492.0, 4519.0)}[ROW]
+        cb = min(v['chi2'] for v in ok.values()); W = {'R1026': (4492.0, 4519.0), 'R2260': (4629.0, 4711.0)}[ROW]
         sim2 = E.build(x2); ref = [z[0] for t0 in np.arange(*W, 2.0) for z in E.conj(sim2, t0, t0 + 2.0) if z[1] == 'P']
         print(f'two-body primaries in BTJD {W[0]:.0f}-{W[1]:.0f}: {len(ref)}, first BTJD {ref[0]:.4f}')
         out['forecast'] = {}
