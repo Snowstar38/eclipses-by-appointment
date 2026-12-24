@@ -65,7 +65,7 @@ for r in C.itertuples():
     for s in 'AB':
         d=wr((t0-conj(p,ec,om,tp,s))/P);c0=wr((T0-ref-N*(Pt if Pte<Pe else P)-conj(P,e,w,Tp,s))/P)
         q[s]=(c0,1.4826*np.median(np.abs(wr(d-c0))))
-    out.append(dict(row_id=r.row_id,tic=r.tic,release=rel,orbit=typ,P=Pt,T0=T0,N=N,e=e,e_err=ee,w=w%360,esw=e*np.sin(np.radians(w)),esw_err=np.std(ec*np.sin(np.radians(om))),K1=r.gaia_K1_kms,depth=r.primary_depth_ppt,sec=r.secondary_depth_ppt,G=r.gaia_g_mag,dA=q['A'][0],sA=q['A'][1],dB=q['B'][0],sB=q['B'][1],src=src))
+    out.append(dict(row_id=r.row_id,tic=r.tic,release=rel,orbit=typ,P=Pt,T0=T0,N=N,e=e,e_err=ee,w=w%360,w_err=we,esw=e*np.sin(np.radians(w)),esw_err=np.std(ec*np.sin(np.radians(om))),K1=r.gaia_K1_kms,depth=r.primary_depth_ppt,sec=r.secondary_depth_ppt,G=r.gaia_g_mag,dA=q['A'][0],sA=q['A'][1],dB=q['B'][0],sB=q['B'][1],src=src))
 D=pd.DataFrame(out);D['zA']=D.dA/D.sA;D['zB']=D.dB/D.sB
 D['side']=np.where((D.zB.abs()<3)&(D.dA.abs()>4*D.sA)&(D.dA.abs()>.12),'B',np.where((D.zA.abs()<3)&(D.dB.abs()>4*D.sB)&(D.dB.abs()>.12),'A','?'))
 D.round(5).to_csv(os.path.join(H,'sides.csv'),index=False)

@@ -1,0 +1,33 @@
+249 rows with X known to 3 or better; sign of X positive in 186 ; X/err over 5: 7 , under -5: 1
+  all                    X 0.59 +- 0.05 (own spread 0.24, 249 rows); a full tide read through Gaia's orbit errors 0.97
+  e 0.1-0.2              X 0.49 +- 0.10 (own spread 0.21, 64 rows); a full tide read through Gaia's orbit errors 1.00
+  e 0.2-0.3              X 0.69 +- 0.08 (own spread 0.17, 69 rows); a full tide read through Gaia's orbit errors 0.98
+  e 0.3-0.45             X 0.57 +- 0.11 (own spread 0.23, 71 rows); a full tide read through Gaia's orbit errors 0.95
+  e 0.45-0.8             X 0.56 +- 0.21 (own spread 0.40, 45 rows); a full tide read through Gaia's orbit errors 0.92
+  periastron 2-5 R1      X 0.28 +- 0.20 (own spread 0.26, 9 rows); a full tide read through Gaia's orbit errors 0.94
+  periastron 5-7 R1      X 0.57 +- 0.05 (own spread 0.12, 41 rows); a full tide read through Gaia's orbit errors 0.98
+  periastron 7-10 R1     X 0.70 +- 0.09 (own spread 0.26, 94 rows); a full tide read through Gaia's orbit errors 0.98
+  periastron 10-40 R1    X 0.60 +- 0.14 (own spread 0.05, 105 rows); a full tide read through Gaia's orbit errors 0.98
+  dwarf                  X 0.53 +- 0.08 (own spread 0.22, 116 rows); a full tide read through Gaia's orbit errors 0.97
+  evolved                X 0.71 +- 0.09 (own spread 0.23, 120 rows); a full tide read through Gaia's orbit errors 0.97
+  giant                  X 0.27 +- 0.12 (own spread 0.09, 13 rows); a full tide read through Gaia's orbit errors 0.98
+  host over 6,250 K      X 0.60 +- 0.11 (own spread 0.35, 69 rows); a full tide read through Gaia's orbit errors 0.99
+  host under 6,250 K     X 0.58 +- 0.06 (own spread 0.18, 180 rows); a full tide read through Gaia's orbit errors 0.95
+  side A                 X 0.63 +- 0.06 (own spread 0.25, 201 rows); a full tide read through Gaia's orbit errors 0.97
+  side B                 X 0.48 +- 0.08 (own spread 0.23, 48 rows); a full tide read through Gaia's orbit errors 0.99
+  M2/M1 under 0.4        X 0.61 +- 0.09 (own spread 0.28, 91 rows); a full tide read through Gaia's orbit errors 0.93
+  M2/M1 over 0.4         X 0.57 +- 0.06 (own spread 0.22, 158 rows); a full tide read through Gaia's orbit errors 0.99
+
+Eccentric and near-circular pairs on one footing (tide over prediction)
+  eccentric (e over 0.1): sizes from Gaia magnitudes 0.53 +- 0.14 (453 rows); from eclipse shapes 0.84 +- 0.05 (130 rows, median size 152 ppm); the same orbits turned by 72, 168 and 288 deg: -0.17 +- 0.09, +0.08 +- 0.05, -0.03 +- 0.10
+  near-circular: sizes from Gaia magnitudes 0.61 +- 0.05 (421 rows); from eclipse shapes 0.78 +- 0.03 (161 rows, median size 429 ppm)
+
+7 rows with a tide over 5 times their own error and over every turned phase
+row_id       tic     P    e      w     cls        T    aR  peri     peak    X  X_err  null_max  n_sec     rms                                           Xs
+ R3495 428067995  5.41 0.10 110.96   giant 10201.12  3.02  2.71 35148.72 0.24   0.05      0.11      3 1179.65                               0.23 0.37 0.09
+  R582 165779351 11.79 0.48  43.98 evolved  6195.79  9.37  4.84  5269.84 0.96   0.09      0.36      7 1285.22          2.51 0.84 0.90 -1.75 0.63 0.93 1.03
+  R344 180179209  6.31 0.30 289.16 evolved  6500.00  8.39  5.91  3405.22 1.10   0.09      0.50      5 1802.49                     0.92 1.15 1.10 1.25 1.07
+ R3411 455246424  5.46 0.49 147.21   dwarf  7336.60  9.73  4.96  3372.14 2.55   0.26      1.42      2 2710.75                                    2.67 2.15
+ R3202 430435834 12.61 0.37  34.71 evolved  7500.00 10.36  6.49  1227.65 2.37   0.47      1.77      6 1203.44               -4.31 2.35 2.66 2.44 2.56 2.90
+  R543 370553309 11.54 0.23 321.17 evolved  6460.43 10.52  8.06  1173.92 1.11   0.21      0.83      9 1173.45 1.18 1.01 0.71 1.20 1.47 0.97 0.81 1.68 0.63
+  R121  90563464 15.23 0.35  27.29 evolved  6113.08 14.98  9.69   879.82 3.16   0.57      1.66      3  406.66                               3.71 1.72 1.01
