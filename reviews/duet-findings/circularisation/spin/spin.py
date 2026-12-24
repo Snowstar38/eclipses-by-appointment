@@ -37,5 +37,9 @@ if __name__=='__main__':
     k=q[(q.gaia_eccentricity>4*q.e_err)&(q.e_err<.03)&(q.gaia_eccentricity>.07)&q.x.between(.55,1.45)&(q.P<13)].sort_values('gaia_eccentricity').copy();k['x_hut']=1/hut(k.gaia_eccentricity);k['x_over_hut']=k.x/k.x_hut
     print(f'eccentric hosts (e over 0.07 at 4 sigma): {len(k)}; rotation/orbit against e: Spearman {spearmanr(k.x,k.gaia_eccentricity)[0]:.2f}, p {spearmanr(k.x,k.gaia_eccentricity)[1]:.1e}; over Hut\'s pseudo-synchronous period: median {k.x_over_hut.median():.3f}, 16-84% {k.x_over_hut.quantile(.16):.3f}-{k.x_over_hut.quantile(.84):.3f}')
     print(k[['row_id','P','Prot','n_sectors','x','x_hut','x_over_hut','gaia_eccentricity','e_err','m2']].round(3).to_string(index=False))
+    z=pd.read_csv(os.path.join(H,'rotation.csv'));z=z[(z['pow']>.4)&(z.h_acf>.3)&(z.amp>8e-4)];z['p']=np.where(abs(z.P_acf/z.P_ls-1)<.15,z.P_ls,z.P_acf);print('hosts under 9 d with six or more agreeing sectors: rotation over orbit by sector')
+    for r in q[(q.n_sectors>=6)&(q.P<9)&(q.slow==1)&(q.x<1.45)].sort_values('x').itertuples():
+        k=z[(z.row_id==r.row_id)&(abs(z.p/r.Prot-1)<.12)].sort_values('sector');x=k.p/k.P;h=len(x)//2;se=lambda v:1.2533*R.mad(v)/len(v)**.5
+        print(f'  {r.row_id} P {r.P:.2f}: {len(x)} sectors, {k.sector.min()}-{k.sector.max()}, median {x.median():.3f}, scatter {R.mad(x):.3f}; first half {x[:h].median():.3f} +- {se(x[:h]):.3f}, second {x[h:].median():.3f} +- {se(x[h:]):.3f}')
     s=q[(q.gaia_eccentricity>.15)&(q.P<7)&abs(q.x-1).lt(.03)];print('Gaia e over 0.15 with a host locked to the orbit within 3%:');print(s[['row_id','P','x','gaia_eccentricity','e_err','m2']].round(3).to_string(index=False))
     q[['row_id','tic','P','Prot','Prot_scatter','n_sectors','amp','x','gaia_eccentricity','e_err','Teff','R1','m1','m2','a_R1','tide']].round(5).to_csv(os.path.join(H,'spin.csv'),index=False,lineterminator='\n')
