@@ -14,7 +14,7 @@ A=[1,2,.5,3,1/3,1.5,2/3,4,.25];m['ratio']=m.period_d/m.p;m['same']=[any(abs(x/a-
 say(len(w),'claims on',w.id.nunique(),'ids;',m.row_id.nunique(),'catalogue rows are among them,',m[m.same].row_id.nunique(),'at the same period or a simple multiple')
 s=m[m.same];say('\nrows per list, and those public before the row was added');say(s.groupby('list').agg(rows=('row_id','nunique'),before=('before_row','sum')).to_string())
 b=s[s.before_row].sort_values('public_date').drop_duplicates('row_id');say('\nclaimed first elsewhere:',len(b),'rows',b.confidence.value_counts().to_dict())
-F={'2026-12-19-dr4-adjudication':'December 19','2026-12-20-orbit-recheck':'December 20','2026-12-20-second-look-screen':'December 20 second look','2026-12-23-long-appointments':'December 23'};no={}
+F={'2026-12-19-dr4-adjudication':'December 19','2026-12-20-orbit-recheck':'December 20','2026-12-20-second-look-screen':'December 20 second look','2026-12-23-long-appointments':'December 23','2026-12-24-stacked-appointments':'December 24'};no={}
 say('\n"no earlier eclipse candidate in the sources checked", as the reviews list them, and how many of those a list above had first')
 for d,n in F.items():
     q=pd.read_csv(R+d+'/no-earlier-flag.csv',dtype=str,encoding='utf-8-sig');x=b[b.tic.isin(q.tic)];say(f'  {n}: {len(q)} rows, {len(x)} claimed first  ->  {len(q)-len(x)}   ({x.confidence.eq("confirmed").sum()} confirmed)')
