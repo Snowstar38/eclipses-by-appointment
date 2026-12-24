@@ -16,6 +16,7 @@ for _ in range(4):
     d['M2']=[so.brentq(lambda m:m**3/(M+m)**2-q,1e-5,90) for q,M in zip(Fm,d.M1)];d['R2']=np.sqrt(6.6743e-8*d.M2*1.98841e33/10**d.lg)/6.957e10;rho2=d.M2/d.R2**3
 d['R1_shape']=d.R2/d.k;d['R1_ratio']=d.R1_shape/d.R1;d['lg_err']=np.sqrt(d.lg_e**2+(.434*d.Kf)**2+(.868*d.es_e)**2+.01**2)
 d['good']=(d.lg_e<.06)&(d.Kf<.08)&(d.b+d.k<1)&(d.beta<2)&(d.depth_scatter<.12)&(d.n_ecl>=2)&(d.es_e<.06)&d.w.notna()&(abs(np.log(d.depth/d.d1))<.3)&d.M2.between(.09,.75)
+d['good']&=~d.row_id.isin(pd.read_csv(P_('../inverted/sides.csv')).query("side=='B'").row_id)      # there the stacked eclipse hides the companion and its depth is light, not area
 rm=np.array([[.08,.0971],[.1,.1206],[.11,.1311],[.15,.1744],[.2,.2165],[.25,.2505],[.3,.2894],[.35,.3259],[.4,.3666],[.5,.4568],[.6,.5503],[.7,.6327],[.8,.7144]]);ref=lambda m:np.interp(m,rm[:,0],rm[:,1])
 d['dR']=d.R2/ref(d.M2)-1;d['dR_err']=np.hypot(1.15*d.lg_err/2,.9*d.Kf);mad=lambda x:1.4826*np.median(np.abs(x-np.median(x)))
 def med(x,s=1): g=np.random.default_rng(s);x=np.asarray(x);return np.median(x),np.std([np.median(g.choice(x,len(x))) for _ in range(500)]),len(x)
