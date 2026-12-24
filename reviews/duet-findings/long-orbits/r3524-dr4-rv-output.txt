@@ -1,0 +1,41 @@
+26 epochs with separated lines, BTJD -8-1862, median errors 1.13, 1.01 km/s
+PREDICTION, only gamma free (31.69): rms 5.91 km/s over 52 velocities; two constant velocities instead: rms 6.70
+circular, all free: gamma 31.65+-0.40 K1 47.06+-0.67 K2 50.63+-0.68 P 45.9700+-0.0099 Tc 1527.436+-0.182 jitter 2.58 rms 2.68; eclipse P is +0.4 sigma away, Tc +3.6 h; 21 of 26 labels swapped
+at the eclipse ephemeris: gamma 31.65+-0.40 K1 46.98+-0.64 K2 50.54+-0.65 chi2 47.8/49; mass ratio m2/m1 0.930+-0.018
+  m1 sin3i 2.289+-0.066  m2 sin3i 2.128+-0.063 Msun  a sin i 88.6 Rsun  (star 1 is in front at the deeper, even eclipse)
+  eccentric: e cos w +0.0003+-0.0067 e sin w -0.0118+-0.0107, chi2 46.6
+half the period, eccentric, any phase, 300 starts: chi2 63 against 48, rms 3.1 km/s, e 0.88, K 351, 442
+circular orbits, the best of every trial period 5-400 d (gamma, K1, K2, phase free), as chi2:
+  line separation alone: 45.98 d 22, 6.30 d 256, 80.48 d 269, 360.36 d 309, 27.40 d 384  (24 dof)
+grazing geometry: with d0/R 1.18 of r3524_double.py and T14 51.63 h, R/a = 0.0907
+  i 83.9 deg, masses 2.33 and 2.17 Msun, a 89.1 Rsun, mean radius 8.08 Rsun, log g 2.97
+phase  sep(obs) sep(model)  mean(obs)
+0.143   76.0   76.1   28.4
+0.144   80.4   76.7   28.1
+0.153   86.0   80.0   30.0
+0.154   77.4   80.5   31.2
+0.155   81.4   80.5   30.1
+0.167   82.3   84.4   31.0
+0.198   94.4   92.4   28.9
+0.282   91.5   95.6   31.1
+0.318   80.9   88.8   35.6
+0.329   82.2   85.6   27.7
+0.331   84.7   85.1   30.5
+0.352   80.4   78.3   28.7
+0.600   57.9   57.2   32.2
+0.666   82.3   84.3   30.7
+0.689   95.1   90.4   33.4
+0.726   98.1   96.4   34.0
+0.727   96.8   96.5   34.3
+0.765   89.3   97.1   30.4
+0.771   98.0   96.7   33.8
+0.791  101.1   94.3   38.6
+0.804   90.5   92.1   33.1
+0.807   94.0   91.3   34.1
+0.848   81.3   79.6   33.0
+0.854   75.0   77.6   33.2
+0.866   77.8   72.6   33.1
+0.923   42.5   45.2   30.2
+left out:
+  phase 0.973: predicted line separation 14 km/s; Gaia gives -330.6 and 31.5
+  phase 0.023: predicted line separation 12 km/s; Gaia gives 192.8 and 31.2
