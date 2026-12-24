@@ -1,5 +1,5 @@
 """Catalogue rows whose eclipses another public list reports: who, when, at what period, and whether that was before the row was added.
-claims.csv holds 1,666 stars of seven lists filed in the public ledger github.com/macrogrants/skydex (CC BY 4.0), each with the period it gives and the day its table was committed there: Wallner's 736 long DR3 orbits
+claims.csv holds the stars of seven lists filed in the public ledger github.com/macrogrants/skydex (CC BY 4.0) and the catalogue rows the house matched in three Zenodo records (Mukhanov 24923266, Tekulapally 25226268, Kadlec 25320279), each with the period it gives and the day its table was committed or published: Wallner's 736 long DR3 orbits
 timed in ASAS-SN and ZTF and his 98 in TESS (his Zenodo records are dated two weeks earlier), Kapsoulis's 176 (also Zenodo 25305275), minimumnz's DR4 astrometric orbits, the VULTUR 121, Lantin's, and Tyagi's.
 A claim counts when the star matches by TIC or Gaia DR3 id and its period is 1, 2, 1/2, 3, 1/3, 3/2, 2/3, 4 or 1/4 times the row's to 1%.
 Run from the repository root:  python3 reviews/duet-findings/novelty/public_ledger_overlap.py     (needs numpy, pandas)   Writes public-ledger/overlap.csv and public-ledger/output.txt."""
