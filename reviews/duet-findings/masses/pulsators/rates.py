@@ -35,3 +35,6 @@ N=pd.read_csv(os.path.join(S.H,'..','donors','donors.csv')).set_index('row_id');
 for r in z[z.pul&z.donor.isin(['lobe-filling','not decided'])&(z.row_id!='A108')].itertuples():
     n=N.loc[r.row_id]
     if n.M1==n.M1: P=1/float(r.freqs.split()[0]);print(f'  {r.row_id}: P {24*P:.2f} h, {P/n.P:.4f} of the orbit; hot star Q {P*(n.M1/n.R1**3)**.5:.4f}; companion Q {P*(n.M2/n.R2**3)**.5:.4f}')
+vb=pd.concat([pd.read_csv(os.path.join(S.H,f))[['source_id','vbroad']] for f in('gaia-hosts.csv','../companions/gaia-dr3.csv','../donors/gaia-dr3.csv')]).dropna().drop_duplicates('source_id').set_index('source_id').vbroad;q['vb']=pd.to_numeric(q.row_id.map(S.T.gaia_dr3_source_id)).astype('int64').map(vb);k=q[q.vb.notna()&~q.lobe]
+from scipy.stats import mannwhitneyu
+print(f'Gaia DR3 line broadening of the detached hosts: pulsating {k[k.pul].vb.median():.0f} km/s ({k.pul.sum()}), quiet {k[~k.pul].vb.median():.0f} ({(~k.pul).sum()}), Mann-Whitney p {mannwhitneyu(k[k.pul].vb,k[~k.pul].vb)[1]:.2f}; pulsating share by vbroad: '+', '.join(f'{a}-{b} km/s {k[k.vb.between(a,b)].pul.sum()} of {k.vb.between(a,b).sum()}' for a,b in((0,15),(15,30),(30,60),(60,400))))
