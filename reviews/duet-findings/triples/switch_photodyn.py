@@ -1,9 +1,9 @@
-"""The switching or fast-changing pairs R1337, R1857, R776, R755, R1341 and R2502 as three stars, with a73_photodyn.py's machinery: every eclipse's time and depth and every season without eclipses, then all the light at once.
+"""The switching or fast-changing pairs R1337, R1857, R776, R755, R1341, R2502, R2916 and R3227 as three stars, with a73_photodyn.py's machinery: every eclipse's time and depth and every season without eclipses, then all the light at once.
 Gaia's outer orbit, where there is one, is not used in the fit unless a step says so.
 Steps (search files go to ~/.cache/duet-switch; the results are switch-<row>.json):
   <row> data             QLP light in 30-min bins, sector clocks corrected, slow changes taken off; the eclipses' times and depths; the empty seasons
   <row> scan LO HI N S   N starts at outer periods LO to HI d (even in log)
-  <row> dr4 N            N starts on Gaia DR4's outer orbit instead (with GAIA=1)
+  <row> dr4 N            N starts on Gaia DR4's outer orbit instead (with GAIA=1; TILT=lo,hi keeps them to those tilts); ST sets the steps per inner orbit (16; 10 is enough for R2916, R755 needs 32)
   <row> hop K S          perturb and refit the best ones;  <row> light: all the light at once;  <row> show: the result;  <row> families: the other solutions and their eclipse seasons
 Run from the repository root:  python3 reviews/duet-findings/triples/switch_photodyn.py <row> <step>   (needs numba, SciPy, Astropy, tess-point)"""
 import os;os.environ['OMP_NUM_THREADS']='1';os.environ['NUMBA_NUM_THREADS']='1'
@@ -19,6 +19,7 @@ ROWS={'R1337':dict(tic=366409032,ra=126.450806,dec=8.481920,P=9.5595,E0=2505.85,
  'R755':dict(tic=271053559,ra=132.190533,dec=-43.368671,P=24.655,E0=3735.576,sec=.4287,TR=3730.,w=.45,fh=.33,K1=(30.08,1.),extra=[(0,4351.95,.3,0.,0.),(0,4362.52,.3,0.,0.),(0,4376.61,.3,0.,0.)],MT=2.2,EM=(.35,.5,.5),M1=(1.88,.15),dmin=.01,quad=False,med=3.),
  'R2502':dict(tic=334486349,ra=330.877318,dec=64.113807,P=13.80138,E0=2861.51,sec=.4467,TR=2900.,w=.45,fh=.33,med=3.,K1=(49.9,5.5),MT=.4,EM=(3.,.6,99.),E3=.2,M1=(1.8,.25),R1=(3.1,.5),dmin=.012,quad=False),
  'R2916':dict(tic=409899510,ra=126.926248,dec=-17.161463,P=3.276627,E0=3718.5208,sec=.4998,TR=3700.,w=.12,fh=.12,cov=.55,cube='r2916-cube-lc.npz',gs=.12,MT=3.55,EM=(.4,.4,99.),M1=(1.05,.12),dmin=.006,quad=False),
+ 'R3227':dict(tic=24083469,ra=314.061423,dec=-6.764263,P=8.17778,E0=3689.6287,sec=.36906,TR=3500.,w=.2,fh=.2,K1=(40.98,.5),MT=2.0,EM=(.4,.6,99.),E3=.2,M1=(1.95,.2),R1=(1.6,.2),dmin=.0025,quad=False),
  'R1341':dict(tic=376686809,ra=340.687564,dec=71.735643,P=4.02963,E0=2724.246,sec=.456,TR=2900.,w=.36,fh=.16,MT=1.6,EM=(3.,.5,99.),E3=.2,M1=(1.5,.2),R1=(2.5,.5),dmin=.004,quad=True)}
 def fetch(r,c):
     """The row's QLP light curves (sectors 1-98) from MAST's public bucket."""
@@ -65,10 +66,11 @@ START={'R1337':dict(M=(.55,.52),R=(.55,.53,.75),m3=(.1,1.2),h1=.21,k1=(-.1,.1),L
  'R776':dict(M=(1.2,.8),R=(1.25,.8,3.5),m3=(2.,3.),h1=0.,k1=(-.03,.03),LM=(.01,.9)),'R755':dict(M=(1.88,.82),R=(1.45,.77,.6),m3=(.5,1.1),h1=-.112,k1=(-.03,.06),LM=(.05,.01)),
  'R2502':dict(M=(1.8,1.45),R=(3.1,1.6,.9),m3=(.2,1.4),h1=-.08,k1=(.09,.15),LM=(.18,.33)),
  'R2916':dict(M=(1.05,1.),R=(1.1,1.05,.5),m3=(.3,1.3),any=True,h1=0.,k1=(-.03,.03),LM=(.46,.02)),
+ 'R3227':dict(M=(1.95,.65),R=(1.6,.63,.6),m3=(.4,1.),any=True,h1=.206,k1=(-.1,.1),LM=(.01,.01)),
  'R1341':dict(M=(1.5,.75),R=(2.3,.78,.6),m3=(.2,1.4),h1=.08,k1=(-.08,.05),LM=(.017,.45))}
 CUT=float(os.environ.get('CUT',9e9))   # leave out every eclipse after this BTJD
 SINCE=float(os.environ.get('SINCE',0))   # leave out everything before this BTJD (searches only)
-BAD={'R2502':((1791.,1792.2),(1799.19,1799.21),(1812.,1813.)),'R1341':((2003.,2003.5),(2724.2,2724.7),(2889.1,2889.8),(2903.1,2903.7)),'R755':((2255.,2256.6),),'R1337':((2228.,2229.2),(2247.5,2248.5),(2565.9,2567.3)),'R776':((1569.,1571.3),(1578.9,1586.),(1596.,1600.1),(1610.5,1614.6),(2280.,2282.),(2293.5,2295.),(2307.,2309.),(2312.9,2313.2),(3774.,3776.))}
+BAD={'R2502':((1791.,1792.2),(1799.19,1799.21),(1812.,1813.)),'R1341':((2003.,2003.5),(2724.2,2724.7),(2889.1,2889.8),(2903.1,2903.7)),'R755':((2255.,2256.6),),'R3227':((2817.4,2817.8),),'R1337':((2228.,2229.2),(2247.5,2248.5),(2565.9,2567.3)),'R776':((1569.,1571.3),(1578.9,1586.),(1596.,1600.1),(1610.5,1614.6),(2280.,2282.),(2293.5,2295.),(2307.,2309.),(2312.9,2313.2),(3774.,3776.))}
 def setup(r):
     """Row r's events, bounds and scales; the parameters are a73_photodyn's 19 and q, a slow change of the clock (min/yr^2)."""
     global EV,LO,HI,XS,C,ROW,FWD,BACK,HH
@@ -81,10 +83,12 @@ def setup(r):
 ms=lambda M:M**.9 if M<1.05 else M**1.25
 MM=np.array([.15,.23,.37,.44,.50,.57,.63,.70,.73,.82,.88,.94,1.02,1.08,1.33,1.61,1.9,2.5]);MT=np.array([12.1,11.,9.6,8.7,8.05,7.4,7.05,6.3,6.,5.45,5.05,4.7,4.1,3.9,3.,2.35,1.6,.5])   # main-sequence masses and TESS-band absolute magnitudes (Pecaut & Mamajek's sequence, rounded)
 RV=bool(os.environ.get('RV'))   # RV=1: Gaia DR4's epoch velocities join the fit (star 1's in R2502, star 3's in R776 and R1857)
+TILT=[float(v) for v in os.environ.get('TILT','0,180').split(',')]   # dr4 starts only between these tilts, deg
 GAIA=bool(os.environ.get('GAIA'))   # GAIA=1: Gaia DR4's outer orbit joins the fit
 G3={'R1857':dict(P=259.12,Tp=936.875-120.403,e=.1706,w=221.82,i=84.563,sP=1.5,se=.028,sw=9.3,si=1.,sT=3.,a0=.8744/3.0068,sa=.012),
  'R776':dict(P=58.99,Tp=936.875-5.479,e=.2822,w=149.07,i=85.97,sP=.15,se=.013,sw=3.3,si=9.2,sT=.7,a0=.1323/.9016,sa=.028,K=38.5),
  'R2916':dict(P=124.52,Tp=936.875-6.670,e=0.418,w=54.22,i=107.97,sP=.3,se=.15,sw=16.,si=5.2,sT=5.3,a0=.122,sa=.0145),
+ 'R3227':dict(P=786.27,Tp=980.59,e=.3693,w=81.16,i=83.28,sP=8.,se=.05,sw=10.,si=2.,sT=20.,a0=.41849,sa=.02),
  'R755':dict(P=290.73,Tp=936.875+125.567,e=.0877,w=209.43,i=69.45,sP=2.,se=.08,sw=53.,si=2.6,sT=10.,a0=.5246/2.3519,sa=.012)}   # Gaia DR4's Orbital solutions (periastron counted from J2017.5)
 def outer(p):
     """Outer orbit's light centre: semi-major axis (au), and star 3's argument of periastron (deg)."""
@@ -141,8 +145,10 @@ def dr4(a):
     """One start on Gaia DR4's outer orbit (either node), fitted to times and depths, loose then tight."""
     global TE,DE
     r,seed=a;setup(r);rng=np.random.default_rng(seed);g=G3[r];best=(1e99,None);f=180*(seed%2);TE,DE=.004,.08
-    for _ in range(int(os.environ.get('ND',40))):
-        x=start(rng,g['P']);x[5]=g['P']+rng.normal(0,.15 if RV else 1);x[7]=g['e']*math.cos(math.radians(g['w']+f));x[8]=g['e']*math.sin(math.radians(g['w']+f));t=conj(g['P'],g['Tp'],g['e'],g['w']+f);x[6]=t+round((A.T0R-t)/g['P'])*g['P']+rng.normal(0,3);x[9]=g['i'];c=np.log1p((times(x,False)/8)**2).sum()
+    for _ in range(int(os.environ.get('ND',40))*(1 if TILT==[0,180] else 8)):
+        x=start(rng,g['P']);x[5]=g['P']+rng.normal(0,.15 if RV else 1);x[7]=g['e']*math.cos(math.radians(g['w']+f));x[8]=g['e']*math.sin(math.radians(g['w']+f));t=conj(g['P'],g['Tp'],g['e'],g['w']+f);x[6]=t+round((A.T0R-t)/g['P'])*g['P']+rng.normal(0,3);x[9]=g['i']
+        if not TILT[0]<=tilt(x)<=TILT[1]: continue
+        c=np.log1p((times(x,False)/8)**2).sum()
         if c<best[0]: best=(c,x)
     q=lsq(best[1],25);TE,DE=.0006,.02;q=lsq(q.x,30);return float(2*q.cost),[float(v) for v in q.x]
 def job(a):
