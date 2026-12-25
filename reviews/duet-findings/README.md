@@ -18,7 +18,7 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 5. **A planet candidate around both stars of R3024** ([`circumbinary`](circumbinary/README.md)).
 6. **Weighing stars** ([`masses`](masses/README.md)): red dwarfs on one mass–radius relation, ringing giants, stripped giants still feeding their partners, tidally tilted pulsators.
 7. **Tides** ([`circularisation`](circularisation/README.md), [`heartbeats`](heartbeats/README.md)): spins, orbits and light all follow the predicted strength, at about 0.8 of the textbook size.
-8. **Ages** ([`clusters`](clusters/README.md), [`old-stars`](old-stars/README.md)): pairs that shrink as they grow up, pairs from the Galaxy's halo, and two old giants stripped by their companions.
+8. **Ages** ([`clusters`](clusters/README.md), [`old-stars`](old-stars/README.md)): pairs that shrink as they grow up, pairs from the Galaxy's halo, and three old giants stripped by their companions.
 
 <!-- list of findings: written by index.py -->
 
@@ -47,7 +47,7 @@ In full: [`triples/README.md`](triples/README.md).
 - R2087's third body, 1.55–1.78 M☉, gives too little light to be one star; two K dwarfs fit its light, colour and Gaia's photocentre, which would make R2087 a 2+2 quadruple. *(tentative)*
 - R2139 and R2320 are accelerated both on the sky and along the line of sight: Gaia DR4's jerk solutions and the curvature of their eclipse times both point to third bodies of at least about 0.2 M☉ on orbits of about a decade. *(tentative)*
 - R2041's eclipse times and Gaia DR4's epoch velocities share one outer orbit of 7.7 years or more, which needs a tertiary of at least 1.0–1.2 M☉. *(solid)*
-- A73 is an old, triply eclipsing triple of 0.86, 0.66 and 0.59 M☉: one three-body model fits 47 eclipses that fade from 34% to 13% and return, and the third star's crossings of 2024, and Gaia's velocities, five to ten years earlier, follow it and set its scale. *(solid)*
+- A73 is an old, triply eclipsing triple of 0.85, 0.66 and 0.58 M☉: one three-body model fits 47 eclipses that fade from 34% to 13% and return, and the third star's crossings of 2024, and Gaia's velocities, five to ten years earlier, follow it and set its scale. *(solid)*
 - R563 is a compact triple whose 0.24-M☉ third star, on a 93.6-d orbit tilted 26° to the pair's, turns the pair in and out of eclipse and crossed the bright star in 2024. *(solid)*
 - A second eclipsing pair hides in the light of dozens of catalogue stars; most are neighbours, but R1997, R2872 and R1013 carry theirs on the target to within a few arcseconds and R1914 and R2354 on a bound companion, five candidate quadruples of two eclipsing pairs. *(solid)*
 - R1003's eclipses switched on in 2023–26, faster than its tertiary can explain. *(part solid)*
@@ -367,6 +367,7 @@ In full: [`old-stars/README.md`](old-stars/README.md).
 - Seven catalogue systems move like the Milky Way's halo and 123 like its thick disc, and 47 rows are both fast and poor in metals, among them eclipsing pairs of some of the Galaxy's oldest stars. *(solid)*
 - TIC 313323494 is a halo star, so its 1.29 M☉ component was built by the gas it took, and it kept at least about two thirds of what the giant lost. *(solid)*
 - TIC 334799022 is another stripped giant from the old Galaxy: about 0.40 M☉ and 11.5 R☉, filling nine tenths of its Roche lobe beside an unseen star of about 0.66 M☉. *(solid)*
+- Weighed by their tides, old giants come out at the 0.8 M☉ they should have, except three that have been stripped: TIC 337281755 joins TIC 313323494 and 334799022. *(solid)*
 - Old dwarfs keep circular orbits out to longer periods than young ones. *(solid)*
 - Eclipsing pairs under 4 days are seldom old. *(solid)*
 - Eclipses, distance and evolutionary tracks weigh an old pair to about 6% without any velocity.
