@@ -11,6 +11,7 @@ import os;os.environ['OMP_NUM_THREADS']='1';os.environ['NUMBA_NUM_THREADS']='1'
 import sys,json,math,numpy as np
 from numba import njit
 from scipy.optimize import least_squares
+from scipy.interpolate import CubicSpline
 H=os.path.dirname(os.path.abspath(__file__));G=2.9591220828559e-4;RS=.00465047;CD=173.144633;TIC=315721826;T0R=3453.5
 def data():
     sys.path.insert(0,os.path.join(H,'..','circumbinary'));import dips as D
@@ -123,7 +124,7 @@ def blend(v,L,wid):
     for _ in range(60): w=np.array([l*np.exp(-(u-z)**2/2/wid**2) for l,z in zip(L,v)]);u=(w*v).sum(0)/w.sum(0)
     return u
 def lines(p,sup,t0):
-    x,v,m=state(p,sup);n=int((T0R-t0.min()+30)/HH);U=track(x,v,m,-HH,n)[1][:,:,2];t=T0R-HH*np.arange(n+1);return np.array([1731.4568*np.interp(t0,t[::-1],U[::-1,i]) for i in range(3)])
+    x,v,m=state(p,sup);n=int((T0R-t0.min()+30)/HH);U=track(x,v,m,-HH,n)[1][:,:,2];t=T0R-HH*np.arange(n+1);return 1731.4568*CubicSpline(t[::-1],U[::-1])(t0).T
 def speeds(p,sup,L=None,wid=None,k=1.,full=False):
     """Velocities less the model's (star 1's line with stars 2 and 3 under it), a Student t of 4 degrees of freedom, systemic velocity fitted."""
     d=gaiarv();v=k*lines(p,sup,d[0]);r=d[1]-blend(v,[1-p[17]-p[18],p[17],p[18]] if L is None else L,wid or WID);e=np.hypot(d[2],1.5);g=np.median(r)

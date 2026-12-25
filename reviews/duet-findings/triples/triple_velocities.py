@@ -3,11 +3,12 @@ Each star's velocity is run back from the TESS years to Gaia's (2014-2020). R563
 R1341 and R1337, where a fourth star gives most of the light: a factor on the light-weighted sum of the pair's and the third star's velocities (1 = lines too blended to part, 0 = the fourth star's line alone).
 Run from the repository root:  python3 reviews/duet-findings/triples/triple_velocities.py   (needs numba, SciPy)"""
 import os,sys,json,csv,numpy as np
+from scipy.interpolate import CubicSpline
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H);import a73_photodyn as A
 def gaia(r): return np.array(sorted((float(q['obs_time_rv'])-1802.5,float(q['radial_velocity']),float(q['radial_velocity_error'])) for q in csv.DictReader(open(os.path.join(H,'..','..','2026-12-25-fable51-rv-batch2',r+'.csv'))) if q['rv_validity_flag']=='true' and q['radial_velocity'])).T
 def stars(x,tr,h,T,d=0.):
     """Stars 1-3 along the line of sight, km/s, and the pair's centre."""
-    A.T0R=tr;q,v,m=A.state(np.array(x),False);n=int((tr-T.min()+60)/h);U=A.track(q,v,m,-h,n)[1][:,:,2];t=(tr-h*np.arange(n+1))[::-1];V=[1731.4568*np.interp(T+d,t,U[::-1,i]) for i in range(3)];return V,(m[0]*V[0]+m[1]*V[1])/(m[0]+m[1])
+    A.T0R=tr;q,v,m=A.state(np.array(x),False);n=int((tr-T.min()+60)/h);U=A.track(q,v,m,-h,n)[1][:,:,2];t=(tr-h*np.arange(n+1))[::-1];V=1731.4568*CubicSpline(t,U[::-1])(T+d).T;return V,(m[0]*V[0]+m[1]*V[1])/(m[0]+m[1])
 def fit(B,V,E,j=1.5):
     """Least squares with Student t errors (4 degrees of freedom, 1.5 km/s added): factors, errors, -2 ln L."""
     e=np.hypot(E,j);M=np.array(B+[np.ones(len(V))]).T;w=1/e

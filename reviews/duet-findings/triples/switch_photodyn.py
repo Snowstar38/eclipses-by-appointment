@@ -9,6 +9,7 @@ Run from the repository root:  python3 reviews/duet-findings/triples/switch_phot
 import os;os.environ['OMP_NUM_THREADS']='1';os.environ['NUMBA_NUM_THREADS']='1'
 import sys,json,math,glob,time,numpy as np
 from scipy.optimize import least_squares
+from scipy.interpolate import CubicSpline
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H);import a73_photodyn as A
 CDIR=os.path.expanduser(os.environ.get('CACHE','~/.cache/duet-switch'));os.makedirs(CDIR,exist_ok=True);NM=A.NM+['q']
 # tic, ra, dec, first and last sector, clock P, E0, secondary's phase, reference time; half window for the search of an eclipse (d); the system's TESS-band absolute magnitude and how far each star may sit from the main sequence (mag); smallest depth that is an eclipse
@@ -100,7 +101,9 @@ def gaia(p):
     if RV: return [(p[9]-g['i'])/g['si'],(abs(a)-g['a0'])/(2*g['sa']+.02)]   # the velocities themselves give the rest
     if math.hypot(p[7],p[8])>.9 or math.hypot(p[2],p[3])>.75: return [30.]*(6+('K' in g))
     x,v,m=A.state(p,False)
-    for t in EPOCHS: n=max(1,int(abs(t-A.T0R)/HH)+1);X,V=A.track(x,v,m,(t-A.T0R)/n,n);S.append(elements(X[-1],V[-1],m))
+    try:
+        for t in EPOCHS: n=max(1,int(abs(t-A.T0R)/HH)+1);X,V=A.track(x,v,m,(t-A.T0R)/n,n);S.append(elements(X[-1],V[-1],m))
+    except ValueError: return [30.]*(6+('K' in g))   # the triple came apart
     for flip in(0,)if'K' in g else(0,180):   # astrometry alone cannot tell the ascending node; velocities can
         gw=g['w']+flip;z=[((q[2]-gw-360*(t-g['Tp'])/g['P']+180)%360-180)/360*g['P']/g['sT'] for q,t in zip(S,EPOCHS)];O.append(z+[(np.mean([q[0] for q in S])-g['e']*math.cos(math.radians(gw)))/max(.03,g['se']),(np.mean([q[1] for q in S])-g['e']*math.sin(math.radians(gw)))/max(.03,g['se'])])
     O=min(O,key=lambda z:sum(v*v for v in z));return O+[(p[9]-g['i'])/g['si'],(abs(a)-g['a0'])/(2*g['sa']+.02)]+([(29.7847*(sum(p[11:14])*(p[5]/365.25)**2)**(1/3)*(p[12]+p[13])/sum(p[11:14])*math.sin(math.radians(p[9]))/(p[5]/365.25)/math.sqrt(max(.05,1-p[7]**2-p[8]**2))-g['K'])/1.] if 'K' in g else [])
@@ -127,6 +130,7 @@ def times(p,pr=True,full=False):
         r+=[(t-tc)/math.hypot(TE,e),((dm-d)/math.hypot(DE*d,.0015) if s<R[0]+R[1] else -d/math.hypot(DE*d,.0015)-(s-R[0]-R[1])*3) if k==kd else 20.] if kd else [0.,min(dm/.0015,10+dm/.01)]
     if full: return O
     if RV: r=np.r_[r,speeds(p)]
+    r=np.nan_to_num(np.clip(r,-1e4,1e4),nan=50.)
     return np.r_[r,prior(p)] if pr else np.array(r)
 def start(rng,P2):
     m=START[ROW];d=rng.uniform(0,60) if rng.random()<.8 else rng.uniform(120,180)
@@ -188,7 +192,7 @@ def velocities(r):
 BL=[]   # R1857: share and width (km/s) of star 1's pull on the blended line, refitted at every call
 def lines(p,t0):
     """The three stars' velocities along the line of sight (km/s, away from us positive) at the times t0."""
-    x,v,m=A.state(p,False);n=int((A.T0R-t0.min()+30)/HH);U=A.track(x,v,m,-HH,n)[1][:,:,2];t=A.T0R-HH*np.arange(n+1);return [1731.4568*np.interp(t0,t[::-1],U[::-1,i]) for i in range(3)]
+    x,v,m=A.state(p,False);n=int((A.T0R-t0.min()+30)/HH);U=A.track(x,v,m,-HH,n)[1][:,:,2];t=A.T0R-HH*np.arange(n+1);return list(1731.4568*CubicSpline(t[::-1],U[::-1])(t0).T)
 def pull(v1,v3,s=45.): d=v1-v3;return d*np.exp(-d*d/2/s/s)
 def speeds(p):
     """The velocities less the model's, a Student t of 4 degrees of freedom, the systemic velocity (and, in R1857, star 1's pull on the blended line) fitted."""
