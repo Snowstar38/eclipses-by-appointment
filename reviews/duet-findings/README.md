@@ -149,6 +149,7 @@ In full: [`circumbinary/README.md`](circumbinary/README.md).
 
 - R3024 has a planet candidate that circles both of its stars: two shallow dips, two years apart, fit one Jupiter-sized body, and the pair's steady eclipse clock leaves no room for a star on most of the orbits that join them. *(solid)*
 - The catalogue's light holds no other planet of this kind among 24,763 star-sectors, so at most a few per cent of its pairs have a Jupiter-sized one inside 300 d. *(solid)*
+- No other pair in the catalogue's light has a slow crossing like A73's two-day one. *(solid)*
 
 ## Masses from the eclipsing double-lined orbits
 
