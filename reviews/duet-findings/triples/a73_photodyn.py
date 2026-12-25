@@ -113,18 +113,17 @@ XS=[.003,.01,.01,.02,.1,.2,.3,.05,.05,.3,1,.05,.05,.05,.03,.03,.05,.01,.01]
 def solve(x,sup,n,clip=4): 
     q=least_squares(resid,np.clip(x,np.array(LO)+1e-6,np.array(HI)-1e-6),bounds=(LO,HI),x_scale=XS,args=(sup,clip),max_nfev=n);return q
 @njit(cache=True)
-def meet(t0,Xp,Vp,Xm,Vm,h0):
-    """Observed time, separation (au) and which star is in front (+1 star 2) of the pair's conjunction nearest t0."""
+def meet(t0,tr,Xp,Vp,Xm,Vm,h0):
+    """Observed time, separation (au) and which star is in front (+1 star 2) of the pair's conjunction nearest t0 (the track starts at tr)."""
     t=t0;r=np.zeros((2,3));u=np.zeros((2,3))
     for it in range(9):
-        z=t-T0R;X,V,sg=(Xp,Vp,1.) if z>=0 else (Xm,Vm,-1.)
+        z=t-tr;X,V,sg=(Xp,Vp,1.) if z>=0 else (Xm,Vm,-1.)
         z=abs(z)/h0;k=min(int(z),len(X)-2);w=z-k;h=sg*h0
         for b in range(2):
             for c in range(3):
                 r[b,c]=(1-3*w*w+2*w**3)*X[k,b,c]+(w-2*w*w+w**3)*h*V[k,b,c]+(3*w*w-2*w**3)*X[k+1,b,c]+(w**3-w*w)*h*V[k+1,b,c];u[b,c]=(1-w)*V[k,b,c]+w*V[k+1,b,c]
         dx,dy=r[1,0]-r[0,0],r[1,1]-r[0,1];vx,vy=u[1,0]-u[0,0],u[1,1]-u[0,1];st=-(dx*vx+dy*vy)/(vx*vx+vy*vy);t+=min(.6,max(-.6,st))
     return t+.5*(r[0,2]+r[1,2])/CD,math.hypot(dx,dy),1. if r[1,2]<r[0,2] else -1.
-_W=(np.array([[0.,0,0],[.1,.01,0],[.7,0,.1]]),np.array([[0.,0,0],[0,.01,.05],[0,.01,.03]]),np.array([1.,.2,.001]))
 def events():
     """Mid-times and depths of the eclipses from the light itself (trapezoids)."""
     use();O=[];f=lambda q,t:1-q[1]*np.clip((q[2]/2-np.abs(t-q[0]))/(q[2]/2*q[3]),0,1)
@@ -141,7 +140,7 @@ if os.path.exists(os.path.join(H,'a73-events.csv')): EV=np.loadtxt(os.path.join(
 def times(p,sup):
     x,v,m=state(p,sup);h=.16;Xp,Vp=track(x,v,m,h,1400);Xm,Vm=track(x,v,m,-h,10600);r=[];L=[1-p[17]-p[18],p[17]];R=p[14:16]
     for kd,t,e,d,_ in EV[EV[:,2]<.004]:
-        tc,s,k=meet(t,Xp,Vp,Xm,Vm,h);s/=RS;i=0 if kd>0 else 1;r+=[(t-tc)/math.hypot(TERR,e),(L[i]*lost(s/R[i],R[1-i]/R[i])-d)/(DERR*d) if k==kd else 20.]
+        tc,s,k=meet(t,T0R,Xp,Vp,Xm,Vm,h);s/=RS;i=0 if kd>0 else 1;r+=[(t-tc)/math.hypot(TERR,e),(L[i]*lost(s/R[i],R[1-i]/R[i])-d)/(DERR*d) if k==kd else 20.]
     return np.r_[r,prior(p)]
 TERR=.003;DERR=.04
 def both(p,sup):

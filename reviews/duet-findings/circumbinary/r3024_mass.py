@@ -36,9 +36,7 @@ def run(a):
 def state(p):
     A.T0R=2827.0;return _state(p,False)
 _state=A.state.__wrapped__ if hasattr(A.state,'__wrapped__') else A.state
-def meet(t,Xp,Vp,Xm,Vm,h): return A.meet(t-2827.0+A_T0,Xp,Vp,Xm,Vm,h)[0]+2827.0-A_T0,0,1.
-A_T0=3453.5      # the jitted meet() keeps the reference time it is compiled with, so it is compiled here, before T0R moves
-A.T0R=A_T0;_t=A.track(*A._W,.1,30);A.meet(A_T0+1,*_t,*_t,.1)
+def meet(t,Xp,Vp,Xm,Vm,h): return A.meet(t,2827.0,Xp,Vp,Xm,Vm,h)[0],0,1.
 if __name__=='__main__':
     ev=times();x=np.array([e[1] for e in ev]);y=np.array([e[2] for e in ev]);s=np.array([e[3] for e in ev]);p=np.polyfit(x,y,1,w=1/s);o=1440*(y-np.polyval(p,x));print('primaries: sector, cycle, BTJD, O-C and error (min)')
     for e,q in zip(ev,o): print('  %d %d %.5f %+.2f %.2f'%(e[0],e[1],e[2],q,1440*e[3]))

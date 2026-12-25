@@ -3,6 +3,7 @@
 Entries in full; the list of all findings is in [`../README.md`](../README.md). File paths are from `reviews/duet-findings/`.
 
 - A73 (Gaia DR3 2290881958791909248; Triples): ASAS-SN or ZTF light of 2024 January 14.9–15.9 UTC, where the model has the third star 52 ppt deep behind the pair for 19 h, and of 2022 April 30; DR4's whole astrometric orbit row (Thiele–Innes elements, T_p, photocentre size) and any epoch velocities, which would set the masses' scale.
+- R563 (Gaia DR3 2192944949117566976; Triples): DR4 orbit rows and epoch velocities; ASAS-SN light of 2025 October 6.7–7.2 UTC (31 ppt expected).
 - R3024 (Gaia DR3 1931179650344279552; Planets around both stars): DR4's epoch velocities and astrometry; whether any list of circumbinary candidates holds it; a photometer on 2027 October 9–11.
 - R1787 (Gaia DR3 474491154892145920; Triples): DR4 epoch photometry and any survey velocities on 7.05637 d (dip at BTJD 1826.664).
 - TIC 313323494 (Gaia DR3 1508231646356731392; Old stars): any spectrum's [Fe/H] and [Mg/Fe] (LAMOST, APOGEE's apStar with a free-metallicity fit, DR4 GSP-Spec), and whether a list of Gaia-Sausage-Enceladus stars holds it.
