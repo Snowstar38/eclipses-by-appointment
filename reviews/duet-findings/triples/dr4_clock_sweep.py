@@ -3,7 +3,7 @@ its size k free (|k| 1 for a dark third body; the sign is the omega branch, whic
 QLP sectors with clock faults (14, 15, 80, 85, 100-103) are left out; each time carries 0.2 min more.  Then, for the rows in DEEP, P2, a12 and the third mass (chi2 within 1 of the best, DR4 terms in).  Writes dr4-clock-sweep.csv.
 Run from the repository root:  python3 reviews/duet-findings/triples/dr4_clock_sweep.py > reviews/duet-findings/triples/dr4-clock-sweep-output.txt   (under a minute, offline)"""
 import os;os.environ['OMP_NUM_THREADS']='1'
-import glob,numpy as np,pandas as pd
+import glob,numpy as np,pandas as pd;NEP=4
 from scipy.optimize import minimize,brentq
 from multiprocessing import Pool
 H=os.path.dirname(os.path.abspath(__file__));D=os.path.join(H,'..')+'/';DEEP={'R1677':[2.0],'R1493':[1.85,1.0],'R1338':[1.7,1.0]}      # pair masses assumed (Msun): the bright star eclipses, or a small pair beside it
@@ -24,7 +24,7 @@ def data(r):
     x=c.loc[r];g=T[T.row_id==r]
     if not len(g) or not np.isfinite(x.t_periastron): return
     n={s:(q.btjd.round(-1).nunique(),len(q),s) for s,q in g.groupby('src')};g=g[g.src==max(n,key=n.get)].drop_duplicates(['kind','sector']);ep=(np.diff(np.sort(g.btjd.unique()))>60).sum()+1
-    if ep<4: return
+    if ep<NEP: return
     k=[q for q in sorted(g.kind.unique()) if (g.kind==q).sum()>1];g=g[g.kind.isin(k)];W=1/np.hypot(g.err.values,.2);B=np.column_stack([g.kind==q for q in k]+[(g.btjd.values-2500)/1000]).astype(float)*W[:,None]
     c0=np.array([x.period,x.eccentricity,np.radians(x.arg_periastron),936.875+x.t_periastron]);se=np.maximum([x.period_error,x.eccentricity_error,np.radians(x.arg_periastron_error),x.t_periastron_error],1e-4)
     return x,g,ep,W,B,c0,se,x.semi_major_axis/x.parallax*np.sin(np.radians(x.inclination))*8.3168
