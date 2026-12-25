@@ -14,11 +14,11 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 1. **The catalogue holds up.** Eclipses arrive on time and on their stars in light the reviews never used, as well for the probable tier as for the confirmed one ([`ffi-pixels`](ffi-pixels/README.md)). Rows with a wrong period, a neighbour's eclipse or an earlier claim are in [`host-table`](host-table/README.md), `ffi-pixels` and [`novelty`](novelty/README.md), and in the ledger.
 2. **How far to trust Gaia.** Orbital periods are right to their errors in DR4 and miss by 3σ one time in twenty in DR3; eccentricities need larger errors, and double-lined ones over 0.6 fail ([`gaia-errors`](gaia-errors/README.md)).
 3. **What the search finds and misses** ([`yield`](yield/README.md)): eclipses at the geometric rate, with losses traced to the box length, the vetoes and stellar variability.
-4. **Triples** are the richest vein ([`triples`](triples/README.md)). R3244, R2964, R1732, A73 and R563 are eclipsed by their third stars, and orbits fitted without those crossings foretold most of them. R2347, R2916, R3241 and others tilt in and out of eclipse; R776, R1337 and R1857, whose eclipses switch on and off, have their third stars' orbits, and so do R1341, whose eclipses wander by hours, and R2502; R1337 and R1341 each have a fourth star. R935 has a likely brown dwarf.
+4. **Triples** are the richest vein ([`triples`](triples/README.md)). R3244, R2964, R1732, A73 and R563 are eclipsed by their third stars, and orbits fitted without those crossings foretold most of them. Gaia's velocities, taken years before, follow the orbits that the eclipses gave for A73, R563, R1857 and R776. R2347, R2916, R3241 and others tilt in and out of eclipse; R776, R1337 and R1857, whose eclipses switch on and off, have their third stars' orbits, and so do R1341, whose eclipses wander by hours, and R2502; R1337 and R1341 each have a fourth star. R935 has a likely brown dwarf.
 5. **A planet candidate around both stars of R3024** ([`circumbinary`](circumbinary/README.md)).
 6. **Weighing stars** ([`masses`](masses/README.md)): red dwarfs on one mass–radius relation, ringing giants, stripped giants still feeding their partners, tidally tilted pulsators.
 7. **Tides** ([`circularisation`](circularisation/README.md), [`heartbeats`](heartbeats/README.md)): spins, orbits and light all follow the predicted strength, at about 0.8 of the textbook size.
-8. **Ages** ([`clusters`](clusters/README.md), [`old-stars`](old-stars/README.md)): pairs that shrink as they grow up, and pairs from the Galaxy's halo.
+8. **Ages** ([`clusters`](clusters/README.md), [`old-stars`](old-stars/README.md)): pairs that shrink as they grow up, pairs from the Galaxy's halo, and two old giants stripped by their companions.
 
 <!-- list of findings: written by index.py -->
 
@@ -29,10 +29,10 @@ In full: [`triples/README.md`](triples/README.md).
 - R935 is an eclipsing pair circled by a dark body of about 54 Jupiter masses, most likely a brown dwarf, on a 4.25-year orbit. *(solid)*
 - R1455 is a triple whose third star is about as small as a star can be, near 0.1 M☉: its eclipse clock follows Gaia DR4's outer orbit. *(solid)*
 - R1677 is a triple whose eclipse clock and Gaia DR4 see the same 7–8-year orbit, with a third star of 0.35–0.5 M☉. *(solid)*
-- R1150's third body is a near-twin K dwarf that Gaia's orbit alone would pass off as a 0.2-M☉ red dwarf; the eclipse clock tells them apart. *(solid)*
+- R1150's third body is an ordinary star of about 0.35–0.55 M☉ that Gaia's orbit alone would pass off as a 0.2-M☉ red dwarf; the eclipse clock and Gaia's velocities close in on it from either side. *(solid)*
 - An outer orbit's “dark” mass needs the eclipse clock before it is believed: of 16 DR4 orbits with a least third mass under 0.4 M☉ and times enough, three are shown to be faint stars and three are not. *(tentative)*
 - R1511 is a triple: its eclipses run 45 minutes early and late on a 5.7-year orbit that Gaia DR4 also sees, with a third star of about 1.3 M☉ passing close to the pair. *(solid)*
-- Two more pairs have a third body near or below the hydrogen-burning limit, if it is dark; a third, R1296, more likely hides an ordinary star. *(open)*
+- Two more pairs have a third body near or below the hydrogen-burning limit, if it is dark; a third, R1296, more likely hides an ordinary star. *(tentative)*
 - The tertiaries' orbits are tilted like the eclipsing pairs they carry: Gaia DR4's astrometric outer orbits of 129 catalogue rows pile up at i = 90°, about two thirds of them within roughly 15° of the pair's plane. *(solid)*
 - The stars whose eclipse times drift are the stars whose Gaia proper motion changes between DR3 and DR4: the two methods see the same third bodies. *(solid)*
 - Where Gaia's epoch astrometry shows an acceleration, the eclipse times show the same third body's pull along the line of sight. *(solid)*
@@ -47,13 +47,13 @@ In full: [`triples/README.md`](triples/README.md).
 - R2087's third body, 1.55–1.78 M☉, gives too little light to be one star; two K dwarfs fit its light, colour and Gaia's photocentre, which would make R2087 a 2+2 quadruple. *(tentative)*
 - R2139 and R2320 are accelerated both on the sky and along the line of sight: Gaia DR4's jerk solutions and the curvature of their eclipse times both point to third bodies of at least about 0.2 M☉ on orbits of about a decade. *(tentative)*
 - R2041's eclipse times and Gaia DR4's epoch velocities share one outer orbit of 7.7 years or more, which needs a tertiary of at least 1.0–1.2 M☉. *(solid)*
-- A73 is a triply eclipsing triple, and its third star is an ordinary K dwarf: one three-body model fits 47 eclipses that fade from 34% to 13% and return, and the third star's crossings of 2024. *(solid)*
+- A73 is an old, triply eclipsing triple of 0.86, 0.66 and 0.59 M☉: one three-body model fits 47 eclipses that fade from 34% to 13% and return, and the third star's crossings of 2024, and Gaia's velocities, five to ten years earlier, follow it and set its scale. *(solid)*
 - R563 is a compact triple whose 0.24-M☉ third star, on a 93.6-d orbit tilted 26° to the pair's, turns the pair in and out of eclipse and crossed the bright star in 2024. *(solid)*
 - A second eclipsing pair hides in the light of dozens of catalogue stars; most are neighbours, but R1997, R2872 and R1013 carry theirs on the target to within a few arcseconds and R1914 and R2354 on a bound companion, five candidate quadruples of two eclipsing pairs. *(solid)*
 - R1003's eclipses switched on in 2023–26, faster than its tertiary can explain. *(part solid)*
 - R755's eclipses were on in 2025 and off before and after it, an eclipse epoch shorter than 3.8 years, which Gaia's tilted outer orbit gives for mutual inclinations of about 20–30° or more. *(solid)*
-- R776 blinks: a hot star on Gaia's 59-d orbit swings its 3.18-d pair through eclipse for eight to twelve months at a time, twice in every six years. *(solid)*
-- R1857's eclipses find Gaia's outer orbit by themselves: the third star, the brightest of the three at 1.26 M☉, goes round the pair every 260 d on an orbit tilted by 19°, and switched the eclipses on in 2019 and off in 2023. *(solid)*
+- R776 blinks: a hot star on Gaia's 59-d orbit swings its 3.18-d pair through eclipse for about a year at a time; Gaia's velocities are the hot star's, and one model carries them and the eclipses. *(solid)*
+- R1857's eclipses find Gaia's outer orbit by themselves: the third star, the brightest of the three at 1.27 M☉, goes round the pair every 260 d on an orbit tilted by 19°, and switched the eclipses on in 2019 and off in 2023; Gaia's velocities are that star's. *(solid)*
 - R1341's wandering, deepening eclipses are the work of a 1.14-M☉ third star on a 66.46-d orbit, and one three-body model carries all 80 of them from 2019 to 2024: the primaries to 1.0 min through swings of six hours. *(solid)*
 - R1337 is a quadruple: two red dwarfs eclipse each other every 9.55 d, a third of 0.21 M☉ goes round them every 200 d on an orbit tilted by 29°, and the K dwarf that gives 86% of the light is a fourth star further out. *(solid)*
 - A search of the catalogue's QLP light curves for eclipses that come and go finds three more compact triples whose pairs precess through the eclipse band: R563, R1857 and R1337.
@@ -265,7 +265,7 @@ In full: [`yield/README.md`](yield/README.md).
 
 In full: [`timing/README.md`](timing/README.md).
 
-- Seven systems no sweep had timed have clocks that bend by 4 to 28 min: R924, R1934, R1381, R2428, R2705, R2603 and R1025. *(solid)*
+- Seven systems no sweep had timed have clocks that bend by 4 to 28 min: R924, R1934, R1381, R2428, R2705, R2603 and R1025. *(part solid)*
 - Twelve of these rows keep a steady clock that the table's period leaves by 45 min to 10 h over eight years. *(solid)*
 - Among the December 19 additions, TIC 234527336 (R2347) moves its secondary against its primary fastest; the eccentric pairs as a group drift a little, and the circular ones keep their separation. *(solid)*
 - The long-orbit additions (R3504–R3858, P 20–545 d) keep time: with the QLP clocks corrected, one star in 72 with a timed second eclipse carries a visible third body, R3559. *(solid)*
@@ -366,6 +366,7 @@ In full: [`old-stars/README.md`](old-stars/README.md).
 
 - Seven catalogue systems move like the Milky Way's halo and 123 like its thick disc, and 47 rows are both fast and poor in metals, among them eclipsing pairs of some of the Galaxy's oldest stars. *(solid)*
 - TIC 313323494 is a halo star, so its 1.29 M☉ component was built by the gas it took, and it kept at least about two thirds of what the giant lost. *(solid)*
+- TIC 334799022 is another stripped giant from the old Galaxy: about 0.40 M☉ and 11.5 R☉, filling nine tenths of its Roche lobe beside an unseen star of about 0.66 M☉. *(solid)*
 - Old dwarfs keep circular orbits out to longer periods than young ones. *(solid)*
 - Eclipsing pairs under 4 days are seldom old. *(solid)*
 - Eclipses, distance and evolutionary tracks weigh an old pair to about 6% without any velocity.

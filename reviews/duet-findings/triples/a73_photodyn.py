@@ -4,6 +4,7 @@ Steps (search files go to ~/.cache/duet-a73; the result is a73-photodyn.json):
   data, events          the light, and each eclipse's time and depth from it (needs circumbinary/fetch.py's cache)
   fit front|behind N S  N random starts (seed S) fitted to times and depths only; add `times` to stop there
   hop N S, hop2 N S     perturb and refit the best ones, on times and depths, then with the light outside the eclipses
+  velocities            Gaia DR4's epoch velocities of star 1 against the model that never saw them, then both together; writes a73-photodyn-rv.json (starts from a73-photodyn.json)
   light FILE            all the light at once from hop2's solutions;  scale: star 1's mass held;  show: the result, crossings, held-out dip, forecasts
 Run from the repository root:  python3 reviews/duet-findings/triples/a73_photodyn.py <step>   (needs numba, SciPy, Astropy)"""
 import os;os.environ['OMP_NUM_THREADS']='1';os.environ['NUMBA_NUM_THREADS']='1'
@@ -112,6 +113,22 @@ def resid(p,sup,clip=None):
     m,g=scaled(model(p,sup));s=np.hypot(np.hypot(SG,4e-4),.008*(1-m));r=(Y-m)/s
     if clip: r=np.sign(r)*np.where(np.abs(r)>clip,np.sqrt(np.maximum(2*clip*np.abs(r)-clip**2,0)),np.abs(r))
     return np.r_[r,(g-1)/.03,prior(p)]
+WID=20.   # width of the spectral lines (Gaia's resolution, km/s)
+def gaiarv():
+    import csv
+    return np.array(sorted((float(q['obs_time_rv'])-1802.5,float(q['radial_velocity']),float(q['radial_velocity_error'])) for q in csv.DictReader(open(os.path.join(H,'..','..','2026-12-25-fable51-rv-batch2','A73.csv'))) if q['rv_validity_flag']=='true' and q['radial_velocity'])).T
+def blend(v,L,wid):
+    """Peak of the sum of the three stars' lines, which is what one cross-correlation velocity follows."""
+    u=v[0].copy()
+    for _ in range(60): w=np.array([l*np.exp(-(u-z)**2/2/wid**2) for l,z in zip(L,v)]);u=(w*v).sum(0)/w.sum(0)
+    return u
+def lines(p,sup,t0):
+    x,v,m=state(p,sup);n=int((T0R-t0.min()+30)/HH);U=track(x,v,m,-HH,n)[1][:,:,2];t=T0R-HH*np.arange(n+1);return np.array([1731.4568*np.interp(t0,t[::-1],U[::-1,i]) for i in range(3)])
+def speeds(p,sup,L=None,wid=None,k=1.,full=False):
+    """Velocities less the model's (star 1's line with stars 2 and 3 under it), a Student t of 4 degrees of freedom, systemic velocity fitted."""
+    d=gaiarv();v=k*lines(p,sup,d[0]);r=d[1]-blend(v,[1-p[17]-p[18],p[17],p[18]] if L is None else L,wid or WID);e=np.hypot(d[2],1.5);g=np.median(r)
+    for _ in range(25): w=5/(4+((r-g)/e)**2)/e**2;g=(w*r).sum()/w.sum()
+    z=(r-g)/e;z=np.sign(z)*np.sqrt(5*np.log1p(z*z/4));return (z,g,r-g,v) if full else z
 LO=[16.7,3449.1,-.3,-.3,86,116,3436,-.6,-.6,80,-40,.05,.7,.5,.7,.5,.05,.05,0.];HI=[18.3,3450.6,.3,.3,94,136,3471,.6,.6,100,40,1.6,1.6,1.4,2.2,1.6,1.6,.45,.45]
 XS=[.003,.01,.01,.02,.1,.2,.3,.05,.05,.3,1,.05,.05,.05,.03,.03,.05,.01,.01]
 def solve(x,sup,n,clip=4): 
@@ -203,6 +220,11 @@ def held(a):
     x,sup,M=a;use(0,8);x=np.array(x);q=M/x[12];x[11:14]*=q;x[14:17]*=q**(1/3);global LO,HI;l,h=list(LO),list(HI);l[12],h[12]=M-1e-5,M+1e-5
     for cl,k in((30,12),(8,12),(4,20)): x=least_squares(resid,np.clip(x,np.array(l)+1e-7,np.array(h)-1e-7),bounds=(l,h),x_scale=XS,args=(sup,cl),max_nfev=k).x
     r=resid(x,sup,4);return M,float((r[:-7]**2).sum()),float((r[-7:]**2).sum()),[float(v) for v in x]
+def joint(a):
+    """Light with star 1's mass held at M (every length, mass and radius starts scaled to it), then the velocities' chi2 there: the light does not care about the scale, the velocities set it."""
+    x,sup,M=a;use(0,8);x=np.array(x);q=M/x[12];x[11:14]*=q;x[14:17]*=q**(1/3);l,h=np.array(LO),np.array(HI);l[[11,13,14,15]]=.05,.4,.6,.4;l[12],h[12]=M-1e-5,M+1e-5
+    for cl,k in((30,8),(4,15)): x=least_squares(resid,np.clip(x,l+1e-7,h-1e-7),bounds=(l,h),x_scale=XS,args=(sup,cl),max_nfev=k).x
+    r=resid(x,sup,4);return float(M),float((speeds(x,sup)**2).sum()),float((r[:len(T)]**2).sum()),float((r[-7:]**2).sum()),[float(v) for v in x]
 def refine(a):
     """All the light at once, from a times-and-depths solution; the cap on single points tightens as the fit closes in."""
     x,sup,n,thin=a;use(0,thin);x=np.array(x)
@@ -230,6 +252,16 @@ if __name__=='__main__':
         with Pool(4) as p: Q=p.map(held,[(x,sup,M) for M in(.95,1.02,1.09,1.13,1.17,1.21,1.25,1.33)],chunksize=1)
         use(0,8);n=len(T);c0=min(q[1] for q in Q);k=4*c0/n;print('M1 held (Msun): chi2 of the light, scaled so that its scatter gives 1 a point and widened by 4 for correlation')
         for M,c,pr,x in Q: print('  %.2f  d chi2 %.1f  prior %.1f  M2 %.3f M3 %.3f R1 %.3f R2 %.3f R3 %.3f L2 %.3f L3 %.3f i1 %.2f i2 %.2f P2 %.2f'%(M,(c-c0)/k,pr,x[13],x[11],*x[14:19],x[4],x[9],x[5]))
+    if mode=='velocities':
+        from multiprocessing import Pool
+        x,sup=json.load(open(os.path.join(H,'a73-photodyn.json')));x=np.array(x);d=gaiarv();c=lambda **k:(speeds(x,sup,**k)**2).sum();one=[1,0,0]
+        print('%d velocities, BTJD %.0f to %.0f; -2 ln L of a constant %.1f; the eclipse model as it stands (M1 %.2f) %.1f'%(len(d[0]),d[0].min(),d[0].max(),c(k=0.),x[12],c()))
+        for n,L,w in(('star 1 alone',one,20.),('three lines, light shares of the eclipses',None,14.),('  the same, 20 km/s wide',None,20.),('  the same, 28 km/s wide',None,28.)):
+            g=np.arange(.8,1.05,.0025);q=np.array([c(L=L,wid=w,k=k) for k in g]);i=g[q<q.min()+1];k=g[q.argmin()];print('  %-42s size of the orbits x %.3f (%.3f to %.3f), so masses x %.3f; -2 ln L %.1f'%(n,k,i.min(),i.max(),k**3,q.min()))
+        with Pool(4) as p: Q=p.map(joint,[(x,sup,M) for M in np.arange(.78,.95,.02)],chunksize=1)
+        for q in Q: print('  M1 held at %.2f: velocities %.1f, light %.1f, prior %.1f;'%q[:4],'M2 %.3f M3 %.3f R1 %.3f R2 %.3f R3 %.3f'%tuple(q[4][k] for k in(13,11,14,15,16)))
+        M,c=np.array([q[:2] for q in Q]).T;k=c<c.min()+8;a=np.polyfit(M[k],c[k],2);m=-a[1]/2/a[0];print('  M1 = %.3f +- %.3f Msun'%(m,a[0]**-.5));q=joint((x,sup,m));print('  there: velocities %.1f, light %.1f'%q[1:3]);json.dump([list(q[4]),sup],open(os.path.join(H,'a73-photodyn-rv.json'),'w'))
+        z,g,r,v=speeds(np.array(q[4]),sup,full=True);print('  systemic velocity %.1f km/s; velocities scatter %.1f km/s about the model (median error %.1f); orbits: K1 %.1f, K2 %.1f km/s'%(g,1.4826*np.median(np.abs(r)),np.median(d[2]),*[29.7847*q[4][j]/(q[4][12]+q[4][13])*((q[4][12]+q[4][13])/(q[4][0]/365.25))**(1/3) for j in(13,12)]))
     if mode=='show':
         from astropy.time import Time
         x,sup=json.load(open(os.path.join(H,'a73-photodyn.json')));use(0,1);m,g=scaled(model(x,sup));r=Y-m;e=np.sqrt(np.diag(errors(x,sup)));use(0,1);iso=lambda t:Time(t+2457000,format='jd').iso[:16]

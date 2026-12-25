@@ -3,7 +3,7 @@ Run from the repository root:  python3 reviews/duet-findings/triples/switch_figu
 import os,sys,json,numpy as np
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H);import switch_photodyn as S,matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt
 yr=lambda t:2000+(np.asarray(t)+2457000-2451544.5)/365.25;fig,ax=plt.subplots(3,1,figsize=(9,6.6),sharex=True);INK,MUTE='#1f2328','#6b7280'
-NOTE={'R776':'R776: a 3.18-day pair around a hot star every 59 days, tilt 18-24 deg','R1337':'R1337: a 9.55-day pair with a small star every 200 days, tilt 29 deg','R1857':'R1857: a 9.50-day pair around a brighter star every 260 days, tilt 19 deg'}
+NOTE={'R776':'R776: a 3.18-day pair around a hot star every 59 days, tilt 16 deg (or 160)','R1337':'R1337: a 9.55-day pair with a small star every 200 days, tilt 29 deg','R1857':'R1857: a 9.50-day pair around a brighter star every 260 days, tilt 19 deg'}
 for a,r in zip(ax,('R776','R1337','R1857')):
     S.setup(r);x=np.array(json.load(open(os.path.join(H,f'switch-{r}.json')))['x']);O=S.seasons(x,1000,13600)
     for k,c,l in((1,'#2a78d6','primary'),(-1,'#eb6834','secondary')): q=[(yr(o[1]),1e3*o[3]) for o in O if o[0]==k];a.plot(*zip(*q),'-',color=c,lw=1.8,label=l+' (model)')
