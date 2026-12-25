@@ -20,6 +20,7 @@ ROWS={'R1337':dict(tic=366409032,ra=126.450806,dec=8.481920,P=9.5595,E0=2505.85,
  'R2502':dict(tic=334486349,ra=330.877318,dec=64.113807,P=13.80138,E0=2861.51,sec=.4467,TR=2900.,w=.45,fh=.33,med=3.,K1=(49.9,5.5),MT=.4,EM=(3.,.6,99.),E3=.2,M1=(1.8,.25),R1=(3.1,.5),dmin=.012,quad=False),
  'R2916':dict(tic=409899510,ra=126.926248,dec=-17.161463,P=3.276627,E0=3718.5208,sec=.4998,TR=3700.,w=.12,fh=.12,cov=.55,cube='r2916-cube-lc.npz',gs=.12,MT=3.55,EM=(.4,.4,99.),M1=(1.05,.12),dmin=.006,quad=False),
  'R1692':dict(tic=397355417,ra=70.685208,dec=20.504194,P=42.711,E0=2523.9437,sec=.5045,TR=2900.,w=.5,fh=.35,med=3.,cov=.6,MT=5.1,EM=(.4,.4,99.),dmin=.01,quad=False),
+ 'R1003':dict(tic=436693263,ra=193.786609,dec=-65.53488,P=2.8787,E0=4079.9782,sec=.1903,TR=4080.,w=.2,fh=.2,MT=6.71,EM=(.4,.4,.4),E3=.2,dmin=.006,gs=.1,quad=False,iso=((.1,.2,.3,.4,.5,.6,.7,.8,1.,1.2),(9.9,8.95,8.35,7.9,7.45,7.0,6.6,6.2,5.5,4.7),(.37,.50,.60,.67,.73,.80,.88,.95,1.1,1.25))),   # iso: masses, TESS-band magnitudes and radii near 15 Myr
  'R3227':dict(tic=24083469,ra=314.061423,dec=-6.764263,P=8.17778,E0=3689.6287,sec=.36906,TR=3500.,w=.2,fh=.2,K1=(40.98,.5),MT=2.0,EM=(.4,.6,99.),E3=.2,M1=(1.95,.2),R1=(1.6,.2),dmin=.0025,quad=False),
  'R1341':dict(tic=376686809,ra=340.687564,dec=71.735643,P=4.02963,E0=2724.246,sec=.456,TR=2900.,w=.36,fh=.16,MT=1.6,EM=(3.,.5,99.),E3=.2,M1=(1.5,.2),R1=(2.5,.5),dmin=.004,quad=True)}
 def fetch(r,c):
@@ -68,6 +69,7 @@ START={'R1337':dict(M=(.55,.52),R=(.55,.53,.75),m3=(.1,1.2),h1=.21,k1=(-.1,.1),L
  'R2502':dict(M=(1.8,1.45),R=(3.1,1.6,.9),m3=(.2,1.4),h1=-.08,k1=(.09,.15),LM=(.18,.33)),
  'R2916':dict(M=(1.05,1.),R=(1.1,1.05,.5),m3=(.3,1.3),any=True,h1=0.,k1=(-.03,.03),LM=(.46,.02)),
  'R1692':dict(M=(.78,.76),R=(.75,.73,.4),m3=(.2,.8),any=True,h1=.007,k1=(-.1,.1),LM=(.44,.02)),
+ 'R1003':dict(M=(.45,.38),R=(.70,.65,.65),m3=(.1,.9),any=True,h1=.488,k1=(-.25,.25),LM=(.28,.35)),
  'R3227':dict(M=(1.95,.65),R=(1.6,.63,.6),m3=(.4,1.),any=True,h1=.206,k1=(-.1,.1),LM=(.01,.01)),
  'R1341':dict(M=(1.5,.75),R=(2.3,.78,.6),m3=(.2,1.4),h1=.08,k1=(-.08,.05),LM=(.017,.45))}
 CUT=float(os.environ.get('CUT',9e9))   # leave out every eclipse after this BTJD
@@ -82,7 +84,7 @@ def setup(r):
     T1=C['E0']+P*round((C['TR']-C['E0'])/P);C['T1']=T1;M1,M2=m['M'];R1,R2,R3=m['R']
     LO=[P-.25,T1-.6,-.6,-.6,70,20,C['TR']-1300,-.8,-.8,50,-200,.05,.45*M1,.4*M2,.45*R1,.45*R2,.3*R3,0,0,-15];HI=[P+.25,T1+.6,.6,.6,110,1900,C['TR']+1300,.8,.8,130,200,3.5,1.8*M1,1.8*M2,1.8*R1,1.8*R2,2.5*R3,.49,.985,15]
     XS=np.array([.003,.01,.01,.02,.3,.3,.5,.05,.05,.3,1,.05,.05,.05,.04,.03,.05,.01,.01,.5]);LO,HI=np.array(LO,float),np.array(HI,float)
-ms=lambda M:M**.9 if M<1.05 else M**1.25
+MS=lambda M:M**.9 if M<1.05 else M**1.25
 MM=np.array([.15,.23,.37,.44,.50,.57,.63,.70,.73,.82,.88,.94,1.02,1.08,1.33,1.61,1.9,2.5]);MT=np.array([12.1,11.,9.6,8.7,8.05,7.4,7.05,6.3,6.,5.45,5.05,4.7,4.1,3.9,3.,2.35,1.6,.5])   # main-sequence masses and TESS-band absolute magnitudes (Pecaut & Mamajek's sequence, rounded)
 RV=bool(os.environ.get('RV'))   # RV=1: Gaia DR4's epoch velocities join the fit (star 1's in R2502, star 3's in R776 and R1857)
 TILT=[float(v) for v in os.environ.get('TILT','0,180').split(',')]   # dr4 starts only between these tilts, deg
@@ -91,6 +93,7 @@ G3={'R1857':dict(P=259.12,Tp=936.875-120.403,e=.1706,w=221.82,i=84.563,sP=1.5,se
  'R776':dict(P=58.99,Tp=936.875-5.479,e=.2822,w=149.07,i=85.97,sP=.15,se=.013,sw=3.3,si=9.2,sT=.7,a0=.1323/.9016,sa=.028,K=38.5),
  'R2916':dict(P=124.52,Tp=936.875-6.670,e=0.418,w=54.22,i=107.97,sP=.3,se=.15,sw=16.,si=5.2,sT=5.3,a0=.122,sa=.0145),
  'R1692':dict(P=1581.44,Tp=936.875+363.07,e=.3179,w=30.72,i=64.617,sP=22.4,se=.03,sw=5.1,si=.7,sT=16.,a0=2.67037/4.05555,sa=.01),
+ 'R1003':dict(P=205.591,Tp=936.875-76.331,e=.483,w=97.80,i=65.965,sP=.3,se=.037,sw=4.1,si=1.4,sT=2.4,a0=.80306/8.96839,sa=.003),
  'R3227':dict(P=786.27,Tp=980.59,e=.3693,w=81.16,i=83.28,sP=8.,se=.05,sw=10.,si=2.,sT=20.,a0=.41849,sa=.02),
  'R755':dict(P=290.73,Tp=936.875+125.567,e=.0877,w=209.43,i=69.45,sP=2.,se=.08,sw=53.,si=2.6,sT=10.,a0=.5246/2.3519,sa=.012)}   # Gaia DR4's Orbital solutions (periastron counted from J2017.5)
 def outer(p):
@@ -116,7 +119,7 @@ def gaia(p):
     O=min(O,key=lambda z:sum(v*v for v in z));return O+[(p[9]-g['i'])/g['si'],(abs(a)-g['a0'])/(2*g['sa']+.02)]+([(29.7847*(sum(p[11:14])*(p[5]/365.25)**2)**(1/3)*(p[12]+p[13])/sum(p[11:14])*math.sin(math.radians(p[9]))/(p[5]/365.25)/math.sqrt(max(.05,1-p[7]**2-p[8]**2))-g['K'])/1.] if 'K' in g else [])
 def prior(p):
     """Each star's share of the system's TESS-band light against its mass on the main sequence, main-sequence radii, a small outer eccentricity; star 1's own mass and radius where known."""
-    L=[1-p[17]-p[18],p[17],p[18]];M=[p[12],p[13],p[11]];c=C;z=[(c['MT']-2.5*math.log10(max(l,1e-6))-np.interp(m,MM,MT))/e for l,m,e in zip(L,M,c['EM'])]
+    L=[1-p[17]-p[18],p[17],p[18]];M=[p[12],p[13],p[11]];c=C;mm,mt,mr=c.get('iso',(MM,MT,None));ms=(lambda m:float(np.interp(m,mm,mr))) if mr else MS;z=[(c['MT']-2.5*math.log10(max(l,1e-6))-np.interp(m,mm,mt))/e for l,m,e in zip(L,M,c['EM'])]
     z+=[(p[14]-ms(M[0]))/(.1*p[14]) if 'R1' not in c else (p[14]-c['R1'][0])/c['R1'][1],(p[15]-ms(M[1]))/(.1*p[15])]+[(p[16]-ms(M[2]))/(c.get('E3',.12)*p[16]),p[7]/.35,p[8]/.35,p[19]/(4. if c['quad'] else .01)]
     if GAIA: z+=gaia(p)
     if 'K1' in c: z+=[(29.7847*((p[12]+p[13])*(p[0]/365.25)**2)**(1/3)*p[13]/(p[12]+p[13])/(p[0]/365.25)/math.sqrt(max(.05,1-p[2]**2-p[3]**2))-c['K1'][0])/c['K1'][1]]   # Gaia's velocity orbit of star 1
@@ -241,7 +244,7 @@ def seasons(x,t0,t1,tol=1.):
         for _ in range(8):   # meet() moves 5.4 d at most: go on until it has arrived
             u=tc;tc,s,k=A.meet(u,A.T0R,*K,HH)
             if abs(tc-u)<.01: break
-        if tc-last>.2*C['P']: i=0 if k>0 else 1;O.append((int(k),tc+x[19]*((tc-A.T0R)/365.25)**2/1440,s/A.RS/(R[0]+R[1]),L[i]*A.lost(s/A.RS/R[i],R[1-i]/R[i])));last=tc
+        if tc-last>.03*C['P']: i=0 if k>0 else 1;O.append((int(k),tc+x[19]*((tc-A.T0R)/365.25)**2/1440,s/A.RS/(R[0]+R[1]),L[i]*A.lost(s/A.RS/R[i],R[1-i]/R[i])));last=tc
         t+=.1*C['P']
     return O
 def held(r,Q):

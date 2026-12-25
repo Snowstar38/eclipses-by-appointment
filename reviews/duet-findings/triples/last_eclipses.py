@@ -10,7 +10,7 @@ Run: python3 reviews/duet-findings/triples/last_eclipses.py > reviews/duet-findi
 SIG=lo and FAL=f,s change the least significance and the tilt distribution."""
 import os,math,numpy as np,pandas as pd
 H=os.path.dirname(os.path.abspath(__file__));R=lambda f:pd.read_csv(os.path.join(H,f));N=60000;T0=2022.5;SIG=float(os.environ.get('SIG',5));FA,SA=[float(v) for v in os.environ.get('FAL','.64,15').split(',')]
-S=dict(R1857=4.3,R755=4.5,R776=3.0)   # hours, from the switching pairs' own entries
+S=dict(R1857=4.3,R755=4.5,R776=3.0,R1692=7.0,R3227=2.3)   # hours, from the switching pairs' own entries
 def table():
     a=pd.concat([R('dr4-additions-outer-orbits.csv'),R('dr4-older-outer-orbits.csv'),R('dr4-outer-ltte.csv').rename(columns=dict(P_ecl='eclipse_period_d',P_out='period',e='eccentricity',i='inclination',a0_mas='semi_major_axis',plx='parallax'))]).drop_duplicates('row_id')
     a=a[(a.solution_type!='OrbitalAlternative')&(a.significance>=SIG)&(a.eccentricity<.95)];Y=2.8*1.1**.4*(1+a.eccentricity)**.4*(1-a.eccentricity)**-1.2*.7;a=a[a.period/a.eclipse_period_d>Y**1.5/1.1**.5]
@@ -59,7 +59,7 @@ if __name__=='__main__':
         d=draw(r,rng);f=leave(d);b=leave(d,-1);w=d['w'];pr=lambda y:float(w[f<y-T0].sum());O.append(dict(row_id=r.row_id,P1_d=round(r.P1,4),P3_d=round(r.P3,1),i3=round(r.i3,1),drift_pct_yr=round(r.drift,3),drift_err=round(r.edrift,3),n_eff=int(1/(w**2).sum()),p_off_by_2027=pr(2027),p_off_by_2050=pr(2050),p_off_by_2100=pr(2100),p_off_by_2500=pr(2500),p_never=float(w[np.isinf(f)].sum()),half_off_year=round(T0+wq(f,w,[.5])[0],0),tilt=round(wq(d['f'],w,[.5])[0],1),duty=float((w*duty(d)).sum()),per_seen=float((w/duty(d)).sum()),p_off_2018_26=float(w[(b<4)|(f<4)].sum())))
     O=pd.DataFrame(O);O.round(4).to_csv(os.path.join(H,'last-eclipses.csv'),index=False)
     print('%d rows; %d with a measured change of duration'%(len(O),np.isfinite(O.drift_pct_yr).sum()))
-    known=['R755','R776','R1857','R2916'];print('seen off at some time in 2018-2026: expected %.1f; the catalogue has %s among these rows'%(O.p_off_2018_26.sum(),', '.join(k for k in known if k in set(O.row_id))))
+    known=['R755','R776','R1857','R2916','R1003'];print('seen off at some time in 2018-2026: expected %.1f; the catalogue has %s among these rows'%(O.p_off_2018_26.sum(),', '.join(k for k in known if k in set(O.row_id))))
     U=O[~O.row_id.isin(known)]
     for y in(2050,2100,2500): print('gone by %d: %.1f expected of the %d not known to switch (%.0f%%)'%(y,U['p_off_by_%d'%y].sum(),len(U),100*U['p_off_by_%d'%y].mean()))
     print('never leave: %.0f%%;  share of a turn spent eclipsing, mean %.2f;  pairs in all for each one seen %.1f (median row %.1f)'%(100*O.p_never.mean(),O.duty.mean(),O.per_seen.mean(),O.per_seen.median()))
