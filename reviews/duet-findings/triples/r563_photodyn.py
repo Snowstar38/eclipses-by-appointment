@@ -36,7 +36,7 @@ def prior(p):
     return np.array([(p[12]-1.25)/.12,(k-K1)/2.,(p[14]-1.65)/.2,(p[15]-ms(p[13]))/(.12*p[15]),(p[16]-ms(p[11]))/(.12*p[16]),p[7]/.35,p[8]/.35])
 def use(thin=1):
     """QLP light for a73_photodyn's model: eclipses, the dip's day and every `thin`th point elsewhere."""
-    d=np.loadtxt(os.path.join(H,'r563-light.csv'),delimiter=',',skiprows=1);ph=((d[:,1]-E0)/P0)%1;k=(np.abs((ph+.5)%1-.5)<.022)|(np.abs(ph-SEC)<.03)|(np.abs(d[:,1]-DIP)<1.2)|(np.arange(len(d))%thin==0);d=d[k];A.SEC,A.T,A.Y,A.SG=d.T;A.SS=[A.SEC==s for s in np.unique(A.SEC)];A.BACK=TR-A.T.min()+1;A.HH=.08
+    d=np.loadtxt(os.path.join(H,'r563-light.csv'),delimiter=',',skiprows=1);ph=((d[:,1]-E0)/P0)%1;k=(np.abs((ph+.5)%1-.5)<.022)|(np.abs(ph-SEC)<.03)|(np.abs(d[:,1]-DIP)<1.2)|(np.arange(len(d))%thin==0);d=d[k];A.SEC,A.T,A.Y,A.SG=d.T;A.SS=[A.SEC==s for s in np.unique(A.SEC)];A.BACK=TR-A.T.min()+1;A.HH=.35
 def resid(p,clip,cut=False):
     m=A.model(p,False,fwd=790)
     if cut: g=1.
@@ -68,7 +68,7 @@ def full(a):
     return float((resid(x,4)**2).sum()),[float(v) for v in x]
 def times(p,sup):
     if math.hypot(p[7],p[8])>.93: return np.full(2*len(EV)+7,99.)
-    h=min(.08,p[5]/900);x,v,m=A.state(p,sup);Xp,Vp=A.track(x,v,m,h,int(790/h));Xm,Vm=A.track(x,v,m,-h,int(1140/h));r=[];L=[1-p[17]-p[18],p[17]];R=p[14:16]
+    h=min(.35,p[5]/200);x,v,m=A.state(p,sup);Xp,Vp=A.track(x,v,m,h,int(790/h));Xm,Vm=A.track(x,v,m,-h,int(1140/h));r=[];L=[1-p[17]-p[18],p[17]];R=p[14:16]
     for kd,t,e,d,_ in EV:
         tc,s,k=A.meet(t,TR,Xp,Vp,Xm,Vm,h);s/=A.RS;i=0 if k>0 else 1;dm=L[i]*A.lost(s/R[i],R[1-i]/R[i])
         r+=[(t-tc)/math.hypot(TE,e),(dm-d)/math.hypot(DE*d,.002) if k==kd else 20.] if kd else [0.,dm/.002]
@@ -134,7 +134,7 @@ if __name__=='__main__':
         print('%d points; scatter about the model %.2f ppt in eclipse, %.2f out of it; the dip: chi2 %.0f with the crossing for %d points, %.0f without'%(len(A.T),ms((A.Y-mm)[k]),ms((A.Y-mm)[~k]),np.sum(((A.Y-mm)/A.SG)[q]**2),q.sum(),np.sum(((A.Y-1)/A.SG)[q]**2)))
         print('mutual inclination %.1f deg, e1 %.3f, e2 %.3f, a2 %.3f au, M2/M1 %.3f, M3/M1 %.3f'%(math.degrees(math.acos(math.cos(i1)*math.cos(i2)+math.sin(i1)*math.sin(i2)*math.cos(d))),math.hypot(x[2],x[3]),math.hypot(x[7],x[8]),(sum(x[11:14])*(x[5]/365.25)**2)**(1/3),x[13]/x[12],x[11]/x[12]))
         O=A.crossings(x,False,1500,16500);T3=[o for o in O if '3' in o[3]];print('crossings that involve the third star, to 2035:');[print('  BTJD %.2f  %s  %.0f ppt %.1f h  %s'%(o[0],iso(o[0]),*o[1:])) for o in T3 if o[0]<7400]
-        E=np.array([o[0] for o in O if '3' not in o[3]]);b=np.where(np.diff(E)>60)[0];st=np.r_[E[0],E[b+1]];en=np.r_[E[b],E[-1]];print('eclipse seasons of the pair, to 2060:',', '.join('%s to %s'%(iso(a)[:7],iso(c)[:7]) for a,c in zip(st,en)))
+        E=np.array([o[0] for o in O if '3' not in o[3]]);b=np.where(np.diff(E)>60)[0];st=np.r_[E[0],E[b+1]];en=np.r_[E[b],E[-1]];print('eclipse seasons of the pair, to 2060:',', '.join('%s to %s'%(iso(a)[:7],iso(c)[:7]) for a,c in zip(st,en) if c>a+30))
     if m=='hop':
         import glob
         f=f'{CD}/hop.json';R=json.load(open(f)) if os.path.exists(f) and len(sys.argv)<5 else [(r[0],r[1]) for g in glob.glob(f'{CD}/scan-*.json') for r in json.load(open(g))];R=sorted(R)[:12]

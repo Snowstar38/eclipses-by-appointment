@@ -1,5 +1,5 @@
 """A73 (TIC 315721826) as three luminous limb-darkened spheres under their own gravity, fitted to all of its QLP light at once (sectors 17-86, 30-min bins): both eclipses as they fade, the extra dip of 2024 May 23 (BTJD 3453.50) and every quiet stretch.
-RK4 at 0.1 d with light-travel time; each sector's depths may scale by a free factor (prior 1 +- 0.03, neighbours' light).  Gaia's orbit is not used in the fit, only compared.
+An 8th-order symplectic integrator with light-travel time; each sector's depths may scale by a free factor (prior 1 +- 0.03, neighbours' light).  Gaia's orbit is not used in the fit, only compared.
 Steps (search files go to ~/.cache/duet-a73; the result is a73-photodyn.json):
   data, events          the light, and each eclipse's time and depth from it (needs circumbinary/fetch.py's cache)
   fit front|behind N S  N random starts (seed S) fitted to times and depths only; add `times` to stop there
@@ -29,12 +29,16 @@ def acc(x,m,a):
         for j in range(i+1,3):
             d0=x[j,0]-x[i,0];d1=x[j,1]-x[i,1];d2=x[j,2]-x[i,2];r=d0*d0+d1*d1+d2*d2;r=G/(r*math.sqrt(r))
             a[i,0]+=r*m[j]*d0;a[i,1]+=r*m[j]*d1;a[i,2]+=r*m[j]*d2;a[j,0]-=r*m[i]*d0;a[j,1]-=r*m[i]*d1;a[j,2]-=r*m[i]*d2
+_Y=[.13020248308889008087881763,.56116298177510838456196441,-.38947496264484728640807860,.15884190655515560089621075,-.39590389413323757733623154,.18453964097831570709183254,.25837438768632204729397911,.29501172360931029887096624];Y8=np.array(_Y+[-.60550853383003451169892108]+_Y[::-1])   # Kahan and Li's 17-stage 8th-order symplectic step
 @njit(cache=True)
 def track(x0,v0,m,h,n):
-    X=np.zeros((n+1,3,3));V=np.zeros((n+1,3,3));x=x0.copy();v=v0.copy();X[0]=x;V[0]=v;a1=np.zeros((3,3));a2=np.zeros((3,3));a3=np.zeros((3,3));a4=np.zeros((3,3))
+    """Positions and velocities at steps of h; 25 steps a pair orbit keep the clock to seconds over 8 yr."""
+    X=np.zeros((n+1,3,3));V=np.zeros((n+1,3,3));x=x0.copy();v=v0.copy();X[0]=x;V[0]=v;a=np.zeros((3,3));N=len(Y8)
     for k in range(n):
-        acc(x,m,a1);v2=v+.5*h*a1;acc(x+.5*h*v,m,a2);v3=v+.5*h*a2;acc(x+.5*h*v2,m,a3);v4=v+h*a3;acc(x+h*v3,m,a4)
-        x=x+h/6*(v+2*v2+2*v3+v4);v=v+h/6*(a1+2*a2+2*a3+a4);X[k+1]=x;V[k+1]=v
+        x+=.5*Y8[0]*h*v
+        for i in range(N):
+            acc(x,m,a);v+=Y8[i]*h*a;x+=(.5*(Y8[i]+Y8[i+1]) if i<N-1 else .5*Y8[i])*h*v
+        X[k+1]=x;V[k+1]=v
     return X,V
 NQ=48;_x,_w=np.polynomial.legendre.leggauss(NQ);QR=np.sqrt(.5*(_x+1));U1,U2=.33,.22;_mu=np.sqrt(1-QR**2);QI=(1-U1*(1-_mu)-U2*(1-_mu)**2)*_w;QI/=QI.sum()
 @njit(cache=True)
@@ -92,7 +96,7 @@ def use(since=0.,thin=1):
     global SEC,T,Y,SG,SS,BACK
     a=D_[D_[:,1]>since];e=(np.abs((a[:,1]-2870.7434)/17.538553%1-.5)>.45)|(np.abs((a[:,1]-2870.7434)/17.538553%1-.49)<.07);a=a[e|(np.arange(len(a))%thin==0)|(np.abs(a[:,1]-3453.5)<8)|(np.abs(a[:,1]-3633.5)<2.8)];SEC,T,Y,SG=a.T;SS=[SEC==s for s in np.unique(SEC)];BACK=T0R-T.min()+1
 if 'D_' in globals(): use()
-HH=.1
+HH=.5
 def model(p,sup,t=None,back=None,fwd=220):
     t=T if t is None else t;back=back or BACK;x,v,m=state(p,sup);Xp,Vp=track(x,v,m,HH,int(fwd/HH));Xm,Vm=track(x,v,m,-HH,int(back/HH));R=np.array(p[14:17])*RS;L=np.array([1-p[17]-p[18],p[17],p[18]]);return light(t,Xp,Vp,T0R,HH,Xm,Vm,R,L)
 def scaled(m):
@@ -138,7 +142,7 @@ def events():
     np.savetxt(os.path.join(H,'a73-events.csv'),sorted(O,key=lambda o:o[1]),fmt=['%d','%.5f','%.5f','%.4f','%.3f'],delimiter=',',header='kind,btjd,err_d,depth,t14_h',comments='')
 if os.path.exists(os.path.join(H,'a73-events.csv')): EV=np.loadtxt(os.path.join(H,'a73-events.csv'),delimiter=',',skiprows=1)
 def times(p,sup):
-    x,v,m=state(p,sup);h=.16;Xp,Vp=track(x,v,m,h,1400);Xm,Vm=track(x,v,m,-h,10600);r=[];L=[1-p[17]-p[18],p[17]];R=p[14:16]
+    x,v,m=state(p,sup);h=.5;Xp,Vp=track(x,v,m,h,450);Xm,Vm=track(x,v,m,-h,3400);r=[];L=[1-p[17]-p[18],p[17]];R=p[14:16]
     for kd,t,e,d,_ in EV[EV[:,2]<.004]:
         tc,s,k=meet(t,T0R,Xp,Vp,Xm,Vm,h);s/=RS;i=0 if kd>0 else 1;r+=[(t-tc)/math.hypot(TERR,e),(L[i]*lost(s/R[i],R[1-i]/R[i])-d)/(DERR*d) if k==kd else 20.]
     return np.r_[r,prior(p)]
@@ -192,7 +196,7 @@ def crossings(p,sup,t0,t1):
     for g in np.split(k,np.where(np.diff(k)>1)[0]+1):
         if len(g)<3: continue
         c=t[g][m[g].argmin()]
-        x,v,ms=state(np.array(p),sup);n=int(abs(c-T0R)/HH);h=HH if c>T0R else -HH;X=track(x,v,ms,h,n+1)[0][n];w=''.join(f'{j+1} before {i+1} ' for i in range(3) for j in range(3) if i!=j and X[j,2]<X[i,2] and math.hypot(X[i,0]-X[j,0],X[i,1]-X[j,1])<1.15*(p[14+i]+p[14+j])*RS);O.append((float(c),1e3*float(1-m[g].min()),24*float(t[g][-1]-t[g][0]),w))
+        x,v,ms=state(np.array(p),sup);n=int(abs(c-T0R)/HH)+1;X=track(x,v,ms,(c-T0R)/n,n)[0][n];w=''.join(f'{j+1} before {i+1} ' for i in range(3) for j in range(3) if i!=j and X[j,2]<X[i,2] and math.hypot(X[i,0]-X[j,0],X[i,1]-X[j,1])<1.15*(p[14+i]+p[14+j])*RS);O.append((float(c),1e3*float(1-m[g].min()),24*float(t[g][-1]-t[g][0]),w))
     return O
 def held(a):
     """Refit with M1 held: all lengths, masses and radii start scaled to it."""
@@ -243,7 +247,7 @@ if __name__=='__main__':
         for a in range(1700,6200,365): q=[o for o in E if a<=o[0]<a+365];print('  from %s: deeper %s ppt, shallower %s ppt'%(iso(a)[:7],*('%.0f-%.0f'%(min(z),max(z)) if z else '-' for z in ([o[1] for o in q if o[3].startswith('2')],[o[1] for o in q if o[3].startswith('1')]))))
         sys.path.insert(0,os.path.join(H,'..','circumbinary'));import dips as DD
         t,c=[(t,c) for s,t,c in DD.data()[TIC] if s==80][0];q=(t>3505.87)&(t<3506.32);tt,y=t[q],c['F'][q].astype(float)/np.median(c['F'][(t>3506.15)&(t<3506.32)]);y=y;w=np.linspace(-.12,.12,97);mm=[model(np.array(x),sup,t=tt+z-.0023) for z in w];ch=[np.sum((y-a)**2)/8e-4**2 for a in mm];j=int(np.argmin(ch));print('held out, sector 80, BTJD 3506.00: %d points, lowest light %.1f ppt (model %.1f); best shift of the model %.0f min; scatter about it %.1f ppt, %.1f without a crossing'%(len(tt),1e3*(1-y.min()),1e3*(1-min(mm[48])),-1440*w[j],1e3*np.std(y-mm[j]),1e3*np.std(y-1)))
-        xx,vv,ms=state(np.array(x),sup);X,_=track(xx,vv,ms,-HH,24000);rr=(X[:,0]*ms[0]+X[:,1]*ms[1])/(ms[0]+ms[1])-X[:,2];tt=T0R-HH*np.arange(len(X));z=rr[:,0];c=np.where((z[:-1]<0)&(z[1:]>=0))[0];c=tt[c]-HH*z[c]/(z[c]-z[c+1]);print('mean outer period, 2017-2024: %.2f d'%(-np.diff(c).mean()));gm=(tt<936.875+365.25*2.45)&(tt>936.875-365.25*2.95);R3=np.linalg.norm(rr[gm],axis=1);print('outer distance over Gaia DR4 (2014.6-2020.0): %.3f to %.3f au, e about %.3f'%(R3.min(),R3.max(),(R3.max()-R3.min())/(R3.max()+R3.min())))
+        xx,vv,ms=state(np.array(x),sup);X,_=track(xx,vv,ms,-HH,int(2400/HH));rr=(X[:,0]*ms[0]+X[:,1]*ms[1])/(ms[0]+ms[1])-X[:,2];tt=T0R-HH*np.arange(len(X));z=rr[:,0];c=np.where((z[:-1]<0)&(z[1:]>=0))[0];c=tt[c]-HH*z[c]/(z[c]-z[c+1]);print('mean outer period, 2017-2024: %.2f d'%(-np.diff(c).mean()));gm=(tt<936.875+365.25*2.45)&(tt>936.875-365.25*2.95);R3=np.linalg.norm(rr[gm],axis=1);print('outer distance over Gaia DR4 (2014.6-2020.0): %.3f to %.3f au, e about %.3f'%(R3.min(),R3.max(),(R3.max()-R3.min())/(R3.max()+R3.min())))
     if mode=='hop':
         import glob
         from multiprocessing import Pool

@@ -1,0 +1,269 @@
+"""The switching pairs R1337, R1857, R776 and R755 as three stars, with a73_photodyn.py's machinery: every eclipse's time and depth and every season without eclipses, then all the light at once.
+Gaia's outer orbit, where there is one, is not used in the fit unless a step says so.
+Steps (search files go to ~/.cache/duet-switch; the results are switch-<row>.json):
+  <row> data             QLP light in 30-min bins, sector clocks corrected, slow changes taken off; the eclipses' times and depths; the empty seasons
+  <row> scan LO HI N S   N starts at outer periods LO to HI d (even in log)
+  <row> dr4 N            N starts on Gaia DR4's outer orbit instead (with GAIA=1)
+  <row> hop K S          perturb and refit the best ones;  <row> light: all the light at once;  <row> show: the result;  <row> families: the other solutions and their eclipse seasons
+Run from the repository root:  python3 reviews/duet-findings/triples/switch_photodyn.py <row> <step>   (needs numba, SciPy, Astropy, tess-point)"""
+import os;os.environ['OMP_NUM_THREADS']='1';os.environ['NUMBA_NUM_THREADS']='1'
+import sys,json,math,glob,time,numpy as np
+from scipy.optimize import least_squares
+H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H);import a73_photodyn as A
+CDIR=os.path.expanduser(os.environ.get('CACHE','~/.cache/duet-switch'));os.makedirs(CDIR,exist_ok=True);NM=A.NM+['q']
+# tic, ra, dec, first and last sector, clock P, E0, secondary's phase, reference time; half window for the search of an eclipse (d); the system's TESS-band absolute magnitude and how far each star may sit from the main sequence (mag); smallest depth that is an eclipse
+ROWS={'R1337':dict(tic=366409032,ra=126.450806,dec=8.481920,P=9.5595,E0=2505.85,sec=.367,TR=2700.,w=.35,MT=5.4,EM=(.35,.35,99.),dmin=.006,quad=True),
+ 'R1857':dict(tic=95816910,ra=161.254171,dec=19.735763,P=9.5099,E0=1908.45,sec=.514,TR=2300.,w=.3,MT=2.6,EM=(.35,.35,.6),E3=.25,dmin=.006,quad=False),
+ 'R776':dict(tic=378411251,ra=155.383486,dec=-62.117478,P=3.1885,E0=3027.30,sec=.5,TR=3040.,w=.12,MT=.0,EM=(.5,.5,3.),E3=.6,thin=3,M3=(2.5,.4),dmin=.008,quad=False),
+ 'R755':dict(tic=271053559,ra=132.190533,dec=-43.368671,P=24.655,E0=3735.576,sec=.4287,TR=3730.,w=.45,fh=.33,K1=(30.08,1.),extra=[(0,4351.95,.3,0.,0.),(0,4362.52,.3,0.,0.),(0,4376.61,.3,0.,0.)],MT=2.2,EM=(.35,.5,.5),M1=(1.88,.15),dmin=.01,quad=False,med=3.),
+ 'R1341':dict(tic=376686809,ra=340.687564,dec=71.735643,P=4.02963,E0=2724.246,sec=.456,TR=2900.,w=.36,fh=.16,MT=1.6,EM=(3.,.5,.6),E3=.2,M1=(1.5,.2),R1=(2.7,.4),dmin=.004,quad=False)}
+def fetch(r,c):
+    """The row's QLP light curves (sectors 1-98) from MAST's public bucket."""
+    import io,urllib.request,urllib.error
+    from astropy.io import fits
+    from tess_stars2px import tess_stars2px_function_entry as X
+    D={};t='%016d'%c['tic']
+    for sec in sorted({int(v) for v in X(0,c['ra'],c['dec'])[3] if 1<=v<=98}):
+        for v in('v01','v02'):
+            try: b=urllib.request.urlopen(f'https://stpubdata.s3.amazonaws.com/mast/hlsp/qlp/s{sec:04d}/{t[:4]}/{t[4:8]}/{t[8:12]}/{t[12:]}/hlsp_qlp_tess_ffi_s{sec:04d}-{t}_tess_{v}_llc.fits',timeout=60).read()
+            except urllib.error.HTTPError: continue
+            d=fits.open(io.BytesIO(b))[1].data;D[r,sec]={k:np.array(d[k],float) for k in('TIME','SAP_FLUX','QUALITY')};break
+    return D
+def data(r,c):
+    sys.path[:0]=[os.path.join(H,'..','timing'),os.path.join(H,'..','second-eclipsers')];import time_offsets as TO,search as S
+    D=fetch(r,c);O=[];E=[]
+    f0=lambda q,t:1-q[1]*np.clip((q[2]/2-np.abs(t-q[0]))/(q[2]/2*q[3]),0,1)
+    for (row,s),d in sorted(D.items(),key=lambda x:x[0][1]):
+        if row!=r: continue
+        t,f=d['TIME'],d['SAP_FLUX'];k=np.isfinite(t)&np.isfinite(f)&((d['QUALITY'].astype(int)&~4096)==0);t,f=t[k],f[k]/np.nanmedian(f[k]);b=np.floor(t*48).astype(int);b-=b[0];n=np.bincount(b);g=n>0;t,f=np.bincount(b,t)[g]/n[g],np.bincount(b,f)[g]/n[g]
+        ph=((t-c['E0'])/c['P'])%1;m=(np.abs((ph+.5)%1-.5)*c['P']<c['w'])|(np.abs(ph-c['sec'])*c['P']<c['w']);win=c.get('med',1.5)
+        y=f/S.rmed(t,f,~m,win);g=np.diff(t)>.25;ed=np.r_[t[0],t[1:][g],t[:-1][g],t[-1]];ok=np.isfinite(y)&(np.min(np.abs(t[:,None]-ed[None]),1)>.1);tt=t-np.ravel(TO.correction_min(s,t,c['ra'],c['dec'],tic=c['tic']))/1440
+        q=ok&~m;sd=1.4826*np.median(np.abs(np.diff(y[q])))/1.414;loc=np.array([np.std(y[max(0,i-12):i+13]) for i in range(len(y))]);ok&=~(q&((np.abs(y-1)>6*sd)|(loc>3.5*sd)));O+=[(s,a,b,sd) for a,b in zip(tt[ok],y[ok])]
+        T,Y=tt[ok],y[ok]
+        for ph0,kd in((0.,1),(c['sec'],-1)):
+            for n in range(int((T[0]-c['E0'])/c['P'])-2,int((T[-1]-c['E0'])/c['P'])+3):
+                x=c['E0']+(n+ph0)*c['P'];k=np.abs(T-x)<c['w']
+                if k.sum()<c['w']*96*.7: continue
+                a,z=T[k],1-Y[k];sm=np.convolve(z,np.ones(3)/3,'same')
+                if sm[1:-1].max()<c['dmin']*.7: E.append((s,0,x,.05,max(0.,float(np.mean(z[np.abs(a-x)<.1])) if (np.abs(a-x)<.1).any() else 0.),0.));continue
+                j=1+sm[1:-1].argmax();x=a[j];h=c.get('fh',.2);k=np.abs(T-x)<h;a,z=T[k],Y[k]
+                if (a<x-.04).sum()<3 or (a>x+.04).sum()<3 or (np.abs(a-x)<.04).sum()<2: continue
+                q=least_squares(lambda q:(f0(q,a)-z)/sd,[x,1-z.min(),.17,.7],bounds=([x-.1,.002,.05,.2],[x+.1,.9,2*h,1]),x_scale=[.01,.01,.02,.1]);J=np.linalg.pinv(q.jac.T@q.jac)*max(1,2*q.cost/max(1,len(a)-4))
+                E.append((s,kd,q.x[0],max(float(np.sqrt(J[0,0])),5e-4),1-float(z.min()),q.x[2]*24))
+    np.savetxt(os.path.join(H,f'switch-{r}-light.csv'),O,fmt=['%d','%.5f','%.6f','%.6f'],delimiter=',',header='sector,btjd,flux,sigma',comments='');np.savetxt(os.path.join(H,f'switch-{r}-events.csv'),sorted(E,key=lambda o:o[2]),fmt=['%d','%d','%.5f','%.5f','%.4f','%.3f'],delimiter=',',header='sector,kind,btjd,err_d,depth,t14_h',comments='')
+# starting values M1 M2 R1 R2 R3 m3 range, (h1,k1), bounds on P1, outer period
+START={'R1337':dict(M=(.55,.52),R=(.55,.53,.75),m3=(.1,1.2),h1=.21,k1=(-.1,.1),LM=(.1,.79)),'R1857':dict(M=(1.08,.72),R=(1.1,.68,1.4),m3=(.8,1.6),h1=.02,k1=(-.1,.1),LM=(.04,.6)),
+ 'R776':dict(M=(1.2,.8),R=(1.25,.8,3.5),m3=(2.,3.),h1=0.,k1=(-.03,.03),LM=(.01,.9)),'R755':dict(M=(1.88,.82),R=(1.45,.77,.6),m3=(.5,1.1),h1=-.112,k1=(-.03,.06),LM=(.05,.01)),
+ 'R1341':dict(M=(1.5,1.),R=(2.6,.95,.8),m3=(.4,1.4),h1=-.07,k1=(-.12,.12),LM=(.08,.05))}
+CUT=float(os.environ.get('CUT',9e9))   # leave out every eclipse after this BTJD
+BAD={'R1341':((2003.,2003.5),(2724.2,2724.7),(2889.1,2889.8),(2903.1,2903.7)),'R755':((2255.,2256.6),),'R1337':((2228.,2229.2),(2247.5,2248.5),(2565.9,2567.3)),'R776':((1569.,1571.3),(1578.9,1586.),(1596.,1600.1),(1610.5,1614.6),(2280.,2282.),(2293.5,2295.),(2307.,2309.),(2312.9,2313.2),(3774.,3776.))}
+def setup(r):
+    """Row r's events, bounds and scales; the parameters are a73_photodyn's 19 and q, a slow change of the clock (min/yr^2)."""
+    global EV,LO,HI,XS,C,ROW,FWD,BACK,HH
+    ROW=r;C=ROWS[r];A.T0R=C['TR'];EV=np.loadtxt(os.path.join(H,f'switch-{r}-events.csv'),delimiter=',',skiprows=1)[:,1:];b=np.zeros(len(EV),bool)
+    for a,z in BAD.get(r,()): b|=(EV[:,1]>a)&(EV[:,1]<z)
+    EV=EV[~b&(EV[:,1]<CUT)];EV=np.vstack([EV,C['extra']]) if 'extra' in C else EV;m=START[r];P=C['P'];FWD=EV[:,1].max()-C['TR']+30;BACK=C['TR']-EV[:,1].min()+30;HH=P/int(os.environ.get("ST",16))
+    T1=C['E0']+P*round((C['TR']-C['E0'])/P);C['T1']=T1;M1,M2=m['M'];R1,R2,R3=m['R']
+    LO=[P-.25,T1-.6,-.6,-.6,70,20,C['TR']-900,-.8,-.8,50,-200,.05,.45*M1,.4*M2,.45*R1,.45*R2,.3*R3,0,0,-15];HI=[P+.25,T1+.6,.6,.6,110,1500,C['TR']+900,.8,.8,130,200,3.5,1.8*M1,1.8*M2,1.8*R1,1.8*R2,2.5*R3,.49,.985,15]
+    XS=np.array([.003,.01,.01,.02,.3,.3,.5,.05,.05,.3,1,.05,.05,.05,.04,.03,.05,.01,.01,.5]);LO,HI=np.array(LO,float),np.array(HI,float)
+ms=lambda M:M**.9 if M<1.05 else M**1.25
+MM=np.array([.15,.23,.37,.44,.50,.57,.63,.70,.73,.82,.88,.94,1.02,1.08,1.33,1.61,1.9,2.5]);MT=np.array([12.1,11.,9.6,8.7,8.05,7.4,7.05,6.3,6.,5.45,5.05,4.7,4.1,3.9,3.,2.35,1.6,.5])   # main-sequence masses and TESS-band absolute magnitudes (Pecaut & Mamajek's sequence, rounded)
+GAIA=bool(os.environ.get('GAIA'))   # GAIA=1: Gaia DR4's outer orbit joins the fit
+G3={'R1857':dict(P=259.12,Tp=936.875-120.403,e=.1706,w=221.82,i=84.563,sP=1.5,se=.028,sw=9.3,si=1.,sT=3.,a0=.8744/3.0068,sa=.012),
+ 'R776':dict(P=58.99,Tp=936.875-5.479,e=.2822,w=149.07,i=85.97,sP=.15,se=.013,sw=3.3,si=9.2,sT=.7,a0=.1323/.9016,sa=.028,K=38.5),
+ 'R755':dict(P=290.73,Tp=936.875+125.567,e=.0877,w=209.43,i=69.45,sP=2.,se=.08,sw=53.,si=2.6,sT=10.,a0=.5246/2.3519,sa=.012)}   # Gaia DR4's Orbital solutions (periastron counted from J2017.5)
+def outer(p):
+    """Outer orbit's light centre: semi-major axis (au), and star 3's argument of periastron (deg)."""
+    a=(sum(p[11:14])*(p[5]/365.25)**2)**(1/3);return a*(p[18]-p[11]/sum(p[11:14])),math.degrees(math.atan2(p[8],p[7]))
+def conj(P,Tp,e,w):
+    nu=1.5*math.pi-math.radians(w);E=2*math.atan2(math.sqrt(1-e)*math.sin(nu/2),math.sqrt(1+e)*math.cos(nu/2));return Tp+P*(E-e*math.sin(E))/2/math.pi
+EPOCHS=(400.,1500.)   # two dates inside Gaia DR4's span
+def elements(X,V,m):
+    """Star 3's orbit about the pair at one instant: e cos w, e sin w, mean longitude from the sky plane (deg)."""
+    mu=A.G*m.sum();r=X[2]-(m[0]*X[0]+m[1]*X[1])/(m[0]+m[1]);v=V[2]-(m[0]*V[0]+m[1]*V[1])/(m[0]+m[1]);h=np.cross(r,v);n=np.array([-h[1],h[0],0.]);n/=np.linalg.norm(n);q=np.cross(h,n);q/=np.linalg.norm(q);R=np.linalg.norm(r);ev=np.cross(v,h)/mu-r/R;e=np.linalg.norm(ev);w=math.atan2(ev@q,ev@n);nu=math.atan2(r@q,r@n)-w;E=2*math.atan2(math.sqrt(1-e)*math.sin(nu/2),math.sqrt(1+e)*math.cos(nu/2));return ev@n,ev@q,math.degrees(E-e*math.sin(E)+w)
+def gaia(p):
+    """The model run back to two dates in Gaia's span: where star 3 is on its orbit, its eccentricity and periastron, the inclination, the light centre's (and star 3's velocity) amplitude."""
+    g=G3[ROW];a,w=outer(p);O=[];S=[]
+    if math.hypot(p[7],p[8])>.9 or math.hypot(p[2],p[3])>.75: return [30.]*(6+('K' in g))
+    x,v,m=A.state(p,False)
+    for t in EPOCHS: n=max(1,int(abs(t-A.T0R)/HH)+1);X,V=A.track(x,v,m,(t-A.T0R)/n,n);S.append(elements(X[-1],V[-1],m))
+    for flip in(0,)if'K' in g else(0,180):   # astrometry alone cannot tell the ascending node; velocities can
+        gw=g['w']+flip;z=[((q[2]-gw-360*(t-g['Tp'])/g['P']+180)%360-180)/360*g['P']/g['sT'] for q,t in zip(S,EPOCHS)];O.append(z+[(np.mean([q[0] for q in S])-g['e']*math.cos(math.radians(gw)))/max(.03,g['se']),(np.mean([q[1] for q in S])-g['e']*math.sin(math.radians(gw)))/max(.03,g['se'])])
+    O=min(O,key=lambda z:sum(v*v for v in z));return O+[(p[9]-g['i'])/g['si'],(abs(a)-g['a0'])/(2*g['sa']+.02)]+([(29.7847*(sum(p[11:14])*(p[5]/365.25)**2)**(1/3)*(p[12]+p[13])/sum(p[11:14])*math.sin(math.radians(p[9]))/(p[5]/365.25)/math.sqrt(max(.05,1-p[7]**2-p[8]**2))-g['K'])/1.] if 'K' in g else [])
+MM=np.array([.15,.23,.37,.44,.50,.57,.63,.70,.73,.82,.88,.94,1.02,1.08,1.33,1.61,1.9,2.5]);MT=np.array([12.1,11.,9.6,8.7,8.05,7.4,7.05,6.3,6.,5.45,5.05,4.7,4.1,3.9,3.,2.35,1.6,.5])   # main-sequence masses and TESS-band absolute magnitudes (Pecaut & Mamajek's sequence, rounded)
+GAIA=bool(os.environ.get('GAIA'))   # GAIA=1: Gaia DR4's outer orbit joins the fit
+G3={'R1857':dict(P=259.12,Tp=936.875-120.403,e=.1706,w=221.82,i=84.563,sP=1.5,se=.028,sw=9.3,si=1.,sT=3.,a0=.8744/3.0068,sa=.012),
+ 'R776':dict(P=58.99,Tp=936.875-5.479,e=.2822,w=149.07,i=85.97,sP=.15,se=.013,sw=3.3,si=9.2,sT=.7,a0=.1323/.9016,sa=.028,K=38.5),
+ 'R755':dict(P=290.73,Tp=936.875+125.567,e=.0877,w=209.43,i=69.45,sP=2.,se=.08,sw=53.,si=2.6,sT=10.,a0=.5246/2.3519,sa=.012)}   # Gaia DR4's Orbital solutions (periastron counted from J2017.5)
+def outer(p):
+    """Outer orbit's light centre: semi-major axis (au), and star 3's argument of periastron (deg)."""
+    a=(sum(p[11:14])*(p[5]/365.25)**2)**(1/3);return a*(p[18]-p[11]/sum(p[11:14])),math.degrees(math.atan2(p[8],p[7]))
+def conj(P,Tp,e,w):
+    nu=1.5*math.pi-math.radians(w);E=2*math.atan2(math.sqrt(1-e)*math.sin(nu/2),math.sqrt(1+e)*math.cos(nu/2));return Tp+P*(E-e*math.sin(E))/2/math.pi
+def gaia(p):
+    g=G3[ROW];a,w=outer(p);e=math.hypot(p[7],p[8]);O=[]
+    for flip in(0,)if'K' in g else(0,180):   # astrometry alone cannot tell the ascending node; velocities can
+        gw=g['w']+flip;t=conj(g['P'],g['Tp'],g['e'],gw);n=round((p[6]-t)/p[5]);O.append([(p[5]-g['P'])/g['sP'],((p[6]-n*p[5]-t+p[5]/2)%p[5]-p[5]/2)/math.hypot(g['sT'],n*(.018 if 'K' in g else .37)),(p[7]-g['e']*math.cos(math.radians(gw)))/.03,(p[8]-g['e']*math.sin(math.radians(gw)))/max(.03,g['se'])])
+    O=min(O,key=lambda z:sum(v*v for v in z));return O+[(p[9]-g['i'])/g['si'],(abs(a)-g['a0'])/(2*g['sa']+.02)]+([(29.7847*(sum(p[11:14])*(p[5]/365.25)**2)**(1/3)*(p[12]+p[13])/sum(p[11:14])*math.sin(math.radians(p[9]))/(p[5]/365.25)/math.sqrt(max(.05,1-p[7]**2-p[8]**2))-g['K'])/1.] if 'K' in g else [])
+def prior(p):
+    """Each star's share of the system's TESS-band light against its mass on the main sequence, main-sequence radii, a small outer eccentricity; star 1's own mass and radius where known."""
+    L=[1-p[17]-p[18],p[17],p[18]];M=[p[12],p[13],p[11]];c=C;z=[(c['MT']-2.5*math.log10(max(l,1e-6))-np.interp(m,MM,MT))/e for l,m,e in zip(L,M,c['EM'])]
+    z+=[(p[14]-ms(M[0]))/(.1*p[14]) if 'R1' not in c else (p[14]-c['R1'][0])/c['R1'][1],(p[15]-ms(M[1]))/(.1*p[15])]+[(p[16]-ms(M[2]))/(c.get('E3',.12)*p[16]),p[7]/.35,p[8]/.35,p[19]/(4. if c['quad'] else .01)]
+    if GAIA: z+=gaia(p)
+    if 'K1' in c: z+=[(29.7847*((p[12]+p[13])*(p[0]/365.25)**2)**(1/3)*p[13]/(p[12]+p[13])/(p[0]/365.25)/math.sqrt(max(.05,1-p[2]**2-p[3]**2))-c['K1'][0])/c['K1'][1]]   # Gaia's velocity orbit of star 1
+    if 'M3' in c: z+=[(p[11]-c['M3'][0])/c['M3'][1]]
+    if 'M1' in c: z+=[(p[12]-c['M1'][0])/c['M1'][1]]
+    return np.array(z,float)
+TE,DE=.004,.08
+def tracks(p):
+    x,v,m=A.state(p,False);Xp,Vp=A.track(x,v,m,HH,int(FWD/HH));Xm,Vm=A.track(x,v,m,-HH,int(BACK/HH));return Xp,Vp,Xm,Vm
+def times(p,pr=True,full=False):
+    if math.hypot(p[7],p[8])>.9 or math.hypot(p[2],p[3])>.75: return np.full(2*len(EV)+(len(prior(p)) if pr else 0),50.)
+    K=tracks(p);r=[];L=[1-p[17]-p[18],p[17]];R=p[14:16];O=[]
+    for kd,t,e,d,_ in EV:
+        tc,s,k=A.meet(t,A.T0R,*K,HH);tc+=p[19]*((t-A.T0R)/365.25)**2/1440;s/=A.RS;i=0 if k>0 else 1;dm=L[i]*A.lost(s/R[i],R[1-i]/R[i])
+        if full: O.append((kd,t,t-tc,d,dm,k,s/(R[0]+R[1])))
+        # a grazing miss is penalised by its distance so that the search has a slope
+        r+=[(t-tc)/math.hypot(TE,e),((dm-d)/math.hypot(DE*d,.0015) if s<R[0]+R[1] else -d/math.hypot(DE*d,.0015)-(s-R[0]-R[1])*3) if k==kd else 20.] if kd else [0.,min(dm/.0015,10+dm/.01)]
+    if full: return O
+    return np.r_[r,prior(p)] if pr else np.array(r)
+def start(rng,P2):
+    m=START[ROW];d=rng.uniform(0,60) if rng.random()<.8 else rng.uniform(120,180)
+    return np.clip([C['P']+rng.normal(0,.01),C['T1']+rng.normal(0,.03),m['h1']+rng.normal(0,.02),rng.uniform(*m['k1']),90+rng.uniform(-4,4),P2,A.T0R+rng.uniform(-.5,.5)*P2,rng.normal(0,.2),rng.normal(0,.2),90+rng.normal(0,8),rng.choice([-1,1])*d,rng.uniform(*m['m3']),*m['M'],*m['R'],*m['LM'],0.],LO+1e-6,HI-1e-6)
+def lsq(x,n,f=4.,**k): return least_squares(times,np.clip(x,LO+1e-6,HI-1e-6),bounds=(LO,HI),x_scale=XS,loss='soft_l1',f_scale=f,max_nfev=n)
+def dr4(a):
+    """One start on Gaia DR4's outer orbit (either node), fitted to times and depths, loose then tight."""
+    global TE,DE
+    r,seed=a;setup(r);rng=np.random.default_rng(seed);g=G3[r];best=(1e99,None);f=180*(seed%2);TE,DE=.004,.08
+    for _ in range(int(os.environ.get('ND',40))):
+        x=start(rng,g['P']);x[5]=g['P']+rng.normal(0,1);x[7]=g['e']*math.cos(math.radians(g['w']+f));x[8]=g['e']*math.sin(math.radians(g['w']+f));t=conj(g['P'],g['Tp'],g['e'],g['w']+f);x[6]=t+round((A.T0R-t)/g['P'])*g['P']+rng.normal(0,3);x[9]=g['i'];c=np.log1p((times(x,False)/8)**2).sum()
+        if c<best[0]: best=(c,x)
+    q=lsq(best[1],25);TE,DE=.0006,.02;q=lsq(q.x,30);return float(2*q.cost),[float(v) for v in q.x]
+def job(a):
+    r,seed,P2,nd=a;setup(r);rng=np.random.default_rng(seed);best=(1e99,None)
+    for _ in range(nd):
+        x=start(rng,P2*rng.uniform(.99,1.01));c=np.log1p((times(x,False)/8)**2).sum()
+        if c<best[0]: best=(c,x)
+    try: q=lsq(best[1],30);q=lsq(q.x,25)
+    except Exception: return None
+    return float(2*q.cost),[float(v) for v in q.x],P2
+def hop(a):
+    r,x,seed,n=a;setup(r);rng=np.random.default_rng(seed);x=np.array(x);c=1e99
+    for k in range(n):
+        y=x+(0 if k==0 else 1)*rng.normal(0,1,20)*XS*rng.choice([.5,2,6,15])
+        try: q=lsq(y,40)
+        except Exception: continue
+        if 2*q.cost<c: c,x=float(2*q.cost),q.x
+    return c,[float(v) for v in x]
+def line(c,x): return '%.1f '%c+' '.join('%s %.4g'%(a,b) for a,b in zip(NM,x))
+def use(r,thin=None):
+    """The light: every eclipse window of the pair (seasons without eclipses included) ;  `thin` adds every so many points elsewhere."""
+    global T,Y,SG,SS
+    thin=thin or ROWS[r].get('thin',10**9);d=np.loadtxt(os.path.join(H,f'switch-{r}-light.csv'),delimiter=',',skiprows=1);c=ROWS[r];b=d[:,1]>CUT
+    for a,z in BAD.get(r,()): b|=(d[:,1]>a)&(d[:,1]<z)
+    d=d[~b];ph=((d[:,1]-c['E0'])/c['P'])%1;k=(np.abs((ph+.5)%1-.5)*c['P']<c['w'])|(np.abs(ph-c['sec'])*c['P']<c['w'])|(np.arange(1,len(d)+1)%thin==0);d=d[k];SEC,T,Y,SG=d.T;SS=[SEC==s for s in np.unique(SEC)]
+def flux(p,t):
+    K=tracks(p);t=t-p[19]*((t-A.T0R)/365.25)**2/1440;L=np.array([1-p[17]-p[18],p[17],p[18]]);return A.light(t,K[0],K[1],A.T0R,HH,K[2],K[3],np.array(p[14:17])*A.RS,L)
+def fitted(p):
+    """Model at the data, with each sector's own depth factor (neighbours' light, prior 1 +- 0.04) and a straight baseline under each eclipse window."""
+    o=flux(p,T)-1;g=[];w=1/SG**2
+    for k in SS:
+        a=o[k];z=Y[k]-1;u=w[k];c=T[k];f=1.
+        for _ in range(2):
+            y=z-f*a;j=np.r_[0,np.where(np.diff(c)>.1)[0]+1,len(c)];B=np.zeros(len(c))
+            for l,n in zip(j[:-1],j[1:]):
+                q=slice(l,n)
+                if n-l>8: v=u[q];t=c[q]-c[q].mean();B[q]=np.sum(v*y[q])/v.sum()+t*np.sum(v*t*(y[q]-np.sum(v*y[q])/v.sum()))/max(np.sum(v*t*t),1e-9)
+            f=(np.sum(u*a*(z-B))+1/.04**2)/(np.sum(u*a*a)+1/.04**2)
+        o[k]=1+f*a+B;g.append(f)
+    return o,np.array(g)
+def later(p):
+    """Eclipses due but absent in the full-frame sectors after QLP's last (110 and 111): the model's depth there, in units of 2 ppt."""
+    if 'extra' not in C: return []
+    K=tracks(p);O=[];R=p[14:16];L=[1-p[17]-p[18],p[17]]
+    for e in C['extra']: tc,s,k=A.meet(e[1],A.T0R,*K,HH);i=0 if k>0 else 1;O.append(min(30.,L[i]*A.lost(s/A.RS/R[i],R[1-i]/R[i])/.002))
+    return O
+def resid(p,clip=4.):
+    if math.hypot(p[7],p[8])>.9 or math.hypot(p[2],p[3])>.75: return np.full(len(T)+len(SS)+len(prior(p))+len(C.get('extra',())),50.)
+    m,g=fitted(p);r=(Y-m)/np.hypot(np.hypot(SG,3e-4),.01*np.abs(1-m));r=np.sign(r)*np.where(np.abs(r)>clip,np.sqrt(np.maximum(2*clip*np.abs(r)-clip**2,0)),np.abs(r));return np.r_[r,(g-1)/.04,prior(p),later(p)]
+def full(a):
+    r,x,S=a;setup(r);use(r);x=np.array(x)
+    for cl,k in S: x=least_squares(lambda p:resid(p,cl),np.clip(x,LO+1e-6,HI-1e-6),bounds=(LO,HI),x_scale=XS,max_nfev=k).x
+    return float((resid(x,4)**2).sum()),[float(v) for v in x]
+def bent(a):
+    """hop() with the errors of times and depths tightened to 1.5 min and 3%."""
+    global TE,DE
+    TE,DE=.001,.03;return hop(a)
+def tilt(x):
+    i1,i2,d=(math.radians(x[k]) for k in(4,9,10));return math.degrees(math.acos(math.cos(i1)*math.cos(i2)+math.sin(i1)*math.sin(i2)*math.cos(d)))
+def seasons(x,t0,t1,tol=1.):
+    """Conjunctions of the pair between two BTJDs: kind (star in front), time, impact over R1 + R2, model depth."""
+    global FWD,BACK
+    f,b=FWD,BACK;FWD,BACK=max(t1-A.T0R,0)+20,max(A.T0R-t0,0)+20;K=tracks(x);FWD,BACK=f,b;O=[];L=[1-x[17]-x[18],x[17]];R=x[14:16];t=t0;last=-9
+    while t<t1:
+        tc,s,k=A.meet(t,A.T0R,*K,HH)
+        if tc-last>.2*C['P']: i=0 if k>0 else 1;O.append((int(k),tc+x[19]*((tc-A.T0R)/365.25)**2/1440,s/A.RS/(R[0]+R[1]),L[i]*A.lost(s/A.RS/R[i],R[1-i]/R[i])));last=tc
+        t+=.1*C['P']
+    return O
+def held(r,Q):
+    """How the solutions that never saw the eclipses after CUT foretell them."""
+    global CUT
+    CUT=9e9;setup(r)
+    for c,x in Q:
+        O=[o for o in times(np.array(x),full=True) if o[1]>float(os.environ['CUT'])];print('outer period %.1f d, chi2 of the light before the cut %.1f; seen minus foretold'%(x[5],c));print('   '+'; '.join('%.2f %+.0f min, depth %.0f (foretold %.0f)'%(o[1],o[2]*1440,1e3*o[3],1e3*o[4]) if o[0] else '%.2f none (foretold %.0f)'%(o[1],1e3*o[4]) for o in O))
+def iso(t):
+    from astropy.time import Time
+    return Time(t+2457000,format='jd').iso[:16]
+def errors(x):
+    r0=resid(x,4);n=len(T);J=np.array([(resid(x+np.eye(20)[i]*XS*.02,4)-resid(x-np.eye(20)[i]*XS*.02,4))/.04 for i in range(20)]).T;J[:n]/=1.3*max(1,math.sqrt((r0[:n]**2).mean()));return np.linalg.pinv(J.T@J)*np.outer(XS,XS)
+def show(r):
+    q=json.load(open(os.path.join(H,f'switch-{r}.json')));setup(r);globals()['GAIA']=q.get('gaia',False);use(r);x=np.array(q['x']);V=errors(x);e=np.sqrt(np.diag(V));m,g=fitted(x);print(r,'chi2 %.1f for %d points'%((resid(x)**2).sum(),len(T)))
+    for a,b,c in zip(NM,x,e): print('  %-3s %10.4f +- %.4f'%(a,b,c))
+    k=flux(x,T)<.999;ms=lambda z:1e3*1.4826*np.median(np.abs(z));mt=sum(x[11:14]);rng=np.random.default_rng(0);Z=np.clip(rng.multivariate_normal(x,V,60),LO+1e-6,HI-1e-6)
+    print('  scatter about the model %.2f ppt in eclipse, %.2f outside; sector depth factors %s'%(ms((T*0+Y-m)[k]),ms((Y-m)[~k]),np.round(g,2)))
+    print('  tilt between the orbits %.1f +- %.1f deg, e1 %.3f, e2 %.3f, outer axis %.3f au'%(tilt(x),np.std([tilt(z) for z in Z]),math.hypot(x[2],x[3]),math.hypot(x[7],x[8]),(mt*(x[5]/365.25)**2)**(1/3)))
+    def sn(z):
+        E=[o[1] for o in seasons(z,1000,16500) if o[3]>.002];b=np.where(np.diff(E)>120)[0];return list(zip(np.r_[E[0],np.array(E)[b+1]],np.r_[np.array(E)[b],E[-1]]))
+    print('  eclipse seasons deeper than 2 ppt, 2017-2060:','; '.join('%s to %s'%(iso(a)[:7],iso(b)[:7]) for a,b in sn(x)));N=[min([a for a,b in sn(z) if a>4400],default=np.nan) for z in Z[:30]];N=[2000+(v+2457000-2451544.5)/365.25 for v in N];print('  next season begins (30 draws): median %.1f, 5-95%% %.1f to %.1f'%(np.nanmedian(N),*np.nanpercentile(N,[5,95])),' none by 2060 in',int(np.isnan(N).sum()))
+    if len(sys.argv)>3:
+        for o in seasons(x,float(sys.argv[3]),float(sys.argv[4])): print('   %+d BTJD %.3f %s  impact %.2f  depth %.1f ppt'%(o[0],o[1],iso(o[1]),o[2],1e3*o[3]))
+if __name__=='__main__':
+    from multiprocessing import Pool
+    r=sys.argv[1];c=ROWS[r];m=sys.argv[2]
+    if m=='data': data(r,c);print(open(os.path.join(H,f'switch-{r}-events.csv')).read())
+    if m=='scan':
+        a,b,n,s=float(sys.argv[3]),float(sys.argv[4]),int(sys.argv[5]),int(sys.argv[6]);P=np.exp(np.linspace(math.log(a),math.log(b),n));f=f'{CDIR}/{r}-scan-{s}.json';R=[];t0=time.time()
+        with Pool(4) as p:
+            for q in p.imap_unordered(job,[(r,s+i,float(P[i]),int(os.environ.get('ND',100))) for i in np.random.default_rng(s).permutation(n)]):
+                if q: R.append(q);json.dump(sorted(R),open(f,'w'))
+        print(r,'%d starts, %.0f s'%(n,time.time()-t0));[print(line(q[0],q[1])) for q in sorted(R)[:10]]
+    if m=='hop':
+        f=f'{CDIR}/{r}-hop.json';R=[(q[0],q[1]) for g in glob.glob(f'{CDIR}/{r}-scan-*.json') for q in json.load(open(g))]+(json.load(open(f)) if os.path.exists(f) else []);R=sorted(R);Z=[]
+        for q in R:
+            if all(abs(q[1][5]/z[1][5]-1)>.01 or abs(q[1][10]-z[1][10])>12 for z in Z): Z.append(q)
+        with Pool(4) as p: Q=sorted(p.map(hop,[(r,q[1],int(sys.argv[4])+i,int(sys.argv[3])) for i,q in enumerate(Z[:int(os.environ.get('NH',12))])],chunksize=1))
+        json.dump(Q,open(f,'w'));[print(line(*q)) for q in Q]
+    if m=='dr4':
+        with Pool(4) as p: Q=sorted(p.imap_unordered(dr4,[(r,i) for i in range(int(sys.argv[3]))]))
+        Z=[]
+        for q in Q:
+            if all(abs(tilt(q[1])-tilt(z[1]))>1.5 or q[1][10]*z[1][10]<0 for z in Z): Z.append(q)
+        json.dump(Z,open(f'{CDIR}/{r}-hop.json','w'));[print(line(*q),'tilt %.1f'%tilt(q[1])) for q in Z[:12]]
+    if m=='events':
+        setup(r)
+        for cc,x in json.load(open(f'{CDIR}/{r}-hop.json'))[:int(sys.argv[3])]:
+            print(line(cc,x))
+            for o in times(np.array(x),full=True):
+                if o[0] or o[4]>1e-4: print('   %+d %.3f  O-C %+6.1f min  depth %.4f model %.4f  %+d s %.2f'%(o[0],o[1],o[2]*1440,*o[3:]))
+    if m=='light':
+        R=json.load(open(f'{CDIR}/{r}-hop.json'))[:int(sys.argv[3])];n0=time.time()
+        with Pool(4) as p: Z=p.map(bent,[(r,q[1],7+i,2) for i,q in enumerate(R)],chunksize=1);Q=sorted(p.map(full,[(r,z[1],[(60,10),(12,10),(4,12)]) for z in Z],chunksize=1))
+        json.dump(Q,open(f'{CDIR}/{r}-light.json','w'));setup(r);use(r);print('%d points, %.0f s; chi2 of times and depths at 1.5 min and 3%%:'%(len(T),time.time()-n0),[(round(z[1][5],1),round(z[0],1)) for z in Z])
+        for q in Q: print(line(*q),'tilt %.1f'%tilt(q[1]))
+        if CUT<9e9: held(r,Q);sys.exit()
+        json.dump(dict(names=NM,x=Q[0][1],chi2=Q[0][0],points=len(T),gaia=GAIA),open(os.path.join(H,f'switch-{r}.json'),'w'))
+    if m=='show': show(r)
+    if m=='families':
+        setup(r);print(r,'solutions of the light: chi2, outer period, tilt, masses 1 2 3, seasons deeper than 2 ppt to 2060')
+        for q,x in json.load(open(f'{CDIR}/{r}-light.json'))[:8]:
+            E=[o[1] for o in seasons(np.array(x),1000,16500) if o[3]>.002];b=np.where(np.diff(E)>60)[0];print('  %.1f  %.1f d  %.1f deg  %.2f %.2f %.2f  '%(q,x[5],tilt(x),x[12],x[13],x[11])+', '.join('%s to %s'%(iso(a)[:7],iso(z)[:7]) for a,z in zip(np.r_[E[0],np.array(E)[b+1]],np.r_[np.array(E)[b],E[-1]])))
