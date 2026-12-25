@@ -1,14 +1,16 @@
 """The companions' sizes: the giant's radius from its oscillations times the square root of the depth with which the companion crosses it.
 Each eclipse is measured in every sector that holds it and light on both sides (a straight line through 0.6-1.7 eclipse lengths from the middle; the depth is the median of the middle 40%), the crossing is the deeper of a row's two eclipses (a cool dwarf's own light is lost with under half the depth) unless Gaia DR4's omega says otherwise (lengths.py),
-and limb darkening (0.45, 0.20) is taken at the impact parameter the eclipse's length asks for: lengths.py's where DR4 gives omega, otherwise over every omega the eccentricity (and the second eclipse's phase, where there is one) allows.  'flat' is the depth at 0.2-0.3 lengths over the middle's: a grazing eclipse has it under about 0.85 and gives a lower limit.  The dwarfs' line: R = 0.0282 + 0.935 M (Schweitzer et al. 2019).
+and limb darkening (0.45, 0.20) is taken at the impact parameter the eclipse's length asks for: lengths.py's where DR4 gives omega, the heartbeat's place on the orbit where there is one (heartbeats.py), otherwise over every omega the eccentricity (and the second eclipse's phase, where there is one) allows.  'flat' is the depth at 0.2-0.3 lengths over the middle's: a grazing eclipse has it under about 0.85 and gives a lower limit.  The dwarfs' line: R = 0.0282 + 0.935 M (Schweitzer et al. 2019).
 Run from the repository root:  python3 reviews/duet-findings/masses/oscillations/companions.py > reviews/duet-findings/masses/oscillations/companions-output.txt   (writes companions.csv)"""
 import os,numpy as np,pandas as pd,osc
 H=osc.H;D=osc.lights('giants');w=pd.read_csv(H+'/weighed.csv');g=pd.read_csv(H+'/giants.csv').set_index('row_id');L=[l.split() for l in open(H+'/lengths-output.txt')][2:];side={l[0]:' '.join(l[4:-6]) if l[1]!='hump' else ' '.join(l[5:-6]) for l in L};rat={l[0]:float(l[-3]) for l in L}
 PS={'R4123':.6401,'R3756':.5000,'R3762':.5,'R4078':.5,'R3947':.514}   # second eclipses seen in the folded light, tabled without a phase; refined below
 u=(.45,.20);mean=1-u[0]/3-u[1]/6;I=lambda b:(1-u[0]*(1-np.sqrt(1-b*b))-u[1]*(1-np.sqrt(1-b*b))**2)/mean
+_h=pd.read_csv(H+'/heartbeats.csv');_h=_h[(_h.predicted_ptp_ppt>1.2)&(_h.nu_DR4.isna())];HB=dict(zip(_h.row,_h.nu_ecl))
 def limb(r,dur,ps,rng=np.random.default_rng(4)):      # mean brightness of the giant under the companion, and the median impact parameter
     a=4.208*(r.M+r.M2)**(1/3)*r.P**(2/3);x=(r.R+r.M2**.9)/a
-    if ps==ps: c=np.clip(np.pi/2*((ps+.5)%1-.5+(.5 if ps<.5 else -.5)),-r.e,r.e);sw=np.sqrt(max(r.e**2-c*c,0))*np.array([1,-1])
+    if r.row_id in HB: sw=np.array([r.e*np.cos(np.radians(HB[r.row_id]))])      # distance at the eclipse from the heartbeat's shape
+    elif ps==ps: c=np.clip(np.pi/2*((ps+.5)%1-.5+(.5 if ps<.5 else -.5)),-r.e,r.e);sw=np.sqrt(max(r.e**2-c*c,0))*np.array([1,-1])
     else: sw=r.e*np.sin(rng.uniform(0,2*np.pi,400))
     T=r.P*24/np.pi*np.arcsin(np.clip(x*(1+sw)/(1-r.e**2),0,1))*np.sqrt(1-r.e**2)/(1+sw);q=dur/T;b=np.sqrt(np.clip(1-q*q,0,1))*(1+r.M2**.9/r.R);v=q<1.15
     b=np.clip(b[v] if v.any() else np.array([0.]),0,.97);return I(b).mean(),np.median(b)
