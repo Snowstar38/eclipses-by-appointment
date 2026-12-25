@@ -1,4 +1,4 @@
-"""The switching pairs R1337, R1857, R776 and R755 as three stars, with a73_photodyn.py's machinery: every eclipse's time and depth and every season without eclipses, then all the light at once.
+"""The switching or fast-changing pairs R1337, R1857, R776, R755, R1341 and R2502 as three stars, with a73_photodyn.py's machinery: every eclipse's time and depth and every season without eclipses, then all the light at once.
 Gaia's outer orbit, where there is one, is not used in the fit unless a step says so.
 Steps (search files go to ~/.cache/duet-switch; the results are switch-<row>.json):
   <row> data             QLP light in 30-min bins, sector clocks corrected, slow changes taken off; the eclipses' times and depths; the empty seasons
@@ -16,6 +16,7 @@ ROWS={'R1337':dict(tic=366409032,ra=126.450806,dec=8.481920,P=9.5595,E0=2505.85,
  'R1857':dict(tic=95816910,ra=161.254171,dec=19.735763,P=9.5099,E0=1908.45,sec=.514,TR=2300.,w=.3,MT=2.6,EM=(.35,.35,.6),E3=.25,dmin=.006,quad=False),
  'R776':dict(tic=378411251,ra=155.383486,dec=-62.117478,P=3.1885,E0=3027.30,sec=.5,TR=3040.,w=.12,MT=.0,EM=(.5,.5,3.),E3=.6,thin=3,M3=(2.5,.4),dmin=.008,quad=False),
  'R755':dict(tic=271053559,ra=132.190533,dec=-43.368671,P=24.655,E0=3735.576,sec=.4287,TR=3730.,w=.45,fh=.33,K1=(30.08,1.),extra=[(0,4351.95,.3,0.,0.),(0,4362.52,.3,0.,0.),(0,4376.61,.3,0.,0.)],MT=2.2,EM=(.35,.5,.5),M1=(1.88,.15),dmin=.01,quad=False,med=3.),
+ 'R2502':dict(tic=334486349,ra=330.877318,dec=64.113807,P=13.80138,E0=2861.51,sec=.4467,TR=2900.,w=.45,fh=.33,med=3.,K1=(49.9,5.5),MT=.4,EM=(3.,.6,99.),E3=.2,M1=(1.8,.25),R1=(3.1,.5),dmin=.012,quad=False),
  'R1341':dict(tic=376686809,ra=340.687564,dec=71.735643,P=4.02963,E0=2724.246,sec=.456,TR=2900.,w=.36,fh=.16,MT=1.6,EM=(3.,.5,99.),E3=.2,M1=(1.5,.2),R1=(2.5,.5),dmin=.004,quad=True)}
 def fetch(r,c):
     """The row's QLP light curves (sectors 1-98) from MAST's public bucket."""
@@ -54,10 +55,11 @@ def data(r,c):
 # starting values M1 M2 R1 R2 R3 m3 range, (h1,k1), bounds on P1, outer period
 START={'R1337':dict(M=(.55,.52),R=(.55,.53,.75),m3=(.1,1.2),h1=.21,k1=(-.1,.1),LM=(.1,.79)),'R1857':dict(M=(1.08,.72),R=(1.1,.68,1.4),m3=(.8,1.6),h1=.02,k1=(-.1,.1),LM=(.04,.6)),
  'R776':dict(M=(1.2,.8),R=(1.25,.8,3.5),m3=(2.,3.),h1=0.,k1=(-.03,.03),LM=(.01,.9)),'R755':dict(M=(1.88,.82),R=(1.45,.77,.6),m3=(.5,1.1),h1=-.112,k1=(-.03,.06),LM=(.05,.01)),
+ 'R2502':dict(M=(1.8,1.45),R=(3.1,1.6,.9),m3=(.2,1.4),h1=-.08,k1=(.09,.15),LM=(.18,.33)),
  'R1341':dict(M=(1.5,.75),R=(2.3,.78,.6),m3=(.2,1.4),h1=.08,k1=(-.08,.05),LM=(.017,.45))}
 CUT=float(os.environ.get('CUT',9e9))   # leave out every eclipse after this BTJD
 SINCE=float(os.environ.get('SINCE',0))   # leave out everything before this BTJD (searches only)
-BAD={'R1341':((2003.,2003.5),(2724.2,2724.7),(2889.1,2889.8),(2903.1,2903.7)),'R755':((2255.,2256.6),),'R1337':((2228.,2229.2),(2247.5,2248.5),(2565.9,2567.3)),'R776':((1569.,1571.3),(1578.9,1586.),(1596.,1600.1),(1610.5,1614.6),(2280.,2282.),(2293.5,2295.),(2307.,2309.),(2312.9,2313.2),(3774.,3776.))}
+BAD={'R2502':((1791.,1792.2),(1799.19,1799.21),(1812.,1813.)),'R1341':((2003.,2003.5),(2724.2,2724.7),(2889.1,2889.8),(2903.1,2903.7)),'R755':((2255.,2256.6),),'R1337':((2228.,2229.2),(2247.5,2248.5),(2565.9,2567.3)),'R776':((1569.,1571.3),(1578.9,1586.),(1596.,1600.1),(1610.5,1614.6),(2280.,2282.),(2293.5,2295.),(2307.,2309.),(2312.9,2313.2),(3774.,3776.))}
 def setup(r):
     """Row r's events, bounds and scales; the parameters are a73_photodyn's 19 and q, a slow change of the clock (min/yr^2)."""
     global EV,LO,HI,XS,C,ROW,FWD,BACK,HH
@@ -178,14 +180,21 @@ def fitted(p):
             f=(np.sum(u*a*(z-B))+1/.04**2)/(np.sum(u*a*a)+1/.04**2)
         o[k]=1+f*a+B;g.append(f)
     return o,np.array(g)
+RV=bool(os.environ.get('RV'))   # RV=1 (R2502): Gaia DR4's epoch velocities of star 1 join the light
+def speeds(p):
+    """Star 1's velocities less the model's, a Student t of 4 degrees of freedom, the systemic velocity fitted."""
+    d=np.loadtxt(os.path.join(H,'r2502-dr4-epoch-rv.csv'),delimiter=',',skiprows=1).T;x,v,m=A.state(p,False);n=int((A.T0R-d[0].min()+30)/HH);U=A.track(x,v,m,-HH,n)[1][:,0,2];t=A.T0R-HH*np.arange(n+1);r=d[1]-1731.4568*np.interp(d[0],t[::-1],U[::-1]);e=np.hypot(d[2],3.);g=np.median(r)
+    for _ in range(25): w=5/(4+((r-g)/e)**2)/e**2;g=(w*r).sum()/w.sum()
+    z=(r-g)/e;return np.sign(z)*np.sqrt(5*np.log1p(z*z/4))
 def later(p):
     """Eclipses due but absent in the full-frame sectors after QLP's last (110 and 111): the model's depth there, in units of 2 ppt."""
+    if RV: return speeds(p)
     if 'extra' not in C: return []
     K=tracks(p);O=[];R=p[14:16];L=[1-p[17]-p[18],p[17]]
     for e in C['extra']: tc,s,k=A.meet(e[1],A.T0R,*K,HH);i=0 if k>0 else 1;O.append(min(30.,L[i]*A.lost(s/A.RS/R[i],R[1-i]/R[i])/.002))
     return O
 def resid(p,clip=4.):
-    if math.hypot(p[7],p[8])>.9 or math.hypot(p[2],p[3])>.75: return np.full(len(T)+len(SS)+len(prior(p))+len(C.get('extra',())),50.)
+    if math.hypot(p[7],p[8])>.9 or math.hypot(p[2],p[3])>.75: return np.full(len(T)+len(SS)+len(prior(p))+(40 if RV else len(C.get('extra',()))),50.)
     m,g=fitted(p);r=(Y-m)/np.hypot(np.hypot(SG,3e-4),.01*np.abs(1-m));r=np.sign(r)*np.where(np.abs(r)>clip,np.sqrt(np.maximum(2*clip*np.abs(r)-clip**2,0)),np.abs(r));return np.r_[r,(g-1)/.04,prior(p),later(p)]
 def full(a):
     r,x,S=a;setup(r);use(r);x=np.array(x)
@@ -266,7 +275,9 @@ if __name__=='__main__':
         if CUT<9e9: held(r,Q);sys.exit()
         json.dump(dict(names=NM,x=Q[0][1],chi2=Q[0][0],points=len(T),gaia=GAIA),open(os.path.join(H,f'switch-{r}.json'),'w'))
     if m=='show': show(r)
+    if m=='depths':   # the result's primary depth by year
+        setup(r);O=seasons(np.array(json.load(open(os.path.join(H,f'switch-{r}.json')))['x']),1000,16500);yr=lambda t:2000+(t+2457000-2451544.5)/365.25;print(r,'mean depth of the primary, ppt, by year:',' '.join('%d %.0f'%(a,1e3*np.mean([o[3] for o in O if o[0]>0 and a<=yr(o[1])<a+1])) for a in range(2018,2060)))
     if m=='families':
         setup(r);print(r,'solutions of the light: chi2, outer period, tilt, masses 1 2 3, seasons deeper than 2 ppt to 2060')
         for q,x in json.load(open(f'{CDIR}/{r}-light.json'))[:8]:
-            E=[o[1] for o in seasons(np.array(x),1000,16500) if o[3]>.002];b=np.where(np.diff(E)>60)[0];print('  %.1f  %.1f d  %.1f deg  %.2f %.2f %.2f  '%(q,x[5],tilt(x),x[12],x[13],x[11])+', '.join('%s to %s'%(iso(a)[:7],iso(z)[:7]) for a,z in zip(np.r_[E[0],np.array(E)[b+1]],np.r_[np.array(E)[b],E[-1]])))
+            O=seasons(np.array(x),1000,16500);E=[o[1] for o in O if o[3]>.002];b=np.where(np.diff(E)>60)[0];print('  %.1f  %.1f d  %.1f deg  %.2f %.2f %.2f  '%(q,x[5],tilt(x),x[12],x[13],x[11])+', '.join('%s to %s'%(iso(a)[:7],iso(z)[:7]) for a,z in zip(np.r_[E[0],np.array(E)[b+1]],np.r_[np.array(E)[b],E[-1]])))
