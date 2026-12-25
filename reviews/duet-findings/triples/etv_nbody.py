@@ -52,6 +52,9 @@ STARS = {
     # R2260: G 12.96 at DR4's parallax 1.84 mas (M_G about 4.3), 74- and 5-ppt eclipses, so an F/G primary and a K
     # companion, 1.15 + 0.7 Msun assumed; cube times from compact_events.py
     'R2260': dict(tic=165597503, P1=10.66497349, M1=1.15, M2=0.7, WR=None, EP=2630.0, ecw=-0.044, esw=0.0),
+    # R1511: G 12.20 at parallax 0.91 mas (M_G about 2.0 with the third star in it), 51- and 47-ppt eclipses, secondary at phase 0.599,
+    # so two similar F stars, 1.4 + 1.35 Msun assumed; times from timing/r1511_events.py; r1511_dr4.py runs the fit
+    'R1511': dict(tic=452919476, P1=11.09072, M1=1.4, M2=1.35, WR=None, EP=1760.0, ecw=0.155, esw=0.0),
 }
 NAME = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in STARS else 'R3164'
 ARGS = [a for a in sys.argv[1:] if a not in STARS]
