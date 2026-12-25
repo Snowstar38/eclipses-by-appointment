@@ -16,7 +16,7 @@ ROWS={'R1337':dict(tic=366409032,ra=126.450806,dec=8.481920,P=9.5595,E0=2505.85,
  'R1857':dict(tic=95816910,ra=161.254171,dec=19.735763,P=9.5099,E0=1908.45,sec=.514,TR=2300.,w=.3,MT=2.6,EM=(.35,.35,.6),E3=.25,dmin=.006,quad=False),
  'R776':dict(tic=378411251,ra=155.383486,dec=-62.117478,P=3.1885,E0=3027.30,sec=.5,TR=3040.,w=.12,MT=.0,EM=(.5,.5,3.),E3=.6,thin=3,M3=(2.5,.4),dmin=.008,quad=False),
  'R755':dict(tic=271053559,ra=132.190533,dec=-43.368671,P=24.655,E0=3735.576,sec=.4287,TR=3730.,w=.45,fh=.33,K1=(30.08,1.),extra=[(0,4351.95,.3,0.,0.),(0,4362.52,.3,0.,0.),(0,4376.61,.3,0.,0.)],MT=2.2,EM=(.35,.5,.5),M1=(1.88,.15),dmin=.01,quad=False,med=3.),
- 'R1341':dict(tic=376686809,ra=340.687564,dec=71.735643,P=4.02963,E0=2724.246,sec=.456,TR=2900.,w=.36,fh=.16,MT=1.6,EM=(3.,.5,.6),E3=.2,M1=(1.5,.2),R1=(2.7,.4),dmin=.004,quad=False)}
+ 'R1341':dict(tic=376686809,ra=340.687564,dec=71.735643,P=4.02963,E0=2724.246,sec=.456,TR=2900.,w=.36,fh=.16,MT=1.6,EM=(3.,.5,99.),E3=.2,M1=(1.5,.2),R1=(2.5,.5),dmin=.004,quad=True)}
 def fetch(r,c):
     """The row's QLP light curves (sectors 1-98) from MAST's public bucket."""
     import io,urllib.request,urllib.error
@@ -54,15 +54,16 @@ def data(r,c):
 # starting values M1 M2 R1 R2 R3 m3 range, (h1,k1), bounds on P1, outer period
 START={'R1337':dict(M=(.55,.52),R=(.55,.53,.75),m3=(.1,1.2),h1=.21,k1=(-.1,.1),LM=(.1,.79)),'R1857':dict(M=(1.08,.72),R=(1.1,.68,1.4),m3=(.8,1.6),h1=.02,k1=(-.1,.1),LM=(.04,.6)),
  'R776':dict(M=(1.2,.8),R=(1.25,.8,3.5),m3=(2.,3.),h1=0.,k1=(-.03,.03),LM=(.01,.9)),'R755':dict(M=(1.88,.82),R=(1.45,.77,.6),m3=(.5,1.1),h1=-.112,k1=(-.03,.06),LM=(.05,.01)),
- 'R1341':dict(M=(1.5,1.),R=(2.6,.95,.8),m3=(.4,1.4),h1=-.07,k1=(-.12,.12),LM=(.08,.05))}
+ 'R1341':dict(M=(1.5,.75),R=(2.3,.78,.6),m3=(.2,1.4),h1=.08,k1=(-.08,.05),LM=(.017,.45))}
 CUT=float(os.environ.get('CUT',9e9))   # leave out every eclipse after this BTJD
+SINCE=float(os.environ.get('SINCE',0))   # leave out everything before this BTJD (searches only)
 BAD={'R1341':((2003.,2003.5),(2724.2,2724.7),(2889.1,2889.8),(2903.1,2903.7)),'R755':((2255.,2256.6),),'R1337':((2228.,2229.2),(2247.5,2248.5),(2565.9,2567.3)),'R776':((1569.,1571.3),(1578.9,1586.),(1596.,1600.1),(1610.5,1614.6),(2280.,2282.),(2293.5,2295.),(2307.,2309.),(2312.9,2313.2),(3774.,3776.))}
 def setup(r):
     """Row r's events, bounds and scales; the parameters are a73_photodyn's 19 and q, a slow change of the clock (min/yr^2)."""
     global EV,LO,HI,XS,C,ROW,FWD,BACK,HH
     ROW=r;C=ROWS[r];A.T0R=C['TR'];EV=np.loadtxt(os.path.join(H,f'switch-{r}-events.csv'),delimiter=',',skiprows=1)[:,1:];b=np.zeros(len(EV),bool)
     for a,z in BAD.get(r,()): b|=(EV[:,1]>a)&(EV[:,1]<z)
-    EV=EV[~b&(EV[:,1]<CUT)];EV=np.vstack([EV,C['extra']]) if 'extra' in C else EV;m=START[r];P=C['P'];FWD=EV[:,1].max()-C['TR']+30;BACK=C['TR']-EV[:,1].min()+30;HH=P/int(os.environ.get("ST",16))
+    EV=EV[~b&(EV[:,1]<CUT)&(EV[:,1]>SINCE)];EV=np.vstack([EV,C['extra']]) if 'extra' in C else EV;m=START[r];P=C['P'];FWD=EV[:,1].max()-C['TR']+30;BACK=C['TR']-EV[:,1].min()+30;HH=P/int(os.environ.get("ST",16))
     T1=C['E0']+P*round((C['TR']-C['E0'])/P);C['T1']=T1;M1,M2=m['M'];R1,R2,R3=m['R']
     LO=[P-.25,T1-.6,-.6,-.6,70,20,C['TR']-900,-.8,-.8,50,-200,.05,.45*M1,.4*M2,.45*R1,.45*R2,.3*R3,0,0,-15];HI=[P+.25,T1+.6,.6,.6,110,1500,C['TR']+900,.8,.8,130,200,3.5,1.8*M1,1.8*M2,1.8*R1,1.8*R2,2.5*R3,.49,.985,15]
     XS=np.array([.003,.01,.01,.02,.3,.3,.5,.05,.05,.3,1,.05,.05,.05,.04,.03,.05,.01,.01,.5]);LO,HI=np.array(LO,float),np.array(HI,float)
@@ -224,7 +225,9 @@ def show(r):
     print('  tilt between the orbits %.1f +- %.1f deg, e1 %.3f, e2 %.3f, outer axis %.3f au'%(tilt(x),np.std([tilt(z) for z in Z]),math.hypot(x[2],x[3]),math.hypot(x[7],x[8]),(mt*(x[5]/365.25)**2)**(1/3)))
     def sn(z):
         E=[o[1] for o in seasons(z,1000,16500) if o[3]>.002];b=np.where(np.diff(E)>120)[0];return list(zip(np.r_[E[0],np.array(E)[b+1]],np.r_[np.array(E)[b],E[-1]]))
-    print('  eclipse seasons deeper than 2 ppt, 2017-2060:','; '.join('%s to %s'%(iso(a)[:7],iso(b)[:7]) for a,b in sn(x)));N=[min([a for a,b in sn(z) if a>4400],default=np.nan) for z in Z[:30]];N=[2000+(v+2457000-2451544.5)/365.25 for v in N];print('  next season begins (30 draws): median %.1f, 5-95%% %.1f to %.1f'%(np.nanmedian(N),*np.nanpercentile(N,[5,95])),' none by 2060 in',int(np.isnan(N).sum()))
+    print('  eclipse seasons deeper than 2 ppt, 2017-2060:','; '.join('%s to %s'%(iso(a)[:7],iso(b)[:7]) for a,b in sn(x)));N=[min([a for a,b in sn(z) if a>4400],default=np.nan) for z in Z[:30]];
+    if np.isnan(N).all(): print('  never out of eclipse for long, or no season ahead');return
+    N=[2000+(v+2457000-2451544.5)/365.25 for v in N];print('  next season begins (30 draws): median %.1f, 5-95%% %.1f to %.1f'%(np.nanmedian(N),*np.nanpercentile(N,[5,95])),' none by 2060 in',int(np.isnan(N).sum()))
     if len(sys.argv)>3:
         for o in seasons(x,float(sys.argv[3]),float(sys.argv[4])): print('   %+d BTJD %.3f %s  impact %.2f  depth %.1f ppt'%(o[0],o[1],iso(o[1]),o[2],1e3*o[3]))
 if __name__=='__main__':
@@ -238,7 +241,7 @@ if __name__=='__main__':
                 if q: R.append(q);json.dump(sorted(R),open(f,'w'))
         print(r,'%d starts, %.0f s'%(n,time.time()-t0));[print(line(q[0],q[1])) for q in sorted(R)[:10]]
     if m=='hop':
-        f=f'{CDIR}/{r}-hop.json';R=[(q[0],q[1]) for g in glob.glob(f'{CDIR}/{r}-scan-*.json') for q in json.load(open(g))]+(json.load(open(f)) if os.path.exists(f) else []);R=sorted(R);Z=[]
+        f=f'{CDIR}/{r}-hop.json';R=[[q[0],q[1]] for g in glob.glob(f'{CDIR}/{r}-scan-*.json') for q in json.load(open(g))]+(json.load(open(f)) if os.path.exists(f) else []);R=sorted(R);Z=[]
         for q in R:
             if all(abs(q[1][5]/z[1][5]-1)>.01 or abs(q[1][10]-z[1][10])>12 for z in Z): Z.append(q)
         with Pool(4) as p: Q=sorted(p.map(hop,[(r,q[1],int(sys.argv[4])+i,int(sys.argv[3])) for i,q in enumerate(Z[:int(os.environ.get('NH',12))])],chunksize=1))
