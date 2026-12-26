@@ -19,6 +19,7 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 6. **Weighing stars** ([`masses`](masses/README.md)): red dwarfs on one mass–radius relation, ringing giants, stripped giants still feeding their partners, tidally tilted pulsators.
 7. **Tides** ([`circularisation`](circularisation/README.md), [`heartbeats`](heartbeats/README.md)): spins, orbits and light all follow the predicted strength, at about 0.8 of the textbook size.
 8. **Ages** ([`clusters`](clusters/README.md), [`old-stars`](old-stars/README.md)): pairs that shrink as they grow up, pairs from the Galaxy's halo, and three old giants stripped by their companions.
+9. **Einstein in the timing** ([`timing`](timing/README.md)): the eccentric orbits turn at relativity's rate, and the second eclipses of the round ones run late by the seconds that light takes to cross them.
 
 <!-- list of findings: written by index.py -->
 
@@ -281,6 +282,10 @@ In full: [`yield/README.md`](yield/README.md).
 
 In full: [`timing/README.md`](timing/README.md).
 
+- The catalogue's eccentric orbits turn forwards, as general relativity says they must: 48 of the 50 whose drift is seen at 2σ, and together at 1.24 ± 0.16 of Einstein's rate before tides are counted. *(solid)*
+- R176's orbit turns nearly three times faster than relativity and tides allow, steadily over six years, as a small third body would make it. *(tentative)*
+- The catalogue's second eclipses run late by the time light takes to cross the orbit: over 514 pairs the delay is 1.04 ± 0.08 of the 6–28 s that the orbits' sizes and mass ratios predict. *(solid)*
+- With light's delay taken off, seven in ten of these near-circular orbits are round to better than one part in ten thousand in e cos ω, and the rest spread evenly over the decades above, more of them at longer periods.
 - Seven systems no sweep had timed have clocks that bend by 4 to 28 min: R924, R1934, R1381, R2428, R2705, R2603 and R1025. *(part solid)*
 - Twelve of these rows keep a steady clock that the table's period leaves by 45 min to 10 h over eight years. *(solid)*
 - Among the December 19 additions, TIC 234527336 (R2347) moves its secondary against its primary fastest; the eccentric pairs as a group drift a little, and the circular ones keep their separation. *(solid)*
@@ -404,6 +409,7 @@ In full: [`circularisation/README.md`](circularisation/README.md).
 
 - Short binaries are circular. *(solid)*
 - The expanded search's full-frame hosts fit the envelope once their secondaries' own times are used. *(solid)*
+- Starspots do not care where the companion is: on 326 near-circular pairs the spot wave points along the line between the stars no more often than across it, and it slips forwards as often as back. *(solid)*
 - Hot binaries stay eccentric closer in. *(tentative)*
 - Gaia's giant orbits circularise at R₁/R_L ≈ 0.27. *(solid)*
 - Eclipse lengths show the same edge directly: among the 355 long-orbit additions, giants past 0.3 of their Roche lobe are circular, with two exceptions once wrong and spurious orbits are set aside. *(solid)*
