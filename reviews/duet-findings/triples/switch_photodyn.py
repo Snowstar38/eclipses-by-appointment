@@ -27,6 +27,7 @@ ROWS={'R1337':dict(tic=366409032,ra=126.450806,dec=8.481920,P=9.5595,E0=2505.85,
  'R4162':dict(tic=307438724,ra=125.8312584,dec=-67.219455,P=11.129,E0=1525.791,sec=.514,TR=1530.,w=.42,fh=.2,med=3.,cov=.6,MT=4.1,EM=(.4,.4,.5),dmin=.01,quad=False,OP=(199.74,2.,.353,.04,90.01,1.)),
  'R4152':dict(tic=81613361,ra=123.5628735,dec=-47.3276166,P=9.1861,E0=2231.965,sec=.5,TR=2255.,w=.3,fh=.15,med=3.,cov=.6,MT=3.09,EM=(.5,.5,.5),dmin=.009,quad=False,OP=(87.504,1.,.186,.04,88.53,2.)),   # four grazing eclipses in 2021, 87.5-d outer orbit
  'R1003':dict(tic=436693263,ra=193.786609,dec=-65.53488,P=2.8787,E0=4079.9782,sec=.1903,TR=4080.,w=.2,fh=.2,MT=6.71,EM=(.4,.4,.4),E3=.2,dmin=.006,gs=.1,quad=False,iso=((.1,.2,.3,.4,.5,.6,.7,.8,1.,1.2),(9.9,8.95,8.35,7.9,7.45,7.0,6.6,6.2,5.5,4.7),(.37,.50,.60,.67,.73,.80,.88,.95,1.1,1.25))),   # iso: masses, TESS-band magnitudes and radii near 15 Myr
+ 'R2912':dict(tic=319440860,ra=328.2180417,dec=3.8748889,P=6.836162,E0=3367.1758,sec=.4950,TR=3180.,w=.35,fh=.2,med=3.,cov=.6,MT=2.5,EM=(.5,.5,2.),E3=.6,dmin=.01,gs=.25,DE=.25,quad=False),   # r2912_photodyn.py fits it: a neighbour as bright, 14" off, dilutes TESS's depths by an unknown share in each sector
  'R3227':dict(tic=24083469,ra=314.061423,dec=-6.764263,P=8.17778,E0=3689.6287,sec=.36906,TR=3500.,w=.2,fh=.2,K1=(40.98,.5),MT=2.0,EM=(.4,.6,99.),E3=.2,M1=(1.95,.2),R1=(1.6,.2),dmin=.0025,quad=False),
  'R1341':dict(tic=376686809,ra=340.687564,dec=71.735643,P=4.02963,E0=2724.246,sec=.456,TR=2900.,w=.36,fh=.16,MT=1.6,EM=(3.,.5,99.),E3=.2,M1=(1.5,.2),R1=(2.5,.5),dmin=.004,quad=True)}
 def fetch(r,c):
@@ -82,6 +83,7 @@ START={'R1337':dict(M=(.55,.52),R=(.55,.53,.75),m3=(.1,1.2),h1=.21,k1=(-.1,.1),L
  'R4162':dict(M=(.93,.91),R=(.92,.9,.5),m3=(.15,.9),any=True,h1=.02,k1=(-.2,.2),LM=(.46,.02)),
  'R4152':dict(M=(.9,.8),R=(.95,.8,1.4),m3=(.5,1.5),any=True,h1=0.,k1=(-.2,.2),LM=(.1,.7)),
  'R1003':dict(M=(.45,.38),R=(.70,.65,.65),m3=(.1,.9),any=True,h1=.488,k1=(-.25,.25),LM=(.28,.35)),
+ 'R2912':dict(M=(.95,.95),R=(1.,1.,1.8),m3=(1.,2.2),any=True,h1=-.008,k1=(-.1,.1),LM=(.12,.76)),
  'R3227':dict(M=(1.95,.65),R=(1.6,.63,.6),m3=(.4,1.),any=True,h1=.206,k1=(-.1,.1),LM=(.01,.01)),
  'R1341':dict(M=(1.5,.75),R=(2.3,.78,.6),m3=(.2,1.4),h1=.08,k1=(-.08,.05),LM=(.017,.45))}
 CUT=float(os.environ.get('CUT',9e9))   # leave out every eclipse after this BTJD
@@ -92,7 +94,7 @@ def setup(r):
     global EV,LO,HI,XS,C,ROW,FWD,BACK,HH
     ROW=r;C=ROWS[r];A.T0R=C['TR'];EV=np.loadtxt(os.path.join(H,f'switch-{r}-events.csv'),delimiter=',',skiprows=1)[:,1:];b=np.zeros(len(EV),bool)
     for a,z in BAD.get(r,()): b|=(EV[:,1]>a)&(EV[:,1]<z)
-    EV=EV[~b&(EV[:,1]<CUT)&(EV[:,1]>SINCE)];EV=np.vstack([EV,C['extra']]) if 'extra' in C else EV;m=START[r];P=C['P'];FWD=EV[:,1].max()-C['TR']+30;BACK=C['TR']-EV[:,1].min()+30;HH=P/int(os.environ.get("ST",16))
+    EV=EV[~b&(EV[:,1]<CUT)&(EV[:,1]>SINCE)];EV=np.vstack([EV]+[C[k] for k in('extra','more') if k in C]);m=START[r];P=C['P'];FWD=EV[:,1].max()-C['TR']+30;BACK=C['TR']-EV[:,1].min()+30;HH=P/int(os.environ.get("ST",16))
     T1=C['E0']+P*round((C['TR']-C['E0'])/P);C['T1']=T1;M1,M2=m['M'];R1,R2,R3=m['R']
     LO=[P-.25,T1-.6,-.6,-.6,70,20,C['TR']-1300,-.8,-.8,50,-200,.05,.45*M1,.4*M2,.45*R1,.45*R2,.3*R3,0,0,-15];HI=[P+.25,T1+.6,.6,.6,110,1900,C['TR']+1300,.8,.8,130,200,3.5,1.8*M1,1.8*M2,1.8*R1,1.8*R2,2.5*R3,.49,.985,15]
     XS=np.array([.003,.01,.01,.02,.3,.3,.5,.05,.05,.3,1,.05,.05,.05,.04,.03,.05,.01,.01,.5]);LO,HI=np.array(LO,float),np.array(HI,float)
@@ -103,6 +105,7 @@ TILT=[float(v) for v in os.environ.get('TILT','0,180').split(',')]   # dr4 start
 GAIA=bool(os.environ.get('GAIA'))   # GAIA=1: Gaia DR4's outer orbit joins the fit
 G3={'R1857':dict(P=259.12,Tp=936.875-120.403,e=.1706,w=221.82,i=84.563,sP=1.5,se=.028,sw=9.3,si=1.,sT=3.,a0=.8744/3.0068,sa=.012),
  'R776':dict(P=58.99,Tp=936.875-5.479,e=.2822,w=149.07,i=85.97,sP=.15,se=.013,sw=3.3,si=9.2,sT=.7,a0=.1323/.9016,sa=.028,K=38.5),
+ 'R2912':dict(P=131.430,Tp=936.875+22.326,e=.3434,w=96.135,i=90.,sP=.3,se=.045,sw=9.3,si=20.,sT=2.8,a0=.1,sa=1.,K=33.53,sK=4.),   # no astrometric size at hand; K runs low, as the pair's own lines blend with star 3's
  'R2916':dict(P=124.52,Tp=936.875-6.670,e=0.418,w=54.22,i=107.97,sP=.3,se=.15,sw=16.,si=5.2,sT=5.3,a0=.122,sa=.0145),
  'R1692':dict(P=1581.44,Tp=936.875+363.07,e=.3179,w=30.72,i=64.617,sP=22.4,se=.03,sw=5.1,si=.7,sT=16.,a0=2.67037/4.05555,sa=.01),
  'R1296':dict(P=758.8,Tp=936.875-102.870,e=.4707,w=60.36,i=110.77,sP=16.8,se=.24,sw=20.,si=6.1,sT=39.,a0=.1211/1.3606,sa=.018),
@@ -131,7 +134,7 @@ def gaia(p):
     except ValueError: return [30.]*(6+('K' in g))   # the triple came apart
     for flip in(0,)if'K' in g else(0,180):   # astrometry alone cannot tell the ascending node; velocities can
         gw=g['w']+flip;z=[((q[2]-gw-360*(t-g['Tp'])/g['P']+180)%360-180)/360*g['P']/g['sT'] for q,t in zip(S,EPOCHS)];O.append(z+[(np.mean([q[0] for q in S])-g['e']*math.cos(math.radians(gw)))/max(.03,g['se']),(np.mean([q[1] for q in S])-g['e']*math.sin(math.radians(gw)))/max(.03,g['se'])])
-    O=min(O,key=lambda z:sum(v*v for v in z));return O+[(p[9]-g['i'])/g['si'],(abs(a)-g['a0'])/(2*g['sa']+.02)]+([(29.7847*(sum(p[11:14])*(p[5]/365.25)**2)**(1/3)*(p[12]+p[13])/sum(p[11:14])*math.sin(math.radians(p[9]))/(p[5]/365.25)/math.sqrt(max(.05,1-p[7]**2-p[8]**2))-g['K'])/1.] if 'K' in g else [])
+    O=min(O,key=lambda z:sum(v*v for v in z));return O+[(p[9]-g['i'])/g['si'],(abs(a)-g['a0'])/(2*g['sa']+.02)]+([(29.7847*(sum(p[11:14])*(p[5]/365.25)**2)**(1/3)*(p[12]+p[13])/sum(p[11:14])*math.sin(math.radians(p[9]))/(p[5]/365.25)/math.sqrt(max(.05,1-p[7]**2-p[8]**2))-g['K'])/g.get('sK',1.)] if 'K' in g else [])
 def prior(p):
     """Each star's share of the system's TESS-band light against its mass on the main sequence, main-sequence radii, a small outer eccentricity; star 1's own mass and radius where known."""
     L=[1-p[17]-p[18],p[17],p[18]];M=[p[12],p[13],p[11]];c=C;mm,mt,mr=c.get('iso',(MM,MT,None));ms=(lambda m:float(np.interp(m,mm,mr))) if mr else MS;z=[(c['MT']-2.5*math.log10(max(l,1e-6))-np.interp(m,mm,mt))/e for l,m,e in zip(L,M,c['EM'])]
@@ -150,7 +153,7 @@ def times(p,pr=True,full=False):
     if math.hypot(p[7],p[8])>.9 or math.hypot(p[2],p[3])>.75: return np.full(2*len(EV)+nv+(len(prior(p)) if pr else 0),50.)
     K=tracks(p);r=[];L=[1-p[17]-p[18],p[17]];R=p[14:16];O=[]
     for kd,t,e,d,_ in EV:
-        tc,s,k=A.meet(t,A.T0R,*K,HH);tc+=p[19]*((t-A.T0R)/365.25)**2/1440;s/=A.RS;i=0 if k>0 else 1;dm=L[i]*A.lost(s/R[i],R[1-i]/R[i])
+        tc,s,k=A.meet(t,A.T0R,*K,HH);tc+=p[19]*((t-A.T0R)/365.25)**2/1440;s/=A.RS;i=0 if k>0 else 1;dm=L[i]*A.lost(s/R[i],R[1-i]/R[i]);DE=C.get('DE',globals()['DE'])
         if full: O.append((kd,t,t-tc,d,dm,k,s/(R[0]+R[1])))
         # a grazing miss is penalised by its distance so that the search has a slope
         r+=[(t-tc)/math.hypot(TE,e),((dm-d)/math.hypot(DE*d,.0015) if s<R[0]+R[1] else -d/math.hypot(DE*d,.0015)-(s-R[0]-R[1])*3) if k==kd else 20.] if kd else [0.,min(dm/.0015,10+dm/.01)]

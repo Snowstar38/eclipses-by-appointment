@@ -35,6 +35,9 @@ In full: [`triples/README.md`](triples/README.md).
 - R1150's third body is an ordinary star of about 0.35–0.55 M☉ that Gaia's orbit alone would pass off as a 0.2-M☉ red dwarf; the eclipse clock and Gaia's velocities close in on it from either side. *(solid)*
 - An outer orbit's “dark” mass needs the eclipse clock before it is believed: of 16 DR4 orbits with a least third mass under 0.4 M☉ and times enough, three are shown to be faint stars and three are not. *(tentative)*
 - R1511 is a triple: its eclipses run 45 minutes early and late on a 5.7-year orbit that Gaia DR4 also sees, with a third star of about 1.3 M☉ passing close to the pair. *(solid)*
+- R113's eclipses follow Gaia DR4's 6.5-year outer orbit, which infrared photographs of 2014–2017 show and TESS alone cannot: the third star is about 1.15 M☉ and gives about a quarter of the light. *(solid)*
+- R1364 is a triple too: its eclipses ran an hour and more early in 2015 and 2016 and have kept time since 2018, on an orbit of 6 years or longer round something of at least 0.8 M☉. *(solid)*
+- Gaia's outer orbits, set to TESS's eclipse times alone, foretell when eclipses fell in 2013–2018, years before TESS flew. *(solid)*
 - Two more pairs have a third body near or below the hydrogen-burning limit, if it is dark; a third, R1296, more likely hides an ordinary star. *(tentative)*
 - The closer a third star circles, the flatter the triple: among Gaia DR4's outer orbits shorter than 500 d about seven in ten lean less than 20° from the eclipsing pair, beyond 2,000 d three in ten, where orbits thrown at random would have one in seventeen. *(solid)*
 - The stars whose eclipse times drift are the stars whose Gaia proper motion changes between DR3 and DR4: the two methods see the same third bodies. *(solid)*
@@ -51,6 +54,7 @@ In full: [`triples/README.md`](triples/README.md).
 - R2139 and R2320 are accelerated both on the sky and along the line of sight: Gaia DR4's jerk solutions and the curvature of their eclipse times both point to third bodies of at least about 0.2 M☉ on orbits of about a decade. *(tentative)*
 - R2041's eclipse times and Gaia DR4's epoch velocities share one outer orbit of 7.7 years or more, which needs a tertiary of at least 1.0–1.2 M☉. *(solid)*
 - A73 is an old, triply eclipsing triple of 0.85, 0.66 and 0.58 M☉: one three-body model fits 47 eclipses that fade from 34% to 13% and return, and the third star's crossings of 2024, and Gaia's velocities, five to ten years earlier, follow it and set its scale. *(solid)*
+- R2912's eclipses come and go on a cycle of about 16 years, and they are going now: three Sun-sized stars in a nearly flat triple, solved from ten years of infrared and ground light around 13 TESS eclipses. *(solid)*
 - R563 is a compact triple whose 0.24-M☉ third star, on a 93.6-d orbit tilted 26° to the pair's, turns the pair in and out of eclipse and crossed the bright star in 2024. *(solid)*
 - A second eclipsing pair hides in the light of dozens of catalogue stars; most are neighbours, but R1997, R2872 and R1013 carry theirs on the target to within a few arcseconds and R1914 and R2354 on a bound companion, five candidate quadruples of two eclipsing pairs. *(solid)*
 - R1003's eclipses switched on between 2023 and 2026 because the third star of Gaia DR4's 206-d orbit is tipping a pair of light young red dwarfs into view; TESS sectors 112–114 (from late December 2026) should find its primaries grown from 14% to 20–24%. *(part solid)*
@@ -392,6 +396,8 @@ In full: [`infrared/README.md`](infrared/README.md).
 - The wide body in front of R4022's giant is there in the infrared too, the same size as TESS sees it and years earlier, and something cool shines around the star at its centre: a gas disc fits both. *(solid)*
 - Two tabled periods are wrong, and years of light from two other surveys give the right ones: R1035 circles in 23.5508 d, not 31.7424, and R2914 in 29.3238 d, not 33.3225. *(solid)*
 - The red dwarfs that eclipse in the catalogue shine in the infrared as single red dwarfs of their mass do, to a tenth of a magnitude, and their light weighs them without any help from the star they circle. *(solid)*
+- The catalogue's eclipse clocks reach back to 2014: of 914 confirmed rows whose eclipses NEOWISE should show, 870 show them on time, and two thirds of the well-timed clocks hold to a quarter of an hour over a decade. *(solid)*
+- Two surveys that never saw each other correct thirteen tabled periods: ZTF and NEOWISE each pick the same new one, or TESS's own later sectors do. *(solid)*
 
 ## Star clusters
 
