@@ -86,6 +86,8 @@ In full: [`triples/README.md`](triples/README.md).
 - R2776's eclipses have gone: Gaia DR4's 509-d third star, a red dwarf of about 0.48 M☉, turned the 10.69-d pair out of our line of sight between 2019 and 2022. They hid 14% of the light in early 2019, 11–12% that summer, 8% in 2020 and 1.5% in 2021, and TESS sees none in 2024; around 2012 they should have hidden half of it. ZTF points that the fit never saw fall where it says. *(solid)*
 - R288's eclipses have switched on: TESS finds none in 2018 or 2020, 13 ppt in 2025 and more in 2026, as a pair tilting into view at 0.12° a year would show. *(solid)*
 - R3279's eclipses have been growing out of nothing since TESS first looked, and Gaia DR4's 654-d third star can turn the pair that fast. *(solid)*
+- R4162's eclipses faded out in a year and should be back since the first half of 2026: a flat triple whose 6° tilt is enough to switch its close pair off for six years at a time. *(solid)*
+- R4726 is a triply eclipsing triple caught turning over: its close pair eclipsed in 2019, grazed in 2020, eclipsed again in 2023 and stopped, and by 2026 the third star was crossing instead. *(tentative)*
 - R3333's eclipses more than doubled in depth between 2019 and 2026: two Sun-like stars that began eclipsing about 2012 and are still turning edge-on. *(solid)*
 - Among 62 more rows with a third body, carried from QLP's last look into the 2025–26 cubes, R3333 is the only new changer. *(solid)*
 - Searched for eclipses that come and go, every catalogue row with a TESS clock gives eleven switching or fast-changing pairs, three of them new: R2776, R288 and R3279. *(solid)*
