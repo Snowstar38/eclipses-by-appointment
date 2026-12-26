@@ -174,6 +174,7 @@ In full: [`masses/README.md`](masses/README.md).
 
 - 34 accepted systems get dynamical masses. *(solid)*
 - Eleven eclipsing pairs get both masses to 1–5% and their summed radii to 1–2% from Gaia's velocities and TESS's eclipses, and one age fits both stars in every pair that the tracks cover; R143 is a pair of near-twins of the Sun, 0.95 and 0.97 M☉, each measured to 1% in radius.
+- The catalogue's eclipses are mirror images: beyond their errors the two halves differ by less than 0.3% of the depth. R1314's primary is the one steady exception, tilted by 6% in every sector for five years, as an eclipse of a fast-spinning star that leans across its orbit would be. *(part solid)*
 - TIC 290964686 is a pair of near-twin red giants that eclipse each other every 22.244 d on Gaia DR3's double-lined orbit, so its masses and radii come out directly: 1.80 and 1.78 M☉, 16.0 and 15.7 R☉. *(solid)*
 - Gaia's SB2 semi-amplitudes are unbiased on these systems. *(solid)*
 - R1819's Gaia SB2 orbit is wrong. *(solid)*
