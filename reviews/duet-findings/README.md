@@ -21,6 +21,7 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 8. **Ages** ([`clusters`](clusters/README.md), [`old-stars`](old-stars/README.md)): pairs that shrink as they grow up, pairs from the Galaxy's halo, and three old giants stripped by their companions.
 9. **X-rays** ([`xrays`](xrays/README.md)): coronae that brighten as orbits shrink, no feeding compact companion, the giants that no longer ring glowing where the ringing ones are dark, and a stripped star caught in a ten-hour climb.
 10. **Einstein in the timing** ([`timing`](timing/README.md)): the eccentric orbits turn at relativity's rate, and the second eclipses of the round ones run late by the seconds that light takes to cross them.
+11. **The infrared, back to 2014** ([`infrared`](infrared/README.md)): triples found switching their eclipses on and off were doing so on schedule before TESS flew, and what looks like R4022's disc shows at 3.4 and 4.6 μm.
 
 <!-- list of findings: written by index.py -->
 
@@ -382,6 +383,13 @@ In full: [`xrays/README.md`](xrays/README.md).
 - The giants that have lost their ringing are the ones that shine in X-rays: 5.3 ± 1.0 × 10³⁰ erg/s on average for 22 silent giants bright enough to have been heard, against 0.20 ± 0.12 for 12 that ring. *(solid)*
 - A87's lobe-filling companion was caught in a flare that climbed for some ten hours: XMM-Newton watched its X-rays rise ninefold through one 17.5-h look in May 2017 and still stand at their highest when it ended. *(part solid)*
 - The X-rays do not dim in eclipse, so the glow comes from more than the part of the star that is covered. *(solid)*
+
+## Infrared
+
+In full: [`infrared/README.md`](infrared/README.md).
+
+- The switching pairs were where their three-body orbits put them before TESS looked: NEOWISE caught R4162 in eclipse in January 2018 and R2776 in May 2014, on time, by solutions fitted only to light from 2018 on. *(solid)*
+- The wide body in front of R4022's giant is there in the infrared too, the same size as TESS sees it and years earlier, and something cool shines around the star at its centre: a gas disc fits both. *(solid)*
 
 ## Star clusters
 
