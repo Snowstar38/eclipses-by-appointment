@@ -1,0 +1,73 @@
+164 outer orbits of Gaia DR4 (significance >= 5), 35 to 5083 d
+
+|90 - i_out|, the least lean, by outer period
+      0-  300 d  n  24  median   4.7  75%  13.2  over 39 deg 0.08
+    300-  600 d  n  26  median   7.0  75%  14.9  over 39 deg 0.08
+    600- 1000 d  n  25  median   7.9  75%  20.8  over 39 deg 0.04
+   1000- 1500 d  n  24  median   9.4  75%  13.7  over 39 deg 0.08
+   1500- 2200 d  n  42  median  12.1  75%  26.4  over 39 deg 0.14
+   2200- 9999 d  n  23  median  20.0  75%  38.6  over 39 deg 0.26
+
+what the lean goes with
+  outer period                     rank correlation +0.26, shuffled orders reach it 20 times in 20000
+  outer period over inner          rank correlation +0.26, shuffled orders reach it 15 times in 20000
+  inner period                     rank correlation -0.12, shuffled orders reach it 2303 times in 20000
+  outer eccentricity               rank correlation +0.12, shuffled orders reach it 2331 times in 20000
+  inclination error                rank correlation +0.27, shuffled orders reach it 10 times in 20000
+  inclination error under 2 deg only (91 rows): rank correlation with outer period +0.28, p 8.0e-03
+  outer period with period ratio held: +0.12
+  period ratio with outer period held: +0.12
+  outer period with inclination error held: +0.32
+
+true lean j, share of the triples in each range (deg)
+                                 0-5          5-10        10-20        20-39        39-90       within 20
+  orbits thrown at random        0.00         0.01         0.05         0.16         0.78       0.06
+  all                n  164  0.26(0.15-0.37) 0.21(0.06-0.32) 0.07(0.00-0.15) 0.25(0.16-0.33) 0.22(0.16-0.28)   0.54 (0.48-0.60)
+  outer period under 500 d n   44  0.72(0.49-0.77) 0.00(0.00-0.25) 0.00(0.00-0.00) 0.17(0.05-0.27) 0.10(0.01-0.18)   0.72 (0.65-0.81)
+  500-1200 d         n   41  0.08(0.00-0.26) 0.21(0.00-0.36) 0.32(0.14-0.50) 0.26(0.10-0.41) 0.14(0.06-0.23)   0.60 (0.49-0.72)
+  1200-2000 d        n   49  0.01(0.00-0.20) 0.49(0.20-0.51) 0.00(0.00-0.20) 0.24(0.04-0.32) 0.27(0.18-0.39)   0.50 (0.42-0.62)
+  over 2000 d        n   30  0.29(0.13-0.37) 0.00(0.00-0.10) 0.00(0.00-0.08) 0.29(0.06-0.42) 0.42(0.24-0.61)   0.29 (0.20-0.43)
+
+triples solved by three-body fits
+      row_id    P_in    P_out  lean_deg  lean_lo  lean_hi    route                                    note
+       R1026  3.2379   58.400       NaN      0.0    30.00    clock coplanar prograde fits best; one sector
+        R776  3.1800   58.900      16.0     15.0    17.00    depth                        160 fits as well
+       R1341  4.0290   66.460       1.9      1.5     9.00    depth                                     NaN
+       R1485  4.8000   78.590       0.2      0.0     0.25    clock         upper limit from steady lengths
+       R4726  6.9700   80.415      10.3     10.0    10.60 crossing                                     NaN
+       R2164  5.9900   82.860       1.0      0.0     1.00    clock                             upper limit
+        R563  8.6520   93.600      26.0     25.0    27.00    depth                                     NaN
+       R2964  3.6980   99.350       NaN      0.0    10.00 crossing                                     NaN
+       R4612  8.6700  116.150       0.7      0.5     0.90 crossing                                     NaN
+       R2916  3.2770  124.500       4.0      3.0     5.00    depth                      84-94 fits as well
+         A73 17.5380  125.120       1.4      1.2     1.60    depth                                     NaN
+       R3244  8.4190  142.660       4.1      2.4     5.00    clock                                     NaN
+TIC316045876  5.8540  198.900       1.0      0.6     1.40    clock                                     NaN
+       R4162 11.1590  199.740       6.4      6.0     7.00    depth                        174 fits as well
+       R1337  9.5500  200.400      29.0     28.0    30.00    depth                                     NaN
+       R1003  2.8790  205.600       NaN     29.0   104.00    depth                            29 37 or 104
+       R1155 15.7400  218.400       1.5      0.0     3.00    clock                                     NaN
+       R1678  9.3380  220.000       1.5      0.0     3.00    clock                                     NaN
+       R2347 13.2800  234.000      23.0     22.0    24.00    depth                                     NaN
+       R3241 11.1420  237.000       3.0      2.0     4.00    depth                                     NaN
+       R1857  9.5050  260.000      18.8     18.5    19.10    depth                                     NaN
+        R012  3.7790  274.900      13.0      0.0    20.00    clock                                     NaN
+        R755 24.6800  300.800       NaN     20.0    90.00    depth                                     NaN
+        R417 13.0340  338.000      13.5     12.0    15.00    depth                    164-171 fits as well
+       R2102 13.3430  363.700       0.3      0.1     0.50    clock                                     NaN
+       R1732 20.5300  398.550       0.5      0.0     1.00    clock                                     NaN
+       R1571  9.0070  475.000       3.1      2.0     5.00    clock                                     NaN
+        R692 21.0760  492.000       NaN      0.0    10.00    clock                                     NaN
+       R2776 10.6940  509.200      26.5     25.0    28.00    depth                                     NaN
+       R2502 13.8000  788.000      35.6     34.8    36.40    depth                153 is 34 behind in chi2
+       R3559 29.5710 1085.500       NaN     20.0    60.00    clock                                     NaN
+       R1150  5.4310 1295.000      45.0     40.0    51.00    clock                                     NaN
+        R935  2.3910 1553.000       NaN     24.0    90.00    clock                                     NaN
+       R1692 42.7120 1581.000      27.0     27.0    32.00    depth                    152-154 fits as well
+       R3164 13.4600 1629.000      13.0     12.0    14.00    clock                                     NaN
+
+  outer period 0-300 d: n 19, median lean 4.0, 0.2-29.0
+  outer period 300-1000 d: n 6, median lean 8.3, 0.3-35.6
+  outer period 1000-100000 d: n 3, median lean 27.0, 13.0-45.0
+  found by their clocks or by Gaia, not by a changing depth (12): rank correlation of lean and outer period +0.52, p 0.0829
+  all 28: +0.38, p 0.0431

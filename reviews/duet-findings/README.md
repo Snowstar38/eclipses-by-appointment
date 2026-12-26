@@ -34,7 +34,7 @@ In full: [`triples/README.md`](triples/README.md).
 - An outer orbit's “dark” mass needs the eclipse clock before it is believed: of 16 DR4 orbits with a least third mass under 0.4 M☉ and times enough, three are shown to be faint stars and three are not. *(tentative)*
 - R1511 is a triple: its eclipses run 45 minutes early and late on a 5.7-year orbit that Gaia DR4 also sees, with a third star of about 1.3 M☉ passing close to the pair. *(solid)*
 - Two more pairs have a third body near or below the hydrogen-burning limit, if it is dark; a third, R1296, more likely hides an ordinary star. *(tentative)*
-- The tertiaries' orbits are tilted like the eclipsing pairs they carry: Gaia DR4's astrometric outer orbits of 129 catalogue rows pile up at i = 90°, about two thirds of them within roughly 15° of the pair's plane. *(solid)*
+- The closer a third star circles, the flatter the triple: among Gaia DR4's outer orbits shorter than 500 d about seven in ten lean less than 20° from the eclipsing pair, beyond 2,000 d three in ten, where orbits thrown at random would have one in seventeen. *(solid)*
 - The stars whose eclipse times drift are the stars whose Gaia proper motion changes between DR3 and DR4: the two methods see the same third bodies. *(solid)*
 - Where Gaia's epoch astrometry shows an acceleration, the eclipse times show the same third body's pull along the line of sight. *(solid)*
 - For the walk's new candidates, Gaia's epoch acceleration, Gaia's proper-motion change and the eclipse times fit one dark third body in 21 of 26 rows timed in five or more sectors, and the eclipse times of six newly timed rows curve as Gaia's pull predicts. *(solid)*
