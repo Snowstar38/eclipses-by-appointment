@@ -391,6 +391,7 @@ In full: [`infrared/README.md`](infrared/README.md).
 - The switching pairs were where their three-body orbits put them before TESS looked: NEOWISE caught R4162 in eclipse in January 2018 and R2776 in May 2014, on time, by solutions fitted only to light from 2018 on. *(solid)*
 - The wide body in front of R4022's giant is there in the infrared too, the same size as TESS sees it and years earlier, and something cool shines around the star at its centre: a gas disc fits both. *(solid)*
 - Two tabled periods are wrong, and years of light from two other surveys give the right ones: R1035 circles in 23.5508 d, not 31.7424, and R2914 in 29.3238 d, not 33.3225. *(solid)*
+- The red dwarfs that eclipse in the catalogue shine in the infrared as single red dwarfs of their mass do, to a tenth of a magnitude, and their light weighs them without any help from the star they circle. *(solid)*
 
 ## Star clusters
 
