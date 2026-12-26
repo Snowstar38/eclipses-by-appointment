@@ -3,8 +3,8 @@ Two fits: the pair by itself (two dwarfs, the hotter one allowed to have evolved
 Run from the repository root:  python3 reviews/duet-findings/infrared/hidden_star.py [rows]   (after depth_ratio.py and hidden-star-phot.csv; needs the pip package MeanStars; prints hidden-star-output.txt)"""
 import os,sys,numpy as np,pandas as pd,warnings;warnings.filterwarnings('ignore');from scipy.optimize import least_squares;from MeanStars import MeanStars;D=os.path.dirname(os.path.abspath(__file__))
 t=MeanStars().data;num=lambda c:pd.to_numeric(pd.Series(np.array(t[c],dtype=object)),errors='coerce').values.astype(float);M=num('Msun');G=num('M_G');V=num('Mv');bp=num('Bp-Rp');K=V-num('V-Ks');W=K-num('Ks-W1');W2=W-num('W1-W2');I=V-num('V-Ic');R=V-num('V-Rc');gr=num('g-r');grp=num('G-Rp');rad=num('R_Rsun')
-gb=G+.55*gr;rb=gb-gr                                    # Sloan g and r about G, good to 0.03 mag in colour
-k=np.isfinite(M)&np.isfinite(G)&np.isfinite(bp)&np.isfinite(W)&np.isfinite(gr)&np.isfinite(rad)&(M>.1)&(M<3);o=np.argsort(M[k]);X=np.log(M[k][o]);u=np.r_[True,np.diff(X)>1e-6];TT=G-grp                                    # TESS's band lies on RP to 0.05 mag
+gb=G-(.2199-.6365*bp-.1548*bp**2+.0064*bp**3);rb=G-(-.09837+.08592*bp+.1907*bp**2-.1701*bp**3+.02263*bp**4)     # Sloan g and r from Gaia's own relations (Riello et al. 2021)
+k=np.isfinite(M)&np.isfinite(G)&np.isfinite(bp)&np.isfinite(W)&np.isfinite(rad)&(M>.1)&(M<3);o=np.argsort(M[k]);X=np.log(M[k][o]);u=np.r_[True,np.diff(X)>1e-6];TT=G-grp                                    # TESS's band lies on RP to 0.05 mag
 A={n:v[k][o][u] for n,v in dict(G=G,bprp=bp,K=K,W1=W,W2=np.where(np.isfinite(W2),W2,W),g=gb,r=rb,T=TT,R=rad).items()};X=X[u];mag=lambda b,m:np.interp(np.log(m),X,A[b]);B=('g','r','T','W1','W2')
 def model(m,ev,on,S,s3):
     """fluxes of each star in each band; ev magnitudes of brightening on star `on`"""

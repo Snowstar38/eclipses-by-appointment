@@ -159,7 +159,7 @@ In full: [`triples/README.md`](triples/README.md).
 - Gaia DR4's jerk solutions see the eclipse-timing tertiaries of R596, R1831, R423 and R1259, and rule out outer orbits shorter than about 8 years. *(solid)*
 - R1493's eclipses follow an eccentric 9–11-yr light-travel orbit that Gaia's acceleration also sees; most simply the eclipses are in a pair of K/M dwarfs orbiting the G star that gives most of the light.
 - Timing the fourteen other Gaia-acceleration systems: R1081 curves gently and R1253 jumps between seasons.
-- R1286's eclipses are in a faint pair of red and orange dwarfs swinging round an ordinary Sun-like star on Gaia DR4's eccentric 3.3-year orbit; nothing in it needs to be dark.
+- R1286's eclipses are in a faint pair of red dwarfs swinging round an ordinary star a little lighter than the Sun on Gaia DR4's eccentric 3.3-year orbit; nothing in it needs to be dark.
 - R069 and R167 are hierarchical triples on outer orbits of years to decades: Gaia DR4 sees their pairs accelerate on the sky, the eclipse times give the line-of-sight part, and DR4's epoch velocities rule out the short light-travel orbits.
 - Eclipse durations confirm that most Gaia DR4 tertiaries orbit close to their pairs' plane, and show that R1602's eclipses are being tilted away far faster than its DR4 tertiary can do. *(part solid)*
 - The tertiaries that line up best are those of pairs longer than 3 d and of compact triples; pairs under 3 d more often have tilted tertiaries. *(tentative)*
