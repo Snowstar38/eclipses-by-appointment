@@ -22,6 +22,7 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 9. **X-rays** ([`xrays`](xrays/README.md)): coronae that brighten as orbits shrink, no feeding compact companion, the giants that no longer ring glowing where the ringing ones are dark, and a stripped star caught in a ten-hour climb.
 10. **Einstein in the timing** ([`timing`](timing/README.md)): the eccentric orbits turn at relativity's rate, and the second eclipses of the round ones run late by the seconds that light takes to cross them.
 11. **The infrared, back to 2014** ([`infrared`](infrared/README.md)): triples found switching their eclipses on and off were doing so on schedule before TESS flew, what looks like R4022's disc shows at 3.4 and 4.6 μm, and two long periods that TESS alone left open come out wrong in the table (R1035, R2914).
+12. **K2, 2014–2018** ([`k2`](k2/README.md)): most of the catalogue's clocks foretell their eclipses of years earlier to about a minute; R1026 is a compact triple whose third star is the heaviest, R1692's vanishing eclipses are seen near their deepest, and volunteers had listed most of these stars first.
 
 <!-- list of findings: written by index.py -->
 
@@ -89,7 +90,7 @@ In full: [`triples/README.md`](triples/README.md).
 - R2347's fourth star, integrated as a body, moves the eclipse seasons by years and leaves the fit to 2018–2026 as good as its light-travel term: the next season starts 2049–2057 (2052–2056 for the orientations the times favour), the last began 1967–1979, and the seasons before 1950 move by up to a decade, because the fourth orbit's node against the triple's is unknown. *(tentative)*
 - TIC 241172889 (Gaia DR4 926779076903669504, a 12.71-d SB1 the house screened as GD371) is tilting out of eclipse: from 2020 to 2023 its eclipses get shorter as they get shallower, which a tilt does and dilution cannot, and they should stop around 2028. *(solid)*
 - About one in eight of the catalogue's eclipsing pairs with a Gaia DR4 third star will stop eclipsing by 2050, and roughly two in five by 2500: an eclipse in a close triple is a passing season. *(tentative)*
-- R1692's deep eclipses are vanishing: Gaia DR4's 1,581-d third star, a red dwarf of about 0.46 M☉ on an orbit steeply tilted to the pair's, is turning the 42.7-d pair away from us. Primaries were about 40% deep in 2018–2021 and 26% in 2023, should be 14–18% at the turn of 2027, and end between about 2033 and the 2040s. ZTF points that the fit never saw fall where it says. *(solid)*
+- R1692's deep eclipses are vanishing: Gaia DR4's 1,581-d third star, a red dwarf of about 0.46 M☉ on an orbit steeply tilted to the pair's, is turning the 42.7-d pair away from us. Primaries were 54% deep when K2 watched in 2017, about 40% in 2018–2021 and 26% in 2023, should be 14–15% at the turn of 2027, and end between about 2034 and 2038. ZTF points that the fit never saw fall where it says. *(solid)*
 - R2776's eclipses have gone: Gaia DR4's 509-d third star, a red dwarf of about 0.48 M☉, turned the 10.69-d pair out of our line of sight between 2019 and 2022. They hid 14% of the light in early 2019, 11–12% that summer, 8% in 2020 and 1.5% in 2021, and TESS sees none in 2024; around 2012 they should have hidden half of it. ZTF points that the fit never saw fall where it says. *(solid)*
 - R288's eclipses have switched on: TESS finds none in 2018 or 2020, 13 ppt in 2025 and more in 2026, as a pair tilting into view at 0.12° a year would show. *(solid)*
 - R3279's eclipses have been growing out of nothing since TESS first looked, and Gaia DR4's 654-d third star can turn the pair that fast. *(solid)*
@@ -137,7 +138,7 @@ In full: [`triples/README.md`](triples/README.md).
 - R2164 (TIC 97712001, 5.99 d) is a flat compact triple: a third star on an 82.86-day orbit (e₂ 0.34, a third of the pair's mass) turns the pair's periastron once in 14 years, moves its eclipses by up to an hour within weeks, and crossed in front of the primary once in sector 43. *(solid)*
 - R1155 (TIC 412945441, 15.74 d) is a compact triple whose outer orbit Gaia measures three ways, and one three-body model fits all of them and all 17 TESS eclipse times: an edge-on 218-day orbit, 13.9 times the eclipse period, with a third star of about 0.6 times the pair's mass. *(solid)*
 - R1485 (TIC 357041465, 4.80 d) is a compact triple whose third star Gaia DR4 also sees: its eclipses swing by 50 minutes within two sectors, a coplanar three-body model with a third star of a third of the system's mass on a 79-day orbit fits all 50 TESS eclipse times, and that star's light accounts for DR4's small photocentre orbit. *(solid)*
-- R1026's eclipse times in its one TESS sector fit Gaia DR4's 58.4-day outer orbit with the third body coplanar and prograde, at about the mass DR4's photocentre orbit gives a faint third star. *(tentative)*
+- R1026 is a compact, flat triple: a 3.24-d pair of K dwarfs (0.61 + 0.51 M☉) and a third star of 0.68 M☉ on Gaia DR4's 58.4-d orbit, whose pull makes the eclipses swing by 40 minutes. *(solid)*
 - R2102 is a coplanar compact triple on exactly the outer orbit Gaia DR4 publishes: a third star of about 0.7 Msun on the 363.7-day orbit pulls the pair's orbit round, so that its secondary eclipses ran 49 minutes against flat primaries from 2021 to 2024 and came back 11 minutes within two months. *(solid)*
 - R2964's primaries wander by ±2.5 minutes as Gaia DR4's 99.35-d companion makes them. *(solid)*
 - R2260's eclipse times are consistent with Gaia DR4's 406.7-day third body but hardly need it: at the mass that DR4's photocentre orbit gives it, the best fit is coplanar and lowers χ² only from 19.7 to 15.5–16.2. *(tentative)*
@@ -400,6 +401,22 @@ In full: [`infrared/README.md`](infrared/README.md).
 - Two surveys that never saw each other correct fourteen tabled periods: ZTF and NEOWISE each pick the same new one, or TESS's own later sectors do. *(solid)*
 - Fourteen short-period rows are cool pairs hiding beside a hotter star that does not eclipse, and seven more may be: their eclipses are one and a third to three times as deep in the infrared. *(solid)*
 - R1711's, R1712's and R1802's eclipses belong to the brighter star beside the one listed. *(solid)*
+
+## K2
+
+In full: [`k2/README.md`](k2/README.md).
+
+- Clocks set on TESS alone foretell the eclipses K2 saw 1.6 to 5.6 years earlier, to well under a minute as a rule, and the few that miss have third stars. *(solid)*
+- R1026 is a compact triple whose eclipses swing by 40 minutes every 58 days, and its third star is no faint dwarf but the heaviest of the three. *(solid)*
+- K2 caught R1692's vanishing eclipses near their deepest, in the spring of 2017, where orbits fitted to 2021–2023 had put them. *(solid)*
+- R1449's eclipses follow Gaia DR4's 6.4-year orbit with nothing fitted but its size, which comes back 1.06 ± 0.04 of what Gaia's own photocentre gives: the third star is dark, about 0.43 M☉. *(solid)*
+- R1188's third star passes close to the pair once in ten years or more, last in late 2021: K2's eclipses of 2016–17 sit 21 minutes late, on the long slow side of an eccentric orbit. *(solid)*
+- Eleven tabled periods are off by one hour to two days over eight years, and K2 with TESS now holds them to about a second or better. *(solid)*
+- On K2's sharper pixels the eclipses sit on their stars. *(solid)*
+- R1013's second pair is there in 2017 as well, on the same clock. *(solid)*
+- Volunteers had found nearly all of these pairs in K2's light by eye: 61 of the 69 rows are named in Planet Hunters' public threads of 2016–2018, most with the right period, and 14 of them stand in the catalogue as having no earlier candidate. *(solid)*
+- The gap between R2335's two eclipses has closed by 0.67 ± 0.07 minutes a year since 2017: its eccentric orbit turns, faster than relativity's 0.38 alone. *(solid)*
+- K2 shows no new third dip. *(solid)*
 
 ## Star clusters
 

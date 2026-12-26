@@ -33,7 +33,7 @@ def one(a):
         c=curve(k,d,f)/sc;nb=cap((y[k]/s[k])**2).sum()/sc;j=c.argmin();w=G[c<c[j]+1];o.update({f'g{i}':nb-c[j],f's{i}':-G[j]*1440,f'e{i}':max(np.ptp(w)/2,min(T/24,.01)/2)*1440,f'z{i}':c[np.abs(G).argmin()]-c[j],f'lo{i}':-G[c<c[j]+9].max()*1440,f'hi{i}':-G[c<c[j]+9].min()*1440})
     return o
 if __name__=='__main__' and sys.argv[1:2]==['fetch']:
-    import neowise as W;H=os.path.expanduser('~/.cache/duet-wise2');os.makedirs(H,exist_ok=True);have=set(load().row_id);R=[r for r in pd.read_csv(D+'/neo-clock.csv').row_id if r not in have];B=[R[i:i+6] for i in range(0,len(R),6)][int(sys.argv[2])::int(sys.argv[3])]
+    import neowise as W;H=os.path.expanduser('~/.cache/duet-wise2');os.makedirs(H,exist_ok=True);have=set(load().row_id);R=[r for r in pd.read_csv('catalogue/systems-table.csv',low_memory=False).row_id.drop_duplicates() if r not in have];B=[R[i:i+6] for i in range(0,len(R),6)][int(sys.argv[2])::int(sys.argv[3])]
     for b in B: a=W.fetch(b,12);a.to_csv(f'{H}/{b[0]}.csv',index=False);print(b,len(a),flush=True)
     sys.exit()
 if __name__=='__main__':
@@ -44,4 +44,5 @@ if __name__=='__main__':
         T=num(c.primary_duration_h);T=(T if T==T and T>0 else q[2])/24;d=num(c.primary_depth_ppt)/1e3
         if d==d: A.append((r,e,q[0],q[1],T,d,q[3]))
     with Pool(4) as p: z=pd.DataFrame([o for o in p.map(one,A,chunksize=4) if o])
+    if os.path.exists(D+'/neo-clock.csv') and 'all' not in sys.argv: w=pd.read_csv(D+'/neo-clock.csv');z=pd.concat([w[~w.row_id.isin(z.row_id)],z]).sort_values('row_id')      # rows whose exposures are not at hand keep their lines
     z.round(4).assign(P=z.P.round(8)).to_csv(D+'/neo-clock.csv',index=False,lineterminator='\n');print(len(z),'rows;',(z.gain>30).sum(),'with their eclipses seen (gain over 30)')

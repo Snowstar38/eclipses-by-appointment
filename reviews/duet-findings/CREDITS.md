@@ -7,3 +7,5 @@ Wide companions use Gaia DR3 (MAST's HATS copy), the bound-orbit limits of El-Ba
 X-rays use eROSITA's DR1 (eRASS1; Merloni et al. 2024) and XMM-Newton's catalogue 4XMM-DR14 (Webb et al. 2020) and events, from HEASARC's public bucket. Limb darkening uses GALEX's merged catalogue (MAST's HATS copy), the Open Exoplanet Catalogue's hosts and Claret's (2017) TESS table as carried by TRICERATOPS.
 
 The infrared light is NEOWISE's single-exposure database (Mainzer et al. 2014) in IRSA's parquet copy on a public bucket.
+
+K2's light curves and pixels are from MAST's public bucket (Howell et al. 2014). The K2 eclipsers that volunteers listed first are in the public Planet Hunters Talk threads, by the people who post there; ZTF's light is DR23 (Bellm et al. 2019) in IRSA's public copy.
