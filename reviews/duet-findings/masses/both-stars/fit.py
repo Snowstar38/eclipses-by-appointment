@@ -2,9 +2,10 @@
 orbit; Gaia's K1 and K2 set the scale and the masses, its e and omega enter as a prior on e sin w, the interval between the eclipses fixes e cos w.  A partial eclipse leaves the two radii free to trade, so three things that need
 no spectrum hold them: Gaia's G and parallax (the two surfaces must give the light), the colour, and that the heavier star of a detached pair is not the smaller.
 Two treatments: TREAT=1 one third light for all sectors and Gaia's tabled clock; default one third light per cadence, clock refined.  assemble.py takes their mean and counts half their difference as error.
-Run from the repository root:  [TREAT=1] python3 reviews/duet-findings/masses/both-stars/fit.py R143,R145,...   (about 2 min per 4 rows on 4 cores; writes ~/.cache/both-stars-1.pkl, -2.pkl)"""
+NOPHOT=1 leaves Gaia's G, parallax and colour out (distance.py checks against it).
+Run from the repository root:  [TREAT=1] [NOPHOT=1] python3 reviews/duet-findings/masses/both-stars/fit.py R143,R145,...   (about 2 min per 4 rows on 4 cores; writes ~/.cache/both-stars-1.pkl, -2.pkl)"""
 import os;os.environ["OMP_NUM_THREADS"]="1"
-import sys;H=os.path.dirname(os.path.abspath(__file__))+'/';sys.path[:0]=[H,H+'../../long-orbits',H+'../../old-stars'];ONE=os.environ.get('TREAT')=='1'
+import sys;H=os.path.dirname(os.path.abspath(__file__))+'/';sys.path[:0]=[H,H+'../../long-orbits',H+'../../old-stars'];ONE=os.environ.get('TREAT')=='1';NOP=os.environ.get('NOPHOT')=='1'
 import numpy as np,pandas as pd,warnings,json,pickle;warnings.filterwarnings('ignore')
 import qlp,isofit as IF;from multiprocessing import Pool;from scipy.optimize import minimize,brentq
 import clocks;a=clocks.a;sec=clocks.sec;F=pd.read_csv(H+'clocks.csv').set_index('row_id')
@@ -37,10 +38,20 @@ def widths(r):
     x.P=Pn;x.T0=Tm;t0=((t-x.T0)/x.P+.5)%1-.5
     side=x.side
     for c,W in((0,x.W),(x['ph'+side],x.W)):
-        d=((t-x.T0)/x.P-c+.5)%1-.5;d*=x.P;k=np.abs(d)<4*W;b=np.round(d[k]/.02).astype(int);g=pd.Series(f[k]).groupby(b).median();g=g.rolling(3,center=True,min_periods=1).median();lo=x.sg;m=g.min();i=g.idxmin();th=min(-.04*abs(m),-1.2*lo);j=i
-        while j+1 in g.index and g[j+1]<th: j+=1
-        q=i
-        while q-1 in g.index and g[q-1]<th: q-=1
+        d=((t-x.T0)/x.P-c+.5)%1-.5;d*=x.P;k=np.abs(d)<4*W;b=np.round(d[k]/.02).astype(int);g=pd.Series(f[k]).groupby(b).median();g=g.rolling(3,center=True,min_periods=1).median();lo=x.sg
+        if x.P<5: xb=g.index.values*.02;v=(np.abs(xb)>1.1*W)&(np.abs(xb)<2.6*W);D_=lambda u:np.c_[np.abs(u),u,np.ones(len(u))];g=g-D_(xb)@np.linalg.lstsq(D_(xb[v]),g.values[v],rcond=None)[0] if v.sum()>5 else g
+        i=(g*(np.abs(g.index.values*.02)<1.5*W)).idxmin()
+        for it in range(4):          # the shoulders' own line is taken off first, because tides and spots bend the light of close pairs
+            if it: xb=np.abs(g.index.values-(j+q)/2);hb=(j-q+1)/2;v=(xb>1.15*hb)&(xb<max(2*hb,hb+4));g=g-np.polyval(np.polyfit(g.index.values[v],g.values[v],1),g.index.values) if v.sum()>3 else g;i=g.idxmin()
+            m=g[i];th=(-.25*abs(m) if it==0 else min(-.04*abs(m),-(1.2 if W>.115 else .5)*lo));j=i
+            while j+1 in g.index and g[j+1]<th: j+=1
+            q=i
+            while q-1 in g.index and g[q-1]<th: q-=1
+            c0=c35=i
+            while c0-1 in g.index and g[c0-1]<.35*m: c0-=1
+            while c35+1 in g.index and g[c35+1]<.35*m: c35+=1
+            j=min(j,int(np.ceil((c0+c35)/2+.8*(c35-c0+1))));q=max(q,int(np.floor((c0+c35)/2-.8*(c35-c0+1))))          # a V has its full width at 1.54 times that at 35% depth
+            if it==0: j+=max(1,int(.35*(j-q)/2));q-=max(1,int(.35*(j-q)/2))
         o+=[(j+q)/2*.02,(j-q+1)/2*.02+.02]
     return side,x['ph'+side],o,x.P,x.T0
 def prep(r):
@@ -60,7 +71,7 @@ class Fit:
         e=x.eccentricity if x.eccentricity==x.eccentricity else 0.;w=np.radians(x.arg_periastron) if x.arg_periastron==x.arg_periastron else np.pi/2;se=x.eccentricity_error if x.eccentricity_error==x.eccentricity_error else .01;sw=np.radians(x.arg_periastron_error) if x.arg_periastron_error==x.arg_periastron_error else 0
         g=1 if s.A else -1;s.es0=g*e*np.sin(w);s.ses=1.3*np.hypot(se*np.sin(w),e*np.cos(w)*sw)+.003
         s.gr=np.linspace(-.85,.85,341);s.ecg=np.array([solve(q['ph'],v) for v in s.gr]);k=np.isfinite(s.ecg);s.gr,s.ecg=s.gr[k],s.ecg[k]
-        s.K1,s.K2=(x.semi_amplitude_primary,x.semi_amplitude_secondary);se_=np.hypot(x.semi_amplitude_primary_error,x.semi_amplitude_secondary_error);h=np.sign(s.K2-s.K1) if abs(s.K2-s.K1)>2*se_ else 0;s.hv=-h if s.A else h;s.phot=x.plx==x.plx and x.G==x.G and x.BP==x.BP
+        s.K1,s.K2=(x.semi_amplitude_primary,x.semi_amplitude_secondary);se_=np.hypot(x.semi_amplitude_primary_error,x.semi_amplitude_secondary_error);h=np.sign(s.K2-s.K1) if abs(s.K2-s.K1)>2*se_ else 0;s.hv=-h if s.A else h;s.phot=x.plx==x.plx and x.G==x.G and x.BP==x.BP and not NOP
         if s.phot:
             plx=x.plx+.03;s.MG0=x.G+5*np.log10(plx/100);s.C=x.BP-x.RP;s.A0=x.AG if x.AG==x.AG and x.AG<.9 else .7*(1-np.exp(-1000/plx/1500))*0.35+.03;s.sA=max(.05,.4*s.A0)
         s.N=sum(len(v[0]) for v in s.D.values());s.infl=1.
@@ -130,7 +141,7 @@ if __name__=='__main__':
     Z=[]
     with Pool(4) as p:
         for z in p.imap_unordered(run,R):
-            Z.append(z);pickle.dump(Z,open(os.path.expanduser('~/.cache/both-stars-')+('1' if ONE else '2')+'.pkl','wb'));print('done',z[0],z[2].get('note','')[:120] if 'note' in z[2] else [round(float(z[2][c]),3) for c in('chi','Mp','Ms','Rp','Rp_e','Rs','Rs_e','drift')],flush=True)
-    out=pd.DataFrame([dict(row_id=r,**d) for r,_,d,_ in Z]).set_index('row_id');pickle.dump(Z,open(os.path.expanduser('~/.cache/both-stars-')+('1' if ONE else '2')+'.pkl','wb'));pd.set_option('display.width',250);pd.set_option('display.max_colwidth',400)
+            Z.append(z);pickle.dump(Z,open(os.path.expanduser('~/.cache/both-stars-')+('3' if NOP else '1' if ONE else '2')+'.pkl','wb'));print('done',z[0],z[2].get('note','')[:120] if 'note' in z[2] else [round(float(z[2][c]),3) for c in('chi','Mp','Ms','Rp','Rp_e','Rs','Rs_e','drift')],flush=True)
+    out=pd.DataFrame([dict(row_id=r,**d) for r,_,d,_ in Z]).set_index('row_id');pickle.dump(Z,open(os.path.expanduser('~/.cache/both-stars-')+('3' if NOP else '1' if ONE else '2')+'.pkl','wb'));pd.set_option('display.width',250);pd.set_option('display.max_colwidth',400)
     if 'note' in out: print(out.note.dropna().to_string())
     c=[x for x in ['chi','N','side','es','es_e','es0','i','i_e','L3','l','l_e','Mp','Mp_e','Ms','Ms_e','Rp','Rp_e','Rs','Rs_e','Tp','Ts','xa','drift'] if x in out];print(out[c].round(3).to_string())

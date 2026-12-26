@@ -29,7 +29,7 @@ E={}
 for f in sorted(glob.glob(os.path.join(RT,'reviews','2026-12-*','host-stars.csv'))):
     d=pd.read_csv(f)
     for r in d.itertuples(): E[int(r.tic)]=(r.epoch_btjd,r.period_days,getattr(r,'duration_h',np.nan))
-USE={}
+USE={};PROFILE=False
 def load(tic):
     L=[]
     for p in sorted(glob.glob(f'{qlp.CACHE}/{tic:016d}_*.fits')):
@@ -128,6 +128,7 @@ def job_(rid):
         A=np.array(P_)
         if len(A)>12: G.append((A,24*(200/86400 if hi<.005 else 600/86400)))
     if not G: return dict(row_id=rid,note='no profile')
+    if PROFILE: return dict(row_id=rid,G=G,w=w,dm=dm,l2=r.d2 if np.isfinite(r.d2) else 0.,P=P,n=len(e))          # masses/limb-darkening takes the folded eclipse from here
     Te=r.Teff;U1=float(np.interp(Te,[3800,4500,5000,6000,7000,8000],[.40,.46,.40,.28,.20,.16]));U2=float(np.interp(Te,[3800,4500,5000,6000,7000,8000],[.20,.16,.20,.28,.32,.33]))
     l2=r.d2 if np.isfinite(r.d2) else 0.
     es=r.gaia_eccentricity*math.sin(math.radians(r.w)) if np.isfinite(r.w) else 0.;ec=r.gaia_eccentricity;KF=dict(row_id=rid)
