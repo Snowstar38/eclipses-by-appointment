@@ -3,7 +3,7 @@ QLP light (sectors 1-98) and, for 2026, full-frame cubes (timing/cube_retime.py'
 Run from the repository root:  python3 reviews/duet-findings/triples/compact/events.py [rows]   (writes events/<row>.csv and events/<row>-lengths.csv; first run fetches the light)"""
 import os,sys;os.environ['OMP_NUM_THREADS']='1'
 D=os.path.dirname(os.path.abspath(__file__))+'/';sys.path[:0]=[D+'../../long-orbits',D+'../../timing'];CK=os.path.expanduser('~/.cache/duet-compact/');os.makedirs(CK,exist_ok=True);os.makedirs(D+'events',exist_ok=True)
-CUBES=dict(R4140=[100],R4141=[104,105,106,107],R4146=[110,111],R4160=[101])
+CUBES=dict(R4140=[100],R4141=[104,105,106,107],R4146=[110,111],R4160=[101],R4769=[99,100,101]);BLEND=('R4769',)   # the cubes' aperture takes in a neighbour there: depths compared within a sector
 import numpy as np,pandas as pd,qlp,time_offsets as TO,warnings;warnings.filterwarnings('ignore')
 from multiprocessing import Pool;from scipy.optimize import least_squares
 o=pd.read_csv(D+'rows.csv').set_index('row_id')
@@ -61,7 +61,7 @@ def go(r):
             if it<2 and X:
                 z=np.concatenate([a[0] for a in X]);v=np.concatenate([a[1] for a in X]);ex=np.concatenate([a[2] for a in X]);e1=np.median(ex);fu=lambda p:p[2]*trap(z,p[0],p[1],e1)+v
                 q=min((least_squares(lambda p:fu(p)+p[3],[a*Tk,b,1,0],bounds=([.03,0,.3,-1],[1.2,.97,3,1]),loss='soft_l1',f_scale=.1) for a in(.8,1.2) for b in(.1,.5)),key=lambda q:q.cost);sh[kd]=[q.x[0],q.x[1],0]
-    d=pd.DataFrame(out,columns='sector kind cycle btjd err_min depth sd cov'.split());d=d.astype({k:float for k in d.columns if k!='kind'}).astype({'sector':int,'cycle':int});g=d[(d.depth>5*d.sd)&(d['cov']>.7)&(d.err_min<12)].copy();dm=g.groupby('kind').depth.transform('median');g=g[(g.depth>.4*dm)&(g.depth<2*dm)].sort_values('btjd');g.round(5).to_csv(D+f'events/{r}.csv',index=False)
+    d=pd.DataFrame(out,columns='sector kind cycle btjd err_min depth sd cov'.split());d=d.astype({k:float for k in d.columns if k!='kind'}).astype({'sector':int,'cycle':int});g=d[(d.depth>5*d.sd)&(d['cov']>.7)&(d.err_min<12)].copy();dm=g.groupby(['kind','sector'] if r in BLEND else 'kind').depth.transform('median');g=g[(g.depth>.4*dm)&(g.depth<2*dm)].sort_values('btjd');g.round(5).to_csv(D+f'events/{r}.csv',index=False)
     LN=[]
     for kd in('pri','sec'):
         for s in sorted(set(g[g.kind==kd].sector)):

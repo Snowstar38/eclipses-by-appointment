@@ -9,7 +9,7 @@ Run from the repository root (needs numba, scipy):
   python3 .../clock.py profile SEC rows                                  chi2 with m3 / pair held on a grid, beside weigh.py's chi2 for the same ratio (profile.csv)"""
 import sys,os;D=os.path.dirname(os.path.abspath(__file__))+'/';sys.path.insert(0,D);from three_body import *;import json,time,pandas as pd;from multiprocessing import Pool
 o=pd.read_csv(D+'rows.csv').set_index('row_id');TW=2*math.pi;SKIP=tuple(int(v) for v in os.environ.get('SKIP','').split(',') if v);SOL=D+('solutions-without.json' if SKIP else 'solutions.json')
-PAIR=dict(R4140=(1.2,.6),R4141=(.51,.95),R4142=(1.4,.97),R4143=(1.2,.95),R4144=(1.,.95),R4146=(1.2,.95),R4149=(1.62,.9),R4150=(2.,.9),R4151=(2.6,.97),R4160=(1.1,.3),R4683=(2.,.9))     # Msun, m2/m1
+PAIR=dict(R4140=(1.2,.6),R4141=(.51,.95),R4142=(1.4,.97),R4143=(1.2,.95),R4144=(1.,.95),R4146=(1.2,.95),R4149=(1.62,.9),R4150=(2.,.9),R4151=(2.6,.97),R4160=(1.1,.3),R4683=(2.,.9),R4766=(2.,.9),R4769=(2.,.8))     # Msun, m2/m1
 class Fit:
     def __init__(s,r,skip=SKIP,free=False,fl=None):
         M,q=PAIR[r]
