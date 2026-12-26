@@ -1,22 +1,25 @@
 """R2912 (TIC 319440860) as three stars: the 6.84-d pair inside Gaia DR4's 131.4-d orbit, fitted at once to TESS's 13 eclipses (times; depths only loosely, as a neighbour as bright 14" off dilutes each sector by an unknown share),
-NEOWISE's exposures of 2013-2024 and ZTF's g light of 2018-2024 (r2912-exposures.csv), with switch_photodyn.py's machinery.  Gaia's velocity orbit (period, periastron, e, w, K of the third star) is a prior.
+NEOWISE's exposures of 2013-2024, ZTF's g light of 2018-2024 and ASAS-SN's visits of 2013-2026 near eclipses (r2912-exposures.csv; ASAS-SN reduced by Earthshine, each visit's dithers averaged, 0.006 added to the errors, one free depth scale), with switch_photodyn.py's machinery.  Gaia's velocity orbit (period, periastron, e, w, K of the third star) is a prior.
 Steps: fit S [start.json]   refits of S seconds on each core from the stored solutions, shaken, best kept (r2912-photodyn.json)
        held S start.json    ZTF left out, refitted from solutions that never saw it (or, without a file, from the stored one shaken), ZTF foretold;   nogaia: Gaia's orbit left out
+       foretell     ASAS-SN's light against r2912-without-asassn.json, a solution that never saw it
        sample N             N steps of emcee from the best;   show: the fit, masses, errors, the eclipse's changes, coming eclipses
 Run from the repository root:  python3 reviews/duet-findings/triples/r2912_photodyn.py <step>   (needs numba, SciPy, Astropy, tess-point, emcee)"""
 import os,sys;NOG='nogaia' in sys.argv;os.environ['GAIA']='' if NOG else '1'
 import json,time,math,numpy as np,pandas as pd;H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H);A_=sys.argv[1:];sys.argv=sys.argv[:1]
 import switch_photodyn as S;from scipy.optimize import least_squares;from multiprocessing import Pool
-JS=H+'/r2912-photodyn.json';D=pd.read_csv(H+'/r2912-exposures.csv');NOZ='held' in A_;T,Y,SG=D.btjd.values,D.dip.values,D.sigma.values;ZT=(D.source=='ztf').values;USE=~ZT if NOZ else np.ones(len(D),bool)
+JS=H+'/r2912-photodyn.json';D=pd.read_csv(H+'/r2912-exposures.csv');NOZ='held' in A_;T,Y,SG=D.btjd.values,D.dip.values,D.sigma.values;ZT=(D.source=='ztf').values;AS=(D.source=='asassn').values;USE=~ZT if NOZ else np.ones(len(D),bool)
 S.setup('R2912');S.TE,S.DE=.0008,.02;S.BACK=S.A.T0R-T.min()+30;S.FWD=max(T.max(),S.EV[:,1].max())-S.A.T0R+30
 def model(p,t): return 1-S.flux(p,t)
+def scaled(m,k):   # ASAS-SN's own depth scale (its beam takes in the neighbour), solved for each model
+    a=AS[k];s=(Y[k][a]*m[a]/SG[k][a]**2).sum()/max((m[a]**2/SG[k][a]**2).sum(),1e-9) if a.any() else 1.;s=min(max(s,.7),1.4);m=m.copy();m[a]*=s;return m,s
 def res(p,cl=4.):
     a=S.times(p)
-    try: m=model(p,T[USE])
+    try: m=scaled(model(p,T[USE]),USE)[0]
     except Exception: return np.r_[a,np.full(USE.sum(),9.)]
     r=(Y[USE]-m)/SG[USE];r=np.sign(r)*np.where(np.abs(r)>cl,np.sqrt(np.maximum(2*cl*np.abs(r)-cl*cl,0)),np.abs(r));return np.nan_to_num(np.r_[a,r],nan=9.)
 def parts(p):
-    r=S.times(p);n=2*len(S.EV);m=model(p,T);q=np.minimum(((Y-m)/SG)**2,16);return 'TESS %.0f (%d eclipses), priors %.0f, NEOWISE %.0f (%d), ZTF %.0f (%d)'%((r[:n]**2).sum(),len(S.EV),(r[n:]**2).sum(),q[~ZT].sum(),(~ZT).sum(),q[ZT].sum(),ZT.sum())
+    r=S.times(p);n=2*len(S.EV);m,s=scaled(model(p,T),np.ones(len(T),bool));q=np.minimum(((Y-m)/SG)**2,16);return 'TESS %.0f (%d eclipses), priors %.0f, NEOWISE %.0f (%d), ZTF %.0f (%d), ASAS-SN %.0f (%d, depth scale %.3f)'%((r[:n]**2).sum(),len(S.EV),(r[n:]**2).sum(),q[~ZT&~AS].sum(),(~ZT&~AS).sum(),q[ZT].sum(),ZT.sum(),q[AS].sum(),AS.sum(),s)
 def job(a):
     x,seed,secs=a;rng=np.random.default_rng(seed);t0=time.time();best=None;x=np.array(x)
     while best is None or time.time()-t0<secs:
@@ -46,6 +49,9 @@ if __name__=='__main__':
         json.dump(Q,open(os.path.expanduser('~/.cache/duet-r2912-%s.json'%m),'w'));print('without ZTF, then ZTF foretold:' if m=='held' else 'without Gaia\'s orbit:');[say(*q) for q in Q[:3]]
         if m=='nogaia': S.ROW='R2912';g=S.G3['R2912'];v=S.gaia(np.array(Q[0][1]));print('   its outer orbit against Gaia\'s in Gaia\'s own errors (place on the orbit in 2016 and 2019, e cos w, e sin w, inclination [none given], size [none given], K of star 3):',np.round(v,1))
         print('   ZTF with no eclipses at all: %.0f'%np.minimum((Y[ZT]/SG[ZT])**2,16).sum())
+    if m=='foretell':
+        z=np.array(json.load(open(H+'/r2912-without-asassn.json'))['x']);m0=model(z,T);n=np.minimum((Y[AS]/SG[AS])**2,16).sum();print('ASAS-SN foretold by a solution that never saw it (depths as they are, no scale): %.0f for %d visits; with no eclipses %.0f'%(np.minimum(((Y-m0)/SG)[AS]**2,16).sum(),AS.sum(),n))
+        yr=2000+(T+5455.5)/365.25;print('depth seen over depth foretold, by year:','; '.join('%d %.2f+-%.2f (%d)'%(y,(Y*m0/SG**2)[k].sum()/(m0**2/SG**2)[k].sum(),(m0**2/SG**2)[k].sum()**-.5,k.sum()) for y in range(2013,2027) for k in [AS&(m0>.02)&(yr.astype(int)==y)] if k.any()))
     if m=='sample':
         import emcee;F=os.path.expanduser('~/.cache/duet-r2912.npy');rng=np.random.default_rng(1);C=np.load(F) if os.path.exists(F) else None
         if C is None:
