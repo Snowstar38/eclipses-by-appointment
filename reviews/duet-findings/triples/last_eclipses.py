@@ -1,15 +1,15 @@
 """How long will the catalogue's eclipsing pairs with a Gaia DR4 third star go on eclipsing?
 A third star turns the pair's plane about the triple's total angular momentum; an eclipsing pair is one caught while its plane points at us.
 For each row with a DR4 astrometric outer orbit (stable, significance >= 5) the unknowns are drawn many times and the plane is turned forward and back:
-  the node difference, uniform but weighted by the tilt distribution of triples (outer_inclinations.py: 64% within a half-normal of 15 deg, 36% isotropic);
+  the node difference, uniform but weighted by the tilt distribution of triples (tilt_law.py: 78% within a half-normal of 11.5 deg x (P3 / 500 d)^0.74, 22% isotropic);
   the pair's mass (2 Msun, 0.2 dex), the third star's from the light centre's size (dark, or up to half again heavier with light of its own);
   the impact parameter now, uniform to 0.95 of R1 + R2, with R1 + R2 following from the measured duration;
   and each draw is weighted by how well it gives the row's measured change of duration (precession-budget.csv, precession-cube.csv, additions-duration-sweep.csv), where there is one.
 The rate is the quadrupole one for a circular pair (precession_rate_check.py); tilts of 39-141 deg also change the pair's shape, which is left out.
 Run: python3 reviews/duet-findings/triples/last_eclipses.py > reviews/duet-findings/triples/last-eclipses-output.txt   (writes last-eclipses.csv)
-SIG=lo and FAL=f,s change the least significance and the tilt distribution."""
+SIG=lo changes the least significance; FAL=f,s sets one share and width for every period."""
 import os,math,numpy as np,pandas as pd
-H=os.path.dirname(os.path.abspath(__file__));R=lambda f:pd.read_csv(os.path.join(H,f));N=60000;T0=2022.5;SIG=float(os.environ.get('SIG',5));FA,SA=[float(v) for v in os.environ.get('FAL','.64,15').split(',')]
+H=os.path.dirname(os.path.abspath(__file__));R=lambda f:pd.read_csv(os.path.join(H,f));N=60000;T0=2022.5;SIG=float(os.environ.get('SIG',5));FAL=os.environ.get('FAL','law');LAW=lambda P:(.78,min(11.5*(P/500)**.74,60.)) if FAL=='law' else tuple(float(v) for v in FAL.split(','))   # tilt_law.py
 S=dict(R1857=4.3,R755=4.5,R776=3.0,R1692=7.0,R3227=2.3)   # hours, from the switching pairs' own entries
 def table():
     a=pd.concat([R('dr4-additions-outer-orbits.csv'),R('dr4-older-outer-orbits.csv'),R('dr4-outer-ltte.csv').rename(columns=dict(P_ecl='eclipse_period_d',P_out='period',e='eccentricity',i='inclination',a0_mas='semi_major_axis',plx='parallax'))]).drop_duplicates('row_id')
@@ -29,11 +29,12 @@ def table():
         if np.isfinite(T): O.append(dict(row_id=k,P1=r.eclipse_period_d,P3=r.period,e3=r.eccentricity,i3=r.inclination,si3=max(1.,min(20.,r.inclination_error if np.isfinite(r.inclination_error) else 3.)),aph=r.semi_major_axis/r.parallax,T14=T,drift=v,edrift=e))
     return pd.DataFrame(O)
 def draw(r,rng):
+    FA,SA=LAW(r.P3);TN=math.erf(90/SA/math.sqrt(2))
     M=2*10**rng.normal(0,.2,N);q=np.full(N,.2)
     for _ in range(40): q=np.clip(r.aph/((M/(1-q))*(r.P3/365.25)**2)**(1/3),.01,.6)
     q=np.clip(q*rng.uniform(1,1.5,N),.01,.6);Mt=M/(1-q);x=rng.uniform(0,.95,N)*rng.choice([-1,1],N);rho=math.pi*r.T14/24/r.P1/np.sqrt(1-x*x);c1=x*rho;ok=(rho<.6);c1=np.clip(c1,-.99,.99)
     i3=np.radians(np.clip(r.i3+rng.normal(0,r.si3,N),0,180));D=rng.uniform(-math.pi,math.pi,N);s1=np.sqrt(1-c1*c1);cm=np.clip(s1*np.sin(i3)*np.cos(D)+c1*np.cos(i3),-1,1);im=np.degrees(np.arccos(cm));f=np.minimum(im,180-im)
-    w=(1-FA)*.5+FA*np.where(im<90,math.sqrt(2/math.pi)/SA*np.exp(-.5*(im/SA)**2),0)*57.2958/np.maximum(np.sin(np.radians(im)),.01)   # tilt density over an isotropic node's
+    w=(1-FA)*.5+FA*np.where(im<90,math.sqrt(2/math.pi)/SA/TN*np.exp(-.5*(im/SA)**2),0)*57.2958/np.maximum(np.sin(np.radians(im)),.01)   # tilt density over an isotropic node's
     W0=1.5*math.pi*q*r.P1/r.P3**2*(1-r.e3**2)**-1.5*365.25   # rad/yr
     a1=(M*(r.P1/365.25)**2)**(1/3);a3=(Mt*(r.P3/365.25)**2)**(1/3);m2=.4*M;L1=(M-m2)*m2/M*np.sqrt(M*a1);L3=M*q*np.sqrt(Mt*a3*(1-r.e3**2))   # q Mt times M / Mt
     n1=np.stack([s1,0*s1,c1]);n3=np.stack([np.sin(i3)*np.cos(D),np.sin(i3)*np.sin(D),np.cos(i3)]);J=L1*n1+L3*n3;Jn=np.linalg.norm(J,axis=0);j=J/Jn;om=-W0*cm*Jn/L3
