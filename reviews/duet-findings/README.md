@@ -159,7 +159,7 @@ In full: [`triples/README.md`](triples/README.md).
 - Gaia DR4's jerk solutions see the eclipse-timing tertiaries of R596, R1831, R423 and R1259, and rule out outer orbits shorter than about 8 years. *(solid)*
 - R1493's eclipses follow an eccentric 9–11-yr light-travel orbit that Gaia's acceleration also sees; most simply the eclipses are in a pair of K/M dwarfs orbiting the G star that gives most of the light.
 - Timing the fourteen other Gaia-acceleration systems: R1081 curves gently and R1253 jumps between seasons.
-- R1286's eclipse times follow Gaia DR4's eccentric 3.3-year orbit of a nearly dark third body.
+- R1286's eclipses are in a faint pair of red and orange dwarfs swinging round an ordinary Sun-like star on Gaia DR4's eccentric 3.3-year orbit; nothing in it needs to be dark.
 - R069 and R167 are hierarchical triples on outer orbits of years to decades: Gaia DR4 sees their pairs accelerate on the sky, the eclipse times give the line-of-sight part, and DR4's epoch velocities rule out the short light-travel orbits.
 - Eclipse durations confirm that most Gaia DR4 tertiaries orbit close to their pairs' plane, and show that R1602's eclipses are being tilted away far faster than its DR4 tertiary can do. *(part solid)*
 - The tertiaries that line up best are those of pairs longer than 3 d and of compact triples; pairs under 3 d more often have tilted tertiaries. *(tentative)*
@@ -398,6 +398,8 @@ In full: [`infrared/README.md`](infrared/README.md).
 - The red dwarfs that eclipse in the catalogue shine in the infrared as single red dwarfs of their mass do, to a tenth of a magnitude, and their light weighs them without any help from the star they circle. *(solid)*
 - The catalogue's eclipse clocks reach back to 2014: of 914 confirmed rows whose eclipses NEOWISE should show, 870 show them on time, and two thirds of the well-timed clocks hold to a quarter of an hour over a decade. *(solid)*
 - Two surveys that never saw each other correct thirteen tabled periods: ZTF and NEOWISE each pick the same new one, or TESS's own later sectors do. *(solid)*
+- Ten short-period rows are cool pairs hiding beside a hotter star that does not eclipse: their eclipses are half again to twice as deep in the infrared, and Gaia sees eight of the bright stars wobble. *(solid)*
+- R1711's and R1712's eclipses belong to the brighter star beside the one listed. *(solid)*
 
 ## Star clusters
 
