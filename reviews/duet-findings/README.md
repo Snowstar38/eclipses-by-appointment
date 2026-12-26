@@ -16,7 +16,7 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 3. **What the search finds and misses** ([`yield`](yield/README.md)): eclipses at the geometric rate, with losses traced to the box length, the vetoes and stellar variability.
 4. **Triples** are the richest vein ([`triples`](triples/README.md)). R3244, R2964, R1732, A73 and R563 are eclipsed by their third stars, and orbits fitted without those crossings foretold most of them. Gaia's velocities, taken years before, follow the orbits that the eclipses gave for A73, R563, R1857 and R776. R2776 left eclipse in 2022 under TESS's eyes, and R288 came into it after 2020; R2347, R2916, R3241 and others tilt in and out of eclipse; R776, R1337 and R1857, whose eclipses switch on and off, have their third stars' orbits, and so do R1341, whose eclipses wander by hours, and R2502; R1337 and R1341 each have a fourth star. R935 has a likely brown dwarf.
 5. **A planet candidate around both stars of R3024** ([`circumbinary`](circumbinary/README.md)).
-6. **Weighing stars** ([`masses`](masses/README.md)): red dwarfs on one mass–radius relation, ringing giants, stripped giants still feeding their partners, tidally tilted pulsators.
+6. **Weighing stars** ([`masses`](masses/README.md)): eleven pairs with both stars weighed and measured, red dwarfs on one mass–radius relation, ringing giants, stripped giants still feeding their partners, tidally tilted pulsators.
 7. **Tides** ([`circularisation`](circularisation/README.md), [`heartbeats`](heartbeats/README.md)): spins, orbits and light all follow the predicted strength, at about 0.8 of the textbook size.
 8. **Ages** ([`clusters`](clusters/README.md), [`old-stars`](old-stars/README.md)): pairs that shrink as they grow up, pairs from the Galaxy's halo, and three old giants stripped by their companions.
 9. **Einstein in the timing** ([`timing`](timing/README.md)): the eccentric orbits turn at relativity's rate, and the second eclipses of the round ones run late by the seconds that light takes to cross them.
@@ -89,7 +89,7 @@ In full: [`triples/README.md`](triples/README.md).
 - R3279's eclipses have been growing out of nothing since TESS first looked, and Gaia DR4's 654-d third star can turn the pair that fast. *(solid)*
 - R4162's eclipses faded out in a year and should be back since the first half of 2026: a flat triple whose 6° tilt is enough to switch its close pair off for six years at a time. *(solid)*
 - R4612 is a triply eclipsing triple that lies almost perfectly flat, and one three-star orbit gives all its light from 2018 to 2026: a K dwarf and an M dwarf circle each other every 8.67 d, and every 116 d both pass in front of a Sun-like star. The next big crossing is on 2027 January 23. *(solid)*
-- R4152's four eclipses of early 2021 fit a pair nodding in and out of view under Gaia's 87.5-d third star, and they may be back about now.
+- R4152 eclipsed in early 2021 as a pair nodding through our line of sight under Gaia's 87.5-d third star, and which way it nods is open. *(tentative)*
 - The 624 additions on edge-on astrometric orbits hold no further switching pair, extra crossing or bound second pair that QLP's light can show. *(solid)*
 - R4726 is a triply eclipsing triple caught turning over: its close pair eclipsed in 2019, grazed in 2020, eclipsed again in 2023 and stopped, and by 2026 the third star was crossing instead. *(solid)*
 - R3333's eclipses more than doubled in depth between 2019 and 2026: two Sun-like stars that began eclipsing about 2012 and are still turning edge-on. *(solid)*
@@ -173,6 +173,7 @@ In full: [`circumbinary/README.md`](circumbinary/README.md).
 In full: [`masses/README.md`](masses/README.md).
 
 - 34 accepted systems get dynamical masses. *(solid)*
+- Eleven eclipsing pairs get both masses to 1–5% and their summed radii to 1–2% from Gaia's velocities and TESS's eclipses, and one age fits both stars in every pair that the tracks cover; R143 is a pair of near-twins of the Sun, 0.95 and 0.97 M☉, each measured to 1% in radius.
 - TIC 290964686 is a pair of near-twin red giants that eclipse each other every 22.244 d on Gaia DR3's double-lined orbit, so its masses and radii come out directly: 1.80 and 1.78 M☉, 16.0 and 15.7 R☉. *(solid)*
 - Gaia's SB2 semi-amplitudes are unbiased on these systems. *(solid)*
 - R1819's Gaia SB2 orbit is wrong. *(solid)*
@@ -282,9 +283,9 @@ In full: [`yield/README.md`](yield/README.md).
 
 In full: [`timing/README.md`](timing/README.md).
 
-- The catalogue's eccentric orbits turn forwards, as general relativity says they must: 48 of the 50 whose drift is seen at 2σ, and together at 1.24 ± 0.16 of Einstein's rate before tides are counted. *(solid)*
-- R2368's second eclipse drifts against its first seventeen times faster than relativity allows, while the first keeps time to six seconds: if its orbit is turning, what turns it is light and close, no more than a brown dwarf. *(solid)*
-- Eight more rows have third bodies that no entry here had: both their eclipses leave the clock together, and Gaia's proper motions walk in four of the five it can test. *(solid)*
+- The catalogue's eccentric orbits turn forwards, as general relativity says they must: 51 of the 53 whose drift is seen at 2σ, and together at 1.27 ± 0.13 of Einstein's rate before tides are counted. *(solid)*
+- R2368's orbit turns once in about 13,000 years, half of it relativity's doing and half the tides': the fast drift of its second eclipse needs no third body. *(solid)*
+- Eight more rows have third bodies that no entry here had: both their eclipses leave the clock together, and Gaia sees the pull itself in five of them. *(part solid)*
 - R3168's orbit goes round once in roughly 600 to 1,000 years. *(solid)*
 - The catalogue's second eclipses run late by the time light takes to cross the orbit: over 514 pairs the delay is 1.04 ± 0.08 of the 6–28 s that the orbits' sizes and mass ratios predict. *(solid)*
 - With light's delay taken off, seven in ten of these near-circular orbits are round to better than one part in ten thousand in e cos ω, and the rest spread evenly over the decades above, more of them at longer periods.
