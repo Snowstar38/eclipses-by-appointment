@@ -19,7 +19,8 @@ def one(a):
     return o
 if __name__=='__main__':
     z=pd.read_csv(D+'/neo-clock.csv').set_index('row_id');C=pd.read_csv('catalogue/systems-table.csv',low_memory=False).drop_duplicates('row_id').set_index('row_id');E=Z.ephem();L=dict(list(N.load().groupby('row_id')));J=[]
-    for r in z.index[(z.gain>25)&(z.amp_e<.3)]: q=E.get(int(N.num(C.tic[r])));J.append((r,L[r],z.loc[r],q[3] if q else np.nan,N.num(C.secondary_depth_ppt[r])/1e3))
+    for r in z.index[(z.gain>25)&(z.amp_e<.3)]: q=E.get(int(N.num(C.tic[r])));J.append((r,L[r],z.loc[r],q[3] if q else np.nan,N.num(C.secondary_depth_ppt[r])/1e3)) if r in L else None
     with Pool(3) as p: o=pd.DataFrame(p.map(one,J,chunksize=8))
     for b in('w1','w2'): o['rp_'+b]=o[b+'p']/o.dp;o['rs_'+b]=o[b+'s']/o.ds
+    f=D+'/depth-ratio.csv';w=pd.read_csv(f) if os.path.exists(f) and 'all' not in sys.argv else o[:0];o=pd.concat([w[~w.row_id.isin(o.row_id)],o]).sort_values('row_id')      # rows whose exposures are not at hand keep their lines
     o.round(5).to_csv(D+'/depth-ratio.csv',index=False,lineterminator='\n');print(len(o),'rows')

@@ -1,6 +1,6 @@
 """A cool eclipsing pair beside a hotter star, weighed by colour: eclipse depths from ZTF's g and r, TESS and NEOWISE's 3.4 and 4.6 microns, with the whole system's Gaia colour, G - Ks and absolute G, against single dwarfs of Pecaut and Mamajek's table.
 Two fits: the pair by itself (two dwarfs, the hotter one allowed to have evolved up to 3 mag above the line), and the pair (both on the line) with a third star (allowed the same).  Depths are given 5% (TESS, NEOWISE beside their own errors) and 8% (ZTF); colours 0.05, absolute G 0.15.
-Run from the repository root:  python3 reviews/duet-findings/infrared/hidden_star.py [rows]   (after depth_ratio.py and hidden-star-phot.csv; needs the pip package MeanStars; prints hidden-star-output.txt)"""
+Run from the repository root:  python3 reviews/duet-findings/infrared/hidden_star.py [rows]   (after shape_depth.py and hidden_phot.py; needs the pip package MeanStars; prints hidden-star-output.txt)"""
 import os,sys,numpy as np,pandas as pd,warnings;warnings.filterwarnings('ignore');from scipy.optimize import least_squares;from MeanStars import MeanStars;D=os.path.dirname(os.path.abspath(__file__))
 t=MeanStars().data;num=lambda c:pd.to_numeric(pd.Series(np.array(t[c],dtype=object)),errors='coerce').values.astype(float);M=num('Msun');G=num('M_G');V=num('Mv');bp=num('Bp-Rp');K=V-num('V-Ks');W=K-num('Ks-W1');W2=W-num('W1-W2');I=V-num('V-Ic');R=V-num('V-Rc');gr=num('g-r');grp=num('G-Rp');rad=num('R_Rsun')
 gb=G-(.2199-.6365*bp-.1548*bp**2+.0064*bp**3);rb=G-(-.09837+.08592*bp+.1907*bp**2-.1701*bp**3+.02263*bp**4)     # Sloan g and r from Gaia's own relations (Riello et al. 2021)
@@ -18,7 +18,9 @@ def pred(q,three):
     # Gaia's colour from the stars' own, weighted in G and RP
     rp=sum(10**(-.4*(mag('T',q_)-(ev if i==on else 0))) for i,q_ in enumerate(m));bpf=sum(10**(-.4*(mag('T',q_)+mag('bprp',q_)-(ev if i==on else 0))) for i,q_ in enumerate(m));out['col']=-2.5*np.log10(bpf/rp);out['L']=f;return out
 def main(rows):
-    d=pd.read_csv(D+'/depth-ratio.csv').set_index('row_id');h=pd.read_csv(D+'/hidden-star-phot.csv').set_index('row_id');zt=pd.read_csv(D+'/../ztf/depths/depths.csv').set_index('row');rng=np.random.default_rng(1);O=[]
+    d=pd.read_csv(D+'/depth-ratio.csv').set_index('row_id');v=pd.read_csv(D+'/shape-depth.csv').set_index('row_id');v=v[v.dp.notna()&v.w1p.notna()]
+    d=d.astype(float);u=[c for c in d.columns if c in v.columns and c!='P'];d=d[~d.index.isin(v.index)].reindex(columns=d.columns);d=pd.concat([d,v[u]])      # depths fitted alike in both bands wherever shape_depth.py has them
+    h=pd.read_csv(D+'/hidden-star-phot.csv').set_index('row_id');zt=pd.read_csv(D+'/../ztf/depths/depths.csv').set_index('row');rng=np.random.default_rng(1);O=[]
     for r in rows:
         x=d.loc[r];p=h.loc[r];E=p.ebv if p.ebv==p.ebv else 0;obs=[('MG',p.GAIAmag+5*np.log10(p.plx/100)-2.5*E,.15),('col',p.gaiabp-p.gaiarp-1.3*E,.05),('GK',p.GAIAmag-p.Kmag-2.2*E,.06)]
         for c,dt in(('p',x.dp),('s',x.ds)):

@@ -21,7 +21,7 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 8. **Ages** ([`clusters`](clusters/README.md), [`old-stars`](old-stars/README.md)): pairs that shrink as they grow up, pairs from the Galaxy's halo, and three old giants stripped by their companions.
 9. **X-rays** ([`xrays`](xrays/README.md)): coronae that brighten as orbits shrink, no feeding compact companion, the giants that no longer ring glowing where the ringing ones are dark, and a stripped star caught in a ten-hour climb.
 10. **Einstein in the timing** ([`timing`](timing/README.md)): the eccentric orbits turn at relativity's rate, and the second eclipses of the round ones run late by the seconds that light takes to cross them.
-11. **The infrared, back to 2014** ([`infrared`](infrared/README.md)): triples found switching their eclipses on and off were doing so on schedule before TESS flew, what looks like R4022's disc shows at 3.4 and 4.6 μm, and two long periods that TESS alone left open come out wrong in the table (R1035, R2914).
+11. **The infrared, back to 2014** ([`infrared`](infrared/README.md)): triples found switching their eclipses on and off were doing so on schedule before TESS flew, what looks like R4022's disc shows at 3.4 and 4.6 μm, and two long periods that TESS alone left open come out wrong in the table (R1035, R2914). Twenty-two cool pairs hide beside hotter stars, and one short-period clock in twelve bends.
 12. **K2, 2014–2018** ([`k2`](k2/README.md)): most of the catalogue's clocks foretell their eclipses of years earlier to about a minute; R1026 is a compact triple whose third star is the heaviest, R1692's vanishing eclipses are seen near their deepest, and volunteers had listed most of these stars first.
 
 <!-- list of findings: written by index.py -->
@@ -399,9 +399,11 @@ In full: [`infrared/README.md`](infrared/README.md).
 - The wide body in front of R4022's giant is there in the infrared too, the same size as TESS sees it and years earlier, and something cool shines around the star at its centre: a gas disc fits both. *(solid)*
 - Two tabled periods are wrong, and years of light from two other surveys give the right ones: R1035 circles in 23.5508 d, not 31.7424, and R2914 in 29.3238 d, not 33.3225. *(solid)*
 - The red dwarfs that eclipse in the catalogue shine in the infrared as single red dwarfs of their mass do, to a tenth of a magnitude, and their light weighs them without any help from the star they circle. *(solid)*
-- The catalogue's eclipse clocks reach back to 2014: of 1033 confirmed rows whose eclipses NEOWISE should show, 981 show them on time, and two thirds of the well-timed clocks hold to a quarter of an hour over a decade. *(solid)*
-- Two surveys that never saw each other correct fourteen tabled periods: ZTF and NEOWISE each pick the same new one, or TESS's own later sectors do. *(solid)*
-- Fourteen short-period rows are cool pairs hiding beside a hotter star that does not eclipse, and seven more may be: their eclipses are one and a third to three times as deep in the infrared. *(solid)*
+- The catalogue's eclipse clocks reach back to 2014: of 1,390 confirmed rows whose eclipses NEOWISE should show, 1,298 show them on time, and two thirds of the well-timed clocks hold to a quarter of an hour over a decade. *(solid)*
+- Half of the short-period clocks run straight from 2015 to 2025, one in twelve bends, and eight are straight on a period that is a little off. *(solid)*
+- R1087's eclipses hide behind a star that does not eclipse, and a slow swing in their clock shows the two circling each other over more than a decade. *(solid)*
+- Two surveys that never saw each other correct fifteen tabled periods: ZTF and NEOWISE each pick the same new one, or TESS's own later sectors do. *(solid)*
+- Twenty-two short-period rows are cool pairs hiding beside a hotter star that does not eclipse, and six more may be: their eclipses are one and a quarter to three times as deep in the infrared. *(solid)*
 - R1711's, R1712's and R1802's eclipses belong to the brighter star beside the one listed. *(solid)*
 
 ## K2
