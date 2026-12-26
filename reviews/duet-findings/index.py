@@ -1,7 +1,7 @@
 """Rebuilds the list of findings in README.md from the topic folders' own README.md files: every entry's bold headline and its status ('part solid' where an entry holds both solid and tentative or open points).  The text above the marker line in README.md is kept as written.
 Run from the repository root after changing an entry:  python3 reviews/duet-findings/index.py"""
 import os,re
-H=os.path.dirname(os.path.abspath(__file__));TOPICS='triples circumbinary masses gaia-geometry yield timing heartbeats flares clusters old-stars circularisation gaia-errors host-table ffi-pixels novelty paper-text'.split();MARK='<!-- list of findings: written by index.py -->'
+H=os.path.dirname(os.path.abspath(__file__));TOPICS='triples circumbinary masses gaia-geometry yield timing heartbeats flares clusters wide-companions old-stars circularisation gaia-errors host-table ffi-pixels novelty paper-text'.split();MARK='<!-- list of findings: written by index.py -->'
 def entries(p):
     s=open(p,encoding='utf-8').read();t=s.split('\n',1)[0].lstrip('# ');O=[]
     for b in re.split(r'(?m)^(?=- \*\*)',s)[1:]:

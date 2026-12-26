@@ -362,6 +362,15 @@ In full: [`clusters/README.md`](clusters/README.md).
 - TESS's 2-min light of 5,604 cluster members, most of them fainter red dwarfs, recovers the published low-mass eclipsers and adds a few that look new. *(solid)*
 - R1024 (TIC 130279985) is EPIC 219394517, published as an eclipsing binary of Ruprecht 147 (NGC 6774) in 2018 with a period of 6.527 d. *(solid)*
 
+## Wide companions
+
+In full: [`wide-companions/README.md`](wide-companions/README.md).
+
+- Eclipsing pairs that turn in under three days are twice as likely as ordinary stars to have another star travelling with them far out, and those beyond five days are not. *(solid)*
+- 282 catalogue rows have a wide companion, 296 in all, and Gaia's velocities say that nearly all of them belong. *(solid)*
+- Five eclipsing pairs travel with a white dwarf, which dates them. *(solid)*
+- A close third body does not make a wide companion more likely, as far as this catalogue can tell. *(tentative)*
+
 ## Old stars
 
 In full: [`old-stars/README.md`](old-stars/README.md).
