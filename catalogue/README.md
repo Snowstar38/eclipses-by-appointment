@@ -1,6 +1,6 @@
 # Every accepted system in one table
 
-- [`systems-table.pdf`](systems-table.pdf): all 4,310 accepted eclipsing systems (3,291 confirmed, 1,019 probable) in one landscape table, with a first page explaining the columns, the discovery-method categories and the prior-flag columns.
+- [`systems-table.pdf`](systems-table.pdf): all 4,934 accepted eclipsing systems (3,832 confirmed, 1,102 probable) in one landscape table, with a first page explaining the columns, the discovery-method categories and the prior-flag columns.
 - [`systems-table.csv`](systems-table.csv): the same rows with more columns, for parsing. One row per system, keyed by `row_id` (the review ID used everywhere in this repository).
 - [`make_systems_table.py`](make_systems_table.py): regenerates both from the repository (`python3 catalogue/make_systems_table.py`; the PDF needs `reportlab`).
 
@@ -17,3 +17,5 @@ For the [400-field second look](../reviews/2026-12-20-second-look-screen/README.
 For the [long-orbit review](../reviews/2026-12-23-long-appointments/README.md), depth, duration and epoch describe the reference eclipse, which is not always the deeper one. The prior column includes public candidate flags and pipeline signals.
 
 For the [stacked review](../reviews/2026-12-24-stacked-appointments/README.md), depth, duration and epoch describe the reference eclipse, which is not always the deeper one. The prior column includes public candidate flags and pipeline signals.
+
+For the [edge-on orbit review](../reviews/2026-12-25-edge-on-appointments/README.md), the Gaia orbit is astrometric, so it has no K1. Where `eclipse_period_is_gaia_period` in its host table says no, the eclipses belong to another orbit than Gaia's.
