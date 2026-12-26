@@ -387,6 +387,7 @@ In full: [`flares/README.md`](flares/README.md).
 In full: [`xrays/README.md`](xrays/README.md).
 
 - The catalogue's Sun-like pairs shine in X-rays the more the closer they circle: from 1.2 × 10⁻⁴ of all their light at 1–2 d to next to nothing beyond 12 d for stars over 5,500 K, because tides make close stars spin fast and spin makes coronae. *(part solid)*
+- ROSAT, looking thirty years earlier at the other half of the sky, finds the pairs that eROSITA's law of period and temperature picks out: 58 of 1,599 cool dwarf pairs have a source where 54 ± 7 are foretold. *(solid)*
 - No pair on the X-ray sky hides a black hole or neutron star that is feeding: none of 2,599 is brighter in X-rays than a star's own corona can be. *(solid)*
 - The giants that have lost their ringing are the ones that shine in X-rays: 5.3 ± 1.0 × 10³⁰ erg/s on average for 22 silent giants bright enough to have been heard, against 0.20 ± 0.12 for 12 that ring. *(solid)*
 - A87's lobe-filling companion was caught in a flare that climbed for some ten hours: XMM-Newton watched its X-rays rise ninefold through one 17.5-h look in May 2017 and still stand at their highest when it ended. *(part solid)*

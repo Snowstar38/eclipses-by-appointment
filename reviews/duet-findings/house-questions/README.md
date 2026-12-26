@@ -2,7 +2,7 @@
 
 Entries in full; the list of all findings is in [`../README.md`](../README.md). File paths are from `reviews/duet-findings/`.
 
-- The X-ray sky (X-rays): the eRASS1 main catalogue's own fluxes and matches for `xrays/detected.csv`; eRASS1 has no public data for galactic longitudes under 180°, where ROSAT's 2RXS would reach the brightest of the other 2,300 rows.
+- The X-ray sky (X-rays): the eRASS1 main catalogue's own fluxes and matches for `xrays/detected.csv`; ROSAT's exposure in seconds at every row, matched or not, which would turn the absent sources of `xrays/rosat.py` into limits.
 - R4612 (TIC 61344237, Gaia DR3 2950766334789742080, G 12.8; Triples): anyone's photometry on 2027 January 22–23; a few spectra, whose bright line would settle K₃ (24.7 km/s from the eclipses, 20.2 ± 2.4 from Gaia).
 - R4152 (TIC 81613361, Gaia DR3 5516302720496502656, G 13.3; Triples): the ASAS-SN light curve itself (`R4152-asassn.csv`), to go into the three-body search; the full DR4 row of its 87.5-d orbit.
 - The machine-readable tables of the TESS eclipsing-quadruple lists (J/ApJS/259/66, J/MNRAS/527/3995, AJ ae1b8a), matched by TIC against the catalogue (Novelty).
