@@ -1,8 +1,8 @@
 """R4612's bright star on the Hurley tracks: its density from the eclipses, Gaia's G, BP-RP and parallax.  Prints 16, 50 and 84% values.   Run from the repository root:  python3 reviews/duet-findings/triples/r4612_star3.py   (needs old-stars/tracks.py's grid)"""
 import os,sys,numpy as np;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','old-stars'));import tracks as TR,isofit as IF
 I=TR.load();rng=np.random.default_rng(0)
-# star 3 of R4612: density from the eclipses, Gaia light and colour. G 12.764, BP-RP .825, plx 1.674
-rho,srho=.513,.012;G0,C0,plx=12.764464,13.093445-12.26844,1.67447+.03
+# star 3 of R4612: density from the eclipses, Gaia light and colour. G 12.764, BP-RP .825, plx 1.540 (DR4, whose fit has the 116-d wobble in it; DR3 gave 1.674)
+rho,srho=.513,.012;G0,C0,plx=12.764464,13.093445-12.26844,1.5396+.03
 n=400000;M=rng.uniform(.8,1.59,n);age=rng.uniform(.1,13,n);fe=rng.normal(0,.2,n);eb=np.abs(rng.normal(.05,.04,n));q=np.c_[np.log10(.014*10**fe).clip(np.log10(.0001),np.log10(.022)),M,age]
 R,L,T=[10**i(q) for i in I];ok=np.isfinite(R)&np.isfinite(T);l3=rng.normal(.93,.02,n)
 MG=4.74-2.5*np.log10(L)-IF.bc(T);mG=MG+5*np.log10(100/plx)+2.5*np.log10(l3)*1.0+2.7*eb
