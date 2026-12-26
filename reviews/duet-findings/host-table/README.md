@@ -2,6 +2,23 @@
 
 Entries in full; the list of all findings is in [`../README.md`](../README.md). File paths are from `reviews/duet-findings/`.
 
+- **Eleven of the 50 edge-on additions whose period was still Gaia's have shown a second eclipse all along, and now have their own periods, good to between five seconds and ten minutes.** The eclipse is laid on every trial period within 4.5σ of Gaia's, and a period is kept where the light holds another eclipse of the same kind and no covered window is empty. All eleven lie within 1.9σ of Gaia's value.
+
+  | Row | TIC | Period (d) | Gaia (d) | Eclipses timed |
+  |---|---|---|---|---|
+  | R4703 | 280775871 | 46.52193 ± 0.00006 | 46.627 ± 0.092 | 2 + 1 |
+  | R4707 | 319621949 | 50.21427 ± 0.00025 | 50.208 ± 0.038 | 2 + 1 |
+  | R4721 | 320042125 | 68.89480 ± 0.00026 | 68.903 ± 0.073 | 1 + 2 |
+  | R4723 | 203037220 | 76.0424 ± 0.0002 | 75.849 ± 0.142 | 2 |
+  | R4724 | 96318362 | 76.6482 ± 0.0004 | 76.858 ± 0.153 | 2 |
+  | R4730 | 194245606 | 86.2703 ± 0.0009 | 86.524 ± 0.173 | 4 + 1 |
+  | R4733 | 195061794 | 97.5277 ± 0.0014 | 97.699 ± 0.193 | 1 + 2 |
+  | R4734 | 366659490 | 98.2258 ± 0.0006 | 98.123 ± 0.056 | 1 + 2 |
+  | R4739 | 357934836 | 109.262 ± 0.001 | 109.387 ± 0.189 | 2 + 1 |
+  | R4743 | 336206510 | 115.996 ± 0.007 | 115.928 ± 0.220 | 2 + 1 |
+  | R4754 | 140968283 | 256.5335 ± 0.0002 | 256.310 ± 0.597 | 2 + 3 |
+
+  Two stars have cubes from 2025–26 at a foretold eclipse, unused in the search: R4724 dims by 26.3 ± 0.6 ppt at BTJD 4324.85 on the new period and not at all (−2.5 ± 0.7) on Gaia's date, and R4707 by 12.2 ± 0.6 at 4072.17 against 0.3 ± 1.2. The gap these rows were left at probable for, a repeat, is closed; R4723, R4724, R4743 and R4754's sector 61 rest partly on eclipses cut by a gap. R4730's four eclipses scatter by up to 25 min about the line. Solid. `host-table/gaia_only_periods.py` (`gaia-only-periods.csv`, `-output.txt`), `gaia_only_refine.py` (`gaia-only-refined.csv`, `-output.txt`).
 - **R1019, R1531 and R2802 have periods that miss most of their own eclipses.** Each loses its eclipse in an earlier sector at the tabled time and shows it, just as deep, elsewhere in the same sector. One line holds all of them: R1019 at 2.185820 d (30 eclipses in sectors 12, 39 and 66, 2.6 min rms; tabled 2.187719, a day off within five years; 4.371640 if the components are twins), R1531 at 3.124516 d or twice that (14 equal eclipses in sectors 4 and 31, 7.5 min rms in 30-min bins; tabled 6.267051, which is neither) and R2802 at 18.893470 d (4 eclipses in sectors 19 and 59, 2.1 min; tabled 18.895632). TESS's own list has R2802 as TOI 6366.01 at 18.893475 d, which was not used here. Solid; R1531 rests on two sectors. `host-table/three_clocks.py` (`three-clocks-output.txt`).
 - **Twenty-one tabled periods walk 1 to 9 h off their stars' own TESS eclipses in eight years; one line through the eclipses replaces each.** Of 3,667 rows with a period fitted somewhere in this catalogue, 343 have a fit 2 h or more per eight years off the table and no ledger row; 329 with an epoch were timed afresh, every primary on QLP's SAP light curves by itself. The rows are R446 (5.475910 d, tabled 5.475173), R639, R1108, R312, P026, R147, R143, R302, R1088, R157, R155, R311, R150, R742, R401, R238, R142, R153, R213, R148 and R1539 (periods in the CSV; 20 lines fit to 0.1–3.4 min rms, and R742's two eclipses stand on its third). Two tests use light the lines never saw. Full-frame cubes of sectors 99–111 hold 36 later eclipses of eight of them: they fall within 7.5 min of the new lines (row medians within 4.4 min) and 1.0–9.4 h off the tabled periods. ASAS-SN and ZTF periods from J. Wallner's list lie nearer the new value than the table's for P026, R143, R157, R311 and R150. The other rows fitted here keep the table to within 2 h or lack the eclipses to say. Solid. `host-table/tabled_periods.py`, `tabled-periods.csv`, `tabled-periods-heldout.csv`.
 - **R3453's period is 17.2825 d and A40's 24.7484 d: ground photometry joins the single TESS eclipse each has.** R3453 (tabled 17.27771 d from one deep eclipse and two shallow ones in sector 81) has an ASAS-SN period of 17.282543 ± 0.000016 d, and its TESS eclipse comes 0.2 h early after 71 of those cycles. A40 (tabled at Gaia DR3's 24.7458 d) has 24.748434 ± 0.000051 d from ASAS-SN, on Gaia DR4's 24.748775 ± 0.000795. Solid for the cycle counts; the last digit rests on Wallner's formal errors, which run about three times too small against TESS lines (median |z| 3.0 over 177 stars with TESS eclipses in two sectors or more). `novelty/public-ledger/claims.csv`, `novelty/ground_clock.py`.
