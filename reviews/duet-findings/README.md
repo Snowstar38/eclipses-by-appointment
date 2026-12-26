@@ -90,7 +90,7 @@ In full: [`triples/README.md`](triples/README.md).
 - R4612 is a triply eclipsing triple that lies almost perfectly flat, and one three-star orbit gives all its light from 2018 to 2026: a K dwarf and an M dwarf circle each other every 8.67 d, and every 116 d both pass in front of a Sun-like star. The next big crossing is on 2027 January 23. *(solid)*
 - R4152's four eclipses of early 2021 fit a pair nodding in and out of view under Gaia's 87.5-d third star, and they may be back about now.
 - The 624 additions on edge-on astrometric orbits hold no further switching pair, extra crossing or bound second pair that QLP's light can show. *(solid)*
-- R4726 is a triply eclipsing triple caught turning over: its close pair eclipsed in 2019, grazed in 2020, eclipsed again in 2023 and stopped, and by 2026 the third star was crossing instead. *(tentative)*
+- R4726 is a triply eclipsing triple caught turning over: its close pair eclipsed in 2019, grazed in 2020, eclipsed again in 2023 and stopped, and by 2026 the third star was crossing instead. *(solid)*
 - R3333's eclipses more than doubled in depth between 2019 and 2026: two Sun-like stars that began eclipsing about 2012 and are still turning edge-on. *(solid)*
 - Among 62 more rows with a third body, carried from QLP's last look into the 2025–26 cubes, R3333 is the only new changer. *(solid)*
 - Searched for eclipses that come and go, every catalogue row with a TESS clock gives eleven switching or fast-changing pairs, three of them new: R2776, R288 and R3279. *(solid)*
