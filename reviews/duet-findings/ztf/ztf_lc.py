@@ -36,7 +36,7 @@ def partition(ra, dec):
 
 
 def files(k, pix):
-    pre = f'contributed/dr23/lc/hats/ztf_dr23_lc-hats/dataset/Norder={k}/Dir={pix // 10000 * 10000}/Npix={pix}'
+    pre = f'contributed/dr23/lc/hats/ztf_dr23_lc-hats/dataset/Norder={k}/Dir={pix // 10000 * 10000}/Npix={pix}/'
     x = urllib.request.urlopen(BUCKET + '?list-type=2&prefix=' + pre, timeout=60).read().decode()
     return [BUCKET + kk for kk in re.findall(r'<Key>([^<]+\.parquet)</Key>', x)]
 

@@ -2,6 +2,8 @@
 
 Entries in full; the list of all findings is in [`../README.md`](../README.md). File paths are from `reviews/duet-findings/`.
 
+- R2776 (TIC 224292846, Gaia DR3 1572869220533885184, G 12.7; Triples): ASAS-SN's V and g light of 2012–2022 folded on the eclipses of `triples/r2776-past.csv`, where primaries should fall from about 550 ppt (2012–2013) through 440 (2015), 260 (2017) and 190 (2018); SuperWASP, KELT or any survey of 2003–2011, where they should have grown from nothing; DR4's epoch velocities, for the 509-d swing; its DR4 epoch photometry (2014–2020), which should hold deep eclipses.
+- R1296 (TIC 282651115, Gaia DR3 1857736740380530944, G 13.3; Triples): DR4's epoch velocities and astrometry, to settle the weak 759-d orbit; ASAS-SN's depth by year before 2019 and since 2024.
 - A73 (Gaia DR3 2290881958791909248; Triples): its metallicity (DR4 GSP-Spec, LAMOST or any spectrum), which the tracks put near [M/H] −1; ASAS-SN or ZTF light of 2024 January 14.9–15.9 UTC, where the model has the third star 52 ppt deep behind the pair for 19 h, and of 2022 April 30; DR4's whole astrometric orbit row (Thiele–Innes elements, T_p), whose photocentre these masses put at 0.48 mas.
 - R563 (Gaia DR3 2192944949117566976; Triples): ASAS-SN light of 2025 October 6.7–7.2 UTC (31 ppt expected).
 - R3024 (Gaia DR3 1931179650344279552; Planets around both stars): DR4's epoch astrometry; whether any list of circumbinary candidates holds it; a photometer on 2027 October 9–11.

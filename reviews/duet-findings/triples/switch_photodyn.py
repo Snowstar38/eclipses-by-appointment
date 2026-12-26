@@ -1,4 +1,4 @@
-"""The switching or fast-changing pairs R1337, R1857, R776, R755, R1341, R2502, R2916 and R3227 as three stars, with a73_photodyn.py's machinery: every eclipse's time and depth and every season without eclipses, then all the light at once.
+"""The switching or fast-changing pairs R1337, R1857, R776, R755, R1341, R2502, R2916, R3227, R2776 and R1296 as three stars, with a73_photodyn.py's machinery: every eclipse's time and depth and every season without eclipses, then all the light at once.
 Gaia's outer orbit, where there is one, is not used in the fit unless a step says so.
 Steps (search files go to ~/.cache/duet-switch; the results are switch-<row>.json):
   <row> data             QLP light in 30-min bins, sector clocks corrected, slow changes taken off; the eclipses' times and depths; the empty seasons
@@ -20,6 +20,8 @@ ROWS={'R1337':dict(tic=366409032,ra=126.450806,dec=8.481920,P=9.5595,E0=2505.85,
  'R2502':dict(tic=334486349,ra=330.877318,dec=64.113807,P=13.80138,E0=2861.51,sec=.4467,TR=2900.,w=.45,fh=.33,med=3.,K1=(49.9,5.5),MT=.4,EM=(3.,.6,99.),E3=.2,M1=(1.8,.25),R1=(3.1,.5),dmin=.012,quad=False),
  'R2916':dict(tic=409899510,ra=126.926248,dec=-17.161463,P=3.276627,E0=3718.5208,sec=.4998,TR=3700.,w=.12,fh=.12,cov=.55,cube='r2916-cube-lc.npz',gs=.12,MT=3.55,EM=(.4,.4,99.),M1=(1.05,.12),dmin=.006,quad=False),
  'R1692':dict(tic=397355417,ra=70.685208,dec=20.504194,P=42.711,E0=2523.9437,sec=.5045,TR=2900.,w=.5,fh=.35,med=3.,cov=.6,MT=5.1,EM=(.4,.4,99.),dmin=.01,quad=False),
+ 'R1296':dict(tic=282651115,ra=312.21622,dec=27.417571,P=7.88373,E0=2423.26393,sec=.4903,TR=2430.,w=.32,fh=.22,med=3.,cov=.6,MT=3.6,EM=(.5,.5,99.),dmin=.008,quad=False),
+ 'R2776':dict(tic=224292846,ra=184.052864,dec=55.463508,P=10.6939,E0=1856.4548,sec=.628,TR=1900.,w=.32,fh=.2,med=3.,cov=.6,MT=4.25,EM=(.4,.4,99.),dmin=.008,quad=False),
  'R1003':dict(tic=436693263,ra=193.786609,dec=-65.53488,P=2.8787,E0=4079.9782,sec=.1903,TR=4080.,w=.2,fh=.2,MT=6.71,EM=(.4,.4,.4),E3=.2,dmin=.006,gs=.1,quad=False,iso=((.1,.2,.3,.4,.5,.6,.7,.8,1.,1.2),(9.9,8.95,8.35,7.9,7.45,7.0,6.6,6.2,5.5,4.7),(.37,.50,.60,.67,.73,.80,.88,.95,1.1,1.25))),   # iso: masses, TESS-band magnitudes and radii near 15 Myr
  'R3227':dict(tic=24083469,ra=314.061423,dec=-6.764263,P=8.17778,E0=3689.6287,sec=.36906,TR=3500.,w=.2,fh=.2,K1=(40.98,.5),MT=2.0,EM=(.4,.6,99.),E3=.2,M1=(1.95,.2),R1=(1.6,.2),dmin=.0025,quad=False),
  'R1341':dict(tic=376686809,ra=340.687564,dec=71.735643,P=4.02963,E0=2724.246,sec=.456,TR=2900.,w=.36,fh=.16,MT=1.6,EM=(3.,.5,99.),E3=.2,M1=(1.5,.2),R1=(2.5,.5),dmin=.004,quad=True)}
@@ -69,12 +71,14 @@ START={'R1337':dict(M=(.55,.52),R=(.55,.53,.75),m3=(.1,1.2),h1=.21,k1=(-.1,.1),L
  'R2502':dict(M=(1.8,1.45),R=(3.1,1.6,.9),m3=(.2,1.4),h1=-.08,k1=(.09,.15),LM=(.18,.33)),
  'R2916':dict(M=(1.05,1.),R=(1.1,1.05,.5),m3=(.3,1.3),any=True,h1=0.,k1=(-.03,.03),LM=(.46,.02)),
  'R1692':dict(M=(.78,.76),R=(.75,.73,.4),m3=(.2,.8),any=True,h1=.007,k1=(-.1,.1),LM=(.44,.02)),
+ 'R1296':dict(M=(1.12,.68),R=(1.2,.66,.4),m3=(.08,1.),any=True,h1=-.015,k1=(-.15,.15),LM=(.06,.02)),
+ 'R2776':dict(M=(.98,.65),R=(1.,.63,.45),m3=(.2,.9),any=True,h1=.2,k1=(-.25,.25),LM=(.12,.02)),
  'R1003':dict(M=(.45,.38),R=(.70,.65,.65),m3=(.1,.9),any=True,h1=.488,k1=(-.25,.25),LM=(.28,.35)),
  'R3227':dict(M=(1.95,.65),R=(1.6,.63,.6),m3=(.4,1.),any=True,h1=.206,k1=(-.1,.1),LM=(.01,.01)),
  'R1341':dict(M=(1.5,.75),R=(2.3,.78,.6),m3=(.2,1.4),h1=.08,k1=(-.08,.05),LM=(.017,.45))}
 CUT=float(os.environ.get('CUT',9e9))   # leave out every eclipse after this BTJD
 SINCE=float(os.environ.get('SINCE',0))   # leave out everything before this BTJD (searches only)
-BAD={'R2502':((1791.,1792.2),(1799.19,1799.21),(1812.,1813.)),'R1341':((2003.,2003.5),(2724.2,2724.7),(2889.1,2889.8),(2903.1,2903.7)),'R755':((2255.,2256.6),),'R3227':((2817.4,2817.8),),'R1337':((2228.,2229.2),(2247.5,2248.5),(2565.9,2567.3)),'R776':((1569.,1571.3),(1578.9,1586.),(1596.,1600.1),(1610.5,1614.6),(2280.,2282.),(2293.5,2295.),(2307.,2309.),(2312.9,2313.2),(3774.,3776.))}
+BAD={'R1296':((1709.2,1710.3),(1736.8,1738.),(2816.9,2818.),(2821.,2821.7)),'R2776':((1899.,1900.),),'R2502':((1791.,1792.2),(1799.19,1799.21),(1812.,1813.)),'R1341':((2003.,2003.5),(2724.2,2724.7),(2889.1,2889.8),(2903.1,2903.7)),'R755':((2255.,2256.6),),'R3227':((2817.4,2817.8),),'R1337':((2228.,2229.2),(2247.5,2248.5),(2565.9,2567.3)),'R776':((1569.,1571.3),(1578.9,1586.),(1596.,1600.1),(1610.5,1614.6),(2280.,2282.),(2293.5,2295.),(2307.,2309.),(2312.9,2313.2),(3774.,3776.))}
 def setup(r):
     """Row r's events, bounds and scales; the parameters are a73_photodyn's 19 and q, a slow change of the clock (min/yr^2)."""
     global EV,LO,HI,XS,C,ROW,FWD,BACK,HH
@@ -93,6 +97,8 @@ G3={'R1857':dict(P=259.12,Tp=936.875-120.403,e=.1706,w=221.82,i=84.563,sP=1.5,se
  'R776':dict(P=58.99,Tp=936.875-5.479,e=.2822,w=149.07,i=85.97,sP=.15,se=.013,sw=3.3,si=9.2,sT=.7,a0=.1323/.9016,sa=.028,K=38.5),
  'R2916':dict(P=124.52,Tp=936.875-6.670,e=0.418,w=54.22,i=107.97,sP=.3,se=.15,sw=16.,si=5.2,sT=5.3,a0=.122,sa=.0145),
  'R1692':dict(P=1581.44,Tp=936.875+363.07,e=.3179,w=30.72,i=64.617,sP=22.4,se=.03,sw=5.1,si=.7,sT=16.,a0=2.67037/4.05555,sa=.01),
+ 'R1296':dict(P=758.8,Tp=936.875-102.870,e=.4707,w=60.36,i=110.77,sP=16.8,se=.24,sw=20.,si=6.1,sT=39.,a0=.1211/1.3606,sa=.018),
+ 'R2776':dict(P=509.184,Tp=936.875-190.224,e=.155,w=53.24,i=85.302,sP=.94,se=.031,sw=10.,si=.6,sT=13.9,a0=.93042/2.54734,sa=.006),
  'R1003':dict(P=205.591,Tp=936.875-76.331,e=.483,w=97.80,i=65.965,sP=.3,se=.037,sw=4.1,si=1.4,sT=2.4,a0=.80306/8.96839,sa=.003),
  'R3227':dict(P=786.27,Tp=980.59,e=.3693,w=81.16,i=83.28,sP=8.,se=.05,sw=10.,si=2.,sT=20.,a0=.41849,sa=.02),
  'R755':dict(P=290.73,Tp=936.875+125.567,e=.0877,w=209.43,i=69.45,sP=2.,se=.08,sw=53.,si=2.6,sT=10.,a0=.5246/2.3519,sa=.012)}   # Gaia DR4's Orbital solutions (periastron counted from J2017.5)
@@ -238,7 +244,7 @@ def tilt(x):
 def seasons(x,t0,t1,tol=1.):
     """Conjunctions of the pair between two BTJDs: kind (star in front), time, impact over R1 + R2, model depth."""
     global FWD,BACK
-    f,b=FWD,BACK;FWD,BACK=max(t1-A.T0R,0)+20,max(A.T0R-t0,0)+20;K=tracks(x);FWD,BACK=f,b;O=[];L=[1-x[17]-x[18],x[17]];R=x[14:16];t=t0;last=-9
+    f,b=FWD,BACK;FWD,BACK=max(t1-A.T0R,0)+20,max(A.T0R-t0,0)+20;K=tracks(x);FWD,BACK=f,b;O=[];L=[1-x[17]-x[18],x[17]];R=x[14:16];t=t0;last=-1e9
     while t<t1:
         tc,s,k=A.meet(t,A.T0R,*K,HH)
         for _ in range(8):   # meet() moves 5.4 d at most: go on until it has arrived
