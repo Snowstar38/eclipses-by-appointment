@@ -37,3 +37,5 @@ print('\nparallax of the star against its companion: median relative difference,
 for kd in ['row','control']:
     for lo,hi in [(0,1.4),(1.4,3),(3,50)]:
         h=k[(k.kind==kd)&(k.ruwe>lo)&(k.ruwe<=hi)]; z=(h.parallax-h.parallax2)/np.hypot(h.parallax_error,h.parallax_error2); print(f'  {kd} RUWE {lo}-{hi}: {len(h)}, {((h.parallax-h.parallax2)/h.parallax2).median():+.4f}, {1.4826*(z-z.median()).abs().median():.2f}')
+for d in (2,1):
+    q=p[(p.kind=='row')&(p.crowd<=3)&(p.parallax>d)]; a=((q.s_au>1e3)&(q.s_au<3e4)).sum(); o=((q.s_au>5e4)&(q.s_au<1e5)).sum(); print(f'parallax over {d}: {a} companions at 1,000-30,000 au, {o} at 50,000-100,000 au: at most {o*(9e8-1e6)/(1e10-2.5e9):.0f} strangers')
