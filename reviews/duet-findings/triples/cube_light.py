@@ -1,6 +1,7 @@
 """One star's light in sectors that exist only as full-frame-image cubes, in 30-min bins, appended to nothing: writes <row>-cube-light.csv (sector, btjd, flux).
 13 x 13 cutouts at the cube's own WCS position (tess-point where a cube has none), aperture radius 1.6 px, background the median of pixels 4 px or more away, quality 0, frames beside gaps dropped.
-Run from the repository root:  python3 reviews/duet-findings/triples/cube_light.py R288 97,105,106,108      (needs network, tess-point)"""
+Run from the repository root:  python3 reviews/duet-findings/triples/cube_light.py R288 97,105,106,108      (needs network, tess-point)
+With NPZ=1 it writes <row>-cube-lc.npz instead, switch_photodyn.py's input for a row fitted on cubes (R3333)."""
 import os,sys,numpy as np,pandas as pd
 from concurrent.futures import ThreadPoolExecutor
 H=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[os.path.join(H,'..','ffi-pixels'),os.path.join(H,'..','novelty')]
@@ -18,5 +19,6 @@ def one(a):
 if __name__=='__main__':
     c=pd.read_csv('catalogue/systems-table.csv',low_memory=False).set_index('row_id').loc[sys.argv[1]];J=[(sys.argv[1],int(c.tic),float(c.ra_deg),float(c.dec_deg),int(s)) for s in sys.argv[2].split(',')]
     with ThreadPoolExecutor(4) as p: R=[r for r in p.map(one,J) if r]
+    if os.environ.get('NPZ'): np.savez_compressed(os.path.join(H,sys.argv[1].lower()+'-cube-lc.npz'),**{f's{s}':np.array([t,y],float) for s,t,y in R});sys.exit()
     with open(os.path.join(H,sys.argv[1].lower()+'-cube-light.csv'),'w') as f:
         f.write('sector,btjd,flux\n');[f.write(f'{s},{a:.5f},{b:.6f}\n') for s,t,y in R for a,b in zip(t,y)]
