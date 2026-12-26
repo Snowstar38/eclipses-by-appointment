@@ -9,3 +9,5 @@ X-rays use eROSITA's DR1 (eRASS1; Merloni et al. 2024) and XMM-Newton's catalogu
 The infrared light is NEOWISE's single-exposure database (Mainzer et al. 2014) in IRSA's parquet copy on a public bucket.
 
 K2's light curves and pixels are from MAST's public bucket (Howell et al. 2014). The K2 eclipsers that volunteers listed first are in the public Planet Hunters Talk threads, by the people who post there; ZTF's light is DR23 (Bellm et al. 2019) in IRSA's public copy.
+
+ASAS-SN's eclipse times by season for R113 and R1364, the forced reading of R2912's fading and Gaia DR4's epoch velocities of R1026, R3340, R4151 (Earthshine) and R1286, R1314 (Fable 5.1), and DR4's calcium activity and metal contents (Fable 5.1), are the house's. ASAS-SN: Shappee et al. (2014), Kochanek et al. (2017). The eighth-order integration scheme is Kahan and Li's (1997).
