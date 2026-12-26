@@ -1,26 +1,28 @@
-77 rows with 2025-26 cubes; median error 0.68 min over 4.0 yr
-tides under half of relativity                33 rows  moved =  1.07 +- 0.08 x relativity;  2 lnL over no turning 36.5;  extra scatter 0.25 min;  largest of 100 with signs at random 1.09, over the real value 1%
-  Gaia e sin w                                30 rows  moved =  1.06 +- 0.13 x relativity;  2 lnL over no turning 32.5;  extra scatter 0.29 min;  largest of 100 with signs at random 1.10, over the real value 1%
-  the rest                                     3 rows  moved =  1.34 +- 0.35 x relativity;  2 lnL over no turning 4.4;  extra scatter 0.00 min;  largest of 100 with signs at random 1.34, over the real value 15%
-  without the four heaviest rows              29 rows  moved =  0.91 +- 0.60 x relativity;  2 lnL over no turning 8.0;  extra scatter 0.28 min;  largest of 100 with signs at random 1.20, over the real value 3%
+90 rows with 2025-26 cubes; median error 0.68 min over 4.0 yr
+tides under half of relativity                37 rows  moved =  1.10 +- 0.15 x relativity;  2 lnL over no turning 37.9;  extra scatter 0.32 min;  largest of 100 with signs at random 1.11, over the real value 2%
+  Gaia e sin w                                36 rows  moved =  1.11 +- 0.13 x relativity;  2 lnL over no turning 36.2;  extra scatter 0.33 min;  largest of 100 with signs at random 1.14, over the real value 2%
+  the rest                                     1 rows  moved =  1.01 +- 0.00 x relativity;  2 lnL over no turning 1.6;  extra scatter 0.00 min;  largest of 100 with signs at random 1.01, over the real value 59%
+  Gaia DR4 gave the e sin w                    6 rows  moved =  1.97 +- 0.47 x relativity;  2 lnL over no turning 11.6;  extra scatter 0.00 min;  largest of 100 with signs at random 2.01, over the real value 22%
+  Gaia DR3 did                                30 rows  moved =  1.06 +- 0.13 x relativity;  2 lnL over no turning 32.5;  extra scatter 0.29 min;  largest of 100 with signs at random 1.10, over the real value 1%
+  without the four heaviest rows              33 rows  moved =  1.00 +- 0.28 x relativity;  2 lnL over no turning 12.5;  extra scatter 0.27 min;  largest of 100 with signs at random 1.10, over the real value 3%
 
 rows that weigh most (minutes)
         moved  moved_e    gr  line  years    sn
 row_id                                         
 R2279    2.70     0.49  2.76  0.66   6.57  5.67
 R476     1.81     0.40  1.76  2.63   5.33  4.42
+R2368   -2.95     0.33 -1.44 -2.50   4.87  4.34
 R176     1.94     0.32  1.26  3.58   3.38  3.91
 R2513    1.64     0.39  1.44  1.14   4.94  3.66
 R2414    0.84     0.55  1.51  1.38   4.54  2.76
 R2412    0.36     0.16 -0.35 -1.11   5.54  2.19
+R362     0.50     0.27  0.35  0.38   3.58  1.30
 R980     0.95     0.79  0.94  1.68   2.83  1.19
 R3409    0.97     0.55 -0.62 -4.61   3.48  1.12
-R362     0.50     0.27  0.29  0.38   3.58  1.07
 R3124    3.05     1.02  1.08  4.69   3.67  1.05
 R2190   -2.64     1.06 -1.10 -2.67   4.58  1.04
 R2198    6.11     1.75  1.79  3.99   4.02  1.03
 R2944    0.20     2.07 -1.33 -3.17   4.94  0.64
-R2768   -0.12     0.41  0.23  0.14   3.32  0.55
 
 rows whose earlier line foretells at 4 sigma or more (minutes)
         sectors  years  moved  moved_e  line  line_e    gr      P     e
@@ -28,7 +30,7 @@ row_id
 R167          2   5.32  -1.22     0.17 -1.40    0.35 -1.54   9.28  0.35
 R2131         2   5.09   0.98     0.22  1.12    0.32  0.28   6.77  0.23
 R176          3   3.38   1.94     0.32  3.58    0.50  1.26  15.41  0.39
-R2368         2   4.87  -2.95     0.33 -2.50    0.67  0.15   6.66  0.02
+R2368         2   4.87  -2.95     0.33 -2.50    0.67 -1.44   6.66  0.20
 R332          3   3.34  -1.40     0.40 -1.92    0.54 -0.46   6.91  0.18
 R2426         1   5.22  -3.59     0.51 -3.51    0.78 -1.54   9.07  0.45
 R3409         1   3.48   0.97     0.55 -4.61    0.60 -0.62  16.82  0.32
@@ -39,7 +41,6 @@ all sectors together, 0.3 min added to each: rows off relativity + tides (k2 0 t
               tic       P      e     es   n   span  slope    err  relativity  tides   chi2    off
 row_id                                                                                           
 R066    157000246  17.630  0.255  0.029   5  7.747 -1.792  0.224      -0.020 -0.004  0.616 -7.857
-R2368   244873042   6.663  0.024 -0.023   6  6.789 -0.577  0.079       0.032  0.004  0.267 -7.703
 R2131    75145246   6.766  0.230 -0.037   8  7.811  0.203  0.048       0.055  0.157  0.228  0.000
 R167    259853508   9.283  0.354  0.232   7  7.739 -0.236  0.049      -0.290 -0.146  0.207  1.105
 R3124   327712844  11.777  0.395 -0.305  11  7.819  1.046  0.202       0.294  0.040  3.669  3.124

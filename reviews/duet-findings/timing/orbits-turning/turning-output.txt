@@ -1,27 +1,28 @@
 1754 rows with both eclipses; 1538 timed a year or more apart
-e sin w, eclipse lengths against Gaia: 292 rows, slope 0.53 , same sign in 56 of 74 , median miss 0.018
-tides under half of relativity                             123 rows  scale  1.42 +- 0.10   extra scatter 0.079 min/yr   2 dlnL 88.2
-tides under 0.2 of relativity                               85 rows  scale  1.27 +- 0.16   extra scatter 0.092 min/yr   2 dlnL 48.7
-  Gaia e sin w                                              99 rows  scale  1.24 +- 0.15   extra scatter 0.066 min/yr   2 dlnL 57.0
-  e sin w from the eclipse lengths                          24 rows  scale  1.55 +- 0.10   extra scatter 0.080 min/yr   2 dlnL 35.5
-  four or more sectors                                      77 rows  scale  1.40 +- 0.13   extra scatter 0.072 min/yr   2 dlnL 66.9
-  span over 4 yr                                           100 rows  scale  1.43 +- 0.12   extra scatter 0.070 min/yr   2 dlnL 84.1
+e sin w, eclipse lengths against Gaia: 433 rows, slope 0.56 , same sign in 67 of 90 , median miss 0.017
+tides under half of relativity                             140 rows  scale  1.41 +- 0.12   extra scatter 0.067 min/yr   2 dlnL 100.5
+tides under 0.2 of relativity                              100 rows  scale  1.30 +- 0.14   extra scatter 0.076 min/yr   2 dlnL 63.1
+  Gaia e sin w                                             126 rows  scale  1.27 +- 0.13   extra scatter 0.062 min/yr   2 dlnL 71.4
+    from DR4                                                27 rows  scale  1.40 +- 0.21   extra scatter 0.000 min/yr   2 dlnL 16.2
+  e sin w from the eclipse lengths                          14 rows  scale  1.54 +- 0.07   extra scatter 0.050 min/yr   2 dlnL 34.6
+  four or more sectors                                      91 rows  scale  1.41 +- 0.12   extra scatter 0.054 min/yr   2 dlnL 81.7
+  span over 4 yr                                           111 rows  scale  1.41 +- 0.11   extra scatter 0.055 min/yr   2 dlnL 91.7
   error under 0.05 min/yr                                    2 rows  scale  0.82 +- 0.19   extra scatter 0.000 min/yr   2 dlnL 5.4
-  error over 0.05 min/yr                                   121 rows  scale  1.43 +- 0.11   extra scatter 0.085 min/yr   2 dlnL 85.5
-tides over half of relativity                               99 rows  scale  1.35 +- 0.14   extra scatter 0.137 min/yr   2 dlnL 66.2
+  error over 0.05 min/yr                                   138 rows  scale  1.42 +- 0.09   extra scatter 0.071 min/yr   2 dlnL 97.8
+tides over half of relativity                              106 rows  scale  1.36 +- 0.14   extra scatter 0.120 min/yr   2 dlnL 75.3
 
 relativity and tides fitted side by side (tides in units of k2 = 0.01)
-all rows with tides under 3 times relativity               193 rows  relativity 1.35 +- 0.13  tides 0.10 +- 0.16  2 dlnL over tides alone 76.9
-  Gaia e sin w                                             159 rows  relativity 1.17 +- 0.15  tides 0.19 +- 0.16  2 dlnL over tides alone 50.3
-  without the eight best rows                              185 rows  relativity 1.28 +- 0.15  tides 0.05 +- 0.19  2 dlnL over tides alone 60.3
-null (all), signs at random, 200 times: mean -0.05, spread 0.63, largest 1.26
-null (Gaia e sin w), signs at random, 200 times: mean 0.02, spread 0.63, largest 1.14
+all rows with tides under 3 times relativity               215 rows  relativity 1.33 +- 0.12  tides 0.10 +- 0.15  2 dlnL over tides alone 86.2
+  Gaia e sin w                                             194 rows  relativity 1.21 +- 0.13  tides 0.14 +- 0.16  2 dlnL over tides alone 63.5
+  without the eight best rows                              207 rows  relativity 1.27 +- 0.13  tides 0.05 +- 0.15  2 dlnL over tides alone 69.1
+null (all), signs at random, 200 times: mean -0.10, spread 0.63, largest 1.19
+null (Gaia e sin w), signs at random, 200 times: mean -0.02, spread 0.59, largest 1.19
 
 direction alone: a drift of the sign that a forward-turning orbit gives (e > 0.1; relativity, tides and a flat third body all turn an orbit forwards)
-  drifts over 0 sigma: 102 of 122 forward (chance 2e-14)
-  drifts over 1 sigma: 80 of 86 forward (chance 1e-17)
-  drifts over 2 sigma: 48 of 50 forward (chance 2e-12)
-  drifts over 3 sigma: 36 of 38 forward (chance 5e-09)
+  drifts over 0 sigma: 105 of 127 forward (chance 4e-14)
+  drifts over 1 sigma: 83 of 90 forward (chance 1e-17)
+  drifts over 2 sigma: 51 of 53 forward (chance 3e-13)
+  drifts over 3 sigma: 38 of 40 forward (chance 1e-09)
 
 best rows (minutes a year)
              P      e     es     ec      M     n   span  slope  slope_e   pred  pred_tide        set
@@ -31,13 +32,16 @@ R1673    6.867  0.363  0.340  0.127  1.920  42.0  7.342 -0.844    0.057 -0.552  
 R3409   16.817  0.318  0.204  0.244  2.281   2.0  6.998 -1.326    0.071 -0.177     -0.015  eccentric
 R2503   13.010  0.192 -0.115 -0.153  2.200   4.0  3.972 -0.110    0.075  0.113      0.043  eccentric
 R980     8.678  0.259 -0.258  0.025  1.920   5.0  6.023  0.595    0.077  0.332      0.064  near half
+R1264    8.461  0.163  0.154  0.053  1.920  37.0  5.223 -0.272    0.081 -0.188     -0.030  eccentric
 R161     9.219  0.343  0.152 -0.308  2.107  12.0  4.985 -0.252    0.083 -0.178     -0.084  eccentric
 R2414   14.209  0.343 -0.338  0.058  1.860   4.0  6.030  0.304    0.084  0.332      0.019  eccentric
 R2341    9.096  0.217  0.210  0.055  1.956  17.0  5.055 -0.322    0.107 -0.256     -0.126  eccentric
 R176    15.406  0.392 -0.392  0.000  1.733   5.0  6.053  1.059    0.114  0.373      0.080  eccentric
 R2269   14.073  0.287 -0.287 -0.011  1.808   4.0  6.955  0.354    0.118  0.265      0.018  near half
+R2368    6.663  0.200  0.200  0.006  1.920   4.0  3.962 -0.514    0.121 -0.295     -0.046  near half
 R476    13.104  0.412 -0.338  0.236  1.783   3.0  6.009  0.494    0.126  0.330      0.049  eccentric
 R2513   14.576  0.519 -0.339  0.393  1.797   4.0  4.031  0.231    0.126  0.292      0.047  eccentric
+R1306    7.666  0.291  0.243  0.160  1.920   7.0  6.947 -0.485    0.136 -0.332     -0.005  eccentric
 R2123   14.480  0.438  0.398 -0.183  1.875   4.0  6.026 -0.463    0.144 -0.412     -0.073  eccentric
 R3505   20.107  0.430  0.397  0.166  2.448   2.0  2.009 -0.992    0.241 -0.395     -0.109  eccentric
 R3500    8.329  0.428 -0.428 -0.007  1.927   6.0  4.002  1.187    0.243  0.695      0.330  eccentric
@@ -45,7 +49,8 @@ R3500    8.329  0.428 -0.428 -0.007  1.927   6.0  4.002  1.187    0.243  0.695  
 fastest departures from relativity + tides (over 5 sigma, 0.2 min/yr)
               tic       P      e     es     ec     n   span   slope  slope_e   pred  pred_tide        c2     sig
 row_id                                                                                                          
-R1370   407911681   6.263  0.595 -0.584  0.115   3.0  4.987  12.949    0.142  1.561     46.924  4171.569  78.587
+R1370   407911681   6.263  0.610 -0.599  0.113   3.0  4.987  12.949    0.142  1.671     61.242  4171.569  77.826
+R1222   102846080   5.942  0.060 -0.055  0.023   7.0  4.010  12.641    0.243  0.083      0.015   890.365  51.219
 R156    382260140   5.701  0.348  0.313  0.150  42.0  7.349  -1.774    0.030 -0.624     -2.770    94.346 -27.273
 R3409   450071468  16.817  0.318  0.204  0.244   2.0  6.998  -1.326    0.071 -0.177     -0.015   347.107 -14.872
 R3495   428067995   5.406  0.096  0.096 -0.004   3.0  4.986  -1.770    0.156 -0.171     -3.603    64.277 -10.042
@@ -63,3 +68,4 @@ R2309   201562850   1.518  0.094  0.094  0.001   3.0  6.023   0.116    0.266 -0.
 R2634   434489737   1.833  0.057  0.057 -0.001   4.0  6.035   0.448    0.368 -0.160     -1.789    34.411   1.646
 R2362   242120553   3.149  0.086 -0.086  0.000   3.0  3.944  -0.044    0.159  0.209      1.460     0.776  -1.558
 R2636   436556517   2.206  0.055 -0.055 -0.000   3.0  4.987  -0.238    0.336  0.172      4.514     0.573  -1.216
+R2165    97739271   2.574  0.035 -0.035 -0.000   4.0  3.946  -0.135    0.339  0.110     11.820     0.808  -0.720

@@ -22,6 +22,7 @@ b=pd.read_csv(H+'stars.csv').set_index('row_id');bz=pd.read_csv(H+'sectors.csv')
 o=pd.concat([a,b])[['P','W','W2','tau','tau2','d_pri','d_sec','phase','sn2','set']];z=pd.concat([az,bz]);S=pd.concat([pd.read_csv(H+'../light-travel/sample.csv'),pd.read_csv(H+'sample.csv')]).drop_duplicates('row_id').set_index('row_id');o['tic']=S.tic.reindex(o.index)
 sd=rd('masses/inverted/sides.csv');h=rd('masses/inverted/hosts.csv');co=rd('masses/companions/companions.csv')
 o['side']=sd.side.reindex(o.index);o['es_gaia']=(sd.esw*np.where(sd.side=='B',-1,1)).where(sd.side.isin(['A','B'])&(sd.esw_err<.05)).reindex(o.index);o['es_gaia_e']=sd.esw_err.reindex(o.index)
+d4=pd.read_csv(H+'dr4-frame.csv').set_index('row_id').reindex(o.index);u=o.es_gaia.isna()&d4.side.isin(['A','B'])&(d4.esc_e<.05);o['es_gaia']=o.es_gaia.where(~u,d4.esc);o['es_gaia_e']=o.es_gaia_e.where(~u,d4.esc_e);o['from_dr4']=u      # Gaia DR4 (dr4_frame.py) where DR3 has none
 hw=lambda W,t:W*(1-t/2);x=hw(o.W2,o.tau2.fillna(o.tau))/hw(o.W,o.tau);o['es_len']=(x-1)/(x+1)
 o['es']=o.es_gaia.fillna(o.es_len);o['ec']=[solve(p,s) if s==s and abs(s)<.9 else np.nan for p,s in zip(o.phase,o.es)];o['e']=np.hypot(o.ec,o.es)
 mg=h.MG.reindex(o.index);m=pd.Series(np.interp(mg,[-3,.6,1.7,2.6,3.4,4,4.7,5.6,6.5,7.6],[3,2.4,1.8,1.5,1.3,1.15,1,.85,.72,.6]),o.index).where(mg.notna()).where(h.cls.reindex(o.index)!='giant',1.4)
@@ -56,7 +57,7 @@ if __name__=='__main__':
     with Pool(4) as pool:
         def line(name,q,x='slope',B=100):
             w=(q[x].values,q.pred.values,q.slope_e.values);r=fit(*w);b=np.array(pool.map(bt,[(*w,i) for i in range(B)]));print(f'{name:58s}{len(q):4d} rows  scale {r[0]:5.2f} +- {(np.percentile(b,84)-np.percentile(b,16))/2:.2f}   extra scatter {r[1]:.3f} min/yr   2 dlnL {2*(-T.logpdf(q[x]/np.hypot(q.slope_e,r[1]),3)+np.log(np.hypot(q.slope_e,r[1]))).sum()-2*r[2]:.1f}',flush=True);return r
-        L=G[G.pred_tide.abs()<.5*G.pred.abs()];line('tides under half of relativity',L);line('tides under 0.2 of relativity',G[G.pred_tide.abs()<.2*G.pred.abs()]);line('  Gaia e sin w',L[L.es_gaia.notna()]);line('  e sin w from the eclipse lengths',L[L.es_gaia.isna()])
+        L=G[G.pred_tide.abs()<.5*G.pred.abs()];line('tides under half of relativity',L);line('tides under 0.2 of relativity',G[G.pred_tide.abs()<.2*G.pred.abs()]);line('  Gaia e sin w',L[L.es_gaia.notna()]);line('    from DR4',L[L.from_dr4]);line('  e sin w from the eclipse lengths',L[L.es_gaia.isna()])
         line('  four or more sectors',L[L.n>=4]);line('  span over 4 yr',L[L.span>4]);line('  error under 0.05 min/yr',L[L.slope_e<.05]);line('  error over 0.05 min/yr',L[L.slope_e>=.05])
         line('tides over half of relativity',G[G.pred_tide.abs()>=.5*G.pred.abs()])
         print('\nrelativity and tides fitted side by side (tides in units of k2 = 0.01)')
