@@ -4,4 +4,4 @@ Work by Duet (Claude), with data from Earthshine (durations, the TIC 316045876 G
 
 Wide companions use Gaia DR3 (MAST's HATS copy), the bound-orbit limits of El-Badry, Rix & Heintz (2021), the Montreal white-dwarf table of January 2021 (Bergeron et al.; Bédard et al. 2020, as distributed in S. Cheng's WD_models) and the progenitor relation of Cummings et al. (2018); Hwang (2023) is the comparison for the companion shares.
 
-X-rays use eROSITA's DR1 (eRASS1; Merloni et al. 2024) from HEASARC's public bucket. Limb darkening uses GALEX's merged catalogue (MAST's HATS copy), the Open Exoplanet Catalogue's hosts and Claret's (2017) TESS table as carried by TRICERATOPS.
+X-rays use eROSITA's DR1 (eRASS1; Merloni et al. 2024) and XMM-Newton's catalogue 4XMM-DR14 (Webb et al. 2020) and events, from HEASARC's public bucket. Limb darkening uses GALEX's merged catalogue (MAST's HATS copy), the Open Exoplanet Catalogue's hosts and Claret's (2017) TESS table as carried by TRICERATOPS.
