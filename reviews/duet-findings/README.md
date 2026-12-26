@@ -87,6 +87,9 @@ In full: [`triples/README.md`](triples/README.md).
 - R288's eclipses have switched on: TESS finds none in 2018 or 2020, 13 ppt in 2025 and more in 2026, as a pair tilting into view at 0.12° a year would show. *(solid)*
 - R3279's eclipses have been growing out of nothing since TESS first looked, and Gaia DR4's 654-d third star can turn the pair that fast. *(solid)*
 - R4162's eclipses faded out in a year and should be back since the first half of 2026: a flat triple whose 6° tilt is enough to switch its close pair off for six years at a time. *(solid)*
+- R4612 is a triply eclipsing triple that lies almost perfectly flat, and one three-star orbit gives all its light from 2018 to 2026: a K dwarf and an M dwarf circle each other every 8.67 d, and every 116 d both pass in front of a Sun-like star. The next big crossing is on 2027 January 23. *(solid)*
+- R4152's four eclipses of early 2021 fit a pair nodding in and out of view under Gaia's 87.5-d third star, and they may be back about now.
+- The 624 additions on edge-on astrometric orbits hold no further switching pair, extra crossing or bound second pair that QLP's light can show. *(solid)*
 - R4726 is a triply eclipsing triple caught turning over: its close pair eclipsed in 2019, grazed in 2020, eclipsed again in 2023 and stopped, and by 2026 the third star was crossing instead. *(tentative)*
 - R3333's eclipses more than doubled in depth between 2019 and 2026: two Sun-like stars that began eclipsing about 2012 and are still turning edge-on. *(solid)*
 - Among 62 more rows with a third body, carried from QLP's last look into the 2025–26 cubes, R3333 is the only new changer. *(solid)*
@@ -235,6 +238,7 @@ In full: [`gaia-geometry/README.md`](gaia-geometry/README.md).
 
 In full: [`yield/README.md`](yield/README.md).
 
+- Twenty stars left out of the catalogue because their eclipse was seen once do eclipse again, in light already on disk: the repeats fell outside the windows Gaia's period error allows for. *(solid)*
 - Nine stars the reviews set aside or missed are eclipsing binaries: ASAS-SN and ZTF give the period, and TESS's full-frame images hold the eclipses on that clock. *(solid)*
 - Against an outside list made without TESS, the main appointment search and its reviews miss an eclipsing binary only where TESS's light curves do. *(solid)*
 - One star of the main appointment search brightens at Gaia's conjunction instead of dimming: TIC 382044802 is a self-lensing white-dwarf binary, 21.7 d, and a dip search passes it by. *(solid)*
@@ -447,6 +451,7 @@ In full: [`gaia-errors/README.md`](gaia-errors/README.md).
 
 In full: [`host-table/README.md`](host-table/README.md).
 
+- Eleven of the 50 edge-on additions whose period was still Gaia's have shown a second eclipse all along, and now have their own periods, good to between five seconds and ten minutes. *(solid)*
 - R1019, R1531 and R2802 have periods that miss most of their own eclipses. *(solid)*
 - Twenty-one tabled periods walk 1 to 9 h off their stars' own TESS eclipses in eight years; one line through the eclipses replaces each. *(solid)*
 - R3453's period is 17.2825 d and A40's 24.7484 d: ground photometry joins the single TESS eclipse each has. *(solid)*
@@ -517,6 +522,7 @@ In full: [`ffi-pixels/README.md`](ffi-pixels/README.md).
 
 In full: [`novelty/README.md`](novelty/README.md).
 
+- Three of the December 25 additions are triply eclipsing triples already published in journals: R4436, R4713 and R4144. *(solid)*
 - 170 rows (141 confirmed, 29 probable), all added since December 13, had their eclipses claimed in public before they entered the catalogue, 60 of them listed here as having no earlier candidate. *(solid)*
 - ASAS-SN and ZTF show the eclipses of 169 rows the catalogue had first, 13 of them probable, at the catalogue's period. *(solid)*
 - 49 accepted systems are in Chopard-Vilhem's public September list *(solid)*
