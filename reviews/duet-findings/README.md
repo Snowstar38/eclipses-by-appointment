@@ -283,7 +283,9 @@ In full: [`yield/README.md`](yield/README.md).
 In full: [`timing/README.md`](timing/README.md).
 
 - The catalogue's eccentric orbits turn forwards, as general relativity says they must: 48 of the 50 whose drift is seen at 2σ, and together at 1.24 ± 0.16 of Einstein's rate before tides are counted. *(solid)*
-- R176's orbit turns nearly three times faster than relativity and tides allow, steadily over six years, as a small third body would make it. *(tentative)*
+- R2368's second eclipse drifts against its first seventeen times faster than relativity allows, while the first keeps time to six seconds: if its orbit is turning, what turns it is light and close, no more than a brown dwarf. *(solid)*
+- Eight more rows have third bodies that no entry here had: both their eclipses leave the clock together, and Gaia's proper motions walk in four of the five it can test. *(solid)*
+- R3168's orbit goes round once in roughly 600 to 1,000 years. *(solid)*
 - The catalogue's second eclipses run late by the time light takes to cross the orbit: over 514 pairs the delay is 1.04 ± 0.08 of the 6–28 s that the orbits' sizes and mass ratios predict. *(solid)*
 - With light's delay taken off, seven in ten of these near-circular orbits are round to better than one part in ten thousand in e cos ω, and the rest spread evenly over the decades above, more of them at longer periods.
 - Seven systems no sweep had timed have clocks that bend by 4 to 28 min: R924, R1934, R1381, R2428, R2705, R2603 and R1025. *(part solid)*

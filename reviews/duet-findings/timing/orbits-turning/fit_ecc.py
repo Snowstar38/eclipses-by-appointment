@@ -55,7 +55,7 @@ def job(r):
     try: q=primary(r,L)
     except Exception as x: q='err '+str(x)[:30]
     if isinstance(q,str): return dict(o,note=q),[]
-    p,pri,ln=q;P=r.P*(1+ln[0]);T0=r['T0']+ln[1];o.update(P=P,T0=T0,W=p[0],tau=p[1],d_pri=np.median([v[2] for v in pri.values()]));line=lambda t:np.polyval(ln,t-r['T0'])
+    p,pri,ln=q;P=r.P*(1+ln[0]);T0=r['T0']+ln[1];o.update(P=P,T0=T0,W=p[0],tau=p[1],c=p[2],d_pri=np.median([v[2] for v in pri.values()]));line=lambda t:np.polyval(ln,t-r['T0'])
     b=find(L,P,T0,p[0])
     if b is None or b[0]<8: return dict(o,note='no second eclipse',sn=b[0] if b else 0),[]
     ph,w2=b[1],b[2];o.update(sn=b[0])
@@ -78,7 +78,7 @@ def job(r):
         z=secfit(ev,*p2,z[0])
         if not z or z[2]/z[3]<6 or z[2]<0: return dict(o,note='weak second eclipse'),[]
     except Exception as x: return dict(o,note='second: '+str(x)[:30]),[]
-    o.update(phase=ph+z[0]/P,W2=p2[0],tau2=p2[1],d_sec=z[2],sn2=z[2]/z[3],n_sec=len(ev));out=[]
+    o.update(phase=ph+z[0]/P,W2=p2[0],tau2=p2[1],c2=p2[2],d_sec=z[2],sn2=z[2]/z[3],n_sec=len(ev));out=[]
     for s,g in group(ev).items():
         y=secfit(g,*p2,z[0]);v=pri.get(s)
         if v and y and y[2]>0 and y[2]/y[3]>3: out.append(dict(row_id=r.row_id,sector=s,t=v[6],np=v[5],ns=len(g),dp=(v[0]-line(v[6]))*86400,dp_e=v[1]*86400,ds=y[0]*86400,ds_e=y[1]*86400,Dp=v[2],Ds=y[2],phase0=ph))
