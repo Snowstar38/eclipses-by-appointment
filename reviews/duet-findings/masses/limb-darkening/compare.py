@@ -38,3 +38,10 @@ a_,b_=mean(q.d,q.h1_e)[0],mean(h.d,h.h1_e)[0];d=np.r_[q.d,h.d];e=np.r_[q.h1_e,h.
 for _ in range(20000): j=rng.permutation(len(d));p.append(mean(d[j[:n]],e[j[:n]])[0]-mean(d[j[n:]],e[j[n:]])[0])
 print(f'  labels shuffled between the two samples: a difference as large {np.sum(np.abs(p)>=abs(a_-b_))} times in 20000')
 r=np.corrcoef(np.argsort(np.argsort(q.P)),np.argsort(np.argsort(q.d)))[0,1];z=np.array([np.corrcoef(np.argsort(np.argsort(q.P)),rng.permutation(len(q)))[0,1] for _ in range(20000)]);print(f'  rank correlation of excess and period {r:+.2f}, chance {np.mean(np.abs(z)>=abs(r)):.4f}')
+print('\nsigns of magnetic activity')
+u=R('galex.csv').set_index('id').nuv;s['x']=u.reindex(s.index.astype(str)).values-s.G;k=s.x.notna()&s.bp_rp.between(.6,1.2);f=np.polyfit(s.bp_rp[k],s.x[k],2);k&=(s.x-np.polyval(f,s.bp_rp)).abs()<.6;f=np.polyfit(s.bp_rp[k],s.x[k],2)
+W=R('stars.csv').set_index('row_id');Z=G.reindex(W.index);W['col']=Z.phot_bp_mean_mag-Z.phot_rp_mean_mag;W['r']=u.reindex(W.index)-Z.phot_g_mean_mag-np.polyval(f,W.col);k=W.col.between(.65,1.05)&W.r.notna()
+print(f'  near-ultraviolet (GALEX) against planet hosts of the same BP-RP: {k.sum()} locked stars {W.r[k].median():+.2f} mag (median; hosts scatter by {1.48*(s.x-np.polyval(f,s.bp_rp))[s.bp_rp.between(.65,1.05)].abs().median():.2f})')
+q=A[A.Teff<6100].join(W.r);q=q[q.r.notna()];r=np.corrcoef(q.r.rank(),q.d.rank())[0,1];z=np.array([np.corrcoef(q.r.rank(),rng.permutation(len(q)))[0,1] for _ in range(20000)]);print(f'  the {len(q)} measured ones: rank correlation of h1 excess and ultraviolet colour residual {r:+.2f} (minus: brighter edge, brighter ultraviolet), chance {np.mean(np.abs(z)>=abs(r)):.3f}')
+x=pd.read_csv(os.path.join(H,'..','..','xrays','counts.csv')).set_index('row_id').rename(columns=dict(n='nx'));q=W[W.Teff<6100][['Teff']].join(x[['nx','bkg','exp']],how='inner').join(c.P);q=q[q.exp>0]
+for lo,hi in((0,7),(7,12),(12,60)): k=q[(q.P>=lo)&(q.P<hi)&(q.nx<60)];print(f'  X-rays (eRASS1), period {lo}-{hi} d: {len(k)} stars, {k.nx.sum()} counts over {k.bkg.sum():.0f}, {(k.nx.sum()-k.bkg.sum())/k.exp.sum()*1e3:+.1f} +- {k.nx.sum()**.5/k.exp.sum()*1e3:.1f} per ks')
