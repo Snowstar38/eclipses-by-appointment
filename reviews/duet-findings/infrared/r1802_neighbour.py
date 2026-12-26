@@ -1,0 +1,5 @@
+"""R1802's eclipses in NEOWISE's light at the position of the brighter star 1.5 arcsec from the listed one (TIC 320954570; r1802-neighbour-epochs.csv, read as infrared/neowise.py reads a row, at that star's coordinates), on the tabled ephemeris.
+Run from the repository root:  python3 reviews/duet-findings/infrared/r1802_neighbour.py   (prints r1802-neighbour-output.txt)"""
+import os,sys,numpy as np,pandas as pd;D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D);import neo_clock as N
+P,T0,T=15.017858,2761.05384,2.25;t,y,s=N.light(pd.read_csv(D+'/r1802-neighbour-epochs.csv'));x=((t-T0+.5*P)%P-.5*P)*24;n=1.4826*np.median(np.abs(y));k=np.abs(x)<4
+print('%d exposures, scatter %.1f%%; within 4 h of mid-eclipse (BTJD, hours from middle, share of all the light lost):'%(len(t),100*n));[print('  %.2f  %+.1f h  %5.1f%%'%v) for v in zip(t[k],x[k],100*y[k])];j=np.abs(x)<.5;print('inside: %d exposures on %d visits, mean %.1f +- %.1f%%'%(j.sum(),len(set((t[j]//20).astype(int))),100*y[j].mean(),100*n/j.sum()**.5))
