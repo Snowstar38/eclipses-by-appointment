@@ -396,9 +396,9 @@ In full: [`infrared/README.md`](infrared/README.md).
 - The wide body in front of R4022's giant is there in the infrared too, the same size as TESS sees it and years earlier, and something cool shines around the star at its centre: a gas disc fits both. *(solid)*
 - Two tabled periods are wrong, and years of light from two other surveys give the right ones: R1035 circles in 23.5508 d, not 31.7424, and R2914 in 29.3238 d, not 33.3225. *(solid)*
 - The red dwarfs that eclipse in the catalogue shine in the infrared as single red dwarfs of their mass do, to a tenth of a magnitude, and their light weighs them without any help from the star they circle. *(solid)*
-- The catalogue's eclipse clocks reach back to 2014: of 935 confirmed rows whose eclipses NEOWISE should show, 889 show them on time, and two thirds of the well-timed clocks hold to a quarter of an hour over a decade. *(solid)*
+- The catalogue's eclipse clocks reach back to 2014: of 1033 confirmed rows whose eclipses NEOWISE should show, 981 show them on time, and two thirds of the well-timed clocks hold to a quarter of an hour over a decade. *(solid)*
 - Two surveys that never saw each other correct fourteen tabled periods: ZTF and NEOWISE each pick the same new one, or TESS's own later sectors do. *(solid)*
-- Fourteen short-period rows are cool pairs hiding beside a hotter star that does not eclipse, and five more may be: their eclipses are one and a third to three times as deep in the infrared. *(solid)*
+- Fourteen short-period rows are cool pairs hiding beside a hotter star that does not eclipse, and seven more may be: their eclipses are one and a third to three times as deep in the infrared. *(solid)*
 - R1711's, R1712's and R1802's eclipses belong to the brighter star beside the one listed. *(solid)*
 
 ## Star clusters
