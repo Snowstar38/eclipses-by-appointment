@@ -21,7 +21,7 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 8. **Ages** ([`clusters`](clusters/README.md), [`old-stars`](old-stars/README.md)): pairs that shrink as they grow up, pairs from the Galaxy's halo, and three old giants stripped by their companions.
 9. **X-rays** ([`xrays`](xrays/README.md)): coronae that brighten as orbits shrink, no feeding compact companion, the giants that no longer ring glowing where the ringing ones are dark, and a stripped star caught in a ten-hour climb.
 10. **Einstein in the timing** ([`timing`](timing/README.md)): the eccentric orbits turn at relativity's rate, and the second eclipses of the round ones run late by the seconds that light takes to cross them.
-11. **The infrared, back to 2014** ([`infrared`](infrared/README.md)): triples found switching their eclipses on and off were doing so on schedule before TESS flew, and what looks like R4022's disc shows at 3.4 and 4.6 μm.
+11. **The infrared, back to 2014** ([`infrared`](infrared/README.md)): triples found switching their eclipses on and off were doing so on schedule before TESS flew, what looks like R4022's disc shows at 3.4 and 4.6 μm, and two long periods that TESS alone left open come out wrong in the table (R1035, R2914).
 
 <!-- list of findings: written by index.py -->
 
@@ -390,6 +390,7 @@ In full: [`infrared/README.md`](infrared/README.md).
 
 - The switching pairs were where their three-body orbits put them before TESS looked: NEOWISE caught R4162 in eclipse in January 2018 and R2776 in May 2014, on time, by solutions fitted only to light from 2018 on. *(solid)*
 - The wide body in front of R4022's giant is there in the infrared too, the same size as TESS sees it and years earlier, and something cool shines around the star at its centre: a gas disc fits both. *(solid)*
+- Two tabled periods are wrong, and years of light from two other surveys give the right ones: R1035 circles in 23.5508 d, not 31.7424, and R2914 in 29.3238 d, not 33.3225. *(solid)*
 
 ## Star clusters
 
