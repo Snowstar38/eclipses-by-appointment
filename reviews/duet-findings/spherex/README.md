@@ -81,6 +81,12 @@ SPHEREx has mapped the sky since April 2025 in 102 colours from 0.75 to 5.0 μm,
   | 284295269 | 14.6 | 843.05 ± 0.02 | 843.67 | 159 | 2 | ZTF | 2028-06-22 09 |
 
   - Eclipse epochs, errors and cycles in `uncounted-judged.csv`. `spherex/uncounted_dips.py` (`uncounted-more.csv`), `uncounted.py` (`uncounted-stars.csv`, `uncounted.csv`, `uncounted-output.txt`, `uncounted-judged-output.txt`), `tess_test.py uncounted` (`uncounted-tess.csv`, `uncounted-tess-output.txt`); ledger rows.
+- **Three of the stars that the December reviews hold back as unsettled are eclipsing binaries with one clear period, and five more have a likely one.** Those reviews set 76 stars aside for a dip that may be a glitch or a period that does not close. SPHEREx, NEOWISE and ZTF were asked for the 48 with one timed dip of 20 ppt or more, at every period near Gaia's (`spherex/held_stars.py`; TESS's dip is the epoch, and the control moves it round the orbit).
+  - **TIC 8362579**, 117.0045 ± 0.006 d (Gaia 116.785): 5% deep, five other eclipses in ZTF and one in SPHEREx, none missing.
+  - **TIC 430286011**, 92.7010 ± 0.0007 d (92.831): 7%, five others in ZTF, and TESS's sector 84 holds one the review did not use, 0.01 d from its foretold time.
+  - **TIC 274454618**, 126.795 ± 0.001 d (126.698): 8%, three others in ZTF.
+  - **Likely, on one or two other eclipses**: TIC 184941817 130.16 d, 273934002 28.641 d (the one period near Gaia's that the review had left standing), 415808157 65.311 d (NEOWISE and SPHEREx), 407136870 85.356 d and 224421259 86.90 d.
+  - The other forty give no single clear period. The three are solid, the five tentative. `held-stars.csv`, `held-periods.csv`, `held-output.txt`, `held-tess-output.txt`; ledger rows for the three.
 - **Folded on their new periods, seven of those thirty-eight stars show the other star's eclipse as well, and so do ten rows whose second eclipse TESS knew, each at the phase TESS has.** A dip of free depth was sought at every phase of the 69 stars above, in SPHEREx, NEOWISE, ZTF and TESS light together (`second-dips.png`).
   - **Test.** TESS has timed the second eclipse of R4689, R4719, R4693, R4738, R4757, R4722, R3803, R3842 and R3845 (at 0.650, 0.872, 0.710, 0.730, 0.557, 0.774, 0.62, 0.309 and 0.548); the search, which was not told, puts them within 0.003 of each. R3821's comes at 0.656. An eclipse that returns at one phase on several orbits also proves the period by itself.
   - **New**, on three orbits or more:
