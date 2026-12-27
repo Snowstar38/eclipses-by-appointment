@@ -3,7 +3,7 @@ Kept: detections within 2.5 arcsec, good frames (qual_frame > 0, qi_fact > 0, sa
 Run from the repository root:  python3 reviews/duet-findings/infrared/neowise.py R4022 R755 ...   (adds to epochs.csv.gz; BTJD is barycentric)"""
 import sys,os,time,urllib.request,urllib.error,numpy as np,pyarrow.parquet as pq,healpy as hp,pandas as pd,warnings;warnings.filterwarnings('ignore')
 from concurrent.futures import ThreadPoolExecutor;from astropy.time import Time;from astropy.coordinates import SkyCoord,EarthLocation
-H=os.path.dirname(os.path.abspath(__file__));B='https://nasa-irsa-wise.s3.amazonaws.com/wise/neowiser/catalogs/p1bs_psd/healpix_k5/'
+H=os.path.dirname(os.path.abspath(__file__));sys.path.append(H+'/../spherex');import spherex as S;B='https://nasa-irsa-wise.s3.amazonaws.com/wise/neowiser/catalogs/p1bs_psd/healpix_k5/'
 C=['mjd','w1mpro','w1sigmpro','w2mpro','w2sigmpro','w1rchi2','w2rchi2','cc_flags','qual_frame','qi_fact','saa_sep','moon_masked']
 class F:
     def __init__(s,u):
@@ -16,7 +16,7 @@ class F:
     def get(s,a,b):
         for t in range(5):
             try:
-                d=urllib.request.urlopen(urllib.request.Request(s.u,headers={'Range':f'bytes={a}-{b-1}'}),timeout=90).read()
+                d=S.pool().request('GET',s.u,headers={'Range':f'bytes={a}-{b-1}'}).data
                 if len(d)==b-a: return d
             except Exception as e: time.sleep(1+t)
         raise IOError('range')
