@@ -98,7 +98,7 @@ In full: [`triples/README.md`](triples/README.md).
 - R4612 is a triply eclipsing triple that lies almost perfectly flat, and one three-star orbit gives all its light from 2018 to 2026: a K dwarf and an M dwarf circle each other every 8.67 d, and every 116 d both pass in front of a Sun-like star. The next big crossing is on 2027 January 23. *(solid)*
 - R4152 eclipsed in early 2021 as a pair nodding through our line of sight under Gaia's 87.5-d third star, and which way it nods is open. *(tentative)*
 - The 624 additions on edge-on astrometric orbits hold no further switching pair, extra crossing or bound second pair that QLP's light can show. *(solid)*
-- The 294 additions of December 26 hide no second eclipsing pair on the star itself. *(solid)*
+- No second eclipsing pair turns up on the star itself among the 294 additions of December 26, nor among 396 catalogue rows too faint or crowded for QLP, apart from R4920's own. *(solid)*
 - R4770's eclipses are still growing. *(tentative)*
 - R4726 is a triply eclipsing triple caught turning over: its close pair eclipsed in 2019, grazed in 2020, eclipsed again in 2023 and stopped, and by 2026 the third star was crossing instead. *(solid)*
 - R3333's eclipses more than doubled in depth between 2019 and 2026: two Sun-like stars that began eclipsing about 2012 and are still turning edge-on. *(solid)*

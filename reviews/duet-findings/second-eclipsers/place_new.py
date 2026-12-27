@@ -1,8 +1,8 @@
-"""Where the second rhythms of batch294-periods.csv that the review leaves unexplained come from: every pixel of 11 x 11 full-frame cut-outs, its own running median (1.2 d) taken off, is regressed on the fold of the star's light; the image of the slopes is the light that dips.  Its centre is a Gaussian's, set against the star's catalogue position.
-Run from the repository root:  python3 reviews/duet-findings/second-eclipsers/place_batch294.py > reviews/duet-findings/second-eclipsers/place-batch294-output.txt"""
+"""Where the second rhythms of batch294-periods.csv and tglc-periods.csv that the review leaves unexplained come from: every pixel of 11 x 11 full-frame cut-outs, its own running median (1.2 d) taken off, is regressed on the fold of the star's light; the image of the slopes is the light that dips.  Its centre is a Gaussian's, set against the star's catalogue position.
+Run from the repository root:  python3 reviews/duet-findings/second-eclipsers/place_new.py > reviews/duet-findings/second-eclipsers/place-new-output.txt"""
 import os,sys;os.environ['OMP_NUM_THREADS']='1';D=os.path.dirname(os.path.abspath(__file__))+'/';sys.path.insert(0,D+'../triples/compact')
 import numpy as np,pandas as pd,psf;from multiprocessing import Pool;from scipy.optimize import least_squares
-H=pd.read_csv('reviews/2026-12-26-wide-appointments/host-stars.csv').set_index('review_id');Q=pd.read_csv(D+'batch294-periods.csv').set_index('row_id')
+H=pd.read_csv('catalogue/systems-table.csv',low_memory=False).drop_duplicates('row_id').set_index('row_id');Q=pd.concat([pd.read_csv(D+f) for f in('batch294-periods.csv','tglc-periods.csv')]).set_index('row_id')
 from tess_stars2px import tess_stars2px_function_entry as X
 def one(a):
     r,s=a;P=Q.P2[r]
@@ -15,6 +15,6 @@ def one(a):
     return r,s,float(np.hypot(p[1]-y0,p[2]-x0)),p[2]-x0,p[1]-y0,im[j]/(1.48*np.median(np.abs(im-np.median(im)))),im[ap.reshape(11,11)].sum()
 if __name__=='__main__':
     J=[]
-    for r in ('R4850','R4971','R4848','R4903'): S=sorted({int(s) for s in X(0,H.ra_deg[r],H.dec_deg[r])[3] if s<99});J+=[(r,s) for s in S[-4:]]
+    for r in ('R4920','R4850','R4971','R4848','R4903','R4923','R4096','R4891','R4092','R4781','R3945'): S=sorted({int(s) for s in X(0,H.ra_deg[r],H.dec_deg[r])[3] if s<99});J+=[(r,s) for s in S[-4:]]
     with Pool(8) as p:
         for z in p.map(one,J): print(z[0],'P2 %.4f d, sector %d:'%(Q.P2[z[0]],z[1]),'no cube' if z[2] is None else 'the dips lie %.2f px from the star (dx %+.2f, dy %+.2f), peak %.0f times the image\'s noise'%z[2:6],flush=True)

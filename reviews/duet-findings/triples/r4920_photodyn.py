@@ -1,7 +1,9 @@
 """R4920 (TIC 219380046) as three stars, all its eclipse light at once: a 2.807-d pair inside a 151.9-d orbit, whose three double crossings TESS caught in sectors 31, 87 and 97.
 Input r4920-light.csv (step `data`, from full-frame cubes: a Gaussian star, a level and a slope fitted to 5 x 5 pixels of every frame; 10-min bins, 30-min frames in sectors 4-6).  Each window has its own baseline, a line.
 The integrator, the discs and the parameters are a73_photodyn.py's.  SUP=1 (default): the pair crosses the third star's face; SUP=0: the third star passes in front.
-Steps: data | search N S (random starts on sector 87, N a core, seed S) | widen (the best of them on all the light) | fit K S (K shaken refits of S seconds) | held (sector 97's crossing left out and foretold) | sample N | errors | show
+Steps, in the order that led here:
+  data; search N S (random starts on sector 87 alone, N a core, seed S); search3 SEC S (random starts on the three crossings at once, each with its own clocks); widen N K (N of search3's families from the K-th on, taken to all the light); fit K S (K shaken refits of S seconds)
+  held (sector 87's solutions of `search` taken to the light before sector 97, whose crossing is then foretold); sample N; errors; forecast; figure; show
 Run from the repository root:  python3 reviews/duet-findings/triples/r4920_photodyn.py <step>   (needs numba, SciPy, emcee; `data` also Astropy)"""
 import os;os.environ['OMP_NUM_THREADS']='1'
 import sys,json,math,time,numpy as np
