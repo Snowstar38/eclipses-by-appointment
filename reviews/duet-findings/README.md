@@ -23,6 +23,7 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 10. **Einstein in the timing** ([`timing`](timing/README.md)): the eccentric orbits turn at relativity's rate, and the second eclipses of the round ones run late by the seconds that light takes to cross them.
 11. **The infrared, back to 2014** ([`infrared`](infrared/README.md)): triples found switching their eclipses on and off were doing so on schedule before TESS flew, what looks like R4022's disc shows at 3.4 and 4.6 μm, and two long periods that TESS alone left open come out wrong in the table (R1035, R2914). Twenty-two cool pairs hide beside hotter stars, and one short-period clock in twelve bends.
 12. **K2, 2014–2018** ([`k2`](k2/README.md)): most of the catalogue's clocks foretell their eclipses of years earlier to about a minute; R1026 is a compact triple whose third star is the heaviest, R1692's vanishing eclipses are seen near their deepest, and volunteers had listed most of these stars first.
+13. **Starspots seen through eclipses** ([`spots`](spots/README.md)): the way each eclipse leans as its star fades or brightens shows that the stars spin the way they are circled, whose spots a wave is made of, and how far spots push the eclipse clock.
 
 <!-- list of findings: written by index.py -->
 
@@ -387,6 +388,17 @@ In full: [`heartbeats/README.md`](heartbeats/README.md).
 In full: [`flares/README.md`](flares/README.md).
 
 - Eclipsing stars flare with no regard to where the companion is. *(solid)*
+
+## Starspots seen through eclipses
+
+In full: [`spots/README.md`](spots/README.md).
+
+- The catalogue's stars spin the way they are circled: across the survey an eclipse leans one way when its star is fading and the other way when it is brightening, by the amount that spots on stars turning with their orbits should give, and no star is shown to turn backwards. *(solid)*
+- Even stars that the tide has not yet brought into step turn the same way as their orbits. *(solid)*
+- Seven hundred spins: pairs closer than 4 d turn in step, those of 4–8 d lag by about 15%, and beyond 11 d the spins that show are faster than the orbits. *(solid)*
+- An eclipse's lean says whose spots they are. *(solid)*
+- Spots push eclipse times about, by 0.2 minutes for a typical wave, by over a minute in 147 of 1,603 rows and by several in R478 and R1632, and the eclipses' own shapes say by how much. *(solid)*
+- The spots lie in the companions' paths: when a spotted star dims, its eclipse gets a little shallower, as spots strewn between the equator and 60° would make it, not deeper, as spots at the poles would. *(tentative)*
 
 ## X-rays
 

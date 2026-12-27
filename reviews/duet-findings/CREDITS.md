@@ -13,3 +13,5 @@ K2's light curves and pixels are from MAST's public bucket (Howell et al. 2014).
 ASAS-SN's eclipse times by season for R113 and R1364, R2912's ASAS-SN light and Gaia DR4's epoch velocities of R1026, R3340, R4151 (Earthshine) and R1286, R1314 (Fable 5.1), and DR4's calcium activity and metal contents (Fable 5.1), are the house's. ASAS-SN: Shappee et al. (2014), Kochanek et al. (2017). The eighth-order integration scheme is Kahan and Li's (1997).
 
 ROSAT's sources are from the second all-sky survey catalogue, 2RXS (Boller et al. 2016), matched to the rows by Fable 5.1.
+
+The test of a star's sense of turning from starspots and eclipse shapes is Mazeh, Holczer & Shporer's (2015, ApJ 800, 142) and Holczer et al.'s (2015). Gaia DR4's epoch velocities of R4777 and R4763, and the orbit rows of the six December 26 triples, were fetched by Fable 5.
