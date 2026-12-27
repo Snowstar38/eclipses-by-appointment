@@ -454,7 +454,7 @@ In full: [`spherex/README.md`](spherex/README.md).
 - A telescope that had no part in them agrees with every proposed period it can test: 14 for the proposed clock, none for the table. *(solid)*
 - Three more periods are settled or nearly so by a third survey. *(part solid)*
 - Thirty-one stars that TESS saw eclipse once get a period from three surveys together, and in all six that TESS can check the unused eclipses are where the period puts them. *(part solid)*
-- Thirty-eight stars left out of the catalogue because TESS saw them eclipse once eclipse again in SPHEREx, NEOWISE or ZTF, on one period within Gaia's error. *(solid)*
+- Thirty-eight stars left out of the catalogue because TESS saw them eclipse once eclipse again in SPHEREx, NEOWISE or ZTF, on one period within Gaia's error. *(part solid)*
 - Red dwarfs in eclipsing pairs have the spectra of single red dwarfs, read here in the light that vanishes when they pass behind their stars. *(solid)*
 - The cool pairs that NEOWISE found hiding beside hotter stars deepen with wavelength here too. *(solid)*
 - R490 glows beyond 2 μm: 10% brighter at 3 μm and 27% at 4.9 than stars with its light at shorter waves, and the glow is centred on the star. *(tentative)*

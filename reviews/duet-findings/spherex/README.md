@@ -34,8 +34,10 @@ SPHEREx has mapped the sky since April 2025 in 102 colours from 0.75 to 5.0 μm,
   - **The rule.** At the best period two or more other eclipses are caught, each at half its depth or more and 3.5σ, with fewer than one in four of the covered ones empty, and the period wins by 40 in χ² over any other; or the period puts an eclipse in unused TESS light and it is there. No star of the thirty-eight misses an eclipse where one was due at 5σ. The same search from 1,200 false epochs on the same stars passes the rule never.
   - **TESS's test.** Four of the periods reach into TESS sectors with readable light not used before: TIC 237769187 (sector 111, 2026 December), 457199746 (110, 2026 November) and 175971480 (111) are in eclipse within the period's error, and TIC 376606601 is going into one as sector 49 breaks off. No empty window contradicts any.
   - **On the star.** The surveys see 2 to 6″ where TESS sees 40, so these repeats also place the eclipses: ZTF's are of the source within 3″ of the star.
-  - **Grades.** Twenty-five have three other eclipses or more, or TESS's: solid. Thirteen have two: probable (2 in the table, without TESS). Solid for the 25, tentative for the 13.
-  - Eighteen of the thirty-eight have periods over 80 d. TIC 405541872's 38-hour eclipse is half as deep at 3.4 μm as in TESS and ZTF. TIC 284295269's period, 843 d, is among the longest here; it rests on two ZTF visits, one orbit before TESS's eclipse and one after.
+  - **Grades.** Twenty-five have three other eclipses or more, or TESS's: solid. Thirteen have two: probable (2 in the table, without TESS). Solid for the 25. Tentative for the 13.
+  - Eighteen of the thirty-eight have periods over 80 d. TIC 284295269's period, 843 d, is among the longest here; it rests on two ZTF visits, one orbit before TESS's eclipse and one after.
+
+  - **TIC 405541872** is a red giant (G 13.0, M_G about 1.2) that hides a hotter, smaller star for 38 hours every 158.88 d. The eclipse takes 8.0 ± 0.4% of the light in green, 5.8 ± 0.4 in red and 3.5 ± 0.4 at 3.4 and 4.6 μm. If it is total, as its flat floor suggests, the hidden star is near M_G 4.2 and as warm as the Sun or a little warmer: a star of its giant's age that has yet to swell. `spherex/giant_colours.py` (`giant-colours-output.txt`).
 
   | TIC | G | Period (d) | Gaia (d) | Depth (ppt) | Other eclipses | Seen by | Next (UTC, h) |
   |---|---|---|---|---|---|---|---|
