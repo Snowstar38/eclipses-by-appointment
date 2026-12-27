@@ -24,6 +24,7 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 11. **The infrared, back to 2014** ([`infrared`](infrared/README.md)): triples found switching their eclipses on and off were doing so on schedule before TESS flew, what looks like R4022's disc shows at 3.4 and 4.6 μm, and two long periods that TESS alone left open come out wrong in the table (R1035, R2914). Twenty-two cool pairs hide beside hotter stars, and one short-period clock in twelve bends.
 12. **K2, 2014–2018** ([`k2`](k2/README.md)): most of the catalogue's clocks foretell their eclipses of years earlier to about a minute; R1026 is a compact triple whose third star is the heaviest, R1692's vanishing eclipses are seen near their deepest, and volunteers had listed most of these stars first.
 13. **Starspots seen through eclipses** ([`spots`](spots/README.md)): the way each eclipse leans as its star fades or brightens shows that the stars spin the way they are circled, whose spots a wave is made of, and how far spots push the eclipse clock.
+14. **The ultraviolet, back to 2003** ([`ultraviolet`](ultraviolet/README.md)): R947's eclipses are a white dwarf going behind a red dwarf, three times deeper in K2's light than in TESS's; a hot white dwarf keeps R801 company; and clocks set on TESS alone foretell eclipses that GALEX caught up to eighteen years earlier.
 
 <!-- list of findings: written by index.py -->
 
@@ -411,6 +412,16 @@ In full: [`xrays/README.md`](xrays/README.md).
 - The giants that have lost their ringing are the ones that shine in X-rays: 5.3 ± 1.0 × 10³⁰ erg/s on average for 22 silent giants bright enough to have been heard, against 0.20 ± 0.12 for 12 that ring. *(solid)*
 - A87's lobe-filling companion was caught in a flare that climbed for some ten hours: XMM-Newton watched its X-rays rise ninefold through one 17.5-h look in May 2017 and still stand at their highest when it ended. *(part solid)*
 - The X-rays do not dim in eclipse, so the glow comes from more than the part of the star that is covered. *(solid)*
+
+## Ultraviolet
+
+In full: [`ultraviolet/README.md`](ultraviolet/README.md).
+
+- R947 is a red dwarf that hides a white dwarf every 18.9 hours: the small thing in this pair is not crossing the star but going behind it. *(solid)*
+- R801's far-ultraviolet light comes from a hot white dwarf 860 au from the eclipsing pair. *(part solid)*
+- Among 717 rows seen in the far ultraviolet, few others can hide a hot white dwarf. *(tentative)*
+- GALEX caught eclipses of 2003 to 2012 where clocks set on TESS alone put them, eighteen years and up to 4,770 orbits earlier. *(part solid)*
+- Cool dwarfs in close pairs glow brighter in the near ultraviolet the closer they circle, and the excess is gone by about 5 days. *(solid)*
 
 ## Infrared
 
