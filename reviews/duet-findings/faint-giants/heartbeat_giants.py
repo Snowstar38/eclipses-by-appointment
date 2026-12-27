@@ -3,7 +3,7 @@ The equilibrium tide of a companion on a Keplerian orbit gives light S (1 - 3 si
 Steps, from the repository root (python3 reviews/duet-findings/faint-giants/heartbeat_giants.py <step>):
   pool     DR4 orbits with e > 0.15 at 4 sigma, omega to 20 deg, 50-1,200 d, and a foretold tide over 0.4% at periastron or BP - RP > 2.6: heartbeat-pool.csv.gz;  light   ZTF, into ~/.cache/duet-ztf-giants
   search   the tide's share of the variance on Gaia's orbit, and with periastron moved by 1/4, 1/2 and 3/4 of an orbit as a control: heartbeat-search.csv.gz
-  fit      the ones that pass, e, w, T_p, P free within Gaia's errors: heartbeat-fits.csv;  stats   heartbeat-output.txt;  sheet <png> [first]   48 of them folded;  show   heartbeat-giants.png"""
+  fit      the ones that pass, e, w, T_p, P free within Gaia's errors: heartbeat-fits.csv;  stats   heartbeat-output.txt;  expect   who should beat: heartbeat-expected.csv.gz;  checks   lag and dust;  sheet <png> [first]   48 of them folded;  show   heartbeat-giants.png"""
 import os;os.environ['OMP_NUM_THREADS']='1'
 import sys,glob,numpy as np,pandas as pd;from concurrent.futures import ProcessPoolExecutor
 import dark_partners as D
@@ -96,6 +96,27 @@ def fit():
 def good(f):
     """cool giants whose beat stands 8 sigma in red, whose orbit stays within 3.5 errors of Gaia's, and that no list here has eclipsing"""
     e=set(pd.read_csv(H+'wide-giants-found.csv').source_id)|set(pd.read_csv(H+'close-giants-eclipsers.csv').source_id);return f[(f['T']<5600)&(f.S_r>8*f.eS_r)&(f.pull<3.5)&(f.ev_r>.15)&(f.n_peri>=12)&(f.passages>=2)&~f.index.isin(e)&f.R_tide.notna()&~f.index.isin(NOT)]
+def expect():
+    """what the tide should do for all of them: the radius from 2MASS K, the dust and the parallax, times the 0.83 that the beats ask for, a giant of 1.2 Msun, sin^2 i = 2/3 (TIC magnitudes in the cache, heartbeat-tic-all.csv): heartbeat-expected.csv.gz"""
+    import infrared_tides as I
+    o=pd.read_csv(H+'heartbeat-search.csv.gz').set_index('source_id');p=pd.read_csv(POOL).set_index('source_id').loc[o.index];c=C+'heartbeat-tic-all.csv'
+    if not os.path.exists(c):
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(24) as ex: pd.concat([x for x in ex.map(D.tic_try,p.reset_index()[['source_id','ra','dec','g']].itertuples(index=False,name=None)) if x is not None]).to_csv(c,index=False)
+    h=pd.read_csv(c).drop_duplicates('source_id').set_index('source_id');d=o[['n_r','cover_r','sd_r','ev0','ev1','ev2','ev3']].join(p[['period','eccentricity','arg_periastron','k1','fm','parallax','bp_rp']]).join(h[['Jmag','Hmag','Kmag','w2mag']])
+    AK=(.918*(d.Hmag-d.w2mag-.05)).clip(lower=0);d['T']=np.interp(d.Jmag-d.Kmag-1.5*AK,D.JK[::-1],D.TG[::-1]);MK=d.Kmag-AK-5*np.log10(1000/d.parallax)+5;d['R']=np.sqrt(10**(-.4*(MK+np.interp(d['T'],D.TG,D.BCK)-4.74)))*(5772/d['T'])**2;m=1.2;y=d.fm/(2/3)**1.5;m2=y+.5
+    for _ in range(80): m2=np.cbrt(y*(m+m2)**2)
+    d['a']=np.cbrt(.0002959122*(m+m2)*d.period**2/4/np.pi**2)*215.032;A=np.array([.1*(15+I.limb('r',t))*(1+I.response('r',t,.075))/(3-I.limb('r',t)) for t in d['T']]);S=A*(m2/m)*(.83*d.R/d.a)**3;d['fill']=.83*d.R/(d.a*(1-d.eccentricity)*D.lobe(m2/m))
+    t=np.arange(400)/400;d['foretold']=[x*np.std((lambda X:X[:,0]-2*X[:,1])(tide(t,1.,0.,e,np.radians(w)))) for x,e,w in zip(S,d.eccentricity,d.arg_periastron)];d['ev_foretold']=d.foretold**2/d.sd_r**2
+    n=pd.read_csv(H+'heartbeat-fits.csv').set_index('source_id');d['beats']=d.index.isin(good(n).index);u=d[d.R.notna()&(d['T']<5600)&(d.n_r>=80)&(d.cover_r>1.5)];d[['period','eccentricity','T','R','fill','sd_r','foretold','ev_foretold','ev0','beats']].round(5).to_csv(H+'heartbeat-expected.csv.gz',lineterminator='\n',compression=dict(method='gzip',mtime=0));print(len(u),'cool giants with light enough')
+    for lo,hi in((0,.01),(.01,.03),(.03,.06),(.06,.12),(.12,.25),(.25,.5),(.5,99)): k=u[(u.ev_foretold>=lo)&(u.ev_foretold<hi)];print(f'  foretold share of the variation {lo}-{hi}: {len(k)} giants, {int(k.beats.sum())} beat, {k.beats.mean():.2f}')
+    for lo,hi in((0,.3),(.3,.5),(.5,.6),(.6,.7),(.7,.8),(.8,.9),(.9,1),(1,1.2),(1.2,99)): k=u[(u.fill>=lo)&(u.fill<hi)];print(f'  lobe filled at closest approach {lo}-{hi}: {len(k)} giants, {int(k.beats.sum())} beat, {k.beats.mean():.2f}')
+def checks():
+    """does the light lag Gaia's orbit, and do the beats throw off dust? (TIC magnitudes of the 172 and of 500 giants alike but silent: heartbeat-dust.csv)"""
+    k=good(pd.read_csv(H+'heartbeat-fits.csv').set_index('source_id'));p=pd.read_csv(POOL).set_index('source_id');q=p.loc[k.index];d=k.Tp-(q.t_periastron+936.875);w=1/q.t_periastron_error**2;print(f'closest approach in light minus Gaia: {np.average(d,weights=w):.2f} +- {1/np.sqrt(w.sum()):.2f} d')
+    t=pd.read_csv(H+'heartbeat-dust.csv').set_index('source_id').join(p[['parallax']]);t['x']=t.Kmag-t.w3mag;A=(.918*(t.Hmag-t.w2mag-.05)).clip(lower=0);M=t.Kmag-A-5*np.log10(1000/t.parallax)+5;X=np.c_[np.ones(len(t)),M,M**2,A];c=(~t.beats&t.x.notna()&np.isfinite(X).all(axis=1)).values;u=c.copy();mad=lambda r:1.4826*np.median(abs(r-np.median(r)))
+    for _ in range(5): r=(t.x-X@np.linalg.lstsq(X[u],t.x[u],rcond=None)[0]).values;u=c&(abs(r)<3*mad(r[c]))
+    b=(t.beats&np.isfinite(r)).values;print(f'K - W3 over like giants: {np.median(r[b]):.3f} +- {1.25*mad(r[b])/np.sqrt(b.sum()):.3f} mag, scatter of those {mad(r[c]):.3f}; over 0.15 mag {int((r[b]>.15).sum())} of {b.sum()} against {int((r[c]>.15).sum())} of {c.sum()}')
 NOT={4509946493828752128:'pulsator',2022250136926658176:'pulsator',2164219868560392064:'noise',4515843105989529088:'noise',2053942524470182528:'no light at closest approach',4078654605356306048:'little light at closest approach'}      # by eye, folded
 def sheet(out,n0=0):
     import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt;f=pd.read_csv(H+'heartbeat-fits.csv').set_index('source_id');k=good(f).sort_values('P').iloc[int(n0):int(n0)+48];Z=lights(k.index);fig,ax=plt.subplots(6,8,figsize=(30,17))

@@ -238,6 +238,7 @@ In full: [`gaia-geometry/README.md`](gaia-geometry/README.md).
 - The R systems' tabled depths are not diluted by neighbours. *(solid)*
 - R490: has the sample's largest mass function (1.29 M☉) and a primary on the companion's conjunction: *(tentative)*
 - Unconfirmed single dips near the ecliptic: : "plausible" verdicts are twice as common within 20° (13 of 36 against 56 of 344), but only 1.8σ once coverage is allowed for; *(tentative)*
+- At least 269 of Gaia DR4's spectroscopic orbits of faint giants cannot be orbits: the partner would circle inside the star. On long stretched orbits the giants' light says that weak solutions are often false too. *(solid)*
 - About 80 main-search targets are M giants whose Gaia orbits cannot be binary orbits. *(solid)*
 - TIC's Gaia DR2 distances make its radii at most a few percent too large. *(solid)*
 - Gaia's mass functions put the eclipsing companions on the M-dwarf mass–radius relation. *(solid)*
