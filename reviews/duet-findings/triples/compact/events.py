@@ -2,9 +2,9 @@
 QLP light (sectors 1-98) and, for 2026, full-frame cubes (timing/cube_retime.py's aperture; CUBES below).
 Run from the repository root:  python3 reviews/duet-findings/triples/compact/events.py [rows]   (writes events/<row>.csv and events/<row>-lengths.csv; first run fetches the light)"""
 import os,sys;os.environ['OMP_NUM_THREADS']='1'
-D=os.path.dirname(os.path.abspath(__file__))+'/';sys.path[:0]=[D+'../../long-orbits',D+'../../timing'];CK=os.path.expanduser('~/.cache/duet-compact/');os.makedirs(CK,exist_ok=True);os.makedirs(D+'events',exist_ok=True)
-CUBES=dict(R4140=[100],R4141=[104,105,106,107],R4146=[110,111],R4160=[101],R4769=[99,100,101]);BLEND=('R4769',)   # the cubes' aperture takes in a neighbour there: depths compared within a sector
-import numpy as np,pandas as pd,qlp,time_offsets as TO,warnings;warnings.filterwarnings('ignore')
+D=os.path.dirname(os.path.abspath(__file__))+'/';sys.path[:0]=[D,D+'../../long-orbits',D+'../../timing'];CK=os.path.expanduser('~/.cache/duet-compact/');os.makedirs(CK,exist_ok=True);os.makedirs(D+'events',exist_ok=True)
+CUBES=dict(R4140=[100],R4141=[104,105,106,107],R4146=[110,111],R4160=[101],R4769=[99,100,101],R4770=[102,103]);TG=('R4768',);PSF=('R4763','R4767','R4776');BLEND=('R4769',)+PSF+TG   # PSF, TG: no QLP light, psf.py's or TGLC's instead; BLEND: foreign light in the aperture, depths compared within a sector
+import numpy as np,pandas as pd,qlp,psf,tglc,time_offsets as TO,warnings;warnings.filterwarnings('ignore')
 from multiprocessing import Pool;from scipy.optimize import least_squares
 o=pd.read_csv(D+'rows.csv').set_index('row_id')
 def cube(r,s,x):
@@ -19,12 +19,12 @@ def trap(x,T,f,ex):
 def go(r):
     x=o.loc[r];tic=int(x.tic);P=float(x.P1);T0=float(x['T0']) if x['T0']==x['T0'] else None;T=x.T_h/24;L={}
     for s in [*map(int,x.sectors.split()),*CUBES.get(r,[])]:
-        t,y=cube(r,s,x) if s>98 else qlp.lc(tic,s)
+        t,y=psf.star(r,s,x.ra,x.de) if r in PSF else tglc.lc(x.dr4_source_id,s) if r in TG else cube(r,s,x) if s>98 else qlp.lc(tic,s)
         k=np.isfinite(y);t,y=t[k],y[k]
         if len(t)<100: continue
         y=y/np.nanmedian(y);ex=.0208 if s<27 else .00694 if s<56 else .00231
         if ex<.005: g=np.round(t/.00694).astype(int);u=np.unique(g,return_inverse=True)[1];n=np.bincount(u);t=np.bincount(u,t)/n;y=np.array([np.median(y[u==i]) for i in range(len(n))]);ex=.00694
-        w=int(round(max(3.5*T,.6)/ex))|1;m=pd.Series(y).rolling(w,center=True,min_periods=w//4).quantile(.6).values;L[s]=(t,y/m,ex,float(np.ravel(0 if s>98 else TO.correction_min(s,t.mean(),x.ra,x.de,tic=tic))[0])/1440)
+        w=int(round(max(3.5*T,.6)/ex))|1;m=pd.Series(y).rolling(w,center=True,min_periods=w//4).quantile(.6).values;L[s]=(t,y/m,ex,float(np.ravel(0 if s>98 or r in PSF+TG else TO.correction_min(s,t.mean(),x.ra,x.de,tic=tic))[0])/1440)
     if T0 is None: # fold search for epoch
         best=None
         for s,(t,y,ex,c) in L.items():

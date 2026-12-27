@@ -4,12 +4,13 @@ which body leads, so each row has two branches, w as published (0) and w + 180 d
 Run from the repository root (needs numba, scipy):
   python3 reviews/duet-findings/triples/compact/clock.py hop SEC N rows|row:branch ...     shake the best known solutions for SEC seconds in N chains (solutions.json); with SKIP=104,105 those sectors are left out (solutions-without.json)
   python3 .../clock.py show [rows]                                       both branches of every row
-  python3 .../clock.py foretell rows                                     the left-out sectors against solutions-without.json and against a straight clock
+  python3 .../clock.py foretell rows                                     the left-out sectors (SKIP, or all of 2026) against solutions-without.json and against a straight clock
   python3 .../clock.py forecast rows                                     eclipses of 2027 January to May (forecast.csv)
-  python3 .../clock.py profile SEC rows                                  chi2 with m3 / pair held on a grid, beside weigh.py's chi2 for the same ratio (profile.csv)"""
+  python3 .../clock.py profile SEC rows                                  chi2 with m3 / pair held on a grid, beside weigh.py's chi2 for the same ratio (profile.csv)
+  python3 .../clock.py ratios SEC rows|row:branch                        the same grid without weigh.py, for rows not weighed (ratios.csv)"""
 import sys,os;D=os.path.dirname(os.path.abspath(__file__))+'/';sys.path.insert(0,D);from three_body import *;import json,time,pandas as pd;from multiprocessing import Pool
 o=pd.read_csv(D+'rows.csv').set_index('row_id');TW=2*math.pi;SKIP=tuple(int(v) for v in os.environ.get('SKIP','').split(',') if v);SOL=D+('solutions-without.json' if SKIP else 'solutions.json')
-PAIR=dict(R4140=(1.2,.6),R4141=(.51,.95),R4142=(1.4,.97),R4143=(1.2,.95),R4144=(1.,.95),R4146=(1.2,.95),R4149=(1.62,.9),R4150=(2.,.9),R4151=(2.6,.97),R4160=(1.1,.3),R4683=(2.,.9),R4766=(2.,.9),R4769=(2.,.8))     # Msun, m2/m1
+PAIR=dict(R4140=(1.2,.6),R4141=(.51,.95),R4142=(1.4,.97),R4143=(1.2,.95),R4144=(1.,.95),R4146=(1.2,.95),R4149=(1.62,.9),R4150=(2.,.9),R4151=(2.6,.97),R4160=(1.1,.3),R4683=(2.,.9),R4766=(2.,.9),R4769=(2.,.8),R4763=(1.4,.97),R4768=(1.3,.9),R4767=(1.7,.8),R4770=(2.2,.7),R4771=(2.,.7),R4776=(1.7,.6))     # Msun, m2/m1
 class Fit:
     def __init__(s,r,skip=SKIP,free=False,fl=None):
         M,q=PAIR[r]
@@ -61,9 +62,12 @@ def desc(F,c,y):
     r,m=F.oc(np.array(y));n=len(r);return f'{F.r} chi2 {c:.0f} (times {(r**2).sum():.0f}/{n}) rms {np.sqrt(np.mean(m**2)):.1f} min | m3/M {y[6]:.3f} P2 {y[2]:.3f} e2 {math.hypot(y[4],y[5]):.3f} w2 {math.degrees(math.atan2(y[5],y[4]))%360:.0f} Tp {y[3]:.1f} e1 {math.hypot(y[0],y[1]):.4f}'
 def hop(a):
     r,br,seed,sec,ys=a;F=Fit(r);rng=np.random.default_rng(seed);t0=time.time();best=None
-    for y in ys:
-        F.kap=0;q=F.solve(np.array(y),br,(5,0),10)
+    for y in ys or rough(r,br,seed,.3*sec):
+        F.kap=0
+        try: q=F.solve(np.array(y),br,(20,5,0),10)
+        except Exception: continue
         if best is None or q[0]<best[0]: best=q
+    if best is None: return r,br,1e9,[0.]*7
     cur=best;k=0
     while time.time()-t0<sec:
         s=[1.,3.,.3][k%3];k+=1;y=F.start(rng,br) if k%7==0 else cur[1]+s*rng.normal(size=7)*np.array([.0002,.01,F.sP*.4,F.x.P2*.012,.03,.03,.05*max(cur[1][6],.2)])
@@ -72,14 +76,19 @@ def hop(a):
         if q[0]<cur[0]+4*rng.exponential(): cur=q
         if q[0]<best[0]: best=q
     return r,br,best[0],best[1].tolist()
-def rough(r,b):
-    F=Fit(r);rng=np.random.default_rng(b);c=[]
-    for _ in range(60):
-        y=F.start(rng,b);F.cal(y)
-        if F.sec:
-            for _ in range(2): R=F.oc(y)[1];g=np.median(R[len(F.p):])-np.median(R[:len(F.p)]);y[0]+=np.clip(g/1440/F.Pm*math.pi/2,-.1,.1)
-        c.append((float((F.res(y,b,20)**2).sum()),y.tolist()))
-    return [y for c_,y in sorted(c)[:4]]
+def rough(r,b,seed,sec):
+    """the best six of as many random starts as fit in sec seconds"""
+    F=Fit(r);rng=np.random.default_rng(seed);c=[];t0=time.time()
+    while time.time()-t0<sec:
+        y=F.start(rng,b);F.kap=0
+        try:
+            F.cal(y)
+            if F.sec:
+                for _ in range(2): R=F.oc(y)[1];g=np.median(R[len(F.p):])-np.median(R[:len(F.p)]);y[0]+=np.clip(g/1440/F.Pm*math.pi/2,-.1,.1)
+            v=float((F.res(y,b,20)**2).sum())
+        except Exception: continue
+        if v==v: c.append((v,y.tolist()))
+    return [y for c_,y in sorted(c)[:6]]
 def held(a):
     """the best fit with m3 over the pair held at g"""
     r,br,g,sec,y=a;F=Fit(r);pr=F.pri;F.pri=lambda y_,b:np.r_[pr(y_,b),(y_[6]-g)/(.002*g)];F.extra=1;y=np.array(y);k=y[6]/g;y[6]=g;rng=np.random.default_rng(int(g*1e4));t0=time.time();best=None;n=0;y[4:6]*=min(max(k,.6),1.6) if math.hypot(*y[4:6])*k<.6 else 1
@@ -99,10 +108,11 @@ if __name__=='__main__':
     m,A=(sys.argv[1:2] or ['show'])[0],sys.argv[2:]
     if m=='hop':
         Z=load(SOL);K=keys(A[2:]);J=[]
-        for r,b in K: ys=[Z[f'{r}:{b}'][1]] if f'{r}:{b}' in Z else rough(r,b);J+=[(r,b,int(time.time())%10**6+i,float(A[0]),ys) for i in range(int(A[1]))]
+        for r,b in K: ys=[Z[f'{r}:{b}'][1]] if f'{r}:{b}' in Z else None;J+=[(r,b,int(time.time())%10**6+i,float(A[0]),ys) for i in range(int(A[1]))]
         with Pool(4) as p: R=p.map(hop,J,chunksize=1)
-        for r,b,c,y in R:
-            if f'{r}:{b}' not in Z or c<Z[f'{r}:{b}'][0]: Z[f'{r}:{b}']=[round(c,2),y]
+        for r,b,c,y in sorted(R):
+            if len(sys.argv)>5 or len({q[0] for q in R})==1: print('  ',r,b,round(c),np.round(y,3))
+            if c<1e8 and(f'{r}:{b}' not in Z or c<Z[f'{r}:{b}'][0]): Z[f'{r}:{b}']=[round(c,2),y]
         json.dump(Z,open(SOL,'w'),indent=0);A=A[2:]
     if m in('hop','show'):
         Z=load(SOL)
@@ -110,7 +120,7 @@ if __name__=='__main__':
     if m=='foretell':
         Z=load(D+'solutions-without.json')
         for r,b in keys(A):
-            d=pd.read_csv(D+f'events/{r}.csv');h=d[d.sector>98];F=Fit(r,skip=tuple(d.sector[d.sector>98].unique()));c,y=Z[f'{r}:{b}'];y=np.array(y);F.cal(y);F.oc(y);z=F.line.copy();F.hi=h.btjd.max()+30;pr,se=F.ts(y);V=[];U=[];E=[]
+            d=pd.read_csv(D+f'events/{r}.csv');h=d[d.sector.isin(SKIP)] if SKIP else d[d.sector>98];F=Fit(r,skip=tuple(h.sector.unique()));c,y=Z[f'{r}:{b}'];y=np.array(y);F.cal(y);F.oc(y);z=F.line.copy();F.hi=h.btjd.max()+30;pr,se=F.ts(y);V=[];U=[];E=[]
             for kd,Q,off,g0 in(('pri',pr[:,0],0.,F.p),('sec',se[:,0],F.ph,F.s)):
                 g=h[h.kind==kd]
                 if len(g)==0 or len(g0)<4: continue
@@ -134,3 +144,7 @@ if __name__=='__main__':
         O=pd.DataFrame(O).round(3);f=D+'profile.csv';P=pd.read_csv(f) if os.path.exists(f) else None
         if P is not None: O=pd.concat([P[~P.set_index(['row_id','branch']).index.isin(O.set_index(['row_id','branch']).index)],O])
         O.sort_values(['row_id','branch','ratio']).to_csv(f,index=False,lineterminator='\n');print(O.to_string(index=False))
+    if m=='ratios':
+        Z=load(SOL);K=[(r.split(':')[0],int((r+':0').split(':')[1])) for r in A[1:]]
+        with Pool(4) as p: R=p.map(held,[(r,b,g,float(A[0]),Z[f'{r}:{b}'][1]) for r,b in K for g in(.15,.25,.4,.6,.9,1.3,2.,3.)],chunksize=1)
+        O=pd.DataFrame([(r,b,g,round(c,1),*np.round([y[2],math.hypot(*y[4:6]),math.degrees(math.atan2(y[5],y[4]))%360],3)) for r,b,g,c,y in R if y],columns='row_id branch ratio chi2_clock P2 e2 w2'.split());O.to_csv(D+'ratios.csv',index=False,lineterminator='\n');print(O.to_string(index=False))
