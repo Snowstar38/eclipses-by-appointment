@@ -25,6 +25,7 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 12. **K2, 2014–2018** ([`k2`](k2/README.md)): most of the catalogue's clocks foretell their eclipses of years earlier to about a minute; R1026 is a compact triple whose third star is the heaviest, R1692's vanishing eclipses are seen near their deepest, and volunteers had listed most of these stars first.
 13. **Starspots seen through eclipses** ([`spots`](spots/README.md)): the way each eclipse leans as its star fades or brightens shows that the stars spin the way they are circled, whose spots a wave is made of, and how far spots push the eclipse clock; a quarter of the fastest spins turn out to be a neighbour's.
 14. **The ultraviolet, back to 2003** ([`ultraviolet`](ultraviolet/README.md)): R947's eclipses are a white dwarf going behind a red dwarf, three times deeper in K2's light than in TESS's; a hot white dwarf keeps R801 company; giants on round orbits, and on long ones, hide the hot cores of the stars that once fed them, where theory puts them; and clocks set on TESS alone foretell eclipses that GALEX caught up to eighteen years earlier.
+15. **The sky in 102 colours, 2025–2026** ([`spherex`](spherex/README.md)): SPHEREx finds 99% of the confirmed eclipses it can test on time, sides with every corrected period against the table, and draws the spectra of the red dwarfs hidden in the pairs from the light that goes missing when they pass behind their stars.
 
 <!-- list of findings: written by index.py -->
 
@@ -421,7 +422,7 @@ In full: [`ultraviolet/README.md`](ultraviolet/README.md).
 - R947 is a red dwarf that hides a white dwarf every 18.9 hours: the small thing in this pair is not crossing the star but going behind it. *(solid)*
 - Among Gaia's evolved stars on round orbits with a light companion, more than half of those seen in the far ultraviolet shine too brightly there: their companions are the bare, still hot cores of stars that handed their envelopes over. *(solid)*
 - On long orbits too, hot companions sit where the law of cores puts them: of 6,582 fainter giants circled in over 150 d, those whose companion can be a bare core are seen in the far ultraviolet four times as often as those whose companion must be heavier. *(solid)*
-- TIC 200436851 is a spotted Sun-like star circled every 52.4 d by a white dwarf of about 0.5 M☉ or more. *(tentative)*
+- TIC 200436851 is a spotted Sun-like star circled every 52.4 d by a white dwarf of 0.59 M☉. *(solid)*
 - TIC 85997715, a Sun-like star on a 21-d Gaia orbit, has a white dwarf 1,100 au away that dates the last death in the system to 90 million years ago. *(solid)*
 - The stripped giant TIC 267903204 shows its hot companion. *(solid)*
 - TIC 399340259, a giant with an FUV magnitude of 12.6, is too bright for its Gaia orbit. *(open)*
@@ -444,6 +445,18 @@ In full: [`infrared/README.md`](infrared/README.md).
 - Two surveys that never saw each other correct fifteen tabled periods: ZTF and NEOWISE each pick the same new one, or TESS's own later sectors do. *(solid)*
 - Twenty-two short-period rows are cool pairs hiding beside a hotter star that does not eclipse, and six more may be: their eclipses are one and a quarter to three times as deep in the infrared. *(solid)*
 - R1711's, R1712's and R1802's eclipses belong to the brighter star beside the one listed. *(solid)*
+
+## SPHEREx
+
+In full: [`spherex/README.md`](spherex/README.md).
+
+- The catalogue keeps its appointments in 2025 and 2026 as well: of 572 confirmed rows whose primary eclipse SPHEREx should catch at 7σ, 566 show it on time, and 93 of 122 probable ones do. *(solid)*
+- A telescope that had no part in them agrees with every proposed period it can test: 14 for the proposed clock, none for the table. *(solid)*
+- Four more periods are settled or nearly so by a third survey. *(part solid)*
+- Red dwarfs in eclipsing pairs have the spectra of single red dwarfs, read here in the light that vanishes when they pass behind their stars. *(solid)*
+- The cool pairs that NEOWISE found hiding beside hotter stars deepen with wavelength here too. *(solid)*
+- R490 glows beyond 2 μm: 10% brighter at 3 μm and 27% at 4.9 than stars with its light at shorter waves, and the glow is centred on the star. *(tentative)*
+- Triples solved without SPHEREx were in eclipse for it when their orbits said. *(solid)*
 
 ## K2
 

@@ -1,0 +1,32 @@
+"""Do the red dwarfs in eclipsing pairs have the light and the colours of single ones?
+Stars whose second eclipse TESS sees (3 sigma) and whose RUWE is under 1.4; each hidden star's missing light (hidden.py) against library.npz.
+ light   the light over that of a single star of the mass K1 gives, by mass
+ colours the magnitudes down the single-star sequence at which the colours fit best, whatever the light: every star's own brightness is free to 0.2 mag about the one NEOWISE's light or its mass gives, and whole stars are redrawn for the error
+Run from the repository root:  python3 reviews/duet-findings/spherex/hidden_shape.py > reviews/duet-findings/spherex/hidden-shape-output.txt   (writes hidden-spectrum.csv, hidden-spectra.png, whose points are those known to better than half)"""
+import os, sys, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore')
+D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); import hidden as Q
+d = Q.images(); d['F'] = np.exp(d.lp) * (100 / d.plx) ** 2; w = pd.read_csv(D + '/../infrared/glow-relation.csv').set_index('row_id'); print(len(d), 'images inside the second eclipses of', d.row_id.nunique(), 'clean pairs'); d = d[(d.ruwe < 1.4) & (d.sn > 3) & (((d.miss - d.want) / d.err).abs() < 8)]
+m = w.M2L.where(w.ew1 < .25).reindex(d.row_id).values; d['mk0'] = Q.mk_of(np.where(np.isfinite(m), m, d.M2.values)); d['S0'] = Q.single(d.mk0.values, d.um.values) / d.F
+fit = lambda g, s: ((g[s] * g.miss / g.err ** 2).sum() / (g[s] ** 2 / g.err ** 2).sum(), (g[s] ** 2 / g.err ** 2).sum() ** -.5 * max(1, (((g.miss - (g[s] * g.miss / g.err ** 2).sum() / (g[s] ** 2 / g.err ** 2).sum() * g[s]) / g.err) ** 2).mean() ** .5)); rng = np.random.default_rng(2); print(len(d), 'images of', d.row_id.nunique(), 'pairs kept')
+B = [(.05, .8), (.05, .2), (.2, .3), (.3, .4), (.4, .5), (.5, .6), (.6, .8)]; print('light over a single star of the mass from K1 (error: whole stars redrawn), and over one of the brightness NEOWISE gives')
+for a, b in B:
+    g = d[d.M2.between(a, b)]; P = [(v.want * v.miss / v.err ** 2).sum() + 1j * (v.want ** 2 / v.err ** 2).sum() for _, v in g.groupby('row_id')]; P = np.array(P); r = [(lambda s: s.real / s.imag)(P[rng.integers(0, len(P), len(P))].sum()) for _ in range(400)]; h = [np.median([1]) if len(g) == 0 else 0]; per = np.array([p.real / p.imag for p in P if p.imag > 25]); print(f'  {a}-{b} Msun: {len(P):3d} stars {len(g):4d} images  {fit(g, "want")[0]:.2f} +- {np.std(r):.2f}   {fit(g, "S0")[0]:.2f} +- {fit(g, "S0")[1]:.2f}' + (f'   middle star {np.median(per):.2f} of {len(per)}' if len(per) > 4 else ''))
+sh = np.arange(-1., 1.01, .05); das = np.arange(-.5, .51, .1); PP, MM = [], []
+for r, g in d.groupby('row_id'):
+    best = np.full(len(sh), 1e9)
+    for da in das: S = Q.single(np.repeat(g.mk0.iloc[0] + sh + da, len(g)), np.tile(g.um.values, len(sh))).reshape(len(sh), -1) * 10 ** (.4 * sh)[:, None] / g.F.values; best = np.minimum(best, np.minimum(((g.miss.values - S) / g.err.values) ** 2, 16).sum(1) + (da / .2) ** 2)
+    PP.append(best); MM.append(g.M2.iloc[0])
+PP, MM = np.array(PP), np.array(MM); print('colours: magnitudes down the sequence (0 = those of a single star as bright)')
+for a, b in ((.05, .8), (.05, .4), (.4, .55), (.55, .8)):
+    P = PP[(MM > a) & (MM <= b)]; c = P.sum(0); s = np.std([sh[np.argmin(P[rng.integers(0, len(P), len(P))].sum(0))] for _ in range(500)]); print(f'  {a}-{b} Msun: {len(P)} stars, {sh[c.argmin()]:+.2f} +- {s:.2f}; chi2 of no shift worse by {c[np.abs(sh).argmin()] - c.min():.1f}; of colours one mag off by {c[-1] - c.min():.0f} and {c[0] - c.min():.0f}')
+ed = np.r_[np.geomspace(.74, 2.42, 19), np.geomspace(2.45, 3.82, 9), np.geomspace(3.84, 5.02, 8)]; O = []
+for a, b in ((.05, .8), (.3, .45), (.45, .56), (.56, .8)):
+    g = d[d.M2.between(a, b)]; mk = np.average(g.mk0, weights=(g.S0 / g.err) ** 2); g = g.assign(A=Q.single(np.full(len(g), mk), g.um.values)); g['light'] = g.miss * g.F * g.A / (g.S0 * g.F); g['lerr'] = g.err * g.F * g.A / (g.S0 * g.F)      # every star scaled to the group's own brightness
+    for i, v in g.groupby(np.digitize(g.um, ed)):
+        u = 1 / v.lerr ** 2; O.append(((a, b), mk, v.um.mean(), len(v), (u * v.light).sum() / u.sum(), u.sum() ** -.5, (u * v.A).sum() / u.sum()))
+o = pd.DataFrame(O, columns=['mass', 'mk', 'um', 'n', 'light', 'e', 'single']); o['ratio'] = o.light / o.single; o['ratio_e'] = o.e / o.single; o.round(4).to_csv(D + '/hidden-spectrum.csv', index=False); q = o[o.mass == (.05, .8)]; print('all stars, light over a single star as bright, by colour:'); print(' '.join(f'{x.um:.2f}:{x.ratio:.2f}({x.ratio_e:.2f})' for x in q.itertuples())); print('chi2 about a flat line', round((((q.ratio - np.average(q.ratio, weights=q.ratio_e ** -2)) / q.ratio_e) ** 2).sum(), 1), 'for', len(q) - 1)
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+plt.rcParams.update({'font.size': 10, 'font.family': 'DejaVu Sans', 'axes.spines.top': False, 'axes.spines.right': False}); f, ax = plt.subplots(figsize=(8.4, 5.2), dpi=160); f.patch.set_facecolor('#fcfcfb'); ax.set_facecolor('#fcfcfb'); um = np.geomspace(.75, 4.98, 400)
+for k, (m, c, t) in enumerate((((.56, .8), '#2a78d6', '0.56–0.75 Suns'), ((.45, .56), '#1baf7a', '0.45–0.56 Suns'), ((.3, .45), '#eda100', '0.30–0.45 Suns'))):
+    v = o[(o.mass == m) & (o.e < .5 * o.single)]; mk = v.mk.iloc[0]; L = Q.single(np.full(400, mk), um); ax.plot(um, L, color=c, lw=2, zorder=2); ax.errorbar(v.um, v.light, v.e, fmt='o', ms=5, color=c, mec='#fcfcfb', mew=.8, elinewidth=1.2, zorder=3); ax.annotate(t, (5.08, L[-1]), color='#3d3d3a', va='center', annotation_clip=False)
+ax.set_xscale('log'); ax.set_yscale('log'); ax.set_xticks([.8, 1, 1.5, 2, 3, 4, 5]); ax.set_xticklabels(['0.8', '1', '1.5', '2', '3', '4', '5']); ax.minorticks_off(); ax.set_xlim(.73, 5.05); ax.grid(axis='y', color='#e6e5e0', lw=.7); ax.set_axisbelow(True); ax.set_xlabel('wavelength (μm)'); ax.set_ylabel('light at 10 parsecs (mJy)'); ax.set_title('Red dwarfs seen by what vanishes when they pass behind their stars', loc='left', fontsize=12); ax.text(0, 1.0, 'dots: light missing in SPHEREx’s images during the eclipse; lines: single red dwarfs as bright', transform=ax.transAxes, fontsize=9, color='#6b6a65', va='bottom'); ax.title.set_position((0, 1.05)); ax.set_title(ax.get_title(loc='left'), loc='left', fontsize=12, pad=18); f.subplots_adjust(right=.83, top=.88, left=.1, bottom=.11); f.savefig(D + '/hidden-spectra.png')
