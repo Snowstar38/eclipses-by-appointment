@@ -399,6 +399,7 @@ In full: [`spots/README.md`](spots/README.md).
 - An eclipse's lean says whose spots they are. *(solid)*
 - Spots push eclipse times about, by 0.2 minutes for a typical wave, by over a minute in 147 of 1,603 rows and by several in R478 and R1632, and the eclipses' own shapes say by how much. *(solid)*
 - The spots lie in the companions' paths: when a spotted star dims, its eclipse gets a little shallower, as spots strewn between the equator and 60° would make it, not deeper, as spots at the poles would. *(tentative)*
+- In the closest pairs the first half of the main eclipse runs deeper than the second by a few parts in ten thousand. The turning star's beamed light has that sign, but under half of that size, and the second eclipses do not show their share, so the cause is open. *(open)*
 
 ## X-rays
 
