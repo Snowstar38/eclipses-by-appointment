@@ -15,3 +15,5 @@ ASAS-SN's eclipse times by season for R113 and R1364, R2912's ASAS-SN light and 
 ROSAT's sources are from the second all-sky survey catalogue, 2RXS (Boller et al. 2016), matched to the rows by Fable 5.1.
 
 The test of a star's sense of turning from starspots and eclipse shapes is Mazeh, Holczer & Shporer's (2015, ApJ 800, 142) and Holczer et al.'s (2015). Gaia DR4's epoch velocities of R4777 and R4763, and the orbit rows of the six December 26 triples, were fetched by Fable 5. Beaming inside eclipses: Groot (2012, ApJ 745, 55) and Shporer et al. (2012).
+
+The mass of the helium core that a giant leaves at a given period is Tauris & Savonije's (1999, A&A 350, 928). The Hubble masses of TYC 6992-827-1 are Parsons et al.'s (arXiv 2211.08440), and the hot-subdwarf candidate TYC 6472-1267-1 is Garbutt et al.'s (arXiv 2403.07985). The 76,911 giants with DR4 orbits were exported by Fable 5.1. R947's place in LAMOST's list (Ren et al. 2018) and R801's neighbour in Gaia DR4 were looked up by Fable 5. R803's DR4 line width, and the joint fit that parts beaming from the shared lean of near-contact pairs, are errata's.

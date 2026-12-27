@@ -1,0 +1,9 @@
+"""Giants with a heavy unseen companion whose light in both GALEX bands is a hot main-sequence star's: the companion's mass from the dwarfs of the same sample with its ultraviolet magnitudes, and the most the giant can weigh on Gaia's orbit.
+Run from the repository root:  python3 reviews/duet-findings/ultraviolet/orbits_stripped.py > reviews/duet-findings/ultraviolet/stripped-output.txt   (after orbits_excess.py; 2 s)"""
+import os,numpy as np,pandas as pd;H=os.path.dirname(os.path.abspath(__file__));q=pd.read_csv(H+'/orbits.csv');q['MN0']=q.nuv_mag-5*np.log10(100/q.parallax)-7.15*q.E;q['f']=1.0361e-7*q.semi_amplitude_primary**3*q.period*(1-q.eccentricity.fillna(0)**2)**1.5
+d=q[q.dwarf&(q.up.abs()<1)&q.bp0.between(-.1,.62)&(q.nuv_magerr<.05)&(q.fuv_magerr<.2)&~q.nss_solution_type.str.startswith('SB2')];M=lambda c:np.interp(c,[-.1,0,.2,.4,.6,.8],[3.,2.4,1.85,1.5,1.25,1.05])          # mass of a dwarf of colour BP-RP, as in spots/turning_light_sum.py
+print(len(d),'dwarfs for the scale');g=q[~q.dwarf&(q.bp0>.45)&(q.up>2.4)&(q.f>.2)].sort_values('f',ascending=False)
+for r in g.itertuples():
+    w=np.exp(-.5*(((d.MF0-r.MF0)/.4)**2+((d.MN0-r.MN0)/.3)**2));n=w.sum()
+    if n<.5: print(f'TIC {r.tic}: P {r.period:.3f} e {r.eccentricity:.3f} f {r.f:.3f}, M_FUV {r.MF0:.2f} M_NUV {r.MN0:.2f}: no dwarf like it');continue
+    m=(w*M(d.bp0)).sum()/n;s=np.sqrt((w*(M(d.bp0)-m)**2).sum()/n);u=lambda m2:max((m2**3/r.f)**.5-m2,0);print(f'TIC {r.tic}{" "+r.row_id if isinstance(r.row_id,str) else ""}: P {r.period:.3f} e {r.eccentricity:.3f} K1 {r.semi_amplitude_primary:.1f} f {r.f:.3f}, giant M_G {r.MG0:.2f} BP-RP {r.bp0:.2f} E {r.E:.2f}; companion M_FUV {r.MF0:.2f} M_NUV {r.MN0:.2f} like dwarfs of {m:.2f} +- {s:.2f} Msun (weight {n:.1f}); giant at most {u(m):.2f} Msun (edge-on), {u(m+.2):.2f} if the companion is 0.2 heavier')

@@ -23,8 +23,8 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 10. **Einstein in the timing** ([`timing`](timing/README.md)): the eccentric orbits turn at relativity's rate, and the second eclipses of the round ones run late by the seconds that light takes to cross them.
 11. **The infrared, back to 2014** ([`infrared`](infrared/README.md)): triples found switching their eclipses on and off were doing so on schedule before TESS flew, what looks like R4022's disc shows at 3.4 and 4.6 μm, and two long periods that TESS alone left open come out wrong in the table (R1035, R2914). Twenty-two cool pairs hide beside hotter stars, and one short-period clock in twelve bends.
 12. **K2, 2014–2018** ([`k2`](k2/README.md)): most of the catalogue's clocks foretell their eclipses of years earlier to about a minute; R1026 is a compact triple whose third star is the heaviest, R1692's vanishing eclipses are seen near their deepest, and volunteers had listed most of these stars first.
-13. **Starspots seen through eclipses** ([`spots`](spots/README.md)): the way each eclipse leans as its star fades or brightens shows that the stars spin the way they are circled, whose spots a wave is made of, and how far spots push the eclipse clock.
-14. **The ultraviolet, back to 2003** ([`ultraviolet`](ultraviolet/README.md)): R947's eclipses are a white dwarf going behind a red dwarf, three times deeper in K2's light than in TESS's; a hot white dwarf keeps R801 company; and clocks set on TESS alone foretell eclipses that GALEX caught up to eighteen years earlier.
+13. **Starspots seen through eclipses** ([`spots`](spots/README.md)): the way each eclipse leans as its star fades or brightens shows that the stars spin the way they are circled, whose spots a wave is made of, and how far spots push the eclipse clock; a quarter of the fastest spins turn out to be a neighbour's.
+14. **The ultraviolet, back to 2003** ([`ultraviolet`](ultraviolet/README.md)): R947's eclipses are a white dwarf going behind a red dwarf, three times deeper in K2's light than in TESS's; a hot white dwarf keeps R801 company; giants on round orbits, and on long ones, hide the hot cores of the stars that once fed them, where theory puts them; and clocks set on TESS alone foretell eclipses that GALEX caught up to eighteen years earlier.
 
 <!-- list of findings: written by index.py -->
 
@@ -397,10 +397,11 @@ In full: [`spots/README.md`](spots/README.md).
 - The catalogue's stars spin the way they are circled: across the survey an eclipse leans one way when its star is fading and the other way when it is brightening, by the amount that spots on stars turning with their orbits should give, and no star is shown to turn backwards. *(solid)*
 - Even stars that the tide has not yet brought into step turn the same way as their orbits. *(solid)*
 - Seven hundred spins: pairs closer than 4 d turn in step, those of 4–8 d lag by about 15%, and beyond 11 d the spins that show are faster than the orbits. *(solid)*
+- In a quarter of the fastest spinners the wave is a neighbour's, and in none of the stars that spin in step. *(solid)*
 - An eclipse's lean says whose spots they are. *(solid)*
 - Spots push eclipse times about, by 0.2 minutes for a typical wave, by over a minute in 147 of 1,603 rows and by several in R478 and R1632, and the eclipses' own shapes say by how much. *(solid)*
 - The spots lie in the companions' paths: when a spotted star dims, its eclipse gets a little shallower, as spots strewn between the equator and 60° would make it, not deeper, as spots at the poles would. *(tentative)*
-- In the closest pairs the first half of the main eclipse runs deeper than the second by a few parts in ten thousand. The turning star's beamed light has that sign, but under half of that size, and the second eclipses do not show their share, so the cause is open. *(open)*
+- A star's beamed light leans its eclipses by about the amount relativity asks, and pairs near contact carry a second lean that does not care which star is hidden; its cause is open. *(tentative)*
 
 ## X-rays
 
@@ -418,6 +419,12 @@ In full: [`xrays/README.md`](xrays/README.md).
 In full: [`ultraviolet/README.md`](ultraviolet/README.md).
 
 - R947 is a red dwarf that hides a white dwarf every 18.9 hours: the small thing in this pair is not crossing the star but going behind it. *(solid)*
+- Among Gaia's evolved stars on round orbits with a light companion, more than half of those seen in the far ultraviolet shine too brightly there: their companions are the bare, still hot cores of stars that handed their envelopes over. *(solid)*
+- On long orbits too, hot companions sit where the law of cores puts them: of 6,582 fainter giants circled in over 150 d, those whose companion can be a bare core are seen in the far ultraviolet four times as often as those whose companion must be heavier. *(solid)*
+- TIC 200436851 is a spotted Sun-like star circled every 52.4 d by a white dwarf of about 0.5 M☉ or more. *(tentative)*
+- TIC 85997715, a Sun-like star on a 21-d Gaia orbit, has a white dwarf 1,100 au away that dates the last death in the system to 90 million years ago. *(solid)*
+- The stripped giant TIC 267903204 shows its hot companion. *(solid)*
+- TIC 399340259, a giant with an FUV magnitude of 12.6, is too bright for its Gaia orbit. *(open)*
 - R801's far-ultraviolet light comes from a hot white dwarf 860 au from the eclipsing pair. *(part solid)*
 - Among 717 rows seen in the far ultraviolet, few others can hide a hot white dwarf. *(tentative)*
 - GALEX caught eclipses of 2003 to 2012 where clocks set on TESS alone put them, eighteen years and up to 4,770 orbits earlier. *(part solid)*
