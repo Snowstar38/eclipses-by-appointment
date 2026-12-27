@@ -3,8 +3,7 @@ Sample: every row of reviews/2026-12-10-fable51-run107-giants/giants_dr4.csv but
 radius comes from its M_G (no extinction), a temperature (GSP-Phot, else from BP-RP) and Andrae et al. (2018)'s
 bolometric correction; M1 = 1.4 Msun; the companion takes the minimum mass of the mass function, a main-sequence
 radius (M^0.8 below 1 Msun, M^0.57 above) and a g-band absolute magnitude interpolated on the main sequence. The
-chance of an eclipse at either conjunction is (R1 + R2) over the separation there. Targets: chance > 0.03, host
-inside 0.9 of its periastron distance, P < 400 d, R1 < 40 Rsun, and a predicted transit deeper than 5 ppt or
+chance of an eclipse at either conjunction is (R1 + R2) over the separation there. Targets: chance > 0.10, P < 400 d, R1 < 40 Rsun, and a predicted transit deeper than 5 ppt or
 occultation deeper than 1% in g (5,510); the 2,000 with the highest chance are searched, after the 41
 EclipsingSpectroSB1 rows, which are the positive controls (Gaia has their eclipses).
 Search: ZTF DR23 g and r light curves within 1.5" (ztf/ztf_lc.py, catflags 0, at least 30 points), relative flux
@@ -28,7 +27,8 @@ HERE = 'reviews/duet-findings/faint-giants/'
 spec = importlib.util.spec_from_file_location('zl', 'reviews/duet-findings/ztf/ztf_lc.py')
 zl = importlib.util.module_from_spec(spec); spec.loader.exec_module(zl)
 
-def make_sample():
+def sizes():
+    """every giant with its radius, least companion and the chance, depth and length of its eclipses"""
     d = pd.read_csv('reviews/2026-12-10-fable51-run107-giants/giants_dr4.csv')
     d=d[~d.solution_type.str.startswith('Pulsation')].copy()
     T=d.teff_gspphot.where(d.teff_gspphot.between(3300,7500))
@@ -49,7 +49,7 @@ def make_sample():
     for _ in range(60): m=np.cbrt(f*(M1+m)**2)
     d['M2']=m
     d['R2']=np.where(m<1, m**0.8, m**0.57)
-    a=np.cbrt(G*(M1+m)*P**2)*215.032
+    a=np.cbrt(G*(M1+m)*P**2/4/np.pi**2)*215.032
     d['a']=a
     w=np.radians(d.arg_periastron.fillna(90))
     # separation at conjunction A (companion in front, f=90-w): r=a(1-e^2)/(1+e cos f)
@@ -65,7 +65,11 @@ def make_sample():
     P_=d.period
     d['n_win']=2200/P_
     d['durA_h']=P_*24/np.pi*np.arcsin(np.clip((d.R1+d.R2)/rA,0,1))
-    c = d[(d.p > 0.03) & (d.fill < 0.9) & (d.period < 400) & (d.R1 < 40) & ((d.depA > 0.005) | (d.depB > 0.01))]
+    return d
+def make_sample():
+    d = sizes()
+    K = np.cbrt(4 * np.pi**2)      # giant-targets.csv was drawn with separations K = 3.40 times too wide: the cuts keep that sample, its p, durations and fill are to be taken times K
+    c = d[(d.p > 0.03 * K) & (d.fill < 0.9 * K) & (d.period < 400) & (d.R1 < 40) & ((d.depA > 0.005) | (d.depB > 0.01))]
     ctrl = d[d.solution_type == 'EclipsingSpectroSB1']
     T = pd.concat([ctrl, c.sort_values('p', ascending=False).head(2000)]).drop_duplicates('source_id')
     print(len(d), 'rows;', len(c), 'pass the cuts;', len(T), 'targets (', len(ctrl), 'controls )')
