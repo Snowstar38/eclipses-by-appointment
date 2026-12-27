@@ -2,9 +2,9 @@
 
 Entries in full; the list of all findings is in [`../README.md`](../README.md). File paths are from `reviews/duet-findings/`.
 
-- The giants with hot cores (Ultraviolet, `ultraviolet/helium.csv`): SIMBAD and VSX for TYC 1926-137-1, 5416-1514-1, 4377-2065-1, 2573-1018-1, 1454-1063-1, 814-1119-1 and 2957-1050-1, and the full tables of arXiv 2403.07985 (206 Gaia orbits with ultraviolet excess), to say which are new; DR4's epoch velocities and orbits for the 21; a blue spectrum of any of the four hottest, to tell a hot subdwarf from a shrinking helium core.
-- The 46 hot companions of the fainter giants (Ultraviolet, `hot` in `ultraviolet/giants.csv`): matches in the New Online Database of Symbiotic Variables, SIMBAD, and the barium-star lists (arXiv 2602.21014 and older); a spectrum of the five brightest.
-- TIC 200436851 (TYC 7592-466-1, Gaia DR3 4790614940094627328, G 11.4; Ultraviolet): a blue or ultraviolet spectrum, or any second ultraviolet look (Swift, XMM's optical monitor), to tell a white dwarf from a flare; DR4's orbit and `vbroad` (4 km/s if it turns in 12.5 d, 8 if in 6).
+- The giants with hot cores (Ultraviolet, `ultraviolet/helium.csv`): SIMBAD for TYC 1926-137-1, 5416-1514-1, 4377-2065-1, 2957-1050-1 and TIC 189443948, which no other list holds; DR4's epoch velocities and orbits for the 21; a blue spectrum of any of the four hottest, to tell a hot subdwarf from a shrinking helium core.
+- The 46 hot companions of the fainter giants (Ultraviolet, `hot` in `ultraviolet/giants.csv`): a spectrum of the five brightest, the only test for barium.
+- TIC 200436851 (Ultraviolet): whether the DR4 list of dark companions (arXiv 2612.15890) holds it.
 - R947 (TIC 20419950, Gaia DR3 651038087691243008, EPIC 211532462; Ultraviolet): SIMBAD and VSX; LAMOST's spectrum of J082845.07+133551.0, for the white dwarf's lines and one velocity of the red dwarf (they should swing by about 130 km/s in 18.9 h); green light through one eclipse (times in `ultraviolet/r947-output.txt`), which should lose more than half.
 - R801 (TIC 233624506, Gaia DR3 2253708741967579264; Ultraviolet): a spectrum of the white dwarf 2.16″ away (0.55 M☉ is expected of a pair 7.8 Gyr old, 0.70 is read off its brightness), and one of star 1 for the metallicity.
 - R283 (TIC 169303527, Gaia DR3 2326446555743706112; Ultraviolet): a blue spectrum or a second far-ultraviolet look, to tell a white dwarf from a flare.
