@@ -25,7 +25,9 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 12. **K2, 2014–2018** ([`k2`](k2/README.md)): most of the catalogue's clocks foretell their eclipses of years earlier to about a minute; R1026 is a compact triple whose third star is the heaviest, R1692's vanishing eclipses are seen near their deepest, and volunteers had listed most of these stars first.
 13. **Starspots seen through eclipses** ([`spots`](spots/README.md)): the way each eclipse leans as its star fades or brightens shows that the stars spin the way they are circled, whose spots a wave is made of, and how far spots push the eclipse clock; a quarter of the fastest spins turn out to be a neighbour's.
 14. **The ultraviolet, back to 2003** ([`ultraviolet`](ultraviolet/README.md)): R947's eclipses are a white dwarf going behind a red dwarf, three times deeper in K2's light than in TESS's; a hot white dwarf keeps R801 company; giants on round orbits, and on long ones, hide the hot cores of the stars that once fed them, where theory puts them; and clocks set on TESS alone foretell eclipses that GALEX caught up to eighteen years earlier.
-15. **The sky in 102 colours, 2025–2026** ([`spherex`](spherex/README.md)): SPHEREx finds 99% of the confirmed eclipses it can test on time, sides with every corrected period against the table, gives with NEOWISE and ZTF a second eclipse and a period to sixty-nine stars that TESS caught once, and draws the spectra of the red dwarfs hidden in the pairs from the light that goes missing when they pass behind their stars.
+15. **The sky in 102 colours, 2025–2026** ([`spherex`](spherex/README.md)): SPHEREx finds 99% of the confirmed eclipses it can test on time, sides with every corrected period against the table, gives with NEOWISE and ZTF a second eclipse and a period to seventy-two stars that TESS caught once, and draws the spectra of the red dwarfs hidden in the pairs from the light that goes missing when they pass behind their stars.
+
+16. **Eclipsing giants on long orbits** ([`faint-giants`](faint-giants/README.md)): ZTF's six years, asked on Gaia's dates, give 401 more eclipsing giants, 155 with periods over 100 d, as many as geometry foretells; among them one that fills its Roche lobe and hides its partner for 38 days, and one whose heavy unseen companion turns out to be a hot star.
 
 <!-- list of findings: written by index.py -->
 
@@ -162,6 +164,7 @@ In full: [`triples/README.md`](triples/README.md).
 - Of the other eight Gaia DR4 spectroscopic tertiary orbits, two can be tested by light travel alone: R467's is not seen yet (2σ), and R1520's 902-day orbit is not on its eclipsing pair. *(tentative)*
 - Three of Gaia DR4's second orbits in the catalogue cannot be a third star circling the eclipsing pair: A110's 48.2-d spectroscopic one and the 13.5-d and 24.3-d astrometric orbits of R2126 and R2101; every other DR4 outer orbit can. *(solid)*
 - R4012's 192.5-d astrometric orbit in Gaia DR4 is probably the pair's own motion seen through Gaia's scanning, not a third star. *(tentative)*
+- Nine eclipsing pairs cannot share a triple star with the orbit that Gaia DR4 gives for the same star: the two orbits are too close in size to last, and the clocks that TESS can test keep time to two minutes or better where a third star there would push them about by half an hour or more. *(solid)*
 - R902's eclipse times rule out Gaia DR4's 47.7-day orbit as a third star circling its pair. *(solid)*
 - Gaia DR4's outer orbits agree with the eclipse timing for R1549 and R1678, and sit about 3σ off it for R1243. *(solid)*
 - R1253's eclipses move together by up to 18 minutes: light travel on Gaia DR4's eccentric 1,233-d orbit. *(solid)*
@@ -299,6 +302,14 @@ In full: [`yield/README.md`](yield/README.md).
 - TESS sees the faint giants' eclipses where ZTF and Gaia put them, fixes their periods to about four seconds, and shows that most of DR4's small eccentricities for them are noise. *(solid)*
 - The faint giants' eclipses look 1.3 times deeper in TESS than the ZTF fits predict because the giants' ellipsoidal light dips at both conjunctions, not because of QLP; with the orbit's light divided out, TESS's depths match ZTF's. *(solid)*
 - TESS finds three more faint giant eclipsers among the targets ZTF cannot see, all at conjunction B, which brings the count to 51. *(solid)*
+
+## Eclipsing giants
+
+In full: [`faint-giants/README.md`](faint-giants/README.md).
+
+- 401 more giants eclipse on Gaia DR4's orbits, 155 of them with periods over 100 d and up to three and a half weeks from first to last contact: ZTF saw them on Gaia's dates, and TESS sees 1,168 eclipses where ZTF's clocks put them and misses 4. *(solid)*
+- Gaia DR3 2031283758848615168 is a red giant that fills its Roche lobe on a 276-d orbit and hides a big, hotter partner for 38 days at a time: 0.8 M☉ and 78 R☉ beside 0.9 M☉ and 22 R☉. *(part solid)*
+- Gaia DR3 524923176282013824's heavy unseen companion is a hot star, not a dark one: the green light dips 14% and the red 4% for some two months every 542 d. *(solid)*
 
 ## Timing
 
@@ -455,6 +466,7 @@ In full: [`spherex/README.md`](spherex/README.md).
 - Three more periods are settled or nearly so by a third survey. *(part solid)*
 - Thirty-one stars that TESS saw eclipse once get a period from three surveys together, and in all six that TESS can check the unused eclipses are where the period puts them. *(part solid)*
 - Thirty-eight stars left out of the catalogue because TESS saw them eclipse once eclipse again in SPHEREx, NEOWISE or ZTF, on one period within Gaia's error. *(part solid)*
+- Three of the stars that the December reviews hold back as unsettled are eclipsing binaries with one clear period, and five more have a likely one.
 - Folded on their new periods, seven of those thirty-eight stars show the other star's eclipse as well, and so do ten rows whose second eclipse TESS knew, each at the phase TESS has. *(solid)*
 - Red dwarfs in eclipsing pairs have the spectra of single red dwarfs, read here in the light that vanishes when they pass behind their stars. *(solid)*
 - The cool pairs that NEOWISE found hiding beside hotter stars deepen with wavelength here too. *(solid)*
