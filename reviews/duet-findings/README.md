@@ -419,6 +419,7 @@ In full: [`flares/README.md`](flares/README.md).
 
 In full: [`spots/README.md`](spots/README.md).
 
+- Red giants on round orbits turn once an orbit; on stretched ones they turn faster than they orbit, 91 times in 98, and the ratio of the two is bunched near a few values. *(part solid)*
 - The catalogue's stars spin the way they are circled: across the survey an eclipse leans one way when its star is fading and the other way when it is brightening, by the amount that spots on stars turning with their orbits should give, and no star is shown to turn backwards. *(solid)*
 - Even stars that the tide has not yet brought into step turn the same way as their orbits. *(solid)*
 - Seven hundred spins: pairs closer than 4 d turn in step, those of 4–8 d lag by about 15%, and beyond 11 d the spins that show are faster than the orbits. *(solid)*
