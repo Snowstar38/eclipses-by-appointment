@@ -3,7 +3,7 @@ QLP light (sectors 1-98) and, for 2026, full-frame cubes (timing/cube_retime.py'
 Run from the repository root:  python3 reviews/duet-findings/triples/compact/events.py [rows]   (writes events/<row>.csv and events/<row>-lengths.csv; first run fetches the light)"""
 import os,sys;os.environ['OMP_NUM_THREADS']='1'
 D=os.path.dirname(os.path.abspath(__file__))+'/';sys.path[:0]=[D,D+'../../long-orbits',D+'../../timing'];CK=os.path.expanduser('~/.cache/duet-compact/');os.makedirs(CK,exist_ok=True);os.makedirs(D+'events',exist_ok=True)
-CUBES=dict(R4140=[100],R4141=[104,105,106,107],R4146=[110,111],R4160=[101],R4769=[99,100,101],R4770=[102,103]);TG=('R4768',);PSF=('R4763','R4767','R4776');BLEND=('R4769',)+PSF+TG   # PSF, TG: no QLP light, psf.py's or TGLC's instead; BLEND: foreign light in the aperture, depths compared within a sector
+CUBES=dict(R4140=[100],R4141=[104,105,106,107],R4146=[110,111],R4160=[101],R4769=[99,100,101],R4770=[102,103],R4777=[111]);TG=('R4768',);PSF=('R4763','R4767','R4776');BLEND=('R4769','R4777')+PSF+TG   # PSF, TG: no QLP light, psf.py's or TGLC's instead; BLEND: foreign light in the aperture, depths compared within a sector
 import numpy as np,pandas as pd,qlp,psf,tglc,time_offsets as TO,warnings;warnings.filterwarnings('ignore')
 from multiprocessing import Pool;from scipy.optimize import least_squares
 o=pd.read_csv(D+'rows.csv').set_index('row_id')

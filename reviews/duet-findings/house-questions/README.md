@@ -150,4 +150,5 @@ Entries in full; the list of all findings is in [`../README.md`](../README.md). 
 - R1654, R1182, R1339 and R1102 (clocks that bend on NEOWISE's early stretch; Infrared): any eclipse times of 2012–2018 (ASAS-SN V, KELT, SuperWASP) and DR4 outer orbits.
 - R4920 (TIC 219380046, Gaia DR4 4773057461681860992; Triples): DR4's full `Orbital` row and epoch velocities; ASAS-SN on the dates of its crossings (`triples/r4920-output.txt` lists them from 2018); a telescope south of the equator on 2027 January 26, 01:41 and 20:53 UTC (half the light gone each time).
 - R4763 (TIC 200401116, Gaia DR4 1983579179070238976), R4776 (TIC 287635385, 5220061818011935104), R4768 (TIC 300088840, 5281129140495830784) and R4767 (TIC 43657497, 2074628946702168064) (Triples): DR4's full `Orbital` rows (ω, periastron, photocentre), to weigh the stars. R4776's clock wants an outer e of 0.2–0.3 where DR4 has 0.78.
+- R4777 (TIC 458337940, Gaia DR4 5353869977957025280; Triples): DR4's full `Orbital` row and epoch velocities; its eclipses in sectors 112 and 113.
 - R4769 (Triples): any light near 2027 February 25 and 27 (± 0.6 and 1.5 d), when its third star should cross the pair again.
