@@ -2,7 +2,8 @@
 Run from the repository root:  python3 reviews/duet-findings/spots/sync.py > reviews/duet-findings/spots/sync-output.txt   (5 s)"""
 from spin import *
 C=pd.read_csv(F+'../../catalogue/systems-table.csv',low_memory=False).drop_duplicates('row_id').set_index('row_id');r=pd.read_csv(H+'rotation.csv').set_index('row_id');s=pd.read_csv(F+'circularisation/spin/spin.csv').drop_duplicates('row_id').set_index('row_id');st=pd.read_csv(H+'stars.csv')
-r['e']=pd.to_numeric(C.gaia_eccentricity.reindex(r.index),errors='coerce');q=r[(r.quality>.6)&(r.Prot<12)&(r.amplitude>.0008)&(r.sectors>1)].copy();q['x']=q.Prot/q.P
+r['e']=pd.to_numeric(C.gaia_eccentricity.reindex(r.index),errors='coerce');q=r[(r.quality>.6)&(r.Prot<12)&(r.amplitude>.0008)&(r.sectors>1)].copy();q=q[~q.index.isin(pd.read_csv(H+'other-star.csv').row_id)]  # waves of neighbours
+q['x']=q.Prot/q.P
 both=q.index.intersection(s.index);a=q.x[both]/s.x[both];print(f'{len(q)} rows with a clean wave; {len(both)} also in circularisation/spin: same period within 6% in {(np.abs(a-1)<.06).mean():.2f}, half or double in {((np.abs(a-.5)<.04)|(np.abs(a-2)<.12)).mean():.2f}')
 print('\n    P (d)     rows   locked (within 5%)   half the orbit   slower   faster   median spin/orbit period of the rest')
 n=~(np.abs(q.x-.5)<.04)
