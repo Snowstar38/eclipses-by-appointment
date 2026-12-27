@@ -46,8 +46,8 @@ def year(a):
         for i,k in K:
             if len(k): x=t.take(k).to_pandas();x.insert(0,'row_id',i);O.append(x)
     return O
-def fetch(rows,threads=10):
-    s=pd.read_csv('catalogue/systems-table.csv',low_memory=False).drop_duplicates('row_id').set_index('row_id').loc[rows];G={}
+def fetch(rows,threads=10,s=None):   # s: a table of other stars, indexed like rows, with ra_deg and dec_deg
+    s=(pd.read_csv('catalogue/systems-table.csv',low_memory=False).drop_duplicates('row_id').set_index('row_id') if s is None else s).loc[rows];G={}
     for i,ra,de in zip(s.index,s.ra_deg,s.dec_deg): G.setdefault(int(hp.ang2pix(32,ra,de,nest=True,lonlat=True)),[]).append((i,ra,de))
     J=[(k,y,v) for k,v in G.items() for y in[f'year{n}' for n in range(1,12)]+['addendum']]
     with ThreadPoolExecutor(threads) as p: R=list(p.map(year,J))

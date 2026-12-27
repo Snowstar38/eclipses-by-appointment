@@ -1,0 +1,20 @@
+row_id        P  clear    kind  sector  cycle  foretold  foretold_err_d     dip    middle  middle_err   depth  early_or_late_min
+ R3805  25.7394  False primary      54    -28 2778.9454          0.0101 -0.2305       NaN         NaN -0.2305                NaN
+ R3837  88.1190   True  second     107      1 4270.8510          0.0004  0.1808 4270.8500      0.0016  0.2124            -1.4193
+ R4689  19.9816   True  second     111    145 4383.6452          0.0081  0.0848 4383.6273      0.0018  0.1142           -25.8074
+ R4699  40.5604   True  second      40    -27 2397.3793          0.0055  0.1276 2397.3774      0.0006  0.3115            -2.7774
+ R4699  40.5604   True primary      53    -18 2748.8229          0.0037  0.2422 2748.8291      0.0015  0.3079             8.9163
+ R4699  40.5604   True  second      53    -18 2762.4229          0.0037  0.1318 2762.4181      0.0020  0.3448            -6.8305
+ R4722  74.4738   True  second       3    -34 1406.5497          0.0100  0.0608 1406.5439      0.0027  0.1324            -8.2808
+ R4722  74.4738   True primary       4    -34 1423.4097          0.0100  0.1318 1423.4062      0.0021  0.1700            -5.0766
+ R4729  85.0995   True primary      98     30 4040.4059          0.1251  0.2610 4040.4559      0.0007  0.3543            72.0214
+ R4729  85.0995   True primary     108     33 4295.7045          0.1376  0.2328 4295.7602      0.0007  0.3298            80.2511
+ R4729  85.0995   True  second     109     25 4335.5482          0.1042  0.1397 4335.5915      0.0008  0.1709            62.2727
+ R4744 117.9837   True primary     109     18 4325.9858          0.0105  0.3191 4325.9910      0.0006  0.4063             7.5137
+
+R3837: period from TESS alone 88.11822 +- 0.00276 d (single_eclipses.py: 88.11898 +- 0.00040), 3 eclipses, middles {'primary': np.float64(3956.441), 'second': np.float64(4182.7318)} residuals min [0. 0. 0.]
+R4689: period from TESS alone 19.98147 +- 0.00002 d (single_eclipses.py: 19.98155 +- 0.00006), 3 eclipses, middles {'primary': np.float64(1473.3305), 'second': np.float64(1486.3142)} residuals min [ 0. -0. -0.]
+R4699: period from TESS alone 40.56008 +- 0.00011 d (single_eclipses.py: 40.56039 +- 0.00020), 5 eclipses, middles {'second': np.float64(3492.4995), 'primary': np.float64(3478.9104)} residuals min [-0.   0.1  0.  -0.  11.2]
+R4722: period from TESS alone 74.47392 +- 0.00006 d (single_eclipses.py: 74.47383 +- 0.00029), 4 eclipses, middles {'second': np.float64(3938.6574), 'primary': np.float64(3955.5195)} residuals min [-0.1  0.1 -0.   0. ]
+R4729: period from TESS alone 85.10137 +- 0.00004 d (single_eclipses.py: 85.09953 +- 0.00417), 5 eclipses, middles {'primary': np.float64(1487.4148), 'second': np.float64(2208.0577)} residuals min [-0.4  0.8  0.1  0.4 -0.6]
+R4744: period from TESS alone 117.98406 +- 0.00009 d (single_eclipses.py: 117.98365 +- 0.00058), 2 eclipses, middles {'primary': np.float64(2202.2778)} residuals min [ 0. -0.]

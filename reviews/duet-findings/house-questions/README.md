@@ -158,3 +158,6 @@ Entries in full; the list of all findings is in [`../README.md`](../README.md). 
 - R4763 (TIC 200401116, Gaia DR4 1983579179070238976), R4776 (TIC 287635385, 5220061818011935104), R4768 (TIC 300088840, 5281129140495830784) and R4767 (TIC 43657497, 2074628946702168064) (Triples): DR4's full `Orbital` rows (ω, periastron, photocentre), to weigh the stars. R4776's clock wants an outer e of 0.2–0.3 where DR4 has 0.78.
 - R4777 (TIC 458337940, Gaia DR4 5353869977957025280; Triples): its eclipses in sectors 112 and 113; one spectrum near a quadrature, for both stars' lines.
 - R4769 (Triples): any light near 2027 February 25 and 27 (± 0.6 and 1.5 d), when its third star should cross the pair again.
+- R490 (TIC 316138676; SPHEREx): a spectrum at Hα, or any catalogue flux beyond 5 μm, to tell warm dust from glowing gas.
+- The thirty-eight stars of `spherex/uncounted-judged.csv` (SPHEREx): the catalogue screen for earlier claims, ASAS-SN or ATLAS points in the eclipses foretold, and the house's decision on counting them; first the thirteen that rest on two eclipses.
+- The rows whose period three surveys now give (SPHEREx, `spherex/single-eclipses.csv`): any eclipse on the new clocks; first R3858, R4745, R4737 and R4738, which rest on one or two. TESS sectors 112–114: R4757 has none due before 2027 September.

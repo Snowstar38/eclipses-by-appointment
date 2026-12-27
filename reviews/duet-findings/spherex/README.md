@@ -7,15 +7,78 @@ SPHEREx has mapped the sky since April 2025 in 102 colours from 0.75 to 5.0 μm,
 - **The catalogue keeps its appointments in 2025 and 2026 as well: of 572 confirmed rows whose primary eclipse SPHEREx should catch at 7σ, 566 show it on time, and 93 of 122 probable ones do.** The clocks are the reviews' own, with no shift allowed, one to seven years after most of their epochs.
   - **Depth and control.** The light missing is 0.93 of the tabled depth in the middle (half of the confirmed rows 0.81–1.05). The same test at other phases of the same images passes 1 time in 200. The 398 rows with enough light to be timed to 15 minutes are on time in the middle, with a scatter of 7 minutes.
   - **The six confirmed rows that miss** are R1420, whose period is proposed to be twice the tabled one (Host table), R084 (0.38 ± 0.08 of its depth), and R3646, R3668, R4414 and A33, whose eclipses last 30–58 h, longer than this measure's own baseline is good for.
-  - **The probable rows that miss** have, for about half, periods already known to be off (next entries) or eclipses that fade (R563, R2912). No explanation is at hand for R1735, R1740, R1788, R3809, R3811 and R3823, which should lose 14–31% of their light and lose none in three to thirteen images each (under 0.15 of it, to 0.05–0.11), so their tabled clocks do not hold today.
+  - **The probable rows that miss** have, for about half, periods already known to be off (next entries) or eclipses that fade (R563, R2912). No explanation is at hand for R1735, R1740 and R1788, whose tabled clocks do not hold today, nor new periods good enough for R3809, R3811 and R3823, whose tabled ones are Gaia's own. All six should lose 14–31% of their light and lose none in three to thirteen images each (under 0.15 of it, to 0.05–0.11).
   - Solid. `spherex/clocks.py` (`clocks.csv`, `clocks-output.txt`).
 - **A telescope that had no part in them agrees with every proposed period it can test: 14 for the proposed clock, none for the table.** Of 55 small corrections to periods in the ledger with light here, 14 differ from the table by more than 0.6 of an eclipse by now and show an eclipse at one of the two times: R986, R993, R996, R1027, R1034, R1527, R1558, R1559, R1563, R1586, R1609, R1623, R1626 and R1689. Each is at the proposed one, by 16 in χ² (R993) to 134. Solid. `spherex/periods.py` (`periods.csv`, `periods-output.txt`).
-- **Four more periods are settled or nearly so by a third survey.** Periods that ZTF or NEOWISE had only hinted at (Infrared) were tried on the rows whose tabled clock finds nothing.
+- **Three more periods are settled or nearly so by a third survey.** Periods that ZTF or NEOWISE had only hinted at (Infrared) were tried on the rows whose tabled clock finds nothing.
   - **R3845**: 111.297 d (tabled 111.387). NEOWISE and ZTF each had one deep eclipse at this period; SPHEREx has the star 26 and 27% down in both detectors on 2026 April 16, 0.7 h from the time foretold, where the table is two days off. A random period as near does as well 1 time in 200.
   - **R639**: 13.7352 d (13.7363), which TESS's own two sectors 1,483 days apart ask for (Host table): 15 images on four visits.
-  - **R4689**: 19.98144 d (19.97994), from one ZTF point; here five readings in three exposures five minutes apart lose 22–43%. Chance 1 in 70. Tentative.
   - **R1759**: 4.31337 d (4.31303), from two NEOWISE exposures; one pair of images here loses 9 and 11%, the tabled depth. Chance 1 in 30. Tentative.
   - Solid for R3845 and R639. `spherex/candidates.py` (`candidates.csv`); ledger rows.
+- **Thirty-one stars that TESS saw eclipse once get a period from three surveys together, and in all six that TESS can check the unused eclipses are where the period puts them.** Where TESS holds one eclipse of a kind, the table has Gaia's orbital period, good to 0.01–0.15 d, and the eclipses walk off it within a year or two. SPHEREx, NEOWISE and ZTF have a few images each in eclipse, on dates TESS never saw. Every period within 5σ of Gaia's was asked of all three at once (`spherex/single_eclipses.py`: 60 rows; 29 where one period wins by twice the χ² of any other and one and a half times that of 24 false epochs, and R4686 and R4727, taken by eye).
+  - **TESS's own test.** Eleven eclipses in light the search never used fall where they were foretold, within the periods' errors (`tess_test.py`, `tess-test.csv`, `tess-test.png`), none is missing, and TESS's times then fix the periods:
+
+    | row | P (d) | tabled | eclipses found | table's miss by now |
+    |---|---|---|---|---|
+    | R4744 | 117.98406 ± 0.00009 | 118.224 | 2026 October 12, 7 minutes from the time foretold by one NEOWISE eclipse of 2017 | 4.6 d |
+    | R4729 | 85.10137 ± 0.00004 | 85.218 | 2025 December 30 and 2026 September 12, and the other star's on October 22 | 4.1 d |
+    | R4722 | 74.47392 ± 0.00006 | 74.561 | both in 2018 October, one cut by a gap | 0.5 d |
+    | R4699 | 40.56008 ± 0.00011 | 40.540 | both in 2022, the other star's in 2021 | 0.5 d |
+    | R3837 | 88.1190 ± 0.0004 | 87.991 | the other star's twice in 2026, one orbit apart | 0.8 d |
+    | R4689 | 19.98147 ± 0.00003 | 19.980 | the other star's in 2019 January and 2026 December | 0.2 d |
+
+  - **Held by several eclipses in two surveys or three**, without a TESS eclipse to check: R4698 38.5717 d, R4693 25.7516, R3821 44.4922, R3842 103.898, R3845 111.2983, R4757 329.407, R4719 68.1120, R3810 30.8518 (three ZTF eclipses), R4686 16.22514 (its rivals are half as good) and R4727 82.386, whose second eclipse at phase 0.80 sits cut by a gap in sector 69 and again in SPHEREx, 14 orbits later. Errors in `single-eclipses.csv`, mostly 0.0002–0.001 d. Solid. A repeat is the gap that keeps most of these rows at probable.
+  - **Resting on one deep eclipse, or on shallow ones:** R3858 213.599 d, R4738 105.683, R4745 118.775, R4737 105.660, R4710 53.825, R3803 24.4579, R3811 31.0145 (SPHEREx, once, sees no dip where the edge should be), R3829 62.438, R4759 563.60, R4720 68.373, R4750 153.39, R3828 60.42, R3814 33.057, R3840 96.71 and R4700 40.794. Tentative; five of the six checked periods rested on as little. For R3830 the search's best period, 62.4900 ± 0.0004 d, is too weak to count here, and it is the one K2's eclipses give (62.48948; K2).
+  - `single-eclipses-output.txt`, `tess-test-output.txt`; ledger rows for the solid ones.
+- **Thirty-eight stars left out of the catalogue because TESS saw them eclipse once eclipse again in SPHEREx, NEOWISE or ZTF, on one period within Gaia's error.** The December 23, 25 and 26 reviews hold back stars with one convincing eclipse until it repeats. 240 of them, with an eclipse of 20 ppt or more (and not among the twenty whose repeats TESS itself holds; Search yield), were asked for it at every period within 5σ of Gaia's in the three surveys together (`uncounted.png`).
+  - **The rule.** At the best period two or more other eclipses are caught, each at half its depth or more and 3.5σ, with fewer than one in four of the covered ones empty, and the period wins by 40 in χ² over any other; or the period puts an eclipse in unused TESS light and it is there. No star of the thirty-eight misses an eclipse where one was due at 5σ. The same search from 1,200 false epochs on the same stars passes the rule never.
+  - **TESS's test.** Four of the periods reach into TESS sectors with readable light not used before: TIC 237769187 (sector 111, 2026 December), 457199746 (110, 2026 November) and 175971480 (111) are in eclipse within the period's error, and TIC 376606601 is going into one as sector 49 breaks off. No empty window contradicts any.
+  - **On the star.** The surveys see 2 to 6″ where TESS sees 40, so these repeats also place the eclipses: ZTF's are of the source within 3″ of the star.
+  - **Grades.** Twenty-five have three other eclipses or more, or TESS's: solid. Thirteen have two: probable (2 in the table, without TESS). Solid for the 25, tentative for the 13.
+  - Eighteen of the thirty-eight have periods over 80 d. TIC 405541872's 38-hour eclipse is half as deep at 3.4 μm as in TESS and ZTF. TIC 284295269's period, 843 d, is among the longest here; it rests on two ZTF visits, one orbit before TESS's eclipse and one after.
+
+  | TIC | G | Period (d) | Gaia (d) | Depth (ppt) | Other eclipses | Seen by | Next (UTC, h) |
+  |---|---|---|---|---|---|---|---|
+  | 462580814 | 12.7 | 12.9666 ± 0.0001 | 12.97 | 125 | 18 | NEOWISE, ZTF | 2027-01-01 21 |
+  | 130628409 | 12.3 | 21.3223 ± 0.0003 | 21.36 | 48 | 6 | SPHEREx, ZTF | 2027-01-14 09 |
+  | 43919815 | 12.3 | 29.1173 ± 0.0002 | 29.13 | 35 | 3 | SPHEREx, ZTF | 2026-12-28 21 |
+  | 399503406 | 12.4 | 31.1684 ± 0.0004 | 31.17 | 64 | 2 | SPHEREx, ZTF | 2027-01-08 21 |
+  | 783243 | 13.1 | 32.0793 ± 0.0001 | 32.04 | 96 | 4 | SPHEREx, ZTF | 2027-01-21 12 |
+  | 152142446 | 12.7 | 33.2697 ± 0.0002 | 33.27 | 240 | 2 | SPHEREx, NEOWISE | 2027-01-13 18 |
+  | 345653122 | 12.3 | 34.6761 ± 0.0003 | 34.69 | 194 | 7 | SPHEREx, NEOWISE, ZTF | 2026-12-29 01 |
+  | 380196876 | 13.2 | 37.1975 ± 0.0008 | 37.26 | 86 | 2 | ZTF | 2027-02-01 15 |
+  | 459829588 | 13.2 | 38.0137 ± 0.0002 | 38.00 | 268 | 2 | SPHEREx, NEOWISE | 2026-12-28 11 |
+  | 267688954 | 12.8 | 45.9208 ± 0.0006 | 45.97 | 98 | 2 | ZTF | 2027-02-02 18 |
+  | 301769196 | 13.1 | 48.3957 ± 0.0004 | 48.38 | 172 | 3 | NEOWISE, ZTF | 2026-12-30 14 |
+  | 243449455 | 12.4 | 48.9250 ± 0.0002 | 48.89 | 90 | 3 | SPHEREx, NEOWISE | 2027-01-14 14 |
+  | 376606601 | 13.8 | 49.8051 ± 0.0004 | 49.80 | 124 | 4 | NEOWISE, ZTF | 2027-02-08 12 |
+  | 456258914 | 12.9 | 54.4782 ± 0.0001 | 54.58 | 191 | 3 | ZTF | 2027-02-02 16 |
+  | 386316994 | 12.5 | 56.0840 ± 0.0004 | 56.08 | 159 | 3 | SPHEREx, ZTF | 2027-02-17 20 |
+  | 212689962 | 13.0 | 56.4376 ± 0.0004 | 56.44 | 123 | 4 | SPHEREx, NEOWISE, ZTF | 2027-01-07 08 |
+  | 129413687 | 13.6 | 63.2412 ± 0.0003 | 63.24 | 162 | 6 | NEOWISE, ZTF | 2027-01-14 23 |
+  | 165373275 | 13.8 | 70.447 ± 0.003 | 70.47 | 64 | 2 | SPHEREx, ZTF | 2027-02-05 07 |
+  | 364125814 | 12.5 | 71.884 ± 0.003 | 71.82 | 108 | 2 | ZTF | 2027-02-28 13 |
+  | 237769187 | 12.7 | 72.60411 ± 0.00004 | 72.52 | 170 | 2 + TESS | ZTF | 2027-02-15 04 |
+  | 175971480 | 12.3 | 80.29714 ± 0.00006 | 80.23 | 82 | 1 + TESS | SPHEREx, NEOWISE | 2027-03-05 22 |
+  | 26270033 | 13.7 | 85.5605 ± 0.0007 | 85.30 | 252 | 3 | ZTF | 2027-01-07 08 |
+  | 10153707 | 13.4 | 85.8373 ± 0.0006 | 85.90 | 236 | 2 | ZTF | 2027-03-16 10 |
+  | 440009745 | 14.0 | 85.9017 ± 0.0005 | 85.78 | 97 | 2 | ZTF | 2027-03-02 18 |
+  | 177620360 | 13.5 | 115.3246 ± 0.0005 | 115.43 | 534 | 5 | SPHEREx, NEOWISE, ZTF | 2027-03-13 20 |
+  | 115580503 | 14.1 | 128.456 ± 0.001 | 128.23 | 342 | 5 | ZTF | 2027-01-20 06 |
+  | 378490971 | 14.0 | 131.2508 ± 0.0005 | 131.36 | 434 | 4 | ZTF | 2027-03-30 21 |
+  | 358458121 | 14.3 | 138.151 ± 0.002 | 138.27 | 334 | 3 | SPHEREx, NEOWISE | 2027-03-08 12 |
+  | 457199746 | 12.4 | 144.85908 ± 0.00009 | 144.86 | 256 | 2 + TESS | NEOWISE, ZTF | 2027-03-29 12 |
+  | 138324421 | 13.8 | 155.8906 ± 0.0008 | 155.58 | 115 | 5 | NEOWISE, ZTF | 2027-05-30 02 |
+  | 427818512 | 12.6 | 158.598 ± 0.001 | 158.61 | 96 | 4 | NEOWISE, ZTF | 2027-05-05 02 |
+  | 405541872 | 13.0 | 158.870 ± 0.005 | 159.53 | 56 | 7 | ZTF | 2027-06-01 13 |
+  | 11352470 | 13.8 | 173.060 ± 0.002 | 172.23 | 182 | 3 | ZTF | 2027-03-14 04 |
+  | 128824759 | 13.3 | 185.83 ± 0.03 | 185.60 | 40 | 2 | ZTF | 2027-04-24 12 |
+  | 306012617 | 13.5 | 205.475 ± 0.006 | 206.25 | 102 | 3 | ZTF | 2027-02-24 06 |
+  | 138724760 | 14.3 | 223.938 ± 0.005 | 223.92 | 139 | 2 | NEOWISE, ZTF | 2027-02-05 22 |
+  | 10801347 | 12.4 | 233.701 ± 0.002 | 232.87 | 308 | 2 | NEOWISE, ZTF | 2027-03-13 03 |
+  | 284295269 | 14.6 | 843.05 ± 0.02 | 843.67 | 159 | 2 | ZTF | 2028-06-22 09 |
+
+  - Eclipse epochs, errors and cycles in `uncounted-judged.csv`. `spherex/uncounted_dips.py` (`uncounted-more.csv`), `uncounted.py` (`uncounted-stars.csv`, `uncounted.csv`, `uncounted-output.txt`, `uncounted-judged-output.txt`), `tess_test.py uncounted` (`uncounted-tess.csv`, `uncounted-tess-output.txt`); ledger rows.
 - **Red dwarfs in eclipsing pairs have the spectra of single red dwarfs, read here in the light that vanishes when they pass behind their stars.** Inside a second eclipse the missing light is the hidden star's own. SPHEREx caught 240 of the 356 clean pairs of `masses/companions` in one, in 3,437 images, and together they draw the hidden stars from 0.75 to 5 μm (`hidden-spectra.png`).
   - **The yardstick** is SPHEREx's own light of 775 single stars within 80 pc, smoothed along the sequence of brightness at 2.0–2.3 μm (`library.npz`; red dwarfs differ from one another by 2% at 1.5–5 μm and 5–13% at 0.75–1 μm).
   - **Light.** For the 165 pairs with RUWE under 1.4 whose second eclipse TESS sees, the missing light is 0.94 ± 0.01 of a single star's of the brightness that NEOWISE's exposures gave in two bands over the ten years before, or their mass where it gave none. Against a single star of the mass from Gaia's K₁ it is 0.80 ± 0.07 (0.24 ± 0.09 mag fainter): 1.00 ± 0.17 at 0.3–0.4 M☉, 0.90 ± 0.06 at 0.5–0.6 and 0.71 ± 0.12 at 0.6–0.8.
