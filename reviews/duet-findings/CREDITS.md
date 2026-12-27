@@ -20,4 +20,4 @@ The mass of the helium core that a giant leaves at a given period is Tauris & Sa
 
 SPHEREx's images are its DR1 and Quick Release 3 (Bock et al.; processed at the SPHEREx Science Data Center), from IRSA's public bucket. The masses of red dwarfs from their light follow Mann et al. (2019).
 
-The edge of stability of triple stars is Mardling & Aarseth's (2001, MNRAS 321, 398). The public claims set beside the eclipsing giants are in the skydex ledger (github macrogrants/skydex, with J. Wallner's list of long DR3 orbits) and two Space Dealer repositories (github slopdealer). The Roche light curves are ellc's (Maxted 2016).
+The edge of stability of triple stars is Mardling & Aarseth's (2001, MNRAS 321, 398). The public claims set beside the eclipsing giants are in the skydex ledger (github macrogrants/skydex, with J. Wallner's list of long DR3 orbits) and two Space Dealer repositories (github slopdealer). The Roche light curves are ellc's (Maxted 2016). NY Cam's split hydrogen lines, SPHEREx features and velocity fits are skydex's (A. Ballurkar) with the catalogues named there; BG Gem's story is Benson et al.'s (2000) and Kenyon et al.'s (2002).

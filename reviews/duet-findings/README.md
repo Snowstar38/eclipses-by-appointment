@@ -27,7 +27,7 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 14. **The ultraviolet, back to 2003** ([`ultraviolet`](ultraviolet/README.md)): R947's eclipses are a white dwarf going behind a red dwarf, three times deeper in K2's light than in TESS's; a hot white dwarf keeps R801 company; giants on round orbits, and on long ones, hide the hot cores of the stars that once fed them, where theory puts them; and clocks set on TESS alone foretell eclipses that GALEX caught up to eighteen years earlier.
 15. **The sky in 102 colours, 2025–2026** ([`spherex`](spherex/README.md)): SPHEREx finds 99% of the confirmed eclipses it can test on time, sides with every corrected period against the table, gives with NEOWISE and ZTF a second eclipse and a period to seventy-two stars that TESS caught once, and draws the spectra of the red dwarfs hidden in the pairs from the light that goes missing when they pass behind their stars.
 
-16. **Eclipsing giants on long orbits** ([`faint-giants`](faint-giants/README.md)): ZTF's six years, asked on Gaia's dates, give 401 more eclipsing giants, 155 with periods over 100 d, as many as geometry foretells; among them one that fills its Roche lobe and hides its partner for 38 days, and one whose heavy unseen companion turns out to be a hot star.
+16. **Eclipsing giants on long orbits** ([`faint-giants`](faint-giants/README.md)): ZTF's six years, asked on Gaia's dates, give 401 more eclipsing giants, 155 with periods over 100 d, as many as geometry foretells; among them one that fills its Roche lobe and hides its partner for 38 days, and one whose heavy unseen companion turns out to be a hot star. Ten to fifteen others are crossed by thick, nearly dark discs round their partners, the heaviest of them over 5 M☉, BG Gem and NY Cam among them.
 
 <!-- list of findings: written by index.py -->
 
@@ -310,6 +310,8 @@ In full: [`faint-giants/README.md`](faint-giants/README.md).
 - 401 more giants eclipse on Gaia DR4's orbits, 155 of them with periods over 100 d and up to three and a half weeks from first to last contact: ZTF saw them on Gaia's dates, and TESS sees 1,168 eclipses where ZTF's clocks put them and misses 4. *(solid)*
 - Gaia DR3 2031283758848615168 is a red giant that fills its Roche lobe on a 276-d orbit and hides a big, hotter partner for 38 days at a time: 0.8 M☉ and 78 R☉ beside 0.9 M☉ and 22 R☉. *(part solid)*
 - Gaia DR3 524923176282013824's heavy unseen companion is a hot star, not a dark one: the green light dips 14% and the red 4% for some two months every 542 d. *(solid)*
+- Ten giants that fill or nearly fill their Roche lobes, and probably five more, are crossed once an orbit by something large that hardly shines: thick discs round the partner, on orbits of 44 to 369 d. *(part solid)*
+- 1,003 giants show the tide their partner raises, two humps an orbit with the troughs at Gaia's own conjunctions, and the tide's colour tells whether the partner shines. *(solid)*
 
 ## Timing
 
