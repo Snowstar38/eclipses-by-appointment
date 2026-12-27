@@ -37,13 +37,14 @@ def cube_meta(s, cam, ccd):
     except Exception:
         json.dump(None, open(p, 'w')); return None
     h = L['h2']; nrow = int(h['NAXIS2']); rowlen = int(h['NAXIS1']); cols = _cols(h)
-    r = nrow // 2
-    raw = TC.get(url, L['tab'] + r * rowlen, L['tab'] + (r + 1) * rowlen)
-    w = {}
-    for k, (o, t, num) in cols.items():
-        if t in 'DEJKI' and num == 1:
-            dt = {'D': '>f8', 'E': '>f4', 'J': '>i4', 'K': '>i8', 'I': '>i2'}[t]
-            w[k] = float(np.frombuffer(raw[o:o + SZ[t]], dt)[0])
+    for r in (nrow // 2, nrow // 3, nrow // 5, 2 * nrow // 3, nrow // 8, 7 * nrow // 8):   # some frames carry no WCS
+        raw = TC.get(url, L['tab'] + r * rowlen, L['tab'] + (r + 1) * rowlen)
+        w = {}
+        for k, (o, t, num) in cols.items():
+            if t in 'DEJKI' and num == 1:
+                dt = {'D': '>f8', 'E': '>f4', 'J': '>i4', 'K': '>i8', 'I': '>i2'}[t]
+                w[k] = float(np.frombuffer(raw[o:o + SZ[t]], dt)[0])
+        if np.isfinite(w.get('CRVAL1', np.nan)): break
     m = dict(wcs=w, n=L['n'])
     json.dump(m, open(p, 'w')); return m
 
