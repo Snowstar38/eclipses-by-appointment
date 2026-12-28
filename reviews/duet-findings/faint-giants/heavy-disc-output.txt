@@ -1,0 +1,129 @@
+$ python3 heavy_disc.py clocks   (heavy-disc-stars.csv)
+          source_id       tic      G    fm     K1       P  P_err  T_front    gain  middle  width  slope  lost_g  lost_g_err  lost_r  lost_r_err  gain_off1  gain_off2
+4309152855728486272 206413262 14.061 6.377 86.354  95.952  0.008  987.934  93.560  -0.009  0.039  0.035   0.143       0.015   0.089       0.016      8.396      3.560
+3430457002856349952  79963210 12.893 4.930 80.599  91.597  0.006  972.264  31.680   0.015  0.088  0.058   0.111       0.016   0.062       0.021      3.775      5.906
+ 448509553389134848 316247089 12.662 3.991 53.222 259.689  0.070 1149.352  19.197  -0.021  0.100  0.051   0.089       0.025   0.052       0.013      3.405     21.784
+1978157487242562816 421233598 13.637 2.614 82.828  44.420  0.001  933.011 131.253   0.008  0.064  0.004   0.130       0.010   0.048       0.005      8.029     13.808
+1964815429034864128 167404195 14.406 1.453 61.160  61.717  0.002  961.677   2.486   0.020  0.079  0.015  -0.016       0.036  -0.010       0.015      3.241     12.767
+2929329603266339200  80710386 14.137 1.236 48.262 106.274  0.025 1009.403  53.722  -0.019  0.081  0.021   0.181       0.072   0.154       0.095      3.860      1.969
+4505529824353697024 329826632 14.047 1.126 61.863  45.950  0.002  990.407 722.012  -0.005  0.035  0.023   0.437       0.005   0.243       0.004      4.901      4.872
+3070318364377189248 178651062 13.611 0.937 64.636  33.800  0.001  963.285  83.988  -0.004  0.024  0.031   0.222       0.032   0.112       0.017      4.139      5.275
+5618895161187660800 456870185 13.890 0.910 48.348  77.771  0.010  993.705   5.129  -0.011  0.091  0.007   0.038       0.083   0.042       0.052      3.654      2.224
+4472762247521413248 324905143 12.915 0.873 44.332  96.627  0.010  995.253  87.862  -0.007  0.084  0.031   0.153       0.021   0.082       0.012     17.916     14.782
+2239674644270322048 230010525 12.680 0.746 53.145  47.940  0.001  984.054  17.648  -0.002  0.080  0.009   0.034       0.003   0.018       0.003      2.486      2.733
+
+$ python3 heavy_disc.py pixels
+sector 80, camera 2, CCD 4: light after the wall (BTJD 3484.10-3484.52) less before it (3482.0-3483.0), electrons/s
+[[ 0 -1  0 -4 -4  2  0  1  1]
+ [ 0 -1  0  0 -1  0  1  1  1]
+ [ 0  0  0  0  0  1  2  1  1]
+ [ 0  0  0  1 10 10  2  0 -1]
+ [ 0  0 -1  0 12 15  1  0 -4]
+ [-1  0  1  3  3  4  0  0 -1]
+ [ 0 -2 -3  1  4  1  0 -1 -1]
+ [ 0 -1 -3 -5  3  0  0  0  0]
+ [-1 -1 -1 -1  0  0  0  0  0]]
+the star itself, sector median
+[[-15  -5  -3  88 291 131  53  31  10]
+ [-13  -6  -4   2  30  41  35  31  16]
+ [  6   9   8  -2   7  42  87  63  39]
+ [ 19   5   6  28 205 211  78  71 329]
+ [ 22   6  -5  42 305 342  64  38 247]
+ [ 30  26  57 129 206 111  36  45 195]
+ [ 51  84 256 641 347  44  15  20 100]
+ [ 27  29  99 362 186   6   0  -1  16]
+ [  2   8  11  33  47  31   6  10  20]]
+centre of the star (row, column of the cutout) 6.84 8.55, of the light that came back 6.68 8.54
+share of the star's light that came back, within its own pixels: 0.039
+
+$ python3 heavy_disc.py fit heavy 6000 86.3 55 .16 800 heavy-6000 ; heavy 6000 86.3 0 0 800 heavy-free ; heavy 7500 86.3 47 .16 800 heavy-7500 ; twin 4600 80 0 0 800 twin-4600, each gone on with for 2,400 steps
+$ python3 heavy_disc.py say heavy-6000 heavy-free heavy-7500
+heavy-6000: heavy, T 6000 K, K1 86.3, giant's radius 55.0; best ln p -305.6; 16, 50, 84%
+                  0.16     0.50     0.84
+M_star           8.671    9.290   10.168
+M_giant          1.323    1.777    2.476
+R_giant         33.124   36.135   40.582
+R_star           3.007    4.004    4.972
+a              189.980  196.534  205.473
+inc             81.776   82.731   83.380
+q                4.105    5.231    6.554
+fill             0.752    0.779    0.810
+R_disc          87.288   90.546   94.272
+H_disc           2.171    3.312    5.229
+tilt_over_rim    1.368    2.112    3.263
+star_g           0.080    0.095    0.110
+star_r           0.064    0.073    0.082
+star_w2          0.006    0.019    0.041
+beta             0.141    0.208    0.271
+
+heavy-free: heavy, T 6000 K, K1 86.3, giant's radius free; best ln p -302.2; 16, 50, 84%
+                  0.16     0.50     0.84
+M_star           7.703    8.250    8.930
+M_giant          0.703    1.047    1.518
+R_giant         26.842   30.141   33.764
+R_star           3.445    4.260    5.151
+a              179.343  185.469  192.768
+inc             83.297   84.036   84.921
+q                5.876    7.877   10.958
+fill             0.749    0.775    0.798
+R_disc          86.408   88.718   91.104
+H_disc           0.868    1.553    2.575
+tilt_over_rim    0.559    1.009    1.670
+star_g           0.083    0.098    0.113
+star_r           0.064    0.073    0.082
+star_w2          0.010    0.028    0.054
+beta             0.133    0.185    0.250
+
+heavy-7500: heavy, T 7500 K, K1 86.3, giant's radius 47.0; best ln p -305.4; 16, 50, 84%
+                  0.16     0.50     0.84
+M_star           8.434    8.914    9.447
+M_giant          1.163    1.496    1.893
+R_giant         31.787   34.697   37.402
+R_star           3.286    4.081    4.873
+a              187.435  192.579  198.131
+inc             82.353   83.060   83.762
+q                4.983    5.955    7.254
+fill             0.763    0.785    0.810
+R_disc          87.509   89.841   92.366
+H_disc           1.635    2.614    3.929
+tilt_over_rim    1.035    1.661    2.524
+star_g           0.075    0.090    0.106
+star_r           0.065    0.073    0.083
+star_w2          0.008    0.024    0.045
+beta             0.165    0.231    0.286
+
+$ python3 heavy_disc.py star   (the fit of the twin has not settled: do not quote it)
+A newborn star of the partner's mass over the giant's light (giant full, 0.5-5 Msun, temperatures good to some 10%), and what is seen to go out, as shares of the giant's own light
+Gaia DR3              f(M)     partner    due, green      due, red  seen, green    seen, red
+4309152855728486272   6.38  7.3 - 12.5  0.25 -  0.39  0.12 -  0.19         0.17         0.10 
+3430457002856349952   4.93  5.8 - 10.6  1.27 -  1.69  0.37 -  0.52         0.12         0.07 (no eclipse beyond the noise in ZTF)
+448509553389134848    3.99  4.9 -  9.4  0.67 -  0.81  0.16 -  0.20         0.10         0.06 (no eclipse beyond the noise in ZTF)
+1978157487242562816   2.61  3.4 -  7.4  1.08 -  1.31  0.36 -  0.41         0.15         0.05 
+1964815429034864128   1.45  2.2 -  5.4  0.19 -  0.36  0.08 -  0.12        -0.02        -0.01 (no eclipse beyond the noise in ZTF)
+2929329603266339200   1.24  2.0 -  5.0  0.04 -  0.09  0.02 -  0.03         0.22         0.18 
+4505529824353697024   1.13  1.8 -  4.7  0.07 -  0.19  0.04 -  0.08         0.78         0.32 
+3070318364377189248   0.94  1.6 -  4.3  0.08 -  0.30  0.05 -  0.11         0.28         0.13 
+5618895161187660800   0.91  1.6 -  4.3  0.05 -  0.21  0.03 -  0.07         0.04         0.04 (no eclipse beyond the noise in ZTF)
+4472762247521413248   0.87  1.5 -  4.2  0.06 -  0.27  0.03 -  0.07         0.18         0.09 
+2239674644270322048   0.75  1.4 -  3.9  0.03 -  0.17  0.02 -  0.06         0.04         0.02 (no eclipse beyond the noise in ZTF)
+
+heavy-6000: surface temperature of the hidden star, from its light over the giant's and the size its walls give (black bodies; whole disc in sight, half of it)
+   g share 0.095 [ 8600 10000 12400] [10600 12700 16500]
+   r share 0.073 [ 8800 10700 14100] [11600 14700 20700]
+   T share 0.054 [ 8600 10900 15200] [11900 15900 23700]
+
+heavy-7500: surface temperature of the hidden star, from its light over the giant's and the size its walls give (black bodies; whole disc in sight, half of it)
+   g share 0.090 [11400 13300 16400] [15000 18000 23200]
+   r share 0.073 [11800 14400 18500] [16500 21100 28600]
+   T share 0.054 [11400 14000 18600] [16700 21500 30100]
+
+twin-4600: surface temperature of the hidden star, from its light over the giant's and the size its walls give (black bodies; whole disc in sight, half of it)
+   g share 0.084 [6200 6900 7700] [7200 8200 9200]
+   r share 0.028 [5100 5900 6700] [6000 7100 8300]
+   T share 0.035 [5800 6800 8000] [ 7400  8900 10900]
+
+Two equal stars in place of one of 8.5 Msun: 0.44 of its green and 0.47 of its red light, each 2.4 Rsun wide in radius (one: 3.6)
+
+Two equal stars in place of one of 10 Msun: 0.45 of its green and 0.48 of its red light, each 2.6 Rsun wide in radius (one: 4.0)
+
+A disc round a black hole of 9 Msun as hot as 15000 K at 3.5 Rsun: fed at 4.6e-06 Msun/yr if by its own friction, 3e+40 erg/s at the hole (its Eddington limit 1e+39); if lit from the hole, with 5% of the light caught, 4e+37 erg/s
