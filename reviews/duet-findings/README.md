@@ -42,6 +42,7 @@ In full: [`triples/README.md`](triples/README.md).
 - Stars that hide an eclipsing pair ride wide orbits seen edge-on, 10° off where others are 31°: about half of these triples are flat to a few degrees, and the closer the third star, the more of them. *(solid)*
 - The leans pass a test of their own: they foretell that 25 of 389 hidden pairs should have changed their eclipses by over a third since TESS first looked, and 24 have. *(solid)*
 - The tilt of Gaia's orbit, which no review looked at, vouches for the confirmed hidden pairs: some nine in ten of them sit on their star, and about half of the probable ones do. *(solid)*
+- TIC 259232393 is a Sun-like star with a hidden pair of red dwarfs, and its eclipses come early, late, long and short because the pair is turning as it passes: one took 9 hours and another 41. *(solid)*
 - R5223 is a triply eclipsing triple whose pair leans some 42° from the giant's orbit: ZTF saw its whole eclipse season, from nothing in 2018 to a fifth of the light in 2021 and nothing again in 2024, and the next opens about 2037. *(solid)*
 - R5918 is a giant that eclipses with one smaller, hotter star on Gaia's 90.1-d orbit, 32% deep and 8% deep in turn; the 1.72-d pair in its light belongs to a neighbour. *(solid)*
 - R5554 is a triply eclipsing triple: every 413 days its 7.7-d pair goes behind a giant, once lingering there for three and a half days, and the pair is tipping out of eclipse. *(solid)*
@@ -555,6 +556,7 @@ In full: [`white-dwarfs/README.md`](white-dwarfs/README.md).
 - A white dwarf must weigh at least 0.59 M☉ to have fed its neighbour barium: of 892 Sun-like stars on round orbits with a lighter one (under 0.57), five are rich in barium; of 262 with one of 0.61–0.70, 74 are. *(solid)*
 - The hot white dwarfs on round orbits are light ones: 7.7% of the lighter kind still shine in the far ultraviolet, 4.0% at 0.52–0.59 M☉ and 0.9% at 0.59–0.75, none of 275 over 0.62. *(part solid)*
 - On Gaia's own dates one of 1,755 stars shows its white dwarf's lens, TIC 272090787, found here blind and published as SLB5; no other does, where 1.4 more were due. *(solid)*
+- Five of the stars searched for white dwarfs' lenses eclipse instead, on orbits of 379 to 993 days: their unseen partners are ordinary small stars. *(part solid)*
 
 ## Star clusters
 
