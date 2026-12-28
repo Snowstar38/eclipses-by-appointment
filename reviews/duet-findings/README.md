@@ -29,6 +29,8 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 
 16. **Eclipsing giants on long orbits** ([`faint-giants`](faint-giants/README.md)): ZTF's six years, asked on Gaia's dates, give 401 more eclipsing giants, 155 with periods over 100 d, as many as geometry foretells; among them one that fills its Roche lobe and hides its partner for 38 days, and one whose heavy unseen companion turns out to be a hot star. Ten to fifteen others are crossed by thick, nearly dark discs round their partners, BG Gem and NY Cam among them; inside the heaviest, over 6 M☉, sits a hot star and not a black hole. A second reading adds forty, to 1,048 d, among them a giant that hides a star of over 4 M☉. Of 215 giants with partners of a mass function over 1 M☉, at least 45 partners shine, and one, at 43.75 d, is not seen where a single star should be. Half the partners known to shine would pass the usual colour test for a dark one; the tide measured in the infrared as well finds them, and rules out a hidden swollen star in that last system. Five giants show both the dark disc round their partner and the hot star inside it. Half of the giants' partners too heavy to be one ordinary star are close pairs, and the clocks of 35 such pairs swing on Gaia's dates, foretold blind. One giant hides a pulsating star every 37 days, and the pulses, early and late round the orbit, weigh both; fast waves of their own are twenty times as common in giants with heavy partners.
 
+17. **Spectra from DESI, 2020–2022** ([`spectra`](spectra/README.md)): an outside check of Gaia DR4's orbits of red giants, 98% of which foretell velocities measured years later; 212 giants rich in barium, whose partners, wherever Gaia has the orbit, weigh what white dwarfs do; 107 eclipsing pairs whose velocities follow the eclipse clock with no Gaia orbit; and masses for ten catalogue rows that had none.
+
 <!-- list of findings: written by index.py -->
 
 ## Triples
@@ -512,6 +514,15 @@ In full: [`k2/README.md`](k2/README.md).
 - Volunteers had found nearly all of these pairs in K2's light by eye: 61 of the 69 rows are named in Planet Hunters' public threads of 2016–2018, most with the right period, and 14 of them stand in the catalogue as having no earlier candidate. *(solid)*
 - The gap between R2335's two eclipses has closed by 0.67 ± 0.07 minutes a year since 2017: its eccentric orbit turns, faster than relativity's 0.38 alone. *(solid)*
 - K2 shows no new third dip. *(solid)*
+
+## Spectra from DESI
+
+In full: [`spectra/README.md`](spectra/README.md).
+
+- Gaia DR4's orbits of red giants hold: 98 ± 1% of them foretell where DESI finds the star one to two and a half years after DR4's data end. *(solid)*
+- 212 red giants in DESI's spectra are barium stars, once fed by a dying partner, and all 14 whose orbit Gaia DR4 knows circle something as heavy as a white dwarf. *(solid)*
+- Stars whose velocity jumps between DESI's visits eclipse five times as often as steady ones, and 107 of them move as their TESS eclipses say, which places the eclipse on the star and weighs the pair with no Gaia orbit.
+- DESI weighs ten catalogue rows that had no velocity amplitude in this repository, and agrees with Gaia on the rows that both have. *(tentative)*
 
 ## Star clusters
 
