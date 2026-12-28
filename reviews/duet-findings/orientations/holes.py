@@ -27,7 +27,7 @@ def one(a):
         J=np.stack([(a0(T+h*np.eye(4)[q])-a0(T-h*np.eye(4)[q]))/2/h for q in range(4)],1);s=np.einsum('ni,nij,nj->n',J,C,J)**(-AL/2)
         out.append([[(s*(rho<q)).sum(),(s*c*(rho<q)).sum(),(s*(.5+.5*np.sign(np.round(c*n[2],9)))*(rho<q)).sum(),(s*(abs(c)<.15)*(rho<q)).sum(),(s*c*c*(rho<q)).sum()] for q in thr])
     return np.array(out)
-def go(per,K=3,thr=(9,.3),no=60,nu0=2.):
+def go(per,K=3,thr=(9,.3),no=60,nu0=NU0):
     global GG
     GG=axis(nu0);x=np.array(hp.pix2vec(NS,np.arange(12*NS**2))).T
     with ProcessPoolExecutor(4) as p: return x,np.array(list(p.map(one,[(i,v,per,no,K,thr) for i,v in enumerate(x)],chunksize=6)))
@@ -39,8 +39,8 @@ def main():
     ed=np.exp(np.arange(np.floor(np.log(40)/.005),np.log(620)/.005,2)*.005);near=((ed>44)&(ed<50.5))|((ed>86)&(ed<104));ed1=ed[near];mid=ed1*np.exp(.005);O=np.array([seen(a,a*np.exp(.01)) for a in ed1])
     print('Fit of the threshold to the turning sense alone, 44-50 and 86-104 d,',len(ed1),'bins; chi2 with no handedness at all %.0f'%((O[:,1]/O[:,2])**2).sum())
     TH=(9,.5,.4,.35,.3,.25,.2,.15);best={}
-    for K,nu in((3,2.),(3,0.),(3,4.),(2,2.),(4,2.),(5,2.)):
-        x,R=go(mid,K,TH,no=30,nu0=nu);n,s=summed(x,R,W);c=(((s-O[:,1:2])/O[:,2:3])**2).sum(0);print(f'  harmonic {K} start {nu:.0f}:',' '.join(f'{"none" if a>1 else a}:{b:.0f}' for a,b in zip(TH,c)))
+    for K in(3,2,4,5):
+        x,R=go(mid,K,TH,no=30);n,s=summed(x,R,W);c=(((s-O[:,1:2])/O[:,2:3])**2).sum(0);print(f'  harmonic {K}:',' '.join(f'{"none" if a>1 else a}:{b:.0f}' for a,b in zip(TH,c)))
     pc=ed*np.exp(.005);x,R=go(pc,3,(9,.3),no=30);n,s=summed(x,R,W);V=np.array([seen(a,a*np.exp(.01)) for a in ed]);q=(pc>100)&(pc<130)
     flat=np.poly1d(np.polyfit(np.log(pc)[((pc<45)|((pc>56)&(pc<62))|((pc>79)&(pc<87))|((pc>102)&(pc<170))|((pc>210)&(pc<320))|(pc>430))],np.log(V[:,0])[((pc<45)|((pc>56)&(pc<62))|((pc>79)&(pc<87))|((pc>102)&(pc<170))|((pc>210)&(pc<320))|(pc>430))],3));full=np.exp(flat(np.log(pc)));m=n/np.median(n[q],0)[1]
     ew=(W[:,None,None]*R[...,3]).sum(0);ew=ew/np.median(ew[q],0)[1]
