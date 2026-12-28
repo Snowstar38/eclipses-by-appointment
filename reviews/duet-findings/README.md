@@ -31,6 +31,7 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 
 17. **Spectra from DESI, 2020–2022** ([`spectra`](spectra/README.md)): an outside check of Gaia DR4's orbits of red giants, 98% of which foretell velocities measured years later; 212 giants rich in barium, whose partners, wherever Gaia has the orbit, weigh what white dwarfs do; 1,061 Sun-like ones, whose unseen partners all weigh nearly the same, 0.62 M☉, give no light of their own and are white dwarfs, two of them only 10 and 15 days round; 32 more stars beside hot white dwarfs too light to have fed them; Hα that lights up in a giant only when its partner comes within eight radii, where big starspots begin too; 107 eclipsing pairs whose velocities follow the eclipse clock, 64 pairs not in the catalogue that DR4's orbits bear out; and masses for ten catalogue rows that had none.
 18. **White dwarfs beside Sun-like stars** ([`white-dwarfs`](white-dwarfs/README.md)): Gaia DR4 weighs two kinds, and the lighter one, bared cores of helium, keeps to the weight that theory gives it at every period and stops where helium should light; barium appears in the neighbour only when the white dwarf weighs 0.59 M☉ or more, and the ones still hot are nearly all lighter than that.
+19. **The orbits Gaia cannot see** ([`orientations`](orientations/README.md)): DR4 lacks orbits near 47, 54, 75, 92–98, 183 and 365 days, by as much as its scanning law foretells, and near 47, 92 and 365 the kept ones turn mostly one way. Outside the gaps, 843,020 orbits face every way alike: binaries follow neither the Galaxy, nor their neighbours, nor their cluster.
 
 <!-- list of findings: written by index.py -->
 
@@ -594,6 +595,14 @@ In full: [`circularisation/README.md`](circularisation/README.md).
 - The host stars are locked to their orbits where the tide is strong and turn about 16% slow where it is weak, and the tide's own scaling, companion mass included, sorts them. *(solid)*
 - The orbits' shapes do not care how big the host star is now, and its spin does. *(solid)*
 - Between 500 and 2,000 days, a quarter or more of the giants whose companion is light circle it on rounder orbits than giants with heavier companions do, too far apart for any tide: the mark of white dwarfs that once fed them. *(solid)*
+
+## Which way orbits face, and the ones Gaia cannot see
+
+In full: [`orientations/README.md`](orientations/README.md).
+
+- Gaia DR4 lacks some 26,000 of these orbits, near 47, 54, 75, 92–98, 183 and 365 days, because of how it scans the sky; near 47, 92 and 365 days the orbits it kept turn mostly one way. *(solid)*
+- Binaries' orbits face every way alike: they do not turn with the Galaxy, nor with their neighbours, nor with their star cluster. *(solid)*
+- Gaia's velocity orbits have a gap at half a year too, for stars within 30° of the ecliptic, as deep as the dates of its visits foretell; the deeper gap at a year is not from the dates. *(part solid)*
 
 ## Gaia errors and the appointment windows
 
