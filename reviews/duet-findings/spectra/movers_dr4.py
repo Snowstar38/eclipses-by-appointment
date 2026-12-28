@@ -1,0 +1,9 @@
+"""The 352 DESI movers that TESS sees eclipse (movers.csv) against Gaia DR4's orbits of 126 of them (movers-orbits-dr4.csv, the house's export): does the star go round on the eclipses' period?
+python3 reviews/duet-findings/spectra/movers_dr4.py > reviews/duet-findings/spectra/movers-dr4-output.txt   (writes movers-dr4.csv)"""
+import os,numpy as np,pandas as pd;H=os.path.dirname(os.path.abspath(__file__))+'/'
+o=pd.read_csv(H+'movers-orbits-dr4.csv');m=pd.read_csv(H+'movers.csv');x=o.merge(m[['source_id','tic','g','period','depth','visits','follows','listed']].rename(columns=dict(source_id='dr3_source_id',period='eclipse_period')),on='dr3_source_id');r=x.period/x.eclipse_period;x['multiple']=0.
+for k in(1,2,.5,1.5): x.loc[abs(r/k-1)<.004,'multiple']=k
+s=x[x.period<40].sort_values('multiple',ascending=False).drop_duplicates('dr3_source_id')
+for f in(True,False): q=s[s.follows==f];print(f'{"follow" if f else "do not follow"} the eclipse clock in DESI, DR4 orbit under 40 d: {len(q)}; on the eclipse period {(q.multiple==1).sum()}, twice it {(q.multiple==2).sum()}, half {(q.multiple==.5).sum()}, 3/2 {(q.multiple==1.5).sum()}, another {(q.multiple==0).sum()}')
+w=x[(x.period>=40)&~x.dr3_source_id.isin(s.dr3_source_id)];print('a wide orbit alone (over 40 d), so an outer one or a neighbour\'s eclipses:',w.dr3_source_id.nunique());C=pd.read_csv(H+'../../../catalogue/systems-table.csv',low_memory=False);q=s[s.multiple.isin([1,2,.5])];n=q[~q.tic.isin(pd.to_numeric(C.tic))];G=n.solution_type.str.startswith('Eclips');print('on the star by DR4 (the eclipse period, twice or half it):',len(q),'; not in the catalogue:',len(n),f', of which DR4 itself calls {G.sum()} eclipsing; of the other {(~G).sum()}, eclipses under 5%: {(n.depth[~G]<.05).sum()}');x['propose']=x.dr3_source_id.isin(n.dr3_source_id)&x.multiple.isin([1,2,.5])
+x.drop(columns='source_id').sort_values('dr3_source_id').to_csv(H+'movers-dr4.csv',index=False,lineterminator='\n')
