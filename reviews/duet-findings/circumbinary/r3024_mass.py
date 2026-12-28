@@ -26,13 +26,17 @@ def times():
     q=least_squares(F,q.x,x_scale=[.001,.005,.05]+[.001]*m);e=np.sqrt(np.diag(np.linalg.pinv(q.jac.T@q.jac)))
     return [(s,n,T0+n*PB+q.x[3+i],e[3+i]) for i,(s,n,_,_) in enumerate(S)]
 def run(a):
-    ev,P2,m3,e2,w2=a;TT=np.array([x[2] for x in ev]);TE=np.array([x[3] for x in ev]);A.T0R=2827.0
+    """Least chi2 for one orbit: the pair's period and epoch are first brought onto the clock (the body changes both), then every parameter is fitted in units of its scale from three starts."""
+    ev,P2,m3,e2,w2=a;TT=np.array([x[2] for x in ev]);TE=np.array([x[3] for x in ev]);n=np.array([x[1] for x in ev]);A.T0R=2827.0
     def F(q):
-        p=[q[0],q[1],q[2],q[3],89.6,P2+q[4],2827.19+q[5],e2*math.cos(w2),e2*math.sin(w2),90.,0.,m3,1.0375,.191];x,v,m=state(p);h=min(.16,P2/300);Xp,Vp=A.track(x,v,m,h,int(790/h));Xm,Vm=A.track(x,v,m,-h,int(1090/h));r=[]
-        for t,e in zip(TT,TE): tc,_,k=meet(t,Xp,Vp,Xm,Vm,h);r.append((t-tc)/e if k>0 else 50.)
-        r+=[(q[2]+.15)/.05,(q[3]+.168)/.05,(q[4])/(.004*P2/50),q[5]/.4];return np.array(r)
-    try: b=least_squares(F,[PB,2831.734,-.15,-.168,0,0],x_scale=[1e-4,1e-3,.02,.02,.05,.2],max_nfev=25);return (P2,m3,e2,w2,2*b.cost)
-    except Exception: return (P2,m3,e2,w2,1e9)
+        p=[q[0],q[1],q[2],q[3],89.6,P2+q[4],2827.19+q[5],e2*math.cos(w2),e2*math.sin(w2),90.,0.,m3,1.0375,.191];x,v,m=state(p);h=min(.16,P2/300);Xp,Vp=A.track(x,v,m,h,int(790/h));Xm,Vm=A.track(x,v,m,-h,int(1090/h))
+        return np.array([float(np.clip((t-meet(t,Xp,Vp,Xm,Vm,h)[0])/e,-1e4,1e4)) for t,e in zip(TT,TE)]+[(q[2]+.15)/.05,(q[3]+.168)/.05,q[4]/(.004*P2/50),q[5]/.4])
+    best=1e9;u=np.array([1e-4,1e-3,.02,.02,.05,.2]);q=np.array([PB,2831.734,-.15,-.168,0,0])
+    try:
+        for _ in range(4): b=np.polyfit(n,F(q)[:len(TT)]*TE,1);q[0]+=b[0];q[1]+=b[1]+b[0]*round((q[1]-T0)/PB)
+        for d in(0,.03,-.03): z=q+[0,0,d,-d,0,0];best=min(best,2*least_squares(lambda y:F(z+(y-10)*u),np.full(6,10.),max_nfev=80,diff_step=1e-4).cost)
+    except Exception: pass
+    return (P2,m3,e2,w2,best)
 def state(p):
     A.T0R=2827.0;return _state(p,False)
 _state=A.state.__wrapped__ if hasattr(A.state,'__wrapped__') else A.state
@@ -41,7 +45,7 @@ if __name__=='__main__':
     ev=times();x=np.array([e[1] for e in ev]);y=np.array([e[2] for e in ev]);s=np.array([e[3] for e in ev]);p=np.polyfit(x,y,1,w=1/s);o=1440*(y-np.polyval(p,x));print('primaries: sector, cycle, BTJD, O-C and error (min)')
     for e,q in zip(ev,o): print('  %d %d %.5f %+.2f %.2f'%(e[0],e[1],e[2],q,1440*e[3]))
     print('chi2 %.1f for %d about P %.6f d'%(np.sum((o/1440/s)**2),len(ev)-2,p[0]),flush=True)
-    MJ=1/1047.6;PS=[744.,371.9,248.5,186.3,149.0,124.2,93.1];MS=[.5,2,4,8,16,32,64,80,120]
+    MJ=1/1047.6;PS=[371.9,248.5,186.3,149.0,124.2,93.1];MS=[.5,2,4,6,8,12,16,24,32,48,80]
     J=[(ev,P,m*MJ,e2,w) for P in PS for m in MS for e2,ws in((0.,[0.]),(.15,np.arange(6)*math.pi/3),(.3,np.arange(6)*math.pi/3)) for w in ws]
     with Pool(4) as pool: Z=pool.map(run,J,chunksize=6)
     print('least chi2 of the times (over outer e 0, 0.15 and 0.3) by outer period and mass in Jupiters:');print('  P2     '+''.join('%8g'%m for m in MS))
