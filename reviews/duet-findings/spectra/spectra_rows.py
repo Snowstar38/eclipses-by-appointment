@@ -1,5 +1,5 @@
 """DESI DR1 coadded spectra of every red giant of the backup programme brighter than G 14.6, read row by row from the public bucket, at rest and on one grid.  After epochs.py; two minutes, 1.7 GB.
-python3 spectra_rows.py K  (K = 0..3, four shares, run side by side) -> ~/.cache/duet-desi/rows-K.npz, rows-K.parquet"""
+python3 spectra_rows.py K [dwarfs]  (K = 0..3, four shares, run side by side) -> ~/.cache/duet-desi/rows-K.npz, rows-K.parquet"""
 import numpy as np,pandas as pd,os,sys,time,urllib3
 from concurrent.futures import ThreadPoolExecutor
 from astropy_healpix import HEALPix
@@ -51,7 +51,6 @@ def pix(k):
     except Exception as e: print('lost',hp,pr,repr(e)[:80],flush=True)
     return out
 if __name__=='__main__':
-    K=int(sys.argv[1]); t=time.time(); S=sample(); P=list(S.groupby(['hp','prog']))[K::4]
-    if len(sys.argv)>2: P=P[:int(sys.argv[2])]
+    K=int(sys.argv[1]); t=time.time(); O='dwarfs' if sys.argv[2:]==['dwarfs'] else 'rows'; S=pd.read_pickle(D+'dwarf-sample.pkl') if O=='dwarfs' else sample(); P=list(S.groupby(['hp','prog']))[K::4]
     with ThreadPoolExecutor(32) as ex: o=[y for x in ex.map(pix,P) for y in x]
-    i=[a for a,_ in o]; np.savez(D+f'rows-{K}.npz',GB=GB,GR=GR,**{n:np.array([f[k] for _,f in o]) for k,n in enumerate(('fb','ib','fr','ir'))}); S.loc[i].reset_index(drop=True).to_parquet(D+f'rows-{K}.parquet'); print(K,len(P),len(o),round(time.time()-t),'s',flush=True)
+    i=[a for a,_ in o]; np.savez(D+f'{O}-{K}.npz',GB=GB,GR=GR,**{n:np.array([f[k] for _,f in o]) for k,n in enumerate(('fb','ib','fr','ir'))}); S.loc[i].reset_index(drop=True).to_parquet(D+f'{O}-{K}.parquet'); print(K,len(P),len(o),round(time.time()-t),'s',flush=True)
