@@ -23,7 +23,7 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 10. **Einstein in the timing** ([`timing`](timing/README.md)): the eccentric orbits turn at relativity's rate, and the second eclipses of the round ones run late by the seconds that light takes to cross them.
 11. **The infrared, back to 2014** ([`infrared`](infrared/README.md)): triples found switching their eclipses on and off were doing so on schedule before TESS flew, what looks like R4022's disc shows at 3.4 and 4.6 μm, and two long periods that TESS alone left open come out wrong in the table (R1035, R2914). Twenty-two cool pairs hide beside hotter stars, and one short-period clock in twelve bends.
 12. **K2, 2014–2018** ([`k2`](k2/README.md)): most of the catalogue's clocks foretell their eclipses of years earlier to about a minute; R1026 is a compact triple whose third star is the heaviest, R1692's vanishing eclipses are seen near their deepest, and volunteers had listed most of these stars first.
-13. **Starspots seen through eclipses** ([`spots`](spots/README.md)): the way each eclipse leans as its star fades or brightens shows that the stars spin the way they are circled, whose spots a wave is made of, and how far spots push the eclipse clock; a quarter of the fastest spins turn out to be a neighbour's.
+13. **Starspots seen through eclipses** ([`spots`](spots/README.md)): the way each eclipse leans as its star fades or brightens shows that the stars spin the way they are circled, whose spots a wave is made of, how far spots push the eclipse clock, and that red giants on stretched orbits turn at a few favoured rates, in steps much like those a theory of trapped spins foretells; a quarter of the fastest spins turn out to be a neighbour's.
 14. **The ultraviolet, back to 2003** ([`ultraviolet`](ultraviolet/README.md)): R947's eclipses are a white dwarf going behind a red dwarf, three times deeper in K2's light than in TESS's; a hot white dwarf keeps R801 company; giants on round orbits, and on long ones, hide the hot cores of the stars that once fed them, where theory puts them; and clocks set on TESS alone foretell eclipses that GALEX caught up to eighteen years earlier.
 15. **The sky in 102 colours, 2025–2026** ([`spherex`](spherex/README.md)): SPHEREx finds 99% of the confirmed eclipses it can test on time, sides with every corrected period against the table, gives with NEOWISE and ZTF a second eclipse and a period to seventy-two stars that TESS caught once, and draws the spectra of the red dwarfs hidden in the pairs from the light that goes missing when they pass behind their stars.
 
@@ -239,6 +239,7 @@ In full: [`gaia-geometry/README.md`](gaia-geometry/README.md).
 - R490: has the sample's largest mass function (1.29 M☉) and a primary on the companion's conjunction: *(tentative)*
 - Unconfirmed single dips near the ecliptic: : "plausible" verdicts are twice as common within 20° (13 of 36 against 56 of 344), but only 1.8σ once coverage is allowed for; *(tentative)*
 - At least 269 of Gaia DR4's spectroscopic orbits of faint giants cannot be orbits: the partner would circle inside the star. On long stretched orbits the giants' light says that weak solutions are often false too. *(solid)*
+- False orbits point one way, and Gaia DR4's possible orbits of giants under 80 R☉ do not: few of them, if any, can be pulsations like the ones Gaia recognises. *(solid)*
 - About 80 main-search targets are M giants whose Gaia orbits cannot be binary orbits. *(solid)*
 - TIC's Gaia DR2 distances make its radii at most a few percent too large. *(solid)*
 - Gaia's mass functions put the eclipsing companions on the M-dwarf mass–radius relation. *(solid)*
@@ -420,7 +421,9 @@ In full: [`flares/README.md`](flares/README.md).
 
 In full: [`spots/README.md`](spots/README.md).
 
-- Red giants on round orbits turn once an orbit; on stretched ones they turn faster than they orbit, 91 times in 98, and the ratio of the two is bunched near a few values. *(part solid)*
+- Red giants on round orbits turn once an orbit; on stretched ones they turn faster than they orbit, 91 times in 98. *(part solid)*
+- Red giants on stretched orbits turn at a few favoured rates: the time to turn once is near 0.31, 0.45, 0.535, 0.64 or 0.885 of the time to orbit once, whether the orbit is a little or a lot stretched, and stars opened after the test was written down fall in the same places. *(solid)*
+- Red giants wear big spots only when their partner comes within about eight of the giant's own radii: beyond eleven, 9 of 2,093 giants up to 16 R☉ show a steady spot wave; at three to six radii a quarter of the small ones do. *(solid)*
 - The catalogue's stars spin the way they are circled: across the survey an eclipse leans one way when its star is fading and the other way when it is brightening, by the amount that spots on stars turning with their orbits should give, and no star is shown to turn backwards. *(solid)*
 - Even stars that the tide has not yet brought into step turn the same way as their orbits. *(solid)*
 - Seven hundred spins: pairs closer than 4 d turn in step, those of 4–8 d lag by about 15%, and beyond 11 d the spins that show are faster than the orbits. *(solid)*

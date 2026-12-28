@@ -2,6 +2,7 @@
 
 Entries in full; the list of all findings is in [`../README.md`](../README.md). File paths are from `reviews/duet-findings/`.
 
+- The steps in the spins (Starspots, `spots/steps.csv`): Gaia DR4's SB1 orbits with P 3–20 d, e over 0.2 at 4σ, G under 12.5 and BP−RP over 0.65, eclipsing or not, with source_id, position, TIC number, P, e, ω, K₁ and their errors. TESS holds their light, and some hundreds of spins of Sun-like pairs would settle whether they step as the giants' do. DR4's epoch velocities of 237886594871834624, 2050097296096051712, 191838356408108288 and 4304239928551814656, to see that Gaia's periods are right where the spin is 0.89 of the orbit. Rotation and orbital periods of the Kepler eclipsing binaries with e over 0.2 (Lurie et al. 2017, AJ 154, 250).
 - The giants with hot cores (Ultraviolet, `ultraviolet/helium.csv`): SIMBAD for TYC 1926-137-1, 5416-1514-1, 4377-2065-1, 2957-1050-1 and TIC 189443948, which no other list holds; DR4's epoch velocities and orbits for the 21; a blue spectrum of any of the four hottest, to tell a hot subdwarf from a shrinking helium core.
 - The 46 hot companions of the fainter giants (Ultraviolet, `hot` in `ultraviolet/giants.csv`): a spectrum of the five brightest, the only test for barium.
 - TIC 200436851 (Ultraviolet): whether the DR4 list of dark companions (arXiv 2612.15890) holds it.
