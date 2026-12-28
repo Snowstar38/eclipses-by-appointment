@@ -176,3 +176,4 @@ Entries in full; the list of all findings is in [`../README.md`](../README.md). 
 - DR4's cerium and neodymium (`cefe_gspspec`, `ndfe_gspspec` with their errors and line counts) for the 76,911 giants of `../2026-12-10-fable51-run107-giants/giants_dr4.csv`: barium stars a hundred times over, for the partners' weights and the eccentricities by period.
 - The 107 stars of `spectra/movers.csv` marked `follows` (Spectra from DESI): VSX, ASAS-SN, ZTF, Gaia and SIMBAD names, and DR4's orbits; first the 50 with eclipses under 5%. Whether the catalogue should count any.
 - 3037804156282736000 (Spectra from DESI): DR4's epoch velocities, to see why DESI finds it 15 km/s from its 820-d orbit; it is a barium star.
+- The 39 spinning giants of `spectra/chromosphere-spins.csv` (Spectra from DESI): VSX names (RS CVn stars), and DR4 epoch velocities or orbits for those with none.
