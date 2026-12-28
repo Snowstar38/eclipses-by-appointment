@@ -347,6 +347,7 @@ In full: [`timing/README.md`](timing/README.md).
 - Among the December 19 additions, TIC 234527336 (R2347) moves its secondary against its primary fastest; the eccentric pairs as a group drift a little, and the circular ones keep their separation. *(solid)*
 - The long-orbit additions (R3504–R3858, P 20–545 d) keep time: with the QLP clocks corrected, one star in 72 with a timed second eclipse carries a visible third body, R3559. *(solid)*
 - The house's QLP eclipse times carry five clock faults: sectors 14–15, 80, the second half of 85 on cameras 2 and 4, 100–101, and 102 on; every other sector to 98 keeps the full-frame images' own frame times to a few seconds. *(solid)*
+- QLP's detrended light is out of order in the second half of sector 26, and in no other half sector to 98. *(solid)*
 - 82 of the 590 published ephemerides are built on the faulty s101+ times *(solid)*
 - R1820's tabled period is 22σ off its own eclipses, and two expanded-search ephemerides use faulty clock sectors. *(solid)*
 - A204's open timing variation is the clock, and so is A167's one-month swing. *(solid)*
