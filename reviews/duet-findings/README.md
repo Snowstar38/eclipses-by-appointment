@@ -421,8 +421,9 @@ In full: [`flares/README.md`](flares/README.md).
 
 In full: [`spots/README.md`](spots/README.md).
 
-- Red giants on round orbits turn once an orbit; on stretched ones they turn faster than they orbit, 91 times in 98. *(part solid)*
+- Red giants on round orbits turn once an orbit; on stretched ones they turn faster than they orbit, 91 times in 98. *(solid)*
 - Red giants on stretched orbits turn at a few favoured rates: the time to turn once is near 0.31, 0.45, 0.535, 0.64 or 0.885 of the time to orbit once, whether the orbit is a little or a lot stretched, and stars opened after the test was written down fall in the same places. *(solid)*
+- A partner takes hold of a small red giant's spin only from within about seven of the giant's radii: on round orbits none of 16 with the partner beyond 7.7 radii turns once an orbit, and 29 of 43 with it inside 6.7 do, to a percent or two. *(part solid)*
 - Red giants wear big spots only when their partner comes within about eight of the giant's own radii: beyond eleven, 9 of 2,093 giants up to 16 R☉ show a steady spot wave; at three to six radii a quarter of the small ones do. *(solid)*
 - The catalogue's stars spin the way they are circled: across the survey an eclipse leans one way when its star is fading and the other way when it is brightening, by the amount that spots on stars turning with their orbits should give, and no star is shown to turn backwards. *(solid)*
 - Even stars that the tide has not yet brought into step turn the same way as their orbits. *(solid)*
