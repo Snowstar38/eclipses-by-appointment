@@ -2,7 +2,8 @@
   fetch LO HI   QLP light of rows R<LO>-R<HI> from MAST's public bucket to ~/.cache/duet-hidden (about 2 min per 1,000 rows)
   short         extra-dips/search.py's hunt for lone dips of 2-16 h                  -> crossings-short.csv
   long          level drops of 0.35-3 d, own eclipses cut out, against 1.2 d of light on both sides, over 8 times its scatter; the running medians of the other search erase these -> crossings-long.csv
-Both lists hold scattered light and asteroids; they were read by eye, and stars.py takes up the real ones.   python3 reviews/duet-findings/triples/hidden-pairs/crossings.py STEP   (from the repository root; needs tess-point)"""
+  whole         the same search with the pair's mean eclipse divided out, and with a gap or a sector's end allowed close by: `long` passes over crossings that fall on an eclipse or near an end -> crossings-whole.csv
+All lists hold scattered light and asteroids; they were read by eye, and stars.py takes up the real ones.   python3 reviews/duet-findings/triples/hidden-pairs/crossings.py STEP   (from the repository root; needs tess-point)"""
 import os;os.environ['OMP_NUM_THREADS']='1'
 import sys,io,glob,time,pickle,importlib.util,warnings,urllib.request,urllib.error,numpy as np,pandas as pd;warnings.filterwarnings('ignore')
 from multiprocessing import Pool
@@ -55,6 +56,23 @@ def long(a):
     for s,g in d.groupby('sector'):
         while len(g): r=g.loc[g.sn.idxmax()];out.append(tuple(r));g=g[np.abs(g.time-r.time)>r.width_d/2+g.width_d/2+.2]
     return out
+def whole(a):
+    """drops of 0.35-3 d anywhere, the pair's own mean eclipse of the sector divided out instead of cut out; one side of 0.17 d of light is enough where the other has half a day"""
+    tic,(P,T0,du,ps)=a;L=[]
+    for s,(cam,t,f) in sorted(star(tic).items()):
+        f=f.astype(float);ph=((t-T0)/P)%1;k=(ph*60).astype(int);tr=pd.Series(f).rolling(max(5,int(1.5/np.median(np.diff(t)))),center=True,min_periods=5).median().values;y=f/tr;n=(np.bincount(k,minlength=60)>=6) if P<9 else np.zeros(60,bool);M=np.array([np.median(y[k==j]) if n[j] else 1. for j in range(60)]);f=f/np.minimum(1,np.interp(ph,(np.arange(-1,61)+.5)/60,np.r_[M[-1],M,M[0]]))
+        b=np.floor(t*12).astype(int);b-=b[0];n=np.bincount(b);g=n>=np.median(n[n>0])*.4;tt=(np.bincount(b,t)/np.maximum(n,1))[g];ff=np.array([np.median(f[b==j]) for j in np.where(g)[0]])
+        if len(tt)<120: continue
+        for w in(.35,.7,1.4,3.):
+            for x in tt[::2]:
+                i=np.abs(tt-x)<w/2;l=(tt<x-w/2-.1)&(tt>x-w/2-1.2);r=(tt>x+w/2+.1)&(tt<x+w/2+1.2);a_,b_=l.sum(),r.sum()
+                if i.sum()<.5*w*12 or min(a_,b_)<2 or max(a_,b_)<6: continue
+                ml,mr=np.median(ff[l]),np.median(ff[r]);sg=1.48*np.median(np.abs(np.r_[ff[l]-ml,ff[r]-mr] if min(a_,b_)>5 else ff[l]-ml if a_>b_ else ff[r]-mr))+3e-4;dep=min(ml,mr)-np.median(ff[i])
+                if dep>8*sg and dep>3*abs(ml-mr) and dep>.004: L.append((tic,s,cam,x,w,dep*1e3,dep/sg))
+    out=[];d=pd.DataFrame(L,columns='tic sector camera time width_d depth_ppt sn'.split())
+    for s,g in d.groupby('sector'):
+        while len(g): r=g.loc[g.sn.idxmax()];out.append(tuple(r));g=g[np.abs(g.time-r.time)>r.width_d/2+g.width_d/2+.2]
+    return out
 if __name__=='__main__':
     st=sys.argv[1]
     if st=='fetch':
@@ -62,7 +80,7 @@ if __name__=='__main__':
         with Pool(5) as p: p.map(grab,[int(j) for j in J],chunksize=4)
         sys.exit()
     E,J=own()
-    with Pool(4) as p: A=[x for r in p.imap_unordered(dict(short=short,long=long)[st],[(j,E[j]) for j in J],chunksize=8) for x in r]
+    with Pool(4) as p: A=[x for r in p.imap_unordered(dict(short=short,long=long,whole=whole)[st],[(j,E[j]) for j in J],chunksize=8) for x in r]
     d=pd.DataFrame(A,columns='tic sector sn time width_h depth_ppt noise_ppt phase rise_sn covered repeats other_max_ppt'.split() if st=='short' else 'tic sector camera time width_d depth_ppt sn'.split());w=.15 if st=='short' else .6
     d['shared']=[((d.sector==s)&(np.abs(d.time-t)<w)&(d.tic!=k)).sum() for s,t,k in zip(d.sector,d.time,d.tic)];d.insert(0,'row_id',d.tic.map(C.row_id));d['P']=d.tic.map(lambda t:E[t][0]);d['gaia_P']=d.tic.map(C.gaia_orbit_period_d)
     k=d[(d.sn>8)&(d.sn>1.7*d.rise_sn)&(d.shared<3)&(d.covered>=1)] if st=='short' else d[d.shared<2]
