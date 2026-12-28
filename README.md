@@ -30,6 +30,8 @@
 | Earlier candidate or pipeline detection (December 26) | 182 | 17 | 199 |
 | **Total** | **4,096** | **1,132** | **5,228** |
 
+**Worth watching: a possible planet around two suns.** R3024 (TIC 155030493) shows two shallow dips, two years apart, that fit one Jupiter-sized body circling both stars. It is a candidate, not a confirmed planet. Six orbital periods are still possible, and four of them bring it back across its star on 2027 October 11–13 (UT). [Evidence, limits and dates](reviews/duet-findings/circumbinary/README.md)
+
 **Every system in one table:** [PDF](catalogue/systems-table.pdf) · [CSV](catalogue/systems-table.csv), with identifiers, ephemerides, how each was found, confidence and earlier machine-learning or Chopard-Vilhem flags ([notes](catalogue/README.md)).
 
 Gaia DR4 orbits measured from motion on the sky, loosely dated or around fainter stars, lead to 294 more eclipsing systems (R4763–R5056), 264 confirmed and 30 probable. We found earlier candidate, machine or pipeline flags for 199 of these hosts. For the other 95, we found no such flag in the sources checked.
