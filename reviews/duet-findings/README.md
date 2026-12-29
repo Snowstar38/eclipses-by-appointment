@@ -40,6 +40,12 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 
 In full: [`triples/README.md`](triples/README.md).
 
+- Thuban, the North Star of the pyramid builders, has a third star: it moves the pair's eclipses by up to seven minutes and is tipping their orbit, and Gaia's velocities show the same pull. *(solid)*
+- In 184 stars where Gaia DR4 reads two orbits at once the inner pair eclipses, 153 of them outside the catalogue, and the eclipses run early and late as the second orbit says they should. *(solid)*
+- Six of Gaia's third bodies are close pairs, and each runs late when the bright pair runs early: six quadruple stars with their mutual orbits, 450 to 1,122 days, and the weights of both halves. *(solid)*
+- A heavy third star is a pair: where Gaia's two orbits ask for a third body of more than 1.2 M☉, one in five shows the eclipses of a close pair, and below 0.8 M☉ none of 952 does. *(solid)*
+- In these triples the two orbits share a plane, to within some 30°. *(tentative)*
+- The drifts Gaia saw in 2014–2020 have mostly turned round since, so the third stars behind them take some 8 to 12 years. *(tentative)*
 - The "dark companion" of the seventh-magnitude giant HD 18220 is two ordinary stars: the giant hid them one after the other in October 2026 and they came out one at a time. *(solid)*
 - A second neutron-star candidate, Gaia DR4 4858371279004216192, is most likely two near-twin orange dwarfs that eclipse each other every 4.4734 days. *(solid)*
 - Both pairs of the four-star system TIC 265143271 eclipse, and each feels the other: the bright star's 8.879-day eclipses swing as the pull of the 1.58-day pair, 780 days round, says they should. *(solid)*
@@ -681,6 +687,7 @@ In full: [`gaia-errors/README.md`](gaia-errors/README.md).
 - The 280 stacked-appointment additions (R3859–R4138, P 20–284 d) agree with Gaia DR4's periods too, and hold no clear third body. *(solid)*
 - R3524's true period is 45.974 d, twice the tabled one: two near-twin giants of 2.33 ± 0.07 and 2.17 ± 0.06 M☉ eclipse each other twice per circular orbit, and Gaia DR4's epoch velocities follow the orbit that the eclipses gave before those velocities were read. *(solid)*
 - Gaia DR4's astrometric orbits fix ω only up to 180°, so conjunction times come from its spectroscopic solutions. *(solid)*
+- DR4's second orbits under about 60 days are mostly not there: the eclipse clocks deny all seven they can judge, of 16 to 61 days. *(solid)*
 
 ## Host table (November 23 rows)
 
