@@ -40,6 +40,10 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 
 In full: [`triples/README.md`](triples/README.md).
 
+- Six of the hidden-pair stars show the eclipses of two separate pairs, and in one, R6438, the two clocks lean opposite ways, as they must if the pairs circle each other. *(solid)*
+- R5954 is not triply eclipsing: its 22.18-d eclipses come from a second pair, separate from the 2.80-d one. *(solid)*
+- R6232 hides one of the longest eclipse clocks in the catalogue: besides its 1.0-d pair, a 5.2% eclipse of 7.4 hours comes every 607.527 days. *(solid)*
+- R6509's hidden pair crosses a third star, or is crossed by it, in three seasons 741 days apart, and then not in the fourth. *(solid)*
 - R5461 is three stars in one plane that all eclipse: in the first day of TESS's newest images its hidden pair crossed the Sun-like star, on the date Gaia's orbit gives. *(solid)*
 - TIC 308384711, a giant star just too faint for the naked eye, carries a pair of near-twin stars heavier together than itself, and the pair is tipping out of eclipse: 3.4% deep in 2018, half a percent in 2024, and due to be gone during 2027. *(solid)*
 - TIC 100196036 is three stars in one plane, all eclipsing one another: two red dwarfs 21.6 days round, circling a Sun-like star every 346 days and crossing it, one after the other, on every lap; ASAS-SN's nights and Gaia's velocities, back to 2015, bear the orbit out. *(solid)*
