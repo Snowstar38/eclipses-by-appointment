@@ -45,11 +45,13 @@ In full: [`triples/README.md`](triples/README.md).
 - R9651 may eclipse for one year in several decades, and TESS happened to look in it. *(tentative)*
 - R8974's clock jumps by an hour each time its third star swings past, next on 2027 January 3. *(solid)*
 - R8989 is two eclipsing pairs with all but the same period, 5.68223 and 5.69162 days, in one point of light. *(solid)*
-- R8512 has one eclipsing pair, not two: its 3.069-d signal is a spotted star turning. *(solid)*
+- R8512 is one eclipsing pair, not two: the second set of eclipses, every 3.06896 d, belongs to a neighbour. *(solid)*
 - R8795 is four stars: its two eclipsing pairs circle each other, and their clocks swing opposite ways. *(solid)*
 - R8866 is four stars, and its two eclipsing pairs run late and early by turns on the 1,072-day orbit Gaia sees. *(solid)*
 - R8998 is four stars whose clocks hide it: the pairs' pull on each other mostly cancels the light's delay in one pair and doubles it in the other. *(solid)*
 - Eight more stars listed with two eclipsing pairs, asked the same way. *(open)*
+- R10160 holds a second eclipsing pair, and its first one's stretched orbit swings right round in 33 years. *(solid)*
+- Among 2,752 more hidden pairs, R10160 is the only new star shown to have a second eclipsing pair of its own; nearly all other second clocks are neighbours'. *(solid)*
 - R10405's third star outweighs the pair it pulls on. *(tentative)*
 - In 184 stars where Gaia DR4 reads two orbits at once the inner pair eclipses, 153 of them outside the catalogue, and the eclipses run early and late as the second orbit says they should. *(solid)*
 - Six of Gaia's third bodies are close pairs, and each runs late when the bright pair runs early: six quadruple stars with their mutual orbits, 450 to 1,122 days, and the weights of both halves. *(solid)*
