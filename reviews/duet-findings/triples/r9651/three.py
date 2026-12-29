@@ -51,7 +51,7 @@ def do_fit():
         for r in p.imap_unordered(run,J):
             O.append(r);json.dump(sorted(O),open(H+'solutions.json','w'));print(round(r[0]),'P2 %.1f'%np.exp(r[1][5]),np.round(r[1],3).tolist(),flush=True)
 def do_seasons():
-    O=json.load(open(H+'solutions.json'));print(len(O),[round(o[0]) for o in O])
+    O=json.load(open(H+os.environ.get('SOL','solutions.json')));print(len(O),[round(o[0]) for o in O])
     for c,q in O[:60:1]:
         if c>O[0][0]+14: break
         n=np.arange(-250,760);g=[(0,TC+x*P) for x in n];o=times(full(q),g,T0);b=o[:,1]/.00465047;R=q[14]*(1+q[15]);on=b<R;yr=2014.94+(TC+n*P)/365.25

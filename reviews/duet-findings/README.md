@@ -32,7 +32,7 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 17. **Spectra from DESI, 2020–2022** ([`spectra`](spectra/README.md)): an outside check of Gaia DR4's orbits of red giants, 98% of which foretell velocities measured years later; 212 giants rich in barium, whose partners, wherever Gaia has the orbit, weigh what white dwarfs do; 1,061 Sun-like ones, whose unseen partners all weigh nearly the same, 0.62 M☉, give no light of their own and are white dwarfs, two of them only 10 and 15 days round; 32 more stars beside hot white dwarfs too light to have fed them; Hα that lights up in a giant only when its partner comes within eight radii, where big starspots begin too; 107 eclipsing pairs whose velocities follow the eclipse clock, 64 pairs not in the catalogue that DR4's orbits bear out; and masses for ten catalogue rows that had none.
 18. **White dwarfs beside Sun-like stars** ([`white-dwarfs`](white-dwarfs/README.md)): Gaia DR4 weighs two kinds, and the lighter one, bared cores of helium, keeps to the weight that theory gives it at every period and stops where helium should light; barium appears in the neighbour only when the white dwarf weighs 0.59 M☉ or more, and the ones still hot are nearly all lighter than that. The stars beside the lighter kind move like far older ones than their weight allows: the dying giant fed them, and they kept about half of what it lost. It also spun them up: beside a white dwarf still hot three stars in four turn in days, and as it cools they slow down on the same law as newborn single stars.
 19. **The orbits Gaia cannot see** ([`orientations`](orientations/README.md)): DR4 lacks orbits near 47, 54, 75, 92–98, 183 and 365 days, by as much as its scanning law foretells, and near 47, 92 and 365 the kept ones turn mostly one way. Outside the gaps, 843,020 orbits face every way alike: binaries follow neither the Galaxy, nor their neighbours, nor their cluster. The same law, set on 696 real dates, tells when Gaia looked at any star, and shows nine catalogue rows whose Gaia period is an echo of their eclipses.
-20. **Gaia's edge-on orbits, searched blind** ([`edge-on`](edge-on/README.md)): of 11,376 Sun-like stars whose DR4 orbits are nearly edge-on, 1,118 outside the catalogue eclipse on Gaia's period, up to 913.6 days, and 377 more once or once of each kind; 406 of the 1,118 have not been published as eclipsing. Where only one of a star's two eclipses was known, Gaia's orbit dates the other: 26 came in TESS's newest images and four in ZTF, half of them deeper than the known one, and eighteen deep ones that nobody has seen are dated for 2027, TOI-1656's among them. As many eclipse as the tilts foretell, so the tilts can be trusted, except on round orbits, a third short, where white dwarfs, heavy or old, may hide: the only two round ones where a white dwarf's lens could be seen both show it.
+20. **Gaia's edge-on orbits, searched blind** ([`edge-on`](edge-on/README.md)): of 11,376 Sun-like stars whose DR4 orbits are nearly edge-on, 1,116 outside the catalogue eclipse repeatedly, all but two on Gaia's period, up to 913.6 days, and 378 more once or once of each kind; 405 of the 1,116 have not been published as eclipsing. Where only one of a star's two eclipses was known, Gaia's orbit dates the other: 26 came in TESS's newest images and four in ZTF, half of them deeper than the known one, and eighteen deep ones that TESS has not seen are dated for 2027, nine of which ASAS-SN's archive shows in place. As many eclipse as the tilts foretell, so the tilts can be trusted, except on round orbits, a third short, where white dwarfs, heavy or old, may hide: the only two round ones where a white dwarf's lens could be seen both show it.
 
 <!-- list of findings: written by index.py -->
 
@@ -40,10 +40,12 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 
 In full: [`triples/README.md`](triples/README.md).
 
-- Thuban, the North Star of the pyramid builders, has a third star: it moves the pair's eclipses by up to seven minutes and is tipping their orbit, and Gaia's velocities show the same pull. *(solid)*
+- Thuban, the North Star of the pyramid builders, has a third star, on a 20-year orbit that is tipping the bright pair into eclipse: seen from Earth the pair eclipses only from about 1829 to 2809, and never did while Thuban marked the pole. *(solid)*
 - R10572's eclipses have been tipped out of sight by a third star, and come back between about 2032 and 2045. *(solid)*
 - R9651 may eclipse for one year in several decades, and TESS happened to look in it. *(tentative)*
 - R8974's clock jumps by an hour each time its third star swings past, next on 2027 January 3. *(solid)*
+- R8989 is two eclipsing pairs with all but the same period, 5.68223 and 5.69162 days, in one point of light. *(solid)*
+- R8512 has one eclipsing pair, not two: its 3.069-d signal is a spotted star turning. *(solid)*
 - R10405's third star outweighs the pair it pulls on. *(tentative)*
 - In 184 stars where Gaia DR4 reads two orbits at once the inner pair eclipses, 153 of them outside the catalogue, and the eclipses run early and late as the second orbit says they should. *(solid)*
 - Six of Gaia's third bodies are close pairs, and each runs late when the bright pair runs early: six quadruple stars with their mutual orbits, 450 to 1,122 days, and the weights of both halves. *(solid)*
@@ -62,7 +64,7 @@ In full: [`triples/README.md`](triples/README.md).
 - R5954 is not triply eclipsing: its 22.18-d eclipses come from a second pair, separate from the 2.80-d one. *(solid)*
 - R6232 hides one of the longest eclipse clocks in the catalogue: besides its 1.0-d pair, a 5.2% eclipse of 7.4 hours comes every 607.527 days. *(solid)*
 - R6509's hidden pair crosses a third star, or is crossed by it, in three seasons 741 days apart, and then not in the fourth. *(solid)*
-- R5461 is three stars in one plane that all eclipse: in the first day of TESS's newest images its hidden pair crossed the Sun-like star, on the date Gaia's orbit gives. *(solid)*
+- R5461 is three stars in one plane that all eclipse: in the first day of TESS's newest images its hidden pair crossed the Sun-like star, on the date Gaia's orbit gives, and ground telescopes saw it do so in 2019, 2021 and 2022. *(solid)*
 - TIC 308384711, a giant star just too faint for the naked eye, carries a pair of near-twin stars heavier together than itself, and the pair is tipping out of eclipse: 3.4% deep in 2018, half a percent in 2024, and due to be gone during 2027. *(solid)*
 - TIC 100196036 is three stars in one plane, all eclipsing one another: two red dwarfs 21.6 days round, circling a Sun-like star every 346 days and crossing it, one after the other, on every lap; ASAS-SN's nights and Gaia's velocities, back to 2015, bear the orbit out. *(solid)*
 - Stars that hide an eclipsing pair ride wide orbits seen edge-on, 10° off where others are 31°: about half of these triples are flat to a few degrees, and the closer the third star, the more of them. *(solid)*
@@ -350,10 +352,10 @@ In full: [`yield/README.md`](yield/README.md).
 
 In full: [`edge-on/README.md`](edge-on/README.md).
 
-- 1,118 stars outside the catalogue eclipse twice or more on the period Gaia DR4 gives them, 86 of them more than 100 days apart and one every 913.6 days. *(solid)*
+- 1,116 stars outside the catalogue eclipse twice or more on the period Gaia DR4 gives them, 86 of them more than 100 days apart and one every 913.6 days. *(solid)*
 - Gaia's orbits foretell eclipses nobody had seen: of 53 stars known by one kind of eclipse only, whose other one came due in TESS's newest images, 26 showed it, and four more show it in ZTF; for fifteen of the thirty it is the deeper of the two. *(solid)*
 - Thirteen stars that had shown TESS no eclipse to sector 98 eclipse in the newest images on the dates Gaia's orbits give, six of them in no list at hand. *(solid)*
-- 56 eclipses that nobody has seen yet have dates, eighteen of them deep, among them one of TOI-1656 (G 8.9) about 2027 February 12.
+- 56 eclipses that TESS has not seen have dates, eighteen of them deep; ASAS-SN's archive shows nine of the deep ones, all where Gaia's orbits put them.
 - Gaia's tilts can be taken at their word: of the stars whose orbits it says are edge-on enough, nine in ten eclipse, and of those it says are not, almost none do. *(solid)*
 - Round orbits among them come up a third short of eclipses, and more so with heavier unseen partners, as they should if many of those partners are white dwarfs. *(tentative)*
 - Fourteen of these stars, and one doubtful, eclipse on a clock that is not Gaia's: nine look like closer pairs inside Gaia's orbit, and TIC 134184415 holds two orbits that cannot share a star. *(tentative)*
