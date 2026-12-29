@@ -623,7 +623,7 @@ Pair period: from the eclipses. Gaia period: the wide orbit.
 | R6715 | [390207781](reports/390207781.md) | confirmed | 3.55168 | – | 10.9 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; TESS pipeline detection |
 | R6716 | [122630021](reports/122630021.md) | confirmed | 3.57803 | – | 44.5 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R6717 | [401006065](reports/401006065.md) | confirmed | 3.58105 | – | 14.4 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
-| R6718 | [95057860](reports/95057860.md) | confirmed | 3.58192 | – | 30.8 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; TESS object of interest; TESS pipeline detection |
+| R6718 | [95057860](reports/95057860.md) | withdrawn | 3.58192 | – | 30.8 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; TESS object of interest; TESS pipeline detection |
 | R6719 | [237932658](reports/237932658.md) | confirmed | 3.584 | – | 49.1 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; TESS pipeline detection |
 | R6720 | [65549019](reports/65549019.md) | confirmed | 3.58437 | – | 213 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; TESS pipeline detection |
 | R6721 | [99571733](reports/99571733.md) | confirmed | 3.58865 | – | 75.3 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list |
@@ -1291,7 +1291,7 @@ Pair period: from the eclipses. Gaia period: the wide orbit.
 | R7383 | [124875300](reports/124875300.md) | probable | 1.01556 | – | 15.7 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7384 | [328849684](reports/328849684.md) | probable | 1.03361 | – | 24.6 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7385 | [94217647](reports/94217647.md) | probable | 1.05714 | – | 33.2 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
-| R7386 | [6844754](reports/6844754.md) | probable | 1.06533 | – | 72.2 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
+| R7386 | [6844754](reports/6844754.md) | withdrawn | 1.06533 | – | 72.2 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7387 | [350166351](reports/350166351.md) | probable | 1.06726 | – | 34.9 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list |
 | R7388 | [374557064](reports/374557064.md) | probable | 1.08747 | 699.76 | 12.4 | not timed | none found |
 | R7389 | [379508029](reports/379508029.md) | probable | 1.09757 | – | 26.9 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
@@ -1363,7 +1363,7 @@ Pair period: from the eclipses. Gaia period: the wide orbit.
 | R7455 | [423468643](reports/423468643.md) | probable | 2.0841 | – | 3.25 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7456 | [298912494](reports/298912494.md) | probable | 2.09734 | – | 15.1 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7457 | [335945446](reports/335945446.md) | probable | 2.11236 | – | 2.15 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); TESS pipeline detection |
-| R7458 | [393676199](reports/393676199.md) | probable | 2.16962 | – | 23.2 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
+| R7458 | [393676199](reports/393676199.md) | withdrawn | 2.16962 | – | 23.2 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7459 | [124334915](reports/124334915.md) | probable | 2.19557 | – | 91.9 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7460 | [419222827](reports/419222827.md) | probable | 2.22557 | – | 28.8 | not timed | Kostov et al. 2025 table 2 (unvetted machine list); ATLAS: dubious or possible eclipser |
 | R7461 | [430828359](reports/430828359.md) | probable | 2.24668 | – | 13.8 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); TESS pipeline detection |
@@ -1414,7 +1414,7 @@ Pair period: from the eclipses. Gaia period: the wide orbit.
 | R7506 | [1876679228](reports/1876679228.md) | probable | 3.16291 | – | 13.8 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7507 | [115633391](reports/115633391.md) | probable | 3.2485 | – | 5.03 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; TESS pipeline detection |
 | R7508 | [28078010](reports/28078010.md) | probable | 3.25255 | – | 29.1 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list |
-| R7509 | [153951307](reports/153951307.md) | probable | 3.29477 | – | 1.09 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); TESS object of interest; TESS pipeline detection |
+| R7509 | [153951307](reports/153951307.md) | withdrawn | 3.29477 | – | 1.09 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); TESS object of interest; TESS pipeline detection |
 | R7510 | [100166939](reports/100166939.md) | probable | 3.37086 | – | 30.3 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7511 | [359282337](reports/359282337.md) | probable | 3.3994 | – | 36.5 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7512 | [228737981](reports/228737981.md) | probable | 3.39995 | – | 29.9 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
@@ -1422,7 +1422,7 @@ Pair period: from the eclipses. Gaia period: the wide orbit.
 | R7514 | [423293207](reports/423293207.md) | probable | 3.43876 | 1932.9 | 9.44 | not timed | none found |
 | R7515 | [274949163](reports/274949163.md) | probable | 3.46894 | – | 62.7 | no orbit known; the clock bends | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list |
 | R7516 | [388896796](reports/388896796.md) | probable | 3.48965 | – | 13.1 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
-| R7517 | [178162579](reports/178162579.md) | probable | 3.55141 | – | 8.14 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; Community TESS object of interest; TESS object of interest; TESS pipeline detection |
+| R7517 | [178162579](reports/178162579.md) | withdrawn | 3.55141 | – | 8.14 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; Community TESS object of interest; TESS object of interest; TESS pipeline detection |
 | R7518 | [425938487](reports/425938487.md) | probable | 3.57104 | – | 57.7 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list |
 | R7519 | [28799599](reports/28799599.md) | probable | 3.57743 | – | 3.39 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Community TESS object of interest; TESS pipeline detection |
 | R7520 | [340810542](reports/340810542.md) | probable | 3.60064 | 207.32 | 2.75 | not settled | Kostov et al. 2025 table 2 (unvetted machine list); TESS pipeline detection |
@@ -1453,7 +1453,7 @@ Pair period: from the eclipses. Gaia period: the wide orbit.
 | R7545 | [266818349](reports/266818349.md) | probable | 4.46394 | – | 46.9 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7546 | [370943867](reports/370943867.md) | probable | 4.54385 | – | 18.1 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); TESS pipeline detection |
 | R7547 | [304604776](reports/304604776.md) | probable | 4.56606 | – | 13.7 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
-| R7548 | [270468559](reports/270468559.md) | probable | 4.64184 | – | 7.07 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; TESS object of interest; TESS pipeline detection |
+| R7548 | [270468559](reports/270468559.md) | withdrawn | 4.64184 | – | 7.07 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; TESS object of interest; TESS pipeline detection |
 | R7549 | [168751223](reports/168751223.md) | probable | 4.7151 | – | 11.3 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; Community TESS object of interest; TESS object of interest; TESS pipeline detection |
 | R7550 | [147761049](reports/147761049.md) | probable | 4.7157 | 53.509 | 10.6 | not settled | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; TESS object of interest; TESS pipeline detection |
 | R7551 | [182587486](reports/182587486.md) | probable | 4.7505 | – | 21.2 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
@@ -1498,7 +1498,7 @@ Pair period: from the eclipses. Gaia period: the wide orbit.
 | R7590 | [383958254](reports/383958254.md) | probable | 6.88013 | – | 3.19 | not timed | Kostov et al. 2025 table 2 (unvetted machine list); TESS pipeline detection |
 | R7591 | [42631470](reports/42631470.md) | probable | 6.91012 | – | 8.55 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list |
 | R7592 | [400082602](reports/400082602.md) | probable | 6.95343 | – | 7.21 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
-| R7593 | [209459275](reports/209459275.md) | probable | 6.98391 | – | 9.32 | not timed | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; TESS object of interest; TESS pipeline detection |
+| R7593 | [209459275](reports/209459275.md) | withdrawn | 6.98391 | – | 9.32 | not timed | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; TESS object of interest; TESS pipeline detection |
 | R7594 | [290172713](reports/290172713.md) | probable | 7.01477 | – | 13.8 | not timed | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; Aggarwal candidate |
 | R7595 | [1309947948](reports/1309947948.md) | probable | 7.03291 | – | 61.2 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7596 | [16113309](reports/16113309.md) | probable | 7.04143 | – | 35.6 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
@@ -1506,14 +1506,14 @@ Pair period: from the eclipses. Gaia period: the wide orbit.
 | R7598 | [350766606](reports/350766606.md) | probable | 7.25378 | – | 49.1 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list |
 | R7599 | [258243070](reports/258243070.md) | probable | 7.48868 | – | 10.5 | not timed | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; Community TESS object of interest |
 | R7600 | [64785963](reports/64785963.md) | probable | 7.52092 | – | 22.6 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list |
-| R7601 | [393453164](reports/393453164.md) | probable | 7.52769 | – | 297 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list |
+| R7601 | [393453164](reports/393453164.md) | withdrawn | 7.52769 | – | 297 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list |
 | R7602 | [157836365](reports/157836365.md) | probable | 7.76622 | 1620.4 | 70.6 | not timed | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7603 | [230742463](reports/230742463.md) | probable | 7.79232 | – | 15.1 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7604 | [342544449](reports/342544449.md) | probable | 7.86111 | – | 39.2 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7605 | [390879465](reports/390879465.md) | probable | 7.8969 | – | 7.28 | not timed | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7606 | [467300349](reports/467300349.md) | probable | 7.90344 | – | 16.7 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7607 | [380836882](reports/380836882.md) | probable | 8.01139 | – | 8.15 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Community TESS object of interest; TESS object of interest; TESS pipeline detection |
-| R7608 | [142394656](reports/142394656.md) | probable | 8.15774 | – | 9.53 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); TESS object of interest; TESS pipeline detection |
+| R7608 | [142394656](reports/142394656.md) | withdrawn | 8.15774 | – | 9.53 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); TESS object of interest; TESS pipeline detection |
 | R7609 | [1121566](reports/1121566.md) | probable | 8.21769 | – | 117 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); ATLAS: dubious or possible eclipser |
 | R7610 | [199514845](reports/199514845.md) | probable | 8.52577 | – | 49.5 | not timed | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7611 | [101037590](reports/101037590.md) | probable | 8.70946 | – | 4.91 | not timed | Kostov et al. 2025 table 2 (unvetted machine list); TESS object of interest; TESS pipeline detection |
@@ -1528,14 +1528,14 @@ Pair period: from the eclipses. Gaia period: the wide orbit.
 | R7620 | [254886077](reports/254886077.md) | probable | 9.27723 | – | 630 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7621 | [621568970](reports/621568970.md) | probable | 9.36833 | 1143.1 | 46.9 | not timed | Kostov et al. 2025 table 2 (unvetted machine list); ATLAS: dubious or possible eclipser |
 | R7622 | [126282666](reports/126282666.md) | probable | 9.39294 | – | 11.3 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
-| R7623 | [271269628](reports/271269628.md) | probable | 9.68289 | – | 26.3 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); ATLAS: dubious or possible eclipser |
+| R7623 | [271269628](reports/271269628.md) | withdrawn | 9.68289 | – | 26.3 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); ATLAS: dubious or possible eclipser |
 | R7624 | [322807675](reports/322807675.md) | probable | 9.70305 | – | 11.3 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Community TESS object of interest; TESS object of interest; TESS pipeline detection |
 | R7625 | [259842033](reports/259842033.md) | probable | 9.71245 | – | 166 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); TESS pipeline detection |
 | R7626 | [40312938](reports/40312938.md) | probable | 9.95009 | – | 59.7 | not timed | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list |
 | R7627 | [288928550](reports/288928550.md) | probable | 10.0743 | – | 14.5 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Juenemann dip catalogue (Zenodo 25637048) |
 | R7628 | [52637877](reports/52637877.md) | probable | 10.5181 | – | 7.08 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list |
 | R7629 | [60592696](reports/60592696.md) | probable | 10.5436 | – | 268 | not timed | Kostov et al. 2025 table 2 (unvetted machine list); ATLAS: dubious or possible eclipser; TESS pipeline detection |
-| R7630 | [68577662](reports/68577662.md) | probable | 11.1684 | – | 9.11 | not timed | Kostov et al. 2025 table 2 (unvetted machine list); TESS object of interest; TESS pipeline detection |
+| R7630 | [68577662](reports/68577662.md) | withdrawn | 11.1684 | – | 9.11 | not timed | Kostov et al. 2025 table 2 (unvetted machine list); TESS object of interest; TESS pipeline detection |
 | R7631 | [122986218](reports/122986218.md) | probable | 11.6014 | – | 32.8 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7632 | [444093445](reports/444093445.md) | probable | 11.8135 | – | 150 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7633 | [202426519](reports/202426519.md) | probable | 11.9339 | – | 59.5 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list |
@@ -1553,7 +1553,7 @@ Pair period: from the eclipses. Gaia period: the wide orbit.
 | R7645 | [139526632](reports/139526632.md) | probable | 16.8534 | – | 142 | not timed | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; ATLAS: dubious or possible eclipser |
 | R7646 | [357661805](reports/357661805.md) | probable | 17.0298 | – | 14.6 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); TESS object of interest; TESS pipeline detection |
 | R7647 | [287648905](reports/287648905.md) | probable | 17.5107 | – | 162 | not timed | Kostov et al. 2025 table 2 (unvetted machine list); ATLAS: dubious or possible eclipser |
-| R7648 | [3764404](reports/3764404.md) | probable | 17.5788 | – | 249 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
+| R7648 | [3764404](reports/3764404.md) | withdrawn | 17.5788 | – | 249 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7649 | [300693489](reports/300693489.md) | probable | 17.7031 | – | 111 | not timed | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R7650 | [7723813](reports/7723813.md) | probable | 18.6805 | – | 65.6 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list |
 | R7651 | [174145560](reports/174145560.md) | probable | 19.4834 | – | 13.3 | no orbit known | Kostov et al. 2025 table 2 (unvetted machine list) |

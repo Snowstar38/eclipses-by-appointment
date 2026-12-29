@@ -1,11 +1,11 @@
 {
-  "ledger_sha256": "68192d878151c3c83df4957bf62ba68b36e8f4b7ef9be8842d8089aa4b5266b3",
+  "ledger_sha256": "e940ece4e3c9a1a107ecc76287b614508b40d154da5e1d6e157e7327880e4030",
   "delta_sha256": "5f0c4559d5aec7d24a763508e3e850134836b65eacaf0953ba646083f73b498b",
   "identity_accounting_sha256": "dbea96b2106e044147de62b07e2c51ddfc77a83a5e10b83402f148ea0e903d28",
   "accepted": {
-    "all": 7832,
-    "confirmed": 6128,
-    "probable": 1704
+    "all": 7816,
+    "confirmed": 6127,
+    "probable": 1689
   },
   "operation": {
     "prior_known_removals": 17,
@@ -18,17 +18,21 @@
   "post_R675": {
     "rows": 6983,
     "physical": {
-      "confirmed": 5353,
-      "probable": 1622,
-      "plausible": 8
+      "confirmed": 5352,
+      "probable": 1607,
+      "plausible": 8,
+      "known_planet": 8,
+      "neighbour_signal": 8
     },
     "novelty": {
       "new_claim": 1327,
       "not_claim_eligible": 7,
       "known_prior_recovery": 41,
       "pending_novelty": 1,
-      "prior_machine_candidate_validation": 5607,
-      "prior_transit_classification_at_different_period": 0
+      "prior_machine_candidate_validation": 5591,
+      "prior_transit_classification_at_different_period": 0,
+      "withdrawn_known_planet": 8,
+      "withdrawn_duplicate": 8
     }
   },
   "counted_scientific_method": {
@@ -49,13 +53,13 @@
     "Gaia DR4 spectroscopic conjunction windows": 355,
     "Gaia DR4 conjunction windows, stacked": 280,
     "Gaia DR4 conjunction windows, astrometric orbits": 918,
-    "Blind eclipse search of Gaia DR4 orbits, pairs inside wide systems": 2604
+    "Blind eclipse search of Gaia DR4 orbits, pairs inside wide systems": 2588
   },
   "counted_scientific_tier": {
-    "CONFIRMED": 5944,
-    "PROBABLE": 1693
+    "CONFIRMED": 5943,
+    "PROBABLE": 1678
   },
-  "map_sha256": "5897375c199dccb6cbb3e8e79538c56caeb857d843d6a4fe8365665b77e3222b",
+  "map_sha256": "97c05aeae072f121fa2c7d7739135e0025949c003fe18ad5c96fc8921f17cca3",
   "period_free_reviews": {
     "reviewed": 380,
     "confirmed": 29,
@@ -92,9 +96,9 @@
     "Gaia_DR4_spectroscopic_conjunction": 355,
     "Gaia_DR4_conjunction_stack": 280,
     "Gaia_DR4_conjunction_astrometric": 918,
-    "Gaia_DR4_blind_hidden_pairs": 2604
+    "Gaia_DR4_blind_hidden_pairs": 2588
   },
-  "claim_decision_sha256": "4528cc991c984d8a038d6f312e7bd547799cfce41698383faeb549c37090387f",
+  "claim_decision_sha256": "3c15e69b2ce56c8286f9d4a688efd152b5f6c90945d3b2da5609365110aa72bc",
   "prior_publication_before_reconciliation": {
     "all": 917,
     "confirmed": 812,
@@ -419,7 +423,7 @@
   "ledger_file": "accepted-systems.csv",
   "ledger_scope": "One row per counted host. Historical rows retain their published identifiers and tiers. Gaia DR3 is blank where the previous accepted ledger supplied no identifier.",
   "historical_digest_scope": "The delta_sha256 and identity_accounting_sha256 fields describe the earlier baseline reconciliation.",
-  "scientific_register_sha256": "21910b2201387b128452f0455729dad1b8c10b8efe7788ae8c884743f14eb36a",
+  "scientific_register_sha256": "998156698fdc930dbafd7abc055a686530a791c9a8701d7c7d5c3cbe1a3f16bc",
   "claim_decision_scope": "The adjudication register covers selected review campaigns. The accepted-systems ledger supplies the complete counted roster.",
   "historical_2026_11_22": {
     "accepted": {
@@ -474,8 +478,8 @@
       "probable": 332
     },
     "previously_unvetted_machine_candidate": {
-      "confirmed": 4396,
-      "probable": 1211
+      "confirmed": 4395,
+      "probable": 1196
     },
     "prior_transit_classification_at_different_period": {
       "confirmed": 0,
@@ -990,5 +994,32 @@
     "host_register": "reviews/2026-12-28-hidden-pairs/host-stars.csv",
     "ledger_sha256": "5dd810e296051d48dd64a08b36b28fd3d549825cc916afc68eb3a2b77c11d842",
     "scope": "Eclipses of any period up to 13 days found in TESS light curves of stars with a Gaia DR4 orbit, most of them close pairs inside a wider system, vetted one by one. Confirmation rests on repeats and on the source position."
+  },
+  "withdrawals_2026_12_29": {
+    "date": "2026-12-29",
+    "known_planets": [
+      "R6058",
+      "R6718",
+      "R7509",
+      "R7517",
+      "R7548",
+      "R7593",
+      "R7608",
+      "R7630"
+    ],
+    "counted_twice": {
+      "R5993": "R7537",
+      "R5994": "R5995",
+      "R5997": "R2061",
+      "R7386": "R6243",
+      "R7458": "R2583",
+      "R7601": "R2582",
+      "R7623": "R7185",
+      "R7648": "R3418"
+    },
+    "count_change_from_prior_publication": -16,
+    "receipt": "reviews/2026-12-29-withdrawals/README.md",
+    "register": "reviews/2026-12-29-withdrawals/withdrawn.csv",
+    "ledger_sha256": "e940ece4e3c9a1a107ecc76287b614508b40d154da5e1d6e157e7327880e4030"
   }
 }

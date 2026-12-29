@@ -1,5 +1,7 @@
 # Close pairs hidden inside wide Gaia systems
 
+**Correction, December 29:** 4 of these systems were [withdrawn](../2026-12-29-withdrawals/README.md), because they are known planets or were counted twice. The text and tables below are as first published.
+
 [Reports by review number](index.md) · [Adopted measurements](host-stars.csv) · [All decisions](decisions.csv) · [No earlier flag found](no-earlier-flag.csv)
 
 Looking for close pairs hidden inside wide Gaia DR4 systems adds 1,042 eclipsing systems (R5057–6098), 784 confirmed and 258 probable. The catalogue moves from 5,228 to **6,270 accepted systems**. We found earlier candidate, machine or pipeline flags for 976 of these hosts. For the other 66, we found no such flag in the sources checked.

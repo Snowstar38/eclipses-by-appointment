@@ -1,6 +1,6 @@
 """Build the master table of every accepted eclipsing system.
 
-Writes catalogue/systems-table.csv (one row per accepted system, 7,832 rows at
+Writes catalogue/systems-table.csv (one row per accepted system, 7,816 rows at
 the time of writing) and catalogue/systems-table.pdf (the same table, landscape,
 with a header page). Every value is copied from a file already in this
 repository; nothing is queried online and nothing is imputed. Where the

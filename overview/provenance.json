@@ -1,14 +1,14 @@
 {
-  "description": "Current 7832-system accepted sky map with measured sky positions.",
+  "description": "Current 7816-system accepted sky map with measured sky positions.",
   "inputs": {
     "scientific-review-register.csv": {
-      "sha256": "21910b2201387b128452f0455729dad1b8c10b8efe7788ae8c884743f14eb36a"
+      "sha256": "998156698fdc930dbafd7abc055a686530a791c9a8701d7c7d5c3cbe1a3f16bc"
     },
     "overview/systems.csv": {
-      "sha256": "5897375c199dccb6cbb3e8e79538c56caeb857d843d6a4fe8365665b77e3222b"
+      "sha256": "97c05aeae072f121fa2c7d7739135e0025949c003fe18ad5c96fc8921f17cca3"
     },
     "current-accounting.json": {
-      "sha256": "675bc465721acc7884ccc05fb987f6b6ad4d08b244142ee8776f60296cb8209e"
+      "sha256": "4dd96ba071666370362e8e0df180f8c6432cb40f5b52d8e2c27f94143ca594f4"
     },
     "overview/nov22-additions.csv": {
       "sha256": "00fb9dfe9671421aebe88ee6d79f2d7328c03b332e7f5ef55e68ccd06f91b074",
@@ -88,7 +88,7 @@
       "sha256": "79e33804a1dcae55d45ffc0e730e4088cd7cffed723843ee1d522e2c6667d671"
     }
   },
-  "included": 7832,
+  "included": 7816,
   "omitted": 0,
   "sky_background": {
     "source": "https://svs.gsfc.nasa.gov/4851/",
@@ -100,8 +100,8 @@
     "transformation": "Pixel-cell Mollweide reprojection; RGB 0.57 source + 0.43 navy; no sky geometry approximation"
   },
   "tiers": {
-    "confirmed": 6128,
-    "probable": 1704
+    "confirmed": 6127,
+    "probable": 1689
   },
   "final_additions": {
     "included": 232,
@@ -322,9 +322,9 @@
     "review_ids": "R839-R945 in frozen paper-additions.csv order"
   },
   "render": {
-    "paper_sha256": "a63de29f4e5078952f12cbc7d605ab33b2c9ff7fb7074355d8e4f3a46952666c",
-    "overview_png_sha256": "a5369237c4ea2a6d13c994eea640368cff17e1033216d1bb17819020ace6a632",
-    "systems_csv_sha256": "5897375c199dccb6cbb3e8e79538c56caeb857d843d6a4fe8365665b77e3222b",
+    "paper_sha256": "92a463c2c451058fdfeab12c6e3f88afb7f19c608baff2466479f19a9af5524b",
+    "overview_png_sha256": "ddc2fd154986c1012b19c3807a45c379808b2c663661dfabb5c42e56109ba010",
+    "systems_csv_sha256": "97c05aeae072f121fa2c7d7739135e0025949c003fe18ad5c96fc8921f17cca3",
     "description": "The paper headline and sky map agree on the system count. The TESS curve shows TIC 319477428 (R1961) in 1,200 phase bins.",
     "generator_sha256": "e08974086213790b28ef2a0738c86bd1201f7715fe28c32b2b313e12b0323615",
     "inset_sha256": "0dca2404030dba57ab16b854fd369186199ed70346eec5082ee00a399bce46c4"
@@ -508,5 +508,9 @@
     "confirmed": 1248,
     "probable": 314,
     "coordinate_source": "reviews/2026-12-28-more-hidden-pairs/host-stars.csv"
+  },
+  "december_29_withdrawals": {
+    "removed": 16,
+    "register": "reviews/2026-12-29-withdrawals/withdrawn.csv"
   }
 }

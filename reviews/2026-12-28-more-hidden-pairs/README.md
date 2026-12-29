@@ -1,5 +1,7 @@
 # More close pairs with wide Gaia companions
 
+**Correction, December 29:** 12 of these systems were [withdrawn](../2026-12-29-withdrawals/README.md), because they are known planets or were counted twice. The text and tables below are as first published.
+
 [Reports by review number](index.md) · [Adopted measurements](host-stars.csv) · [All decisions](decisions.csv) · [No earlier flag found](no-earlier-flag.csv)
 
 Going further down the scale, to lighter partners and companions whose orbits Gaia could not finish, adds 1,562 more eclipsing systems (R6099–7660), 1,248 confirmed and 314 probable. The catalogue moves from 6,270 to **7,832 accepted systems**. We found earlier candidate, machine or pipeline flags for 1,508 of these hosts. For the other 54, we found no such flag in the sources checked.
