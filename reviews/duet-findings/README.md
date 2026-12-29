@@ -54,6 +54,7 @@ In full: [`triples/README.md`](triples/README.md).
 - R8508's three stars are weighed, its clock is confirmed by a second space telescope, and its pair is due to cross in front of the big star in January 2027, blocking a fifth or more of the light. *(part solid)*
 - R8295 is three hot stars, and its pair takes 4.3115 days, twice the listed period: near-twins of about 2.1 and 2.2 M☉ that eclipse each other in turn, in Gaia's 444-day orbit with a star of about 4 M☉. *(part solid)*
 - R9353's eclipses keep no steady clock because a brighter star pulls its pair about every 141 days, and one three-star model puts 30 of them, over eight years, within three minutes. *(part solid)*
+- R9427 lost a quarter of its light at every main eclipse until mid-2023 and loses none by early 2026: its third star has turned the pair out of our sight. R9547, R9113 and R7310 have stopped eclipsing too, and R5754's eclipses are still growing. *(part solid)*
 - The lone dips of the 2,752 hidden pairs R7661 on: four triply eclipsing triples, the rest scattered light, spots, neighbours and pairs' own second eclipses. *(solid)*
 - R10160 holds a second eclipsing pair, and its first one's stretched orbit swings right round in 33 years. *(solid)*
 - Among 2,752 more hidden pairs, R10160 is the only new star shown to have a second eclipsing pair of its own; nearly all other second clocks are neighbours'. *(solid)*
