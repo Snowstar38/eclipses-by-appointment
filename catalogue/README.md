@@ -1,6 +1,6 @@
 # Every accepted system in one table
 
-- [`systems-table.pdf`](systems-table.pdf): all 6,270 accepted eclipsing systems (4,880 confirmed, 1,390 probable) in one landscape table, with a first page explaining the columns, the discovery-method categories and the prior-flag columns.
+- [`systems-table.pdf`](systems-table.pdf): all 7,832 accepted eclipsing systems (6,128 confirmed, 1,704 probable) in one landscape table, with a first page explaining the columns, the discovery-method categories and the prior-flag columns.
 - [`systems-table.csv`](systems-table.csv): the same rows with more columns, for parsing. One row per system, keyed by `row_id` (the review ID used everywhere in this repository).
 - [`make_systems_table.py`](make_systems_table.py): regenerates both from the repository (`python3 catalogue/make_systems_table.py`; the PDF needs `reportlab`).
 
@@ -23,3 +23,5 @@ For the [edge-on orbit review](../reviews/2026-12-25-edge-on-appointments/README
 For the [loosely dated edge-on orbit review](../reviews/2026-12-26-wide-appointments/README.md), the Gaia orbit is astrometric, so it has no K1. Where `eclipse_period_is_gaia_period` in its host table says no, the eclipses belong to another orbit than Gaia's.
 
 For the [hidden-pair review](../reviews/2026-12-28-hidden-pairs/README.md), the Gaia orbit is usually the wide orbit around the eclipsing pair, not the pair's own. `clock` in its host table says `own orbit` where the two are the same.
+
+In the [second hidden-pair review](../reviews/2026-12-28-more-hidden-pairs/README.md), stars with a curved path have no Gaia orbit at all, and `clock` says `inner orbit` where the eclipses repeat on the shorter of two Gaia orbits.

@@ -1,11 +1,11 @@
 {
-  "ledger_sha256": "5dd810e296051d48dd64a08b36b28fd3d549825cc916afc68eb3a2b77c11d842",
+  "ledger_sha256": "68192d878151c3c83df4957bf62ba68b36e8f4b7ef9be8842d8089aa4b5266b3",
   "delta_sha256": "5f0c4559d5aec7d24a763508e3e850134836b65eacaf0953ba646083f73b498b",
   "identity_accounting_sha256": "dbea96b2106e044147de62b07e2c51ddfc77a83a5e10b83402f148ea0e903d28",
   "accepted": {
-    "all": 6270,
-    "confirmed": 4880,
-    "probable": 1390
+    "all": 7832,
+    "confirmed": 6128,
+    "probable": 1704
   },
   "operation": {
     "prior_known_removals": 17,
@@ -13,21 +13,21 @@
     "A74_probable_to_confirmed": 1,
     "later_eligible_dip_additions": 8
   },
-  "scientific_register_rows": 6194,
-  "reviewed_R_rows": 6096,
+  "scientific_register_rows": 7756,
+  "reviewed_R_rows": 7658,
   "post_R675": {
-    "rows": 5421,
+    "rows": 6983,
     "physical": {
-      "confirmed": 4105,
-      "probable": 1308,
+      "confirmed": 5353,
+      "probable": 1622,
       "plausible": 8
     },
     "novelty": {
-      "new_claim": 1273,
+      "new_claim": 1327,
       "not_claim_eligible": 7,
       "known_prior_recovery": 41,
       "pending_novelty": 1,
-      "prior_machine_candidate_validation": 4099,
+      "prior_machine_candidate_validation": 5607,
       "prior_transit_classification_at_different_period": 0
     }
   },
@@ -49,13 +49,13 @@
     "Gaia DR4 spectroscopic conjunction windows": 355,
     "Gaia DR4 conjunction windows, stacked": 280,
     "Gaia DR4 conjunction windows, astrometric orbits": 918,
-    "Blind eclipse search of Gaia DR4 orbits, pairs inside wide systems": 1042
+    "Blind eclipse search of Gaia DR4 orbits, pairs inside wide systems": 2604
   },
   "counted_scientific_tier": {
-    "CONFIRMED": 4696,
-    "PROBABLE": 1379
+    "CONFIRMED": 5944,
+    "PROBABLE": 1693
   },
-  "map_sha256": "72bbbe175daf04be2312f5421acf58967d5a48470e9412ff3973647f5d4bafd1",
+  "map_sha256": "5897375c199dccb6cbb3e8e79538c56caeb857d843d6a4fe8365665b77e3222b",
   "period_free_reviews": {
     "reviewed": 380,
     "confirmed": 29,
@@ -92,9 +92,9 @@
     "Gaia_DR4_spectroscopic_conjunction": 355,
     "Gaia_DR4_conjunction_stack": 280,
     "Gaia_DR4_conjunction_astrometric": 918,
-    "Gaia_DR4_blind_hidden_pairs": 1042
+    "Gaia_DR4_blind_hidden_pairs": 2604
   },
-  "claim_decision_sha256": "3947bc9bca496d57fdd867a1f489fffe20d326f1fb94a158f42695ef91a02fa9",
+  "claim_decision_sha256": "4528cc991c984d8a038d6f312e7bd547799cfce41698383faeb549c37090387f",
   "prior_publication_before_reconciliation": {
     "all": 917,
     "confirmed": 812,
@@ -114,30 +114,30 @@
   },
   "latest_review_campaign": {
     "date": "2026-12-28",
-    "reviewed_distinct_fields": 4491,
-    "distinct_counted_hosts": 1042,
+    "reviewed_distinct_fields": 5813,
+    "distinct_counted_hosts": 1562,
     "prior_identifications_removed": 0,
-    "count_change_from_prior_publication": 1042,
-    "refuted": 5,
+    "count_change_from_prior_publication": 1562,
+    "refuted": 11,
     "searches": {
-      "Blind eclipse search of Gaia DR4 orbits, pairs inside wide systems": 1042
+      "Blind eclipse search of Gaia DR4 orbits, pairs inside wide systems": 1562
     },
     "counts_by_tier": {
-      "confirmed": 784,
-      "probable": 258
+      "confirmed": 1248,
+      "probable": 314
     },
     "counts_by_prior": {
-      "no_earlier_eclipse_candidate": 66,
-      "earlier_machine_or_pipeline_detection": 976
+      "no_earlier_eclipse_candidate": 54,
+      "earlier_machine_or_pipeline_detection": 1508
     },
     "numbered_reviews": {
-      "first": "R5057",
-      "last": "R6098"
+      "first": "R6099",
+      "last": "R7660"
     },
-    "receipt": "reviews/2026-12-28-hidden-pairs/README.md",
-    "host_register": "reviews/2026-12-28-hidden-pairs/host-stars.csv",
-    "ledger_sha256": "5dd810e296051d48dd64a08b36b28fd3d549825cc916afc68eb3a2b77c11d842",
-    "scope": "Eclipses of any period up to 13 days found in TESS light curves of stars with a Gaia DR4 orbit, most of them close pairs inside a wider system, vetted one by one. Confirmation rests on repeats and on the source position."
+    "receipt": "reviews/2026-12-28-more-hidden-pairs/README.md",
+    "host_register": "reviews/2026-12-28-more-hidden-pairs/host-stars.csv",
+    "ledger_sha256": "68192d878151c3c83df4957bf62ba68b36e8f4b7ef9be8842d8089aa4b5266b3",
+    "scope": "Eclipses of any period up to 13 days found in TESS light curves of stars with a wide companion in Gaia DR4, most of them close pairs inside a wider system, vetted one by one. Confirmation rests on repeats and on the source position."
   },
   "literature_corrections": {
     "removed_claims": [
@@ -374,7 +374,7 @@
     "ledger_sha256": "3b4479ae0feddc3a51fe12177dec6cf380cce4f16bb7b4c965385f016271d528",
     "scope": "Historical next100 campaign before this revision; not current cumulative totals."
   },
-  "highest_R_identifier": 6098,
+  "highest_R_identifier": 7660,
   "review_population_baseline": {
     "scope": "Frozen reviewed identity population before final-night catalogue recovery and new physical reviews",
     "rows": 1317,
@@ -419,7 +419,7 @@
   "ledger_file": "accepted-systems.csv",
   "ledger_scope": "One row per counted host. Historical rows retain their published identifiers and tiers. Gaia DR3 is blank where the previous accepted ledger supplied no identifier.",
   "historical_digest_scope": "The delta_sha256 and identity_accounting_sha256 fields describe the earlier baseline reconciliation.",
-  "scientific_register_sha256": "02e9b0906b8637379dfdee652c129f6637e9d3d1e54788ce29e56d15edd3d131",
+  "scientific_register_sha256": "21910b2201387b128452f0455729dad1b8c10b8efe7788ae8c884743f14eb36a",
   "claim_decision_scope": "The adjudication register covers selected review campaigns. The accepted-systems ledger supplies the complete counted roster.",
   "historical_2026_11_22": {
     "accepted": {
@@ -463,19 +463,19 @@
     }
   },
   "accepted_by_prior_evidence": {
-    "scope": "Composition of the accepted sample by earlier eclipse evidence. The systems accepted through 2026-11-05 passed the seven-source catalogue screen of the paper's Methods; their status in unvetted machine lists was not tabulated as a separate column. The November 24 machine-candidate subtotal includes earlier TESS pipeline detections. The earlier transit classification at a different period is tabulated separately. The December 6 and December 13 Gaia DR4 orbit-fold additions are included, with earlier TESS pipeline detections under the machine-candidate subtotal. December 18 includes unvetted table 2 matches in the earlier machine subtotal. December 19 non-matches are bounded by recorded coverage. Earlier flags include candidate and transit records on the host, even at other periods. December 20 uses the same inclusive prior-flag convention with the coverage recorded per host. The December 20 second look retains candidate and pipeline detections separately from known eclipse signals. The December 23 long-orbit review keeps candidate and pipeline detections separate from known eclipse signals. The December 24 stacked review keeps candidate and pipeline detections separate from known eclipse signals. The December 25 edge-on orbit review keeps candidate and pipeline detections separate from known eclipse signals. The December 26 review of loosely dated edge-on orbits keeps candidate and pipeline detections separate from known eclipse signals. The December 28 review of hidden pairs keeps candidate and pipeline detections separate from known eclipse signals.",
+    "scope": "Composition of the accepted sample by earlier eclipse evidence. The systems accepted through 2026-11-05 passed the seven-source catalogue screen of the paper's Methods; their status in unvetted machine lists was not tabulated as a separate column. The November 24 machine-candidate subtotal includes earlier TESS pipeline detections. The earlier transit classification at a different period is tabulated separately. The December 6 and December 13 Gaia DR4 orbit-fold additions are included, with earlier TESS pipeline detections under the machine-candidate subtotal. December 18 includes unvetted table 2 matches in the earlier machine subtotal. December 19 non-matches are bounded by recorded coverage. Earlier flags include candidate and transit records on the host, even at other periods. December 20 uses the same inclusive prior-flag convention with the coverage recorded per host. The December 20 second look retains candidate and pipeline detections separately from known eclipse signals. The December 23 long-orbit review keeps candidate and pipeline detections separate from known eclipse signals. The December 24 stacked review keeps candidate and pipeline detections separate from known eclipse signals. The December 25 edge-on orbit review keeps candidate and pipeline detections separate from known eclipse signals. The December 26 review of loosely dated edge-on orbits keeps candidate and pipeline detections separate from known eclipse signals. The December 28 review of hidden pairs keeps candidate and pipeline detections separate from known eclipse signals. The second December 28 review, of more hidden pairs, keeps candidate and pipeline detections separate from known eclipse signals.",
     "through_2026_11_05_catalogue_screened": {
       "all": 1027,
       "confirmed": 866,
       "probable": 161
     },
     "no_earlier_eclipse_candidate_in_scoped_checks": {
-      "confirmed": 828,
-      "probable": 316
+      "confirmed": 866,
+      "probable": 332
     },
     "previously_unvetted_machine_candidate": {
-      "confirmed": 3186,
-      "probable": 913
+      "confirmed": 4396,
+      "probable": 1211
     },
     "prior_transit_classification_at_different_period": {
       "confirmed": 0,
@@ -963,5 +963,32 @@
     "host_register": "reviews/2026-12-26-wide-appointments/host-stars.csv",
     "ledger_sha256": "73f2508c72916b9933a13eaf0668a08800ed534a1ff1217ee5fc7081472ab795",
     "scope": "Eclipses found in TESS light curves at the conjunctions of Gaia DR4 astrometric orbits seen nearly edge-on, vetted one by one. Confirmation rests on repeats of one kind of eclipse and on the source position."
+  },
+  "historical_2026_12_28_hidden_pairs": {
+    "date": "2026-12-28",
+    "reviewed_distinct_fields": 4491,
+    "distinct_counted_hosts": 1042,
+    "prior_identifications_removed": 0,
+    "count_change_from_prior_publication": 1042,
+    "refuted": 5,
+    "searches": {
+      "Blind eclipse search of Gaia DR4 orbits, pairs inside wide systems": 1042
+    },
+    "counts_by_tier": {
+      "confirmed": 784,
+      "probable": 258
+    },
+    "counts_by_prior": {
+      "no_earlier_eclipse_candidate": 66,
+      "earlier_machine_or_pipeline_detection": 976
+    },
+    "numbered_reviews": {
+      "first": "R5057",
+      "last": "R6098"
+    },
+    "receipt": "reviews/2026-12-28-hidden-pairs/README.md",
+    "host_register": "reviews/2026-12-28-hidden-pairs/host-stars.csv",
+    "ledger_sha256": "5dd810e296051d48dd64a08b36b28fd3d549825cc916afc68eb3a2b77c11d842",
+    "scope": "Eclipses of any period up to 13 days found in TESS light curves of stars with a Gaia DR4 orbit, most of them close pairs inside a wider system, vetted one by one. Confirmation rests on repeats and on the source position."
   }
 }
