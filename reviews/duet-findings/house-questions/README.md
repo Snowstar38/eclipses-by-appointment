@@ -2,6 +2,7 @@
 
 Entries in full; the list of all findings is in [`../README.md`](../README.md). File paths are from `reviews/duet-findings/`.
 
+- R6039 (HD 18220, TIC 279328387, Gaia DR3 5065286383666887680, G 7.4; Triples): DR4's epoch velocities, which should follow a 209.7-d orbit whose long axis turns by 1° a year; any blue or high-resolution spectrum, where the brighter star of the pair (2% of the red light, more in the blue) should show; Gaia's radius and parallax for the giant.
 - R5128 (TIC 258507555, Gaia DR3 996494122763162624; Triples): SIMBAD; DR4's epoch velocities on 7.7132 d and 279.4 d; ASAS-SN light folded on 0.8706750 d in slices of the 279.4-d orbit, where the 0.87-d eclipses should run up to five minutes early and late.
 - R5732 (TIC 210238087, Gaia DR3 1817291029053673984, G 12.5; Triples): DR4's epoch velocities on 503.3 d; ASAS-SN light around BTJD 2822.2 ± 1.5 and on 17.2542 d by year, where eclipses should grow from about 1% in 2018 to over 6% now.
 - R5859 (TIC 211409161, Gaia DR3 6785898209983083008; Triples): the star 2″ away (Gaia's magnitudes, parallax and proper motion), which probably owns the 0.716-d eclipses.
