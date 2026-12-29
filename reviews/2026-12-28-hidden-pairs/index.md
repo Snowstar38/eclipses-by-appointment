@@ -5,7 +5,7 @@ Pair period: from the eclipses. Gaia period: the wide orbit.
 | Review | TIC | Tier | Pair period (d) | Gaia period (d) | Depth (ppt) | Follows Gaia's clock | Earlier eclipse evidence |
 |---|---|---|---:|---:|---:|---|---|
 | R5057 | [211082522](reports/211082522.md) | confirmed | 0.234837 | 625.64 | 19.5 | not timed | none found |
-| R5058 | [124852105](reports/124852105.md) | confirmed | 0.269622 | 1151.1 | 10.3 | not settled | Community TESS object of interest |
+| R5058 | [124852105](reports/124852105.md) | confirmed | 0.269622 | 1151.1 | 10.3 | follows Gaia, few epochs | Community TESS object of interest |
 | R5059 | [312872015](reports/312872015.md) | confirmed | 0.361776 | 653.79 | 6.79 | not settled | none found |
 | R5060 | [193871389](reports/193871389.md) | confirmed | 0.396508 | 10922 | 2.64 | not settled | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; TESS pipeline detection |
 | R5061 | [248391964](reports/248391964.md) | confirmed | 0.400428 | 611.58 | 7.4 | not settled | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; TESS pipeline detection |
@@ -103,7 +103,7 @@ Pair period: from the eclipses. Gaia period: the wide orbit.
 | R5153 | [249836259](reports/249836259.md) | confirmed | 0.929958 | 1463.4 | 8.91 | not timed | none found |
 | R5154 | [229146531](reports/229146531.md) | confirmed | 0.935026 | 321.49 | 3.17 | not settled | Planodia candidate list; TESS pipeline detection |
 | R5155 | [847208421](reports/847208421.md) | confirmed | 0.941007 | 1791.1 | 127 | not settled | Kostov et al. 2025 table 2 (unvetted machine list) |
-| R5156 | [100228907](reports/100228907.md) | confirmed | 0.95368 | 1173.7 | 36.8 | not settled | Kostov et al. 2025 table 2 (unvetted machine list); TESS pipeline detection |
+| R5156 | [100228907](reports/100228907.md) | confirmed | 0.95368 | 1173.7 | 36.8 | follows Gaia, few epochs | Kostov et al. 2025 table 2 (unvetted machine list); TESS pipeline detection |
 | R5157 | [323599971](reports/323599971.md) | confirmed | 0.954852 | 2867.9 | 129 | not timed | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; ATLAS: dubious or possible eclipser; TESS pipeline detection |
 | R5158 | [141750248](reports/141750248.md) | confirmed | 0.958307 | 2072.2 | 0.656 | not settled | TESS pipeline detection |
 | R5159 | [449798828](reports/449798828.md) | confirmed | 0.960861 | 591.31 | 2.04 | not settled | Kostov et al. 2025 table 2 (unvetted machine list); TESS pipeline detection |
@@ -124,7 +124,7 @@ Pair period: from the eclipses. Gaia period: the wide orbit.
 | R5174 | [29340724](reports/29340724.md) | confirmed | 1.05714 | 154.7 | 42.7 | not settled | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R5175 | [342985631](reports/342985631.md) | confirmed | 1.05724 | 229.03 | 8.95 | not settled | none found |
 | R5176 | [356093937](reports/356093937.md) | confirmed | 1.05769 | 303.7 | 14.2 | yes | Kostov et al. 2025 table 2 (unvetted machine list) |
-| R5177 | [47120719](reports/47120719.md) | confirmed | 1.05878 | 1742.5 | 6.71 | not settled | Kostov et al. 2025 table 2 (unvetted machine list) |
+| R5177 | [47120719](reports/47120719.md) | confirmed | 1.05878 | 1742.5 | 6.71 | follows Gaia | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R5178 | [210379771](reports/210379771.md) | confirmed | 1.06109 | 1641.1 | 17 | not settled | none found |
 | R5179 | [278802197](reports/278802197.md) | confirmed | 1.06183 | 1018.6 | 28.1 | yes | Kostov et al. 2025 table 2 (unvetted machine list); TESS pipeline detection |
 | R5180 | [61533802](reports/61533802.md) | confirmed | 1.06766 | 1618.5 | 5.76 | yes | TESS pipeline detection |
@@ -288,7 +288,7 @@ Pair period: from the eclipses. Gaia period: the wide orbit.
 | R5338 | [242347307](reports/242347307.md) | confirmed | 2.32255 | 1095.3 | 65.5 | not timed | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R5339 | [58653518](reports/58653518.md) | confirmed | 2.32667 | 252.2 | 15.8 | not timed | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list |
 | R5340 | [129728025](reports/129728025.md) | confirmed | 2.32773 | 809.67 | 45.6 | not timed | ATLAS: dubious or possible eclipser |
-| R5341 | [231414604](reports/231414604.md) | confirmed | 2.34338 | 1418 | 17.4 | not settled | Kostov et al. 2025 table 2 (unvetted machine list) |
+| R5341 | [231414604](reports/231414604.md) | confirmed | 2.34338 | 1418 | 17.4 | follows Gaia | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R5342 | [450072047](reports/450072047.md) | confirmed | 2.34575 | 1347.4 | 70.9 | not settled | Kostov et al. 2025 table 2 (unvetted machine list); Planodia candidate list; ATLAS: dubious or possible eclipser |
 | R5343 | [251590623](reports/251590623.md) | confirmed | 2.34752 | 1308.5 | 66.4 | not timed | Kostov et al. 2025 table 2 (unvetted machine list); ATLAS: dubious or possible eclipser |
 | R5344 | [293951520](reports/293951520.md) | confirmed | 2.35618 | 1116.2 | 15.8 | yes | Kostov et al. 2025 table 2 (unvetted machine list) |
@@ -798,7 +798,7 @@ Pair period: from the eclipses. Gaia period: the wide orbit.
 | R5848 | [451391178](reports/451391178.md) | probable | 0.591643 | 268.83 | 4.16 | not settled | TESS pipeline detection |
 | R5849 | [174149078](reports/174149078.md) | probable | 0.594513 | 547.92 | 1.89 | not settled | none found |
 | R5850 | [382740583](reports/382740583.md) | probable | 0.611163 | 1506.8 | 15.2 | not settled | Kostov et al. 2025 table 2 (unvetted machine list) |
-| R5851 | [334424130](reports/334424130.md) | probable | 0.632343 | 1903.8 | 4.91 | not settled | Kostov et al. 2025 table 2 (unvetted machine list); TESS pipeline detection |
+| R5851 | [334424130](reports/334424130.md) | probable | 0.632343 | 1903.8 | 4.91 | follows Gaia, few epochs | Kostov et al. 2025 table 2 (unvetted machine list); TESS pipeline detection |
 | R5852 | [95961813](reports/95961813.md) | probable | 0.662569 | 541.37 | 2.54 | not settled | Kostov et al. 2025 table 2 (unvetted machine list); TESS pipeline detection |
 | R5853 | [176789356](reports/176789356.md) | probable | 0.670861 | 1393.5 | 1.01 | not settled | TESS pipeline detection |
 | R5854 | [59356343](reports/59356343.md) | probable | 0.687812 | 516.28 | 9.25 | not settled | Planodia candidate list |
@@ -828,7 +828,7 @@ Pair period: from the eclipses. Gaia period: the wide orbit.
 | R5878 | [60615334](reports/60615334.md) | probable | 1.10387 | 1144.3 | 2.63 | not settled | Kostov et al. 2025 table 2 (unvetted machine list); TESS pipeline detection |
 | R5879 | [55833052](reports/55833052.md) | probable | 1.14174 | 980.48 | 10.3 | not settled | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R5880 | [458970579](reports/458970579.md) | probable | 1.14476 | 94.748 | 2.17 | not settled | none found |
-| R5881 | [449080035](reports/449080035.md) | probable | 1.1748 | 1451.6 | 1.8 | not settled | TESS pipeline detection |
+| R5881 | [449080035](reports/449080035.md) | probable | 1.1748 | 1451.6 | 1.8 | follows Gaia, few epochs | TESS pipeline detection |
 | R5882 | [865307790](reports/865307790.md) | probable | 1.21784 | 2134.5 | 9.59 | not timed | Kostov et al. 2025 table 2 (unvetted machine list) |
 | R5883 | [307768150](reports/307768150.md) | probable | 1.23262 | 3828.1 | 22.1 | not settled | Kostov et al. 2025 table 2 (unvetted machine list); ATLAS: dubious or possible eclipser |
 | R5884 | [64799976](reports/64799976.md) | probable | 1.26184 | 211.51 | 7.75 | not settled | Kostov et al. 2025 table 2 (unvetted machine list) |

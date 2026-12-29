@@ -28,7 +28,7 @@ Pairs found here include those others had already published. We searched 926 sta
 
 **How the tests agree.** Of the stars that share a known neighbour's period and had their pixels tested, 98% (420 of 430) were also placed off the star by the pixels, which did not know the period. Of the 57 stars whose eclipses keep steady time, against Gaia's orbit, the pixels placed 53 elsewhere.
 
-**False alarms of the clock.** With at least four separate stretches of eclipse times, 84 of 443 clocks (19%) follow the star's own Gaia orbit. Tested on other stars' orbits, 2% do. So roughly one in 8 of the matches could be chance. The strong ones, with a swing measured to a few percent, are not.
+**False alarms of the clock.** With at least four separate stretches of eclipse times, 86 of 442 clocks (19%) follow the star's own Gaia orbit. Tested on other stars' orbits, 2% do. So roughly one in 8 of the matches could be chance. The strong ones, with a swing measured to a few percent, are not.
 
 ## Rules
 
@@ -47,7 +47,7 @@ Pairs found here include those others had already published. We searched 926 sta
 | A second star close by has a Gaia orbit too | 2 |
 | Only two eclipses of a kind are complete enough to measure | 2 |
 
-In the 83 systems whose clock follows Gaia, the eclipsing pair is the unseen partner in 44 and holds the bright star itself in 11. In the other 28 the two cannot be told apart, often because an orbit measured on the sky alone does not say which way the star moves along our line of sight.
+In the 85 systems whose clock follows Gaia, the eclipsing pair is the unseen partner in 48 and holds the bright star itself in 10. In the other 27 the two cannot be told apart, often because an orbit measured on the sky alone does not say which way the star moves along our line of sight.
 
 ## Systems worth a look
 
@@ -100,12 +100,16 @@ We checked VSX (October 2026), GCVS, ASAS-SN, ATLAS, ZTF, the Gaia DR3 and DR4 e
 
 A star can carry several flags. Half of the search started from the machine list of Kostov et al. 2025 (table 2), which gives no periods and was not vetted by its authors, so most added stars carry that flag.
 
+## Correction
+
+The first version of this folder, published earlier on 2026-12-28, gave some eclipse clocks a false drift inside each TESS sector: the period of a single sector had slipped to a neighbouring alias. We timed all clocks again. No system was added or removed and no clock that followed Gaia was lost. 6 clocks that had looked unsettled now follow Gaia's orbit, and 19 reports have a new sentence about their clock. The charts and the files in [curves](curves) were redrawn.
+
 ## Limits
 
 - **These are not claims of first discovery.** Full papers were not searched, and others are working on the same Gaia release.
 - **VSX and SIMBAD.** The live sites were unavailable. We used the VSX file of October 2026. SIMBAD was not checked.
 - **Close neighbours.** TESS pixels hardly separate stars closer than about 10 arcseconds. Where a neighbour fits the lost light about as well, the system is listed as probable, unless its clock follows Gaia's orbit.
-- **Unsettled clocks.** Where the eclipse clock is marked "not settled" or "not timed", the pair is on the star as TESS sees it, but its tie to Gaia's orbit is not proven. Among stars that passed the pixel test and whose clock could decide, 83 follow Gaia's orbit and 17 keep steadier time than it asks for. So most of the unsettled ones probably belong to their orbit, but not all.
+- **Unsettled clocks.** Where the eclipse clock is marked "not settled" or "not timed", the pair is on the star as TESS sees it, but its tie to Gaia's orbit is not proven. Among stars that passed the pixel test and whose clock could decide, 85 follow Gaia's orbit and 16 keep steadier time than it asks for. So most of the unsettled ones probably belong to their orbit, but not all.
 - **Depths** are not corrected for the light of other stars. In a triple the third star always dilutes the eclipses.
 - **Twice the period.** Two nearly equal stars can pass for one star eclipsed twice as often. We doubled a period only where odd and even eclipses differ.
 - **The shares are not occurrence rates.** They count visible eclipses in QLP light curves, and pairs with periods over 13 days or very shallow eclipses are missed.
