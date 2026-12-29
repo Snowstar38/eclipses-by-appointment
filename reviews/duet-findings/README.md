@@ -41,6 +41,9 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 In full: [`triples/README.md`](triples/README.md).
 
 - Thuban, the North Star of the pyramid builders, has a third star: it moves the pair's eclipses by up to seven minutes and is tipping their orbit, and Gaia's velocities show the same pull. *(solid)*
+- R10572's eclipses have been tipped out of sight by a third star, and come back between about 2032 and 2045. *(solid)*
+- R8974's clock jumps by an hour each time its third star swings past, next on 2027 January 3. *(solid)*
+- R10405's third star outweighs the pair it pulls on. *(tentative)*
 - In 184 stars where Gaia DR4 reads two orbits at once the inner pair eclipses, 153 of them outside the catalogue, and the eclipses run early and late as the second orbit says they should. *(solid)*
 - Six of Gaia's third bodies are close pairs, and each runs late when the bright pair runs early: six quadruple stars with their mutual orbits, 450 to 1,122 days, and the weights of both halves. *(solid)*
 - A heavy third star is a pair: where Gaia's two orbits ask for a third body of more than 1.2 M☉, one in five shows the eclipses of a close pair, and below 0.8 M☉ none of 952 does. *(solid)*
