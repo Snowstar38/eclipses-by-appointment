@@ -2,7 +2,7 @@
 import os,numpy as np,pandas as pd,matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt
 H=os.path.dirname(os.path.abspath(__file__))+'/';D=pd.read_csv(H+'second-sets.csv');D=D[D.err<.008]
 f,a=plt.subplots(2,2,figsize=(11,6.4),sharey=True)
-for x,(r,t) in zip(a.flat,(('R8795','opposite ways: one shared orbit'),('R8979','opposite ways: probably bound'),('R8789','together: cause open'),('R8998','one swings, one hardly: cause open'))):
+for x,(r,t) in zip(a.flat,(('R8795','opposite ways'),('R8866','opposite ways, on Gaia\'s 1,072-day orbit'),('R8979','opposite ways'),('R8998','delay and pull add in one, nearly cancel in the other'))):
     d=D[D.row==r]
     for k,c,m,l in(('1m','#2a78d6','o','first pair, main eclipse'),('1s','#2a78d6','v','first pair, second eclipse'),('2m','#eb6834','o','other pair, main eclipse'),('2s','#eb6834','v','other pair, second eclipse')):
         e=d[d.kind==k]

@@ -1,14 +1,15 @@
-"""The other seven stars listed with two eclipsing pairs in one point of light (reviews/2026-12-29-fainter-pairs): is the second set of eclipses real, and do the two clocks lean opposite ways, as bound pairs' must?
+"""Eleven more stars listed with two eclipsing pairs in one point of light (reviews/2026-12-28-hidden-pairs, 2026-12-28-more-hidden-pairs, 2026-12-29-fainter-pairs): is the second set of eclipses real, and do the two clocks lean opposite ways, as bound pairs' must?
 Each sector's eclipses of a set are timed together with one shape a set; both sets of a sector sit on one spacecraft clock.
-python3 second_sets.py > second-sets-output.txt   (47 cubes, 2 min the first time; then 40 s on 4 processes)  -> second-sets.csv"""
+python3 second_sets.py > second-sets-output.txt   (67 cubes, 4 min the first time; then 15 s on 4 processes)  -> second-sets.csv"""
 import os,sys;H=os.path.dirname(os.path.abspath(__file__))+'/';sys.path.insert(0,H+'../../edge-on/unseen')
 import numpy as np,pandas as pd,common as C
 from concurrent.futures import ProcessPoolExecutor
 # tic: (row, P1, T1, turn of its second eclipse, half-length d, P2)
-W={39846387:('R8979',5.6300568,2206.68923,.45,.10,6.2467),256158466:('R8998',5.7744931,1670.41077,.4969,.085,7.454),371907559:('R8789',4.3426941,3424.18135,None,.13,10.312),337346017:('R8795',4.3716382,1680.39471,.5,.08,5.739),365705692:('R9410',10.3804319,3390.84108,.4794,.19,3.4536),467202086:('R8406',2.5649452,2314.35212,.5003,.125,.5664),737729393:('R10605',11.5152792,2175.28295,.4331,.10,13.585)}
+W={39846387:('R8979',5.6300568,2206.68923,.45,.10,6.2467),256158466:('R8998',5.7744931,1670.41077,.4969,.085,7.454),371907559:('R8789',4.3426941,3424.18135,None,.13,10.312),337346017:('R8795',4.3716382,1680.39471,.5,.08,5.739),365705692:('R9410',10.3804319,3390.84108,.4794,.19,3.4536),467202086:('R8406',2.5649452,2314.35212,.5003,.125,.5664),737729393:('R10605',11.5152792,2175.28295,.4331,.10,13.585),
+ 326222946:('R6632',3.0669557,3104.19767,None,.075,6.1240),255975310:('R7268',12.2960444,2008.64501,.551,.17,7.907),203046306:('R8635',3.5004135,3355.78682,.3025,.11,22.715),346741895:('R8866',4.8352297,1962.25222,.4992,.10,13.81)}
 trap=lambda x,w,g:np.clip((w-abs(x))/(w*g),0,1)
 def load(tic):
-    r=pd.read_csv(H+'../../../2026-12-29-fainter-pairs/host-stars.csv',header=None,skiprows=1,dtype=str);r=r[r[0]==str(tic)].iloc[0];ra,de=float(r[2]),float(r[3]);a,s=C.looks([tic],[ra],[de]);E=C.cubes([(tic,int(x),ra,de) for x in sorted(set(s)) if x<=111],f'second-{tic}.pkl');L={}
+    r=pd.concat([pd.read_csv(H+f'../../../{v}/host-stars.csv',header=None,skiprows=1,dtype=str)[[0,2,3]] for v in('2026-12-29-fainter-pairs','2026-12-28-hidden-pairs','2026-12-28-more-hidden-pairs')]);r=r[r[0]==str(tic)].iloc[0];ra,de=float(r[2]),float(r[3]);a,s=C.looks([tic],[ra],[de]);E=C.cubes([(tic,int(x),ra,de) for x in sorted(set(s)) if x<=111],f'second-{tic}.pkl');L={}
     for (k,s),v in sorted(E.items()):
         t,f=C.clean(np.asarray(v[0],float),np.asarray(v[1],float),4.5);g=np.isfinite(f);t,f=t[g],f[g]
         if len(t)<200: continue
