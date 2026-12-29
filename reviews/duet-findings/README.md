@@ -58,6 +58,7 @@ In full: [`triples/README.md`](triples/README.md).
 - TIC 153592466's hidden pair eclipses for some nine months in ten years, and TESS happened to look in one of them. *(solid)*
 - R5722's eclipses, gone since 2022, should be coming back now: about 4% deep in January 2027 and back to 13–17% in 2028. *(tentative)*
 - R9427 lost a quarter of its light at every main eclipse until mid-2023 and loses none by early 2026: its third star has turned the pair out of our sight. R9547, R9113 and R7310 have stopped eclipsing too, and R5754's eclipses are still growing. *(part solid)*
+- R9427 and R9547 stopped eclipsing because a third Sun-like star tips each pair out of our sight, and in R9427 that star seems to circle backwards. *(part solid)*
 - The lone dips of the 2,752 hidden pairs R7661 on: four triply eclipsing triples, the rest scattered light, spots, neighbours and pairs' own second eclipses. *(solid)*
 - R10160 holds a second eclipsing pair, and its first one's stretched orbit swings right round in 33 years. *(solid)*
 - Among 2,752 more hidden pairs, R10160 is the only new star shown to have a second eclipsing pair of its own; nearly all other second clocks are neighbours'. *(solid)*

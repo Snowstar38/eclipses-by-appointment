@@ -72,4 +72,5 @@ def windows(tic, secs, P, T0, second, hours, far):
 O = dict(np.load(H + 'light.npz')); O['5722_tess'] = windows(142413020, (15, 21, 22, 41, 48, 49, 75, 76), 16.3525295, 2630.38197, .493, 6.3, .27)
 r = [x for x in csv.DictReader(open(H + '../../../2026-12-29-fable51-run78-asks/R5722.csv')) if x['rv_validity_flag'] == 'true']
 O['5722_rv'] = np.array([[float(x['obs_time_rv']) - 1802.5, float(x['radial_velocity']), float(x['radial_velocity_error'])] for x in r]).T
-O['9427_tess'] = windows(384628841, (12, 13, 39, 66, 93, 101, 102), 10.6639595, 1671.38774, .518, 4.2, .17); O['5722_ground'] = O['9427_ground'] = np.zeros((3, 0)); np.savez_compressed(H + 'light.npz', **O)
+O['9427_tess'] = windows(384628841, (12, 13, 39, 66, 93, 101, 102), 10.6639595, 1671.38774, .518, 4.2, .17); O['9547_tess'] = windows(375356349, (9, 36, 63, 89, 90, 99, 110, 111), 13.3825383, 2289.39931, .5617, 5.25, .22)
+O['5722_ground'] = O['9427_ground'] = O['9547_ground'] = np.zeros((3, 0)); np.savez_compressed(H + 'light.npz', **O)
