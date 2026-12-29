@@ -174,13 +174,13 @@ if __name__=='__main__':
     if do=='figure':
         import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt
         f,a=plt.subplots(3,3,figsize=(15,11),facecolor='#fcfcfb')
-        for row,(k,W,T) in enumerate((('R8508',None,'R8508: both stars of the pair hide behind the big one'),('R8295',None,'R8295: near-twins graze across a hot star'),('R9284',(2,62,95),'R9284: a red dwarf crosses a swinging star'))):
+        for row,(k,W,T) in enumerate((('R8508',None,'R8508: the pair passes the big star (model: behind)'),('R8295',None,'R8295: near-twins graze across a hot star'),('R9284',(2,62,95),'R9284: a red dwarf crosses a swinging star'))):
             S=make(k);q=np.array(J[k][0]);m,_=S.scaled(q);b=base(m,S.x,S.Y,S.W,S.gr,S.od,True);kd,sc=Z[K[k][0]+'_kind'],Z[K[k][0]+'_sector'];g=[i for i in range(len(kd)) if kd[i]=='wide' and(W is None or sc[i] in W)]
             for j in range(3):
                 x=a[row,j]
                 if j<len(g): i=slice(S.gr[g[j]],S.gr[g[j]+1]);c=S.T[i].mean();x.plot((S.T[i]-c)*24,100*S.Y[i]/b[i],'.',color='#0b0b0b',ms=4);x.plot((S.T[i]-c)*24,100*m[i],color='#2a78d6',lw=2);x.set_title((T+'\n' if j==0 else '')+f'sector {sc[g[j]]}, {day(c)[:7]}',fontsize=10,loc='left')
                 elif k=='R8295' and j==2 or k=='R8508' and j==2 or k=='R8295' and j==1:
-                    if k=='R8508': t=np.arange(-3,3,.01);p=[z for z in passages(S,q,4400.,4440.) if z[3]>5][0];c=(p[0]+p[1])/2;x.plot(t*24,100*S.light(q,c+t),color='#eb6834',lw=2);x.set_title('foretold: the pair crosses in front, January 2027\n(date good to about ten days)',fontsize=10,loc='left')
+                    if k=='R8508': t=np.arange(-3,3,.01);p=[z for z in passages(S,q,4400.,4440.) if z[3]>5][0];c=(p[0]+p[1])/2;x.plot(t*24,100*S.light(q,c+t),color='#eb6834',lw=2);x.set_title('if so, the pair crosses in front here, January 2027\n(ASAS-SN speaks against it)',fontsize=10,loc='left')
                     elif j==1:
                         for n,co in(('pri','#2a78d6'),('sec','#eb6834')):
                             u=np.concatenate([np.arange(S.gr[i],S.gr[i+1]) for i in range(len(kd)) if kd[i]==n]);ph=np.concatenate([S.T[S.gr[i]:S.gr[i+1]]-S.T[S.gr[i]:S.gr[i+1]][m[S.gr[i]:S.gr[i+1]].argmin()] for i in range(len(kd)) if kd[i]==n]);h=np.round(ph*72);v=np.unique(h);x.plot(v/3,[100*np.mean((S.Y/b)[u][h==w]) for w in v],'o',ms=4,color=co,label={'pri':'even','sec':'odd'}[n])

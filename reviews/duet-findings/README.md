@@ -51,7 +51,7 @@ In full: [`triples/README.md`](triples/README.md).
 - R8998 is four stars whose clocks hide it: the pairs' pull on each other mostly cancels the light's delay in one pair and doubles it in the other. *(solid)*
 - Eight more stars listed with two eclipsing pairs, asked the same way. *(open)*
 - R9284 is a Sun-like star with two red dwarfs, one every 8.5 days and one every 181 days, going round the same way in nearly one plane, and both cross its face. *(part solid)*
-- R8508's three stars are weighed, its clock is confirmed by a second space telescope, and its pair is due to cross in front of the big star in January 2027, blocking a fifth or more of the light. *(part solid)*
+- R8508 is triply eclipsing, its clock is confirmed by a second space telescope, and which side its pair passes on is open: TESS's light leans to behind the big star, ASAS-SN's nights speak against it. *(part solid)*
 - R8295 is three hot stars, and its pair takes 4.3115 days, twice the listed period: near-twins of about 2.1 and 2.2 M☉ that eclipse each other in turn, in Gaia's 444-day orbit with a star of about 4 M☉. *(part solid)*
 - R9353's eclipses keep no steady clock because a brighter star pulls its pair about every 141 days, and one three-star model puts 30 of them, over eight years, within three minutes. *(part solid)*
 - R9427 lost a quarter of its light at every main eclipse until mid-2023 and loses none by early 2026: its third star has turned the pair out of our sight. R9547, R9113 and R7310 have stopped eclipsing too, and R5754's eclipses are still growing. *(part solid)*
