@@ -1,4 +1,4 @@
-"""R9284 (TIC 260241852): the long flat eclipses every 180.7 d.  Each is timed with a trapezoid on a curved floor, the 8.5-d pair's own eclipses cut out; then a steady clock is set against one in which the pair's brighter star (the one its eclipses hide) swings from side to side as the pair turns.
+"""R9284 (TIC 260241852): the long flat eclipses every 180.7 d.  Each is timed with a trapezoid on a curved floor, the 8.5-d pair's own eclipses cut out; then a steady clock is set against one in which the bright star, one of the 8.5-d pair, swings from side to side as the pair turns.  What crosses it is weigh.py's matter.
 python3 r9284.py > r9284-output.txt   (cubes, 2 min the first time)   -> r9284.csv, r9284.png"""
 import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/../../edge-on/unseen');from common import *
 B=os.path.dirname(os.path.abspath(__file__))+'/';TIC,RA,DE=260241852,93.48172274971849,-55.00565085085076;P,T0=8.4991837,2058.86568
@@ -25,7 +25,7 @@ if __name__=='__main__':
         A=np.array((np.ones(len(t)),k)+c).T;p=np.linalg.lstsq(A/e[:,None],t/e,rcond=None)[0];return ((t-A@p)/e)@((t-A@p)/e),p,np.sqrt(np.diag(np.linalg.inv((A/e[:,None]).T@(A/e[:,None])))),t-A@p
     for n,c in(('steady clock',()),('pair turning, zero at its own eclipse',(np.sin(f),)),('the same a quarter turn off',(np.cos(f),))): q,p,s,r=fit(*c);print(f'{n}: chi2 {q:.0f} for {len(t)-len(p)}; every {p[1]:.3f} +- {s[1]:.3f} d from BTJD {p[0]:.2f}'+(f'; swing {p[2]:+.3f} +- {s[2]:.3f} d' if c else '')+'; left over (h) '+' '.join(f'{24*z:+.1f}' for z in r))
 
-    # the same swing sets how fast the bright star slides behind the big one, so how long each eclipse lasts
+    # the same swing sets how fast the bright star slides past the third, so how long each passage lasts
     q,p,s,r=fit(np.sin(f));v=1-p[2]*2*np.pi/P*np.cos(f);h=d.hours.values;print('lengths (h): '+' '.join(f'{z:.0f}' for z in h)+f'  scatter {100*np.std(h)/np.mean(h):.0f}%;  times the speed the swing gives: '+' '.join(f'{z:.0f}' for z in h*v)+f'  scatter {100*np.std(h*v)/np.mean(h*v):.0f}%')
     rng=np.random.default_rng(1);C=np.linalg.inv((np.array((np.ones(7),k,np.sin(f)))/e)@(np.array((np.ones(7),k,np.sin(f)))/e).T)
     def when(k,p):
