@@ -207,3 +207,4 @@ Entries in full; the list of all findings is in [`../README.md`](../README.md). 
 - DR4's sky orbit of R8974 (TIC 277981491): tilt, node, e and periastron, to tell a third star going the pair's way from one going backwards. And the kind and quality of DR4's 26.5-d orbit of R10572 (TIC 382256022).
 - R8974's eclipses from the ground around 2027 January 3 (`triples/r8974/forecast-output.txt`), and any ASAS-SN or ATLAS light of R10572 from before 2018: its eclipses should have begun between 1998 and 2011.
 - R10405 (TIC 356014478): brightness, colour, distance and DR4 orbit of both it and the star 6″ away; which one could hold a third star of twice the pair's weight?
+- DR4's sky orbit of R9651 (TIC 235947601): its tilt. The vanished eclipses ask for 72–74° or 106–108°.

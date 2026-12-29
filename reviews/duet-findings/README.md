@@ -42,6 +42,7 @@ In full: [`triples/README.md`](triples/README.md).
 
 - Thuban, the North Star of the pyramid builders, has a third star: it moves the pair's eclipses by up to seven minutes and is tipping their orbit, and Gaia's velocities show the same pull. *(solid)*
 - R10572's eclipses have been tipped out of sight by a third star, and come back between about 2032 and 2045. *(solid)*
+- R9651 may eclipse for one year in several decades, and TESS happened to look in it. *(tentative)*
 - R8974's clock jumps by an hour each time its third star swings past, next on 2027 January 3. *(solid)*
 - R10405's third star outweighs the pair it pulls on. *(tentative)*
 - In 184 stars where Gaia DR4 reads two orbits at once the inner pair eclipses, 153 of them outside the catalogue, and the eclipses run early and late as the second orbit says they should. *(solid)*
