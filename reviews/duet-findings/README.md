@@ -50,6 +50,9 @@ In full: [`triples/README.md`](triples/README.md).
 - R8866 is four stars, and its two eclipsing pairs run late and early by turns on the 1,072-day orbit Gaia sees. *(solid)*
 - R8998 is four stars whose clocks hide it: the pairs' pull on each other mostly cancels the light's delay in one pair and doubles it in the other. *(solid)*
 - Eight more stars listed with two eclipsing pairs, asked the same way. *(open)*
+- R9284 is a triply eclipsing triple: seven times from 2018 to 2025 the bright star of its 8.5-day pair vanished for a day as the pair passed its third star, and one number tells how early or late each time. *(solid)*
+- R8508 is a triply eclipsing triple: in March 2019 and again in February 2025 both stars of its 3.0-day pair went behind the third star one after the other, three dips in two days, the second time in mirror image. *(solid)*
+- The lone dips of the 2,752 hidden pairs R7661 on: three triply eclipsing triples, two more likely, the rest scattered light, neighbours and pairs' own second eclipses. *(part solid)*
 - R10160 holds a second eclipsing pair, and its first one's stretched orbit swings right round in 33 years. *(solid)*
 - Among 2,752 more hidden pairs, R10160 is the only new star shown to have a second eclipsing pair of its own; nearly all other second clocks are neighbours'. *(solid)*
 - R10405's third star outweighs the pair it pulls on. *(tentative)*
