@@ -7,7 +7,7 @@ Entries in full; the list of all findings is in [`../README.md`](../README.md). 
 - R5128 (TIC 258507555, Gaia DR3 996494122763162624; Triples): SIMBAD; DR4's epoch velocities on 7.7132 d and 279.4 d; ASAS-SN light folded on 0.8706750 d in slices of the 279.4-d orbit, where the 0.87-d eclipses should run up to five minutes early and late.
 - R5732 (TIC 210238087, Gaia DR3 1817291029053673984, G 12.5; Triples): DR4's epoch velocities on 503.3 d; ASAS-SN light around BTJD 2822.2 ± 1.5 and on 17.2542 d by year, where eclipses should grow from about 1% in 2018 to over 6% now.
 - R5859 (TIC 211409161, Gaia DR3 6785898209983083008; Triples): the star 2″ away (Gaia's magnitudes, parallax and proper motion), which probably owns the 0.716-d eclipses.
-- The thirteen steady pairs of `triples/pull/output.txt` (Triples): any Gaia source within 3″ of each, with parallax and proper motion, to tell bound quadruples from chance neighbours.
+- The twelve steady pairs of `triples/pull/output.txt` (Triples): any Gaia source within 3″ of each, with parallax and proper motion, to tell bound quadruples from chance neighbours.
 - The triply eclipsing triples R5554 and R5563, and the 57.15-d binary R5349 (Triples): a look in SIMBAD when CDS opens (VSX, SB9 and Skiff's types have none of them); ASAS-SN or ZTF light folded on 413.3, 205.5 and 57.15 d.
 
 - The hidden-pairs review: whether rows of R5057–R6098 are in the lists of triply eclipsing triples by Rappaport and Borkovits (Czavalinga's 403 have none; Kostov's quadruples have R5471 as TGV-91, with a second pair of 1.054 d).
