@@ -57,6 +57,7 @@ In full: [`triples/README.md`](triples/README.md).
 - A body of 1.2 Suns that gives almost no light circles the eclipsing pair R5558, and one of 0.7 Suns circles R9004: their eclipse clocks and Gaia's wobble weigh both. *(part solid)*
 - Gaia's wide orbits foretell when hidden pairs eclipse years later: set on TESS's eclipses to the autumn of 2025, the clocks of 30 triples put those of 2026 a middle 1.3 minutes from where they fell, where a steady clock is 6.3 minutes off. *(part solid)*
 - Eclipse clocks and Gaia's velocities together weigh the stars of 21 hidden-pair triples with no model of any star: the lone star's path comes from its velocities, the pair's from light's travel time, and Kepler's law does the rest. *(part solid)*
+- Four hidden pairs take twice their listed periods: two like stars eclipse each other in turn, and only the small difference between one eclipse and the next gives them away. *(solid)*
 - TIC 387238782 eclipsed for two and a half years, by up to half its light, and stopped in December 2019; it should not begin again before about 2040. *(solid)*
 - TIC 153592466's hidden pair eclipses for some nine months in ten years, and TESS happened to look in one of them. *(solid)*
 - R5722's eclipses, gone since 2022, should be coming back about now: about 4% deep in January 2027 and back to 13–17% in 2028. *(tentative)*
