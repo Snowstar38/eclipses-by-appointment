@@ -77,29 +77,47 @@ Entries in full; the list of all findings is in [`../README.md`](../README.md). 
   - **How they were found.** The wobble of 1,261 hidden pairs around dwarfs was set against millions of made-up triples with the star's own brightness, colour and eclipses, once with a third star that shines as it should and once with a dark one (`odds.csv`). Among the 54 confirmed pairs that hide over 35% of the light, where the pair must be the bright part, five ask for a dark third body by more than ten to one: these three, R9541 (TIC 1048347118, 0.74 ± 0.10 M☉) and R7768 (TIC 393997207, 0.52 M☉, a red dwarf there not excluded). Where the pair is the faint part, high odds only mean a heavy pair.
   - **Next eclipses,** by the model: R5558 2027 January 4, 10:27 UTC, and every 8.2815 d, R9004 January 2, 07:45, and every 5.8335 d, to a few minutes. No sector of tess-point's calendar (to 134) returns to either.
   - Solid that a third body of these weights gives R5558 and R9004 little or no light; open what they are. No earlier claim found for either as a triple with a dark member (web search, skydex; SIMBAD not asked). `triples/dark/third_body.py` (`r5558-output.txt`, `r9004-output.txt`, `r5515-output.txt`, `*-times.csv`), `odds.py`, `infrared.py` (`infrared-output.txt`), `galex.py`, `figure.py`.
-- **Eclipse clocks and Gaia's velocities together weigh the stars of 14 hidden-pair triples with no model of any star: the lone star's path comes from its velocities, the pair's from light's travel time, and Kepler's law does the rest.** Every hidden pair with a DR4 orbit over eight times its error was tried (821 with enough eclipse times).
-  - **The clocks obey Gaia.** 283 beat a straight clock by more than 20 in χ² on DR4's orbit, but a swing of free size finds something in any bent clock, so the test is the date: 154 of them fit DR4's own date better than one a quarter of an orbit off by over 10, and 6 stars do the reverse. For orbits with velocities the sign is known too: the pair must swing against the star whose lines Gaia reads, and in 29 of the 31 clear cases it does (`clock.csv`, `clock-control-*.csv`).
+- **Gaia's wide orbits foretell when hidden pairs eclipse years later: set on TESS's eclipses to the autumn of 2025, the clocks of 30 triples put those of 2026 a middle 1.3 minutes from where they fell, where a steady clock is 6.3 minutes off.** The orbits are Gaia DR4's, from velocities and wobbles of 2014–2020; the pair runs early and late on them as light has further or less far to come (`triples/dark/foretold.png`).
+  - **The test.** 403 hidden pairs with a DR4 orbit of 12σ or better and eclipses of 0.8% or more were timed in the full-frame cubes of sectors 99–111 (January to December 2026; 20,179 eclipses of 396 stars), which no clock here had used. For the 209 with enough earlier times the clock was set to sector 98, straight and on DR4's orbit with only its size free, and asked for each later sector.
+
+    | | pairs | sectors | straight clock | Gaia's orbit | orbit a quarter turn off, either way | half a turn off |
+    |---|---|---|---|---|---|---|
+    | every pair | 195 | 462 | 6.5 | 2.8 | 8.0, 8.4 | 4.8 |
+    | the orbit helped to sector 98 (20 in χ²) | 74 | 172 | 7.6 | 2.2 | 11.9, 11.5 | 4.1 |
+    | and its own date did, by 8 over a quarter turn | 30 | 66 | 6.3 | 1.3 | 11.2, 11.9 | 2.9 |
+
+    (middle miss in minutes, sectors timed to 6 minutes or better)
+  - **The best.** R5505 (TIC 114554970), 5.31 d in 3.3 years: 0.2–1.7 min in four sectors against 32–35. R7664 (415248746), 0.484 d in 5.1 years: 0.7 against 33. R5179 (278802197): 0.3 and 0.8 against 14 and 12. R6175 (395515992): 0.3 and 0.6 against 5 and 6.
+  - **Where it fails.** Of the 30, 21 come within 2 minutes on average (6 for the straight clock) and 27 nearer than the straight one. R5482, R5598 and R5341 miss by 8–12 minutes and R5212 and R9130 by 5; R5598's orbit allows 12, the others' do not, so their orbits or their clocks hold something more. Open.
+  - Solid. `triples/dark/new_sectors.py` (`times-new.csv.gz`), `foretold.py` (`foretold.csv`, `foretold-output.txt`), `foretold_figure.py`.
+- **Eclipse clocks and Gaia's velocities together weigh the stars of 21 hidden-pair triples with no model of any star: the lone star's path comes from its velocities, the pair's from light's travel time, and Kepler's law does the rest.** Every hidden pair with a DR4 orbit over eight times its error was tried (897 with enough eclipse times, to December 2026).
+  - **The clocks obey Gaia.** 362 beat a straight clock by more than 20 in χ² on DR4's orbit, but a swing of free size finds something in any bent clock (285 do on a wrong date), so the test is the date: 220 stars fit DR4's own date better than one a quarter of an orbit off by over 10, and 11 do the reverse. For orbits with velocities the sign is known too: the pair must swing against the star whose lines Gaia reads, and in all 31 clear cases it does (`clock.csv`, `clock-control-*.csv`).
   - **The weights** (M☉; lone star, then both stars of the pair; K₁ taken as good to 2%):
 
     | row | orbits (d) | lone star | hidden pair | pair's share of light |
     |---|---|---|---|---|
-    | R6175 (TIC 395515992, G 10.5) | 0.756 in 1,530 | 1.01 ± 0.05 | 0.94 ± 0.04 | 0.6 ± 0.9% |
-    | R5099 (417743383) | 0.706 in 1,891 | 1.20 ± 0.07 | 0.86 ± 0.04 | 0 ± 1% |
-    | R5314 (55638251) | 2.068 in 1,068 | 0.99 ± 0.08 | 1.12 ± 0.06 | 7.0 ± 1.0% |
-    | R5117 (193335388) | 0.843 in 1,328 | 2.34 ± 0.09 | 2.10 ± 0.09 | 8.7 ± 0.7% |
-    | R5217 (231125829) | 1.268 in 872 | 1.38 ± 0.13 | 1.61 ± 0.10 | 30 ± 1% |
-    | R5254 (301868495), giant | 1.508 in 1,504 | 1.47 ± 0.12 | 2.13 ± 0.12 | under 1% |
-    | R5107 (123325763), giant | 0.772 in 499 | 3.18 ± 0.17 | 3.03 ± 0.13 | 1.7 ± 1.0% |
-    | R5360 (259237597), giant | 2.528 in 418 | 1.42 ± 0.23 | 1.75 ± 0.15 | 8 ± 1% |
-    | R5325 (233737773), giant | 2.242 in 1,722 | 2.36 ± 0.26 | 3.21 ± 0.21 | 8 ± 1% |
-    | R5255 (138551663), giant | 1.510 in 1,039 | 1.47 ± 0.30 | 2.14 ± 0.21 | 0 ± 1% |
+    | R6175 (TIC 395515992) | 0.756 in 1,530 | 1.00 ± 0.04 | 0.93 ± 0.04 | under 2% |
+    | R5099 (TIC 417743383) | 0.706 in 1,891 | 1.20 ± 0.07 | 0.86 ± 0.04 | under 2% |
+    | R5314 (TIC 55638251) | 2.067 in 1,068 | 1.04 ± 0.07 | 1.14 ± 0.06 | 7 ± 1% |
+    | R5117 (TIC 193335388) | 0.843 in 1,328 | 2.34 ± 0.09 | 2.10 ± 0.09 | 9 ± 1% |
+    | R5088 (TIC 176476386) | 0.664 in 554 | 0.91 ± 0.10 | 1.05 ± 0.07 | 7 ± 1% |
+    | R5272 (TIC 144506255) | 1.648 in 429 | 0.79 ± 0.11 | 1.34 ± 0.09 | 25 ± 1% |
+    | R5254 (TIC 301868495), giant | 1.508 in 1,504 | 1.47 ± 0.12 | 2.13 ± 0.12 | under 2% |
+    | R5280 (TIC 63049376), giant | 1.694 in 1,819 | 1.44 ± 0.12 | 2.36 ± 0.13 | under 5% |
+    | R5217 (TIC 231125829) | 1.268 in 872 | 1.34 ± 0.13 | 1.59 ± 0.10 | 30 ± 1% |
+    | R5058 (TIC 124852105) | 0.270 in 1,151 | 1.18 ± 0.14 | 1.24 ± 0.09 | 2 ± 1% |
+    | R5150 (TIC 452230060), giant | 0.923 in 1,695 | 1.33 ± 0.14 | 1.67 ± 0.11 | 9 ± 1% |
+    | R5107 (TIC 123325763), giant | 0.772 in 499 | 3.18 ± 0.17 | 3.03 ± 0.13 | 2 ± 1% |
+    | R5325 (TIC 233737773), giant | 2.242 in 1,722 | 2.36 ± 0.26 | 3.21 ± 0.21 | 8 ± 1% |
+    | R5206 (TIC 183775808), giant | 1.217 in 329 | 2.45 ± 0.36 | 3.47 ± 0.26 | 12 ± 2% |
+    | R5413 (TIC 205642095), giant | 3.146 in 513 | 3.32 ± 0.47 | 3.17 ± 0.25 | 9 ± 1% |
 
-    R5460, R5206, R5413 and R5615 come out to 15–19% (`weighed.csv`).
-  - **A check.** R5314's lone star is the one that has not evolved and is weighed well: its brightness makes it 0.98 M☉, the clock 0.99 ± 0.08. Two like dwarfs of its pair's weight would give 8.6% of the light, and the paths say 7.0 ± 1.0.
-  - **Without velocities** Gaia's wobble can stand in for the lone star's path, made larger by the few percent of light that a pair of such weight gives. R5099 comes out the same both ways (1.24 ± 0.07 and 0.92 ± 0.03 beside 1.20 and 0.86). Four more weigh in like evolved suns: R7853 (TIC 357886614) 1.01 and 0.83, R7664 (415248746) 0.93 ± 0.13 and 0.93 ± 0.10, R7870 (279727757) 1.03 ± 0.17 and 1.02 ± 0.14, R6286 (397462589) 1.37 ± 0.25 and 1.17 ± 0.15; the giant R5335 (53595487) 2.20 ± 0.16 and 1.60 ± 0.07. R7853's errors are not measured, as one draw of DR4's elements far outdoes the rest. R6423 (365738477) comes out too light for its blue light (1.15 ± 0.10 for some 1.6) and R8635 absurdly heavy, so their clocks hold more than light travel. Tentative. `triples/dark/weigh_sky.py` (`weighed-sky-output.txt`).
+    R5130, R6142, R5509, R5360, R5255 and R5615 come out to 16–20% (`weighed.csv`).
+  - **A check.** R5314's lone star is the one that has not evolved and is weighed well: its brightness makes it 0.97 M☉, the clock 1.04 ± 0.07; R5088's 0.88 and 0.91 ± 0.10. Two like dwarfs of R5314's pair's weight would give 9.6% of the light, and the paths say 6.9 ± 0.9. R5117's lone star is weighed at 2.34 ± 0.09 and shines like 1.9, and R5130's at 0.75 ± 0.13 and like 1.05, so a few of the errors, or of Gaia's K₁, are too good.
+  - **Without velocities** Gaia's wobble can stand in for the lone star's path, made larger by the few percent of light that a pair of such weight gives. R5099 comes out the same both ways (1.24 ± 0.07 and 0.92 ± 0.03 beside 1.20 and 0.86). Six more weigh in like evolved suns: R7853 (TIC 357886614) 1.01 and 0.83, R7664 (415248746) 0.93 ± 0.12 and 0.94 ± 0.09, R6898 (65348885) 0.85 ± 0.12 and 0.96 ± 0.07, R6107 (332673393) 0.90 ± 0.12 and 0.95 ± 0.08, R7870 (279727757) 1.03 ± 0.17 and 1.02 ± 0.14, R6286 (397462589) 1.37 ± 0.25 and 1.17 ± 0.15; the giant R5335 (53595487) 2.20 ± 0.16 and 1.60 ± 0.07. R7853's errors are not measured, as one draw of DR4's elements far outdoes the rest. R6423 (365738477) comes out too light for its blue light (1.15 ± 0.10 for some 1.6) and R8635 absurdly heavy, so their clocks hold more than light travel. Tentative. `triples/dark/weigh_sky.py` (`weighed-sky-output.txt`).
   - **One that does not fit.** R5113 (TIC 110302625) comes out at 1.9 ± 0.3 M☉ for a star that shines like 0.97: its clock swings more than Gaia's orbit allows, so something else bends it too. Open.
   - **R5122** (TIC 377128527, G 12.9; 0.8601 d in 1,569 d): Gaia's sky and velocity paths are the same to 1%, so its hidden companion of 1.06 M☉ gives 0.4 ± 1.0% of the light where two red dwarfs would give 8%; yet the eclipses take 0.7–0.8% of it, once a turn, with nothing in between. A white dwarf hidden by a small red dwarf would do both. K₁'s own error is needed. Tentative.
-  - Solid for the method and for the rows under 10%, given K₁. `triples/dark/clock.py` (`times-fainter.csv.gz`), `weigh.py` (`weighed-output.txt`), `paths.py` (`paths-output.txt`), `wobble.py`, `photometry.py`.
+  - Solid for the method and for the rows under 10%, given K₁. `triples/dark/clock.py` (`times-fainter.csv.gz`, `times-new.csv.gz`), `weigh.py` (`weighed-output.txt`), `paths.py` (`paths-output.txt`), `wobble.py`, `photometry.py`.
 - **TIC 387238782 eclipsed for two and a half years, by up to half its light, and stopped in December 2019; it should not begin again before about 2040.** The star (G 13.8, Gaia DR4 2247173657168973824) is a pair of near-twin suns on a 34.755-d orbit, circled by something unseen on Gaia's 503-d one that tips it into our line of sight and out again.
   - **What was seen.** Three eclipses in TESS (2019 September 9 to November 17, 11.5, 11.2 and 9.6% deep) and none from March 2020 on, with a day to each side of every date looked at. The house found the earlier ones in ASAS-SN, 21–26% deep on 2017 November 17 and 2018 December 5, on nights when the stars beside it held steady; ZTF has 28% on 2018 August 22 and 10% on 2019 August 5.
   - **One model.** Three stars under gravity, fitted to all the light at once (3,987 points of TESS, 3,084 nights from the ground), give each of these seven its depth and none on the empty dates (a dip of 9% on 2017 August 5 they miss): χ² 6,114, against 6,984 with no eclipses. The orbits lean about 22° from one plane, turning against each other (158°) or together (23°, worse by 18).
