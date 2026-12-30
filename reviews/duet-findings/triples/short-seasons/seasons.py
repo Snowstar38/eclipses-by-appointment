@@ -1,5 +1,5 @@
 """Stars whose hidden pair eclipsed for a season and stopped: TIC 387238782, TIC 153592466, R5722 (TIC 142413020), R9427 (TIC 384628841), R9547 (TIC 375356349) and
-R7310 (TIC 366256144); and R5754 (TIC 339166307), whose eclipses still grow.  Three stars under gravity (gravity and
+R7310 (TIC 366256144); and the class for R5754 (TIC 339166307), whose own script is r5754.py.  Three stars under gravity (gravity and
 discs from ../t259232393.py) fitted to all the light at once: TESS, ASAS-SN by visit, ZTF by night; the size Gaia measured for the star's
 own path (a0), and Gaia's velocities, 33 of 153592466 and 35 of R5722.  A is the lone star, B and C the pair.  light.npz comes from prepare.py.
 

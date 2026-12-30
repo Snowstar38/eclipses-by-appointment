@@ -64,7 +64,9 @@ In full: [`triples/README.md`](triples/README.md).
 - R5722's eclipses, gone since 2022, should be coming back about now: about 4% deep in January 2027 and back to 13–17% in 2028. *(tentative)*
 - R9427 lost a quarter of its light at every main eclipse until mid-2023 and loses none by early 2026: its third star has turned the pair out of our sight. R9547, R9113 and R7310 have stopped eclipsing too, and R5754's eclipses are still growing. *(part solid)*
 - R9427 and R9547 stopped eclipsing because a third star tips each pair out of our sight; R9547's goes round the same way as its pair, and R9427's may circle backwards. *(part solid)*
-- R7310's eclipses ran from 2014 to 2024 and come back in about 2044, and R5754's go on growing for years: the same three-star model, now with Gaia's own wide orbits in it. *(part solid)*
+- R7310's eclipses ran from 2014 to 2024 and come back in about 2044: the same three-star model, now with Gaia's own wide orbit in it. *(solid)*
+- R5754's big star vibrates, and with the vibrations taken out its three stars make sense: a season of eclipses from about 2018 to 2042, now nearly at its deepest. *(solid)*
+- Vibrating stars tell their own orbits: in R8617, R5705, R10047 and R5543 the star's beats come up to 20 minutes late and early in step with Gaia's wide orbit, and weigh the hidden eclipsing pair it circles. *(part solid)*
 - R5792's eclipses go down a staircase, one step each time its third star swings close: the last step was in spring 2022, the next, between late 2027 and mid 2028, puts out its second eclipse, and the same orbit leaves the Harvard plates of 1885–1954 empty, as they are. *(solid)*
 - R5731's eclipses began in the 1970s, were total or nearly so around 2010 and are gone by about 2040: a half-solar-mass third star turns the pair, on the orbit Gaia measured.
 - Seventeen hidden pairs are caught tipping into or out of eclipse, each explained by three stars under gravity: R5628 and R5441 are at their last eclipses now, R9684 loses its own within two years, and R5653, R9416 and R5510 are still growing.
