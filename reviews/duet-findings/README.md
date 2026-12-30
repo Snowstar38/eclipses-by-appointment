@@ -51,6 +51,7 @@ In full: [`triples/README.md`](triples/README.md).
 - R8998 is four stars whose clocks hide it: the pairs' pull on each other mostly cancels the light's delay in one pair and doubles it in the other. *(solid)*
 - Eight more stars listed with two eclipsing pairs, asked the same way. *(open)*
 - R9284 is a Sun-like star with two red dwarfs, one every 8.5 days and one every 181 days, going round the same way in nearly one plane, and both cross its face. *(part solid)*
+- Two hidden pairs cross their third stars in TESS's newest images: R9288 every 249 days, R5646 every 354. *(solid)*
 - R8508 is triply eclipsing: two Sun-like stars, 3.004 days round, cross a hot star of 2.3 solar radii every 308 days, and what decided the side they pass on is a neighbour's light. *(part solid)*
 - R8295 is three hot stars, and its pair takes 4.3115 days, twice the listed period: near-twins of about 2.1 and 2.2 M☉ that eclipse each other in turn, in Gaia's 444-day orbit with a star of about 4 M☉. *(part solid)*
 - R9353's eclipses keep no steady clock because a brighter star pulls its pair about every 141 days, and one three-star model puts 30 of them, over eight years, within three minutes. *(part solid)*
