@@ -5,7 +5,7 @@ python3 reviews/duet-findings/triples/turning/r5792.py say          -> r5792-out
 python3 reviews/duet-findings/triples/turning/r5792.py profile SEC  each wide period refitted for SEC seconds (4 processes)"""
 import sys,os;os.environ['OMP_NUM_THREADS']='1';H9=os.path.dirname(os.path.abspath(__file__))+'/';sys.path.insert(0,H9+'../hidden-pairs')
 from weigh import *;from concurrent.futures import ProcessPoolExecutor
-P0,E0,TE=22.476053,3019.49904,3019.499
+NAME='r5792';P0,E0,TE=22.476053,3019.49904,3019.499
 def tp(q):
     e=np.hypot(q[10],q[11]);w=np.arctan2(q[11],q[10]);E=2*np.arctan(np.sqrt((1-e)/(1+e))*np.tan((np.pi/2-w)/2));return q[9]-(E-e*np.sin(E))/2/np.pi*q[8]
 def a0(q): return (sum(q[:3])*(q[8]/365.25)**2)**(1/3)*((q[1]+q[2])/sum(q[:3])-q[6]*(1+q[7]))
@@ -15,7 +15,7 @@ def pr(q):
     return np.array(p+[(q[1]-1.8)/.3,(q[2]-1.8)/.3,(q[4]-1.9)/.6,(q[5]-1.9)/.6,(q[0]-.7)/.6,(1-q[6]*(1+q[7])-.005)/.008])
 BL=([.05,1.,1.,.1,1.,1.,.2,.2,1500,2500,-.9,-.9,-.75,22.40,-.02,.1,-.6,-.12,-7],[2.5,3.,3.,3.,5.,5.,.85,3.,3600,3400,.9,.9,.75,22.55,.02,.6,.6,.12,7],[.05,.05,.05,.05,.03,.03,.01,.02,10,5,.02,.02,.02,.001,.0005,.005,.01,.002,.1])
 def make9(sf=.05):
-    Z=np.load(H9+'r5792-light.npz');S=Star({x:Z[x] for x in'tyegox'},[(a,int(s)) for a,s in zip(Z['kind'],Z['sector'])],TE,.15,False,pr,*BL,sf);S.kind=Z['kind'];return S
+    Z=np.load(H9+NAME+'-light.npz');S=Star({x:Z[x] for x in'tyegox'},[(a,int(s)) for a,s in zip(Z['kind'],Z['sector'])],TE,.15,False,pr,*BL,sf);S.kind=Z['kind'];return S
 def prof(a):
     P,Q0,sd,TL=a;g=np.random.default_rng(sd);S=make9();o=S.prior;S.prior=lambda q:np.r_[o(q),(q[8]-P)/3.];t=time.time();B=(1e99,None);n=0
     while time.time()-t<TL or n<1:
