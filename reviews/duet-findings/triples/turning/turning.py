@@ -6,6 +6,7 @@ A is the lone star, B and C the pair.  light.npz (from prepare.py): TESS's light
     python3 turning.py calendar               calendar.csv: when each star's eclipses begin and end, their depth in January 2027, the lean and the masses, over every solution within 60 of the best
     python3 turning.py figure                 turning.png
     python3 turning.py ztf                    the solutions against ZTF's points, which no fit has seen (ztf-output.txt)
+    python3 turning.py asassn                 the solutions against ASAS-SN's visits, which no fit has seen (asassn-output.txt)
     python3 turning.py sectors                forecasts for the sectors in which TESS looks again, 2027-28 (sectors.csv; sectors' dates to a few days)
     python3 turning.py say                    masses, leans, seasons, crossings and next eclipses (output.txt)
 """
@@ -16,7 +17,10 @@ sys.path[:0] = [D + '../short-seasons']
 import numpy as np, pandas as pd, seasons as S
 from weigh import r1
 
-S.WHERE = W; S.E2MAX = .82; O = pd.read_csv(D + '../pull/orbits.csv.gz').set_index('review_id'); EV = json.load(open(D + 'events.json')); L = np.load(D + 'light.npz')
+S.WHERE = W; S.E2MAX = .82; O = pd.concat([pd.read_csv(D + '../pull/' + f) for f in ('orbits.csv.gz', 'orbits-fainter.csv.gz')]).set_index('review_id'); EV = json.load(open(D + 'events.json')); L = np.load(D + 'light.npz')
+
+
+TOP = dict(R8549=2.6, R8942=.89, R8964=.98, R9054=.73, R9371=1.02, R9416=1.17, R9578=1.0, R9607=.74, R9675=1.49, R9684=1.12, R9690=1.51, R10663=.77)      # the brightest star's likely mass, from Gaia's magnitude, parallax and the TIC's dust (../dark/wobble.py's table, 0.3 mag left to the others)
 
 
 def make(row):
@@ -35,13 +39,13 @@ def make(row):
         def prior(s, q, W_, geo=False):
             m = q[:3].sum(); lA = 1 - q[6] * (1 + q[7])
             z = [(q[9] - P3) / sP] if ca is None else min((np.array([d[0] / sT, d[1] / sP, d[2] / sT, d[3] / sP]) for d in (S.gaia(q, W_, s.h, a, b, P3, ks) for a, b in ((ca, cb), (cb - P3 * (cb > ca), ca)))), key=lambda x: (x * x).sum())
-            r = np.r_[z, (np.hypot(q[11], q[12]) - e2) / se, (abs(q[13]) - ci) / si, np.log(max(q[0], q[1]) / (2. if big else 1.3)) / (.5 if big else .3), (abs(q[0] / m - lA) * 4.2083 * (m * q[9] ** 2) ** (1 / 3) / 215.03 - a0) / sa]
+            r = np.r_[z, (np.hypot(q[11], q[12]) - e2) / se, (abs(q[13]) - ci) / si, np.log(max(q[0], q[1]) / TOP.get(row, 2. if big else 1.3)) / (.13 if row in TOP else .5 if big else .3), (abs(q[0] / m - lA) * 4.2083 * (m * q[9] ** 2) ** (1 / 3) / 215.03 - a0) / sa]
             if ca is None: r = r[[0, 1, 3]]      # no dates, tilt or size from Gaia for this row: only its period and eccentricity
             if geo: return r
             return np.r_[r, min(0, lA) / .01, np.log(q[4] / r1(q[1])) / .15, np.log(q[5] / r1(q[2])) / .1, np.log(q[3] / r1(q[0])) / .2, np.log(q[7] / (q[2] / q[1]) ** 4.5) / .4, np.log(max(lA, 1e-3) / q[6] / (q[0] / q[1]) ** 4.5) / .7, (q[8] - .95) / .07]
 
         def first(s, g, P):
-            b = np.zeros(20); u = np.exp(g.normal() * .3) * (2. if big else 1.); x, y, z = u * g.uniform(.6, 1.6), u, u * g.uniform(.5, 1.); l = np.array([x, y, z]) ** 4.; l /= l.sum()
+            b = np.zeros(20); u = np.exp(g.normal() * .2) * TOP[row] if row in TOP else np.exp(g.normal() * .3) * (2. if big else 1.); x, y, z = u * g.uniform(.6, 1.6), u, u * g.uniform(.5, 1.); l = np.array([x, y, z]) ** 4.; l /= l.sum()
             b[:9] = x, y, z, r1(x), r1(y), r1(z), l[1], min(1.3, l[2] / l[1]), .95; w = g.random() * 6.3; b[9:13] = P3 + g.normal() * sP, TE_ + g.uniform(-.5, .5) * P3, e2 * np.cos(w), e2 * np.sin(w); b[13] = g.choice([1, -1]) * ci + g.normal() * si
             k = g.integers(2); T1 = e['near'][k]; b[14] = P; b[15] = (T1 - TE_) / P; b[16] = np.pi / 2 * (e['phase'] - .5) * (1 if k == 0 else -1); b[17] = g.normal() * .1; b[18] = g.choice([1, -1]) * e['b'] * r1(y) * 1.5 / (4.2083 * ((y + z) * P * P) ** (1 / 3)); b[19] = g.uniform(-np.pi, np.pi)
             return b
@@ -96,6 +100,17 @@ if __name__ == '__main__':
                     if (w * b * b)[i].sum() > 0 and (b[i] > .01).sum() > 3: z.append('%d: %.1f+-%.1f%% for %.1f' % (round(2014.94 + (lo + 180) / 365.25), 100 * (w * y * b)[i].sum() / (w * b)[i].sum(), 100 / np.sqrt((w * b * b)[i].sum()) * (w * b * b)[i].sum() / (w * b)[i].sum(), 100 * (w * b * b)[i].sum() / (w * b)[i].sum()))
                 say('  ' + s + '\n      by year, seen for foretold: ' + ', '.join(z))
         open(D + 'ztf-output.txt', 'w').write('\n'.join(out) + '\n')
+    if do == 'asassn':      # the house's ASAS-SN visits (asassn.csv.gz), which no fit has seen: what each year shows of the eclipses foretold
+        out = []; d = pd.read_csv(D + 'asassn.csv.gz'); J = json.load(open(D + 'solutions.json'))
+        for k in sorted(set(d.row) & set(J)):
+            g = d[d.row == k].sort_values('btjd'); t = g.btjd.values; y = 1 - 10 ** (-.4 * g.depth_mmag.values / 1e3); e = np.maximum(g.err_mmag.values / 1086, .012)
+            for fam, (c, q) in J[k].items():
+                X = S.Star(k); X.T = t; X.n = len(t); X.span = min(t.min(), X.TE) - 5, max(t.max(), X.TE) + 5; b = 1 - X.light(np.array(q))[0]; w = 1 / e ** 2; u = (b > .003) & (abs(y - b) < 6 * e + .3 * b); z = []
+                for yr0 in range(2014, 2027):
+                    i = u & (2014.94 + t / 365.25 >= yr0) & (2014.94 + t / 365.25 < yr0 + 1)
+                    if i.sum(): z.append('%d: %.1f+-%.1f%% for %.1f (%d)' % (yr0, 100 * (w * y)[i].sum() / w[i].sum(), 100 / np.sqrt(w[i].sum()), 100 * (w * b)[i].sum() / w[i].sum(), i.sum()))
+                x = '%s fit %.0f, %s: chi2 %.0f (no eclipse %.0f); seen over foretold %.2f +- %.2f; by year, seen for foretold (visits): %s' % (k, c, fam, (((y - b) / e).clip(-5, 5) ** 2).sum(), ((y / e).clip(-5, 5) ** 2).sum(), (w * y * b)[u].sum() / (w * b * b)[u].sum(), 1 / np.sqrt((w * b * b)[u].sum()), ', '.join(z)); out.append(x); print(x)
+        open(D + 'asassn-output.txt', 'w').write('\n'.join(out) + '\n')
     if do == 'say':
         out = []; J = json.load(open(D + 'solutions.json')); yr = lambda t: 2014.94 + t / 365.25; from weigh import day
         def say(x): out.append(x); print(x, flush=True)
