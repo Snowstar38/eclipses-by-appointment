@@ -124,6 +124,7 @@ def periods():
             if r in AGAIN:
                 x, j = AGAIN[r]; c = [f for t, y in L[q.tic].values() for m in [np.isfinite(y) & np.isfinite(t)] if (np.abs(t[m] - x) < .2).any() for f in [trapezoid(t[m], y[m], x, z['h%d' % j])]][0]; k = round((z['T%d' % j] - c[0]) / Z.P[r]); P = (z['T%d' % j] - c[0]) / k; e = np.hypot(np.hypot(c[1], z['e%d' % j]), .001) / abs(k)
         else: continue
+        if r == 'R5051': P, e, src = 240.63877, .0029, src + ' ASAS-SN'      # reviews/2026-12-30-second-dates; this light alone is flat from 240.63 to 240.72
         k = np.arange(np.ceil((4406.5 - t0) / P), np.ceil((4771.5 - t0) / P)); m = t0 + k * P
         O.append(dict(row_id=r, tic=q.tic, g_mag=round(q.gaia_g_mag, 2), period_d=round(P, 6), period_err_d=round(e, 6), gaia_dr4_period_d=q.dr4_period_days, t0_btjd=round(t0, 5), other_cycles=n, seen_by=src, status=st, new=r not in KNOWN, first_2027_utc=Time(m[0] + 2457000 - 69.2 / 86400, format='jd').strftime('%Y-%m-%d %H:%M') if len(m) else '', first_2027_err_h=round(24 * np.hypot(et, k[0] * e), 1) if len(m) else '', all_2027_btjd=' '.join(f'{v:.2f}' for v in m)))
     d = pd.DataFrame(O); d.to_csv(D + '/wanted-periods.csv', index=False, lineterminator='\n'); pd.set_option('display.width', 260); print(d.drop(columns=['all_2027_btjd']).to_string(index=False))

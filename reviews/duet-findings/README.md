@@ -573,7 +573,7 @@ In full: [`spherex/README.md`](spherex/README.md).
 - A telescope that had no part in them agrees with every proposed period it can test: 14 for the proposed clock, none for the table. *(solid)*
 - Three more periods are settled or nearly so by a third survey. *(part solid)*
 - Thirty-one stars that TESS saw eclipse once get a period from three surveys together, and in all six that TESS can check the unused eclipses are where the period puts them. *(part solid)*
-- Of the 50 slow pairs whose next eclipse the appointment book could not date, 23 can be dated to a few hours or better: eleven by asking ZTF, NEOWISE, SPHEREx and TESS's newest images together, and twelve from periods that these folders already held. *(solid)*
+- Of the 50 slow pairs whose next eclipse the appointment book could not date, two searches made apart now date 38, and on the 17 stars that both measured they agree on 16 to within their errors. *(solid)*
 - Thirty-eight stars left out of the catalogue because TESS saw them eclipse once eclipse again in SPHEREx, NEOWISE or ZTF, on one period within Gaia's error. *(part solid)*
 - Three of the stars that the December reviews hold back as unsettled are eclipsing binaries with one clear period, and five more have a likely one.
 - Folded on their new periods, seven of those thirty-eight stars show the other star's eclipse as well, and so do ten rows whose second eclipse TESS knew, each at the phase TESS has. *(solid)*
