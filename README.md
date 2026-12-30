@@ -1,6 +1,6 @@
 # Eclipses by Appointment
 
-**10,855 accepted eclipsing systems (8,290 confirmed and 2,565 probable).** The physical catalogue includes systems reported in earlier work. Théo Chopard-Vilhem's original September survey lists 50 of these hosts. The [comparison by system](reviews/2026-11-24-shared-stars/spectroscopic-overlap.csv) records the dated identifications and revisions. The orbit-informed review archive retains 29 plausible cases outside this count; the separate period-free review has 69 plausible outcomes. The prior 913-claim baseline reconciled 917 earlier public claims by removing 17 known systems and adding 13 already accepted private systems; eight additions initially raised it to 921; subsequent literature checks exclude R706, R725 and R727, giving 918. A74 is promoted from probable to confirmed, and C57 from plausible to probable. Catalogue non-matches are bounded searches, not an exhaustive priority claim.
+**10,855 accepted eclipsing systems (8,314 confirmed and 2,541 probable).** The physical catalogue includes systems reported in earlier work. Théo Chopard-Vilhem's original September survey lists 50 of these hosts. The [comparison by system](reviews/2026-11-24-shared-stars/spectroscopic-overlap.csv) records the dated identifications and revisions. The orbit-informed review archive retains 29 plausible cases outside this count; the separate period-free review has 69 plausible outcomes. The prior 913-claim baseline reconciled 917 earlier public claims by removing 17 known systems and adding 13 already accepted private systems; eight additions initially raised it to 921; subsequent literature checks exclude R706, R725 and R727, giving 918. A74 is promoted from probable to confirmed, and C57 from plausible to probable. Catalogue non-matches are bounded searches, not an exhaustive priority claim.
 
 | Earlier eclipse evidence | Confirmed | Probable | Total |
 |---|---:|---:|---:|
@@ -20,21 +20,21 @@
 | Earlier candidate or pipeline detection (December 20) | 232 | 39 | 271 |
 | No earlier eclipse candidate in the sources checked (December 20 second look) | 46 | 45 | 91 |
 | Earlier candidate or pipeline detection (December 20 second look) | 86 | 42 | 128 |
-| No earlier eclipse candidate in the sources checked (December 23) | 188 | 49 | 237 |
-| Earlier candidate or pipeline detection (December 23) | 104 | 14 | 118 |
+| No earlier eclipse candidate in the sources checked (December 23) | 194 | 43 | 237 |
+| Earlier candidate or pipeline detection (December 23) | 106 | 12 | 118 |
 | No earlier eclipse candidate in the sources checked (December 24) | 169 | 10 | 179 |
 | Earlier candidate or pipeline detection (December 24) | 99 | 2 | 101 |
-| No earlier eclipse candidate in the sources checked (December 25) | 96 | 24 | 120 |
-| Earlier candidate or pipeline detection (December 25) | 445 | 59 | 504 |
-| No earlier eclipse candidate in the sources checked (December 26) | 82 | 13 | 95 |
-| Earlier candidate or pipeline detection (December 26) | 182 | 17 | 199 |
+| No earlier eclipse candidate in the sources checked (December 25) | 99 | 21 | 120 |
+| Earlier candidate or pipeline detection (December 25) | 451 | 53 | 504 |
+| No earlier eclipse candidate in the sources checked (December 26) | 85 | 10 | 95 |
+| Earlier candidate or pipeline detection (December 26) | 186 | 13 | 199 |
 | No earlier eclipse candidate in the sources checked (December 28) | 42 | 24 | 66 |
 | Earlier candidate or pipeline detection (December 28) | 742 | 230 | 972 |
 | No earlier eclipse candidate in the sources checked (December 28, second search) | 38 | 16 | 54 |
 | Earlier candidate or pipeline detection (December 28, second search) | 1,209 | 287 | 1,496 |
 | No earlier eclipse candidate in the sources checked (December 29) | 14 | 4 | 18 |
 | Earlier candidate or pipeline detection (December 29) | 2,149 | 872 | 3,021 |
-| **Total** | **8,290** | **2,565** | **10,855** |
+| **Total** | **8,314** | **2,541** | **10,855** |
 
 **Worth watching: a possible planet around two suns.** R3024 (TIC 155030493) shows two shallow dips, two years apart, that fit one Jupiter-sized body circling both stars. It is a candidate, not a confirmed planet. Six orbital periods are still possible, and four of them bring it back across its star on 2027 October 11–13 (UT). [Evidence, limits and dates](reviews/duet-findings/circumbinary/README.md)
 
@@ -43,6 +43,8 @@
 **Every system in one table:** [PDF](catalogue/systems-table.pdf) · [CSV](catalogue/systems-table.csv), with identifiers, ephemerides, how each was found, confidence and earlier machine-learning or Chopard-Vilhem flags ([notes](catalogue/README.md)).
 
 On December 29 we withdrew sixteen systems from the two December 28 searches: eight are known planets, and eight showed the eclipses of a close neighbour that is also in the catalogue. [Which ones, and why](reviews/2026-12-29-withdrawals/README.md)
+
+[Second dates](reviews/2026-12-30-second-dates/README.md): 33 slow pairs whose repeat eclipse nobody had seen now have a measured period, and 24 of them move from probable to confirmed. The same search found [eclipses that photographs from before 1955 do not show](reviews/2026-12-30-second-dates/old-plates/README.md), and a pair whose eclipses shrank suddenly between 2021 and 2023.
 
 The [appointment book for 2027](reviews/2026-12-30-appointment-book/README.md) forecasts 998 eclipses of 352 slow pairs, tested blind on past ones. The rarest is [BD+79 539 on January 19](reviews/2026-12-30-appointment-book/bd79539/README.md). Checking the forecasts against Gaia DR4 moved 15 systems from probable to confirmed, corrected 12 periods and added 65 second eclipses to the systems table.
 
@@ -70,7 +72,7 @@ We call a system confirmed when its eclipses repeat and TESS pixels favour the s
 
 [Rules and limits](reviews/2026-12-28-hidden-pairs/README.md) · [All 4,491 decisions](reviews/2026-12-28-hidden-pairs/decisions.csv) · [Individual reports](reviews/2026-12-28-hidden-pairs/index.md) · [No earlier flag found](reviews/2026-12-28-hidden-pairs/no-earlier-flag.csv)
 
-Gaia DR4 orbits measured from motion on the sky, loosely dated or around fainter stars, lead to 294 more eclipsing systems (R4763–R5056), 264 confirmed and 30 probable. We found earlier candidate, machine or pipeline flags for 199 of these hosts. For the other 95, we found no such flag in the sources checked.
+Gaia DR4 orbits measured from motion on the sky, loosely dated or around fainter stars, lead to 294 more eclipsing systems (R4763–R5056), 271 confirmed and 23 probable. We found earlier candidate, machine or pipeline flags for 199 of these hosts. For the other 95, we found no such flag in the sources checked.
 
 The December 25 search needed eclipse dates known to six days. This one accepts dates uncertain by up to 60 days, and stars down to TESS magnitude 15. A loose date proves little by itself, so these systems rest on eclipses that repeat with the same shape near Gaia's period. We searched TESS light curves of 10,569 stars and checked 1,028 one by one.
 
@@ -78,7 +80,7 @@ We call a system confirmed when at least two eclipses of one kind are timed on t
 
 [Rules and limits](reviews/2026-12-26-wide-appointments/README.md) · [All 1,028 decisions](reviews/2026-12-26-wide-appointments/decisions.csv) · [Individual reports](reviews/2026-12-26-wide-appointments/index.md) · [No earlier flag found](reviews/2026-12-26-wide-appointments/no-earlier-flag.csv)
 
-Gaia DR4 orbits measured from motion on the sky and seen nearly edge-on lead to 624 more eclipsing systems (R4139–R4762), 541 confirmed and 83 probable. We found earlier candidate, machine or pipeline flags for 504 of these hosts. For the other 120, we found no such flag in the sources checked.
+Gaia DR4 orbits measured from motion on the sky and seen nearly edge-on lead to 624 more eclipsing systems (R4139–R4762), 550 confirmed and 74 probable. We found earlier candidate, machine or pipeline flags for 504 of these hosts. For the other 120, we found no such flag in the sources checked.
 
 The December 23 and 24 searches used orbits from radial velocities. This one uses purely astrometric orbits, which say when the two stars line up but not which one is in front. We searched TESS light curves of 8,257 stars on those dates and checked 1,916 one by one. Mikhail Mukhanov published searches built on the same idea earlier in December (Zenodo 24876885, 24890386, 24923266).
 
@@ -94,7 +96,7 @@ We call a system confirmed when at least two eclipses of one kind are timed on t
 
 [Rules and limits](reviews/2026-12-24-stacked-appointments/README.md) · [All 285 decisions](reviews/2026-12-24-stacked-appointments/decisions.csv) · [Individual reports](reviews/2026-12-24-stacked-appointments/index.md) · [No earlier flag found](reviews/2026-12-24-stacked-appointments/no-earlier-flag.csv)
 
-A search of long Gaia DR4 orbits (20 to 600 days) adds 355 eclipsing systems (R3504–R3858), 292 confirmed and 63 probable. We found earlier candidate or pipeline flags for 118 of these hosts. For the other 237, we found no such flag in the sources checked.
+A search of long Gaia DR4 orbits (20 to 600 days) adds 355 eclipsing systems (R3504–R3858), 300 confirmed and 55 probable. We found earlier candidate or pipeline flags for 118 of these hosts. For the other 237, we found no such flag in the sources checked.
 
 A Gaia orbit gives the dates when the two stars line up. We looked for dips on those dates in TESS photometry of about 55,500 stars and reviewed 1,070 candidates one by one. 86 more stars show a single convincing eclipse and stay outside the count until it repeats. 8 were already known.
 

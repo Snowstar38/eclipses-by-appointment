@@ -1,11 +1,11 @@
 {
-  "ledger_sha256": "09d66499bc21c8c6d6d3cd00f521eed722b910f48f8ec2288c179d4a0584e6c4",
+  "ledger_sha256": "e5890c294fa17c09d8baf8109fee3ebd3fe122a02f949e6c9885f4abcaf7586e",
   "delta_sha256": "5f0c4559d5aec7d24a763508e3e850134836b65eacaf0953ba646083f73b498b",
   "identity_accounting_sha256": "dbea96b2106e044147de62b07e2c51ddfc77a83a5e10b83402f148ea0e903d28",
   "accepted": {
     "all": 10855,
-    "confirmed": 8290,
-    "probable": 2565
+    "confirmed": 8314,
+    "probable": 2541
   },
   "operation": {
     "prior_known_removals": 17,
@@ -18,8 +18,8 @@
   "post_R675": {
     "rows": 10022,
     "physical": {
-      "confirmed": 7515,
-      "probable": 2483,
+      "confirmed": 7539,
+      "probable": 2459,
       "plausible": 8,
       "known_planet": 8,
       "neighbour_signal": 8
@@ -56,10 +56,10 @@
     "Blind eclipse search of Gaia DR4 orbits, pairs inside wide systems": 5433
   },
   "counted_scientific_tier": {
-    "CONFIRMED": 8106,
-    "PROBABLE": 2554
+    "CONFIRMED": 8130,
+    "PROBABLE": 2530
   },
-  "map_sha256": "35189ef0a22066f339aee572c298939209a56a5d9f728c3b248a6cfb267af7dc",
+  "map_sha256": "40abf8563a5e5c39c00904dcf232d5cbb6ecdbbd08db0b5530122a898cef4242",
   "period_free_reviews": {
     "reviewed": 380,
     "confirmed": 29,
@@ -98,7 +98,7 @@
     "Gaia_DR4_conjunction_astrometric": 1112,
     "Gaia_DR4_blind_hidden_pairs": 5433
   },
-  "claim_decision_sha256": "ce3b1881c36bd752a11664e03bf7c893184e848f95c426044ab614e25073e90e",
+  "claim_decision_sha256": "5d02b2f807d7ec5fdea8d147e872ddc21982af83dee182e98e5691430cdf9aee",
   "prior_publication_before_reconciliation": {
     "all": 917,
     "confirmed": 812,
@@ -424,7 +424,7 @@
   "ledger_file": "accepted-systems.csv",
   "ledger_scope": "One row per counted host. Historical rows retain their published identifiers and tiers. Gaia DR3 is blank where the previous accepted ledger supplied no identifier.",
   "historical_digest_scope": "The delta_sha256 and identity_accounting_sha256 fields describe the earlier baseline reconciliation.",
-  "scientific_register_sha256": "2866ae3ecb520bed306548b4bf1264befd11221e507ee9fd1a34dd6f34ba15f9",
+  "scientific_register_sha256": "4600c38f0c120bd89df989ac6ce985ca054f5c30f43cda423d50ce95c9f2dc9d",
   "claim_decision_scope": "The adjudication register covers selected review campaigns. The accepted-systems ledger supplies the complete counted roster.",
   "historical_2026_11_22": {
     "accepted": {
@@ -475,12 +475,12 @@
       "probable": 161
     },
     "no_earlier_eclipse_candidate_in_scoped_checks": {
-      "confirmed": 880,
-      "probable": 336
+      "confirmed": 892,
+      "probable": 324
     },
     "previously_unvetted_machine_candidate": {
-      "confirmed": 6544,
-      "probable": 2068
+      "confirmed": 6556,
+      "probable": 2056
     },
     "prior_transit_classification_at_different_period": {
       "confirmed": 0,
@@ -1088,5 +1088,75 @@
     "receipt": "reviews/2026-12-30-appointment-book/README.md",
     "register": "reviews/2026-12-30-appointment-book/weighed.csv",
     "ledger_sha256": "09d66499bc21c8c6d6d3cd00f521eed722b910f48f8ec2288c179d4a0584e6c4"
+  },
+  "second_dates_2026_12_30": {
+    "date": "2026-12-30",
+    "probable_to_confirmed": [
+      "R3842",
+      "R3843",
+      "R3845",
+      "R3846",
+      "R3847",
+      "R3848",
+      "R3855",
+      "R3856",
+      "R4737",
+      "R4741",
+      "R4743",
+      "R4745",
+      "R4749",
+      "R4753",
+      "R4754",
+      "R4757",
+      "R4760",
+      "R5037",
+      "R5038",
+      "R5039",
+      "R5040",
+      "R5047",
+      "R5051",
+      "R5053"
+    ],
+    "periods_corrected": [
+      "R3749",
+      "R3750",
+      "R3772",
+      "R3784",
+      "R3842",
+      "R3843",
+      "R3845",
+      "R3846",
+      "R3847",
+      "R3848",
+      "R3852",
+      "R3855",
+      "R3856",
+      "R3858",
+      "R4735",
+      "R4737",
+      "R4741",
+      "R4743",
+      "R4745",
+      "R4749",
+      "R4753",
+      "R4754",
+      "R4757",
+      "R4760",
+      "R5034",
+      "R5037",
+      "R5038",
+      "R5039",
+      "R5040",
+      "R5041",
+      "R5047",
+      "R5051",
+      "R5053",
+      "R5456",
+      "R6768"
+    ],
+    "count_change_from_prior_publication": 0,
+    "receipt": "reviews/2026-12-30-second-dates/README.md",
+    "register": "reviews/2026-12-30-second-dates/periods.csv",
+    "ledger_sha256": "e5890c294fa17c09d8baf8109fee3ebd3fe122a02f949e6c9885f4abcaf7586e"
   }
 }

@@ -1,56 +1,65 @@
 {
   "status": "PASS",
-  "previous_release_commit": "48600542a07802b0e3da1284dafe1dadcb3f2a46",
+  "previous_release_commit": "8b51b0ba33c66cb7a685d22c90cf511e792e7f23",
   "previous_count": 10855,
   "counted": 10855,
   "tiers": {
-    "confirmed": 8290,
-    "probable": 2565
+    "confirmed": 8314,
+    "probable": 2541
   },
   "accepted_this_revision": 0,
   "probable_to_confirmed": [
-    "R10699",
-    "R10679",
-    "R10624",
-    "R10668",
-    "R10666",
-    "R10678",
-    "R10651",
-    "R10660",
-    "R10677",
-    "R10658",
-    "R10650",
-    "R10696",
-    "R10662",
-    "R10676",
-    "R10644"
+    "R3842",
+    "R3843",
+    "R3845",
+    "R3846",
+    "R3847",
+    "R3848",
+    "R3855",
+    "R3856",
+    "R4737",
+    "R4741",
+    "R4743",
+    "R4745",
+    "R4749",
+    "R4753",
+    "R4754",
+    "R4757",
+    "R4760",
+    "R5037",
+    "R5038",
+    "R5039",
+    "R5040",
+    "R5047",
+    "R5051",
+    "R5053"
   ],
   "scientific_register": 10795,
   "pdf_pages": {
-    "paper.pdf": 870,
+    "paper.pdf": 871,
     "catalogue/systems-table.pdf": 171
   },
   "register_digests": {
     "accepted-systems.csv": {
-      "old_sha256": "714122a21653935a038fe81e3eea82587e8c6ac5af27f70acb76fa01a114fe0b",
-      "new_sha256": "09d66499bc21c8c6d6d3cd00f521eed722b910f48f8ec2288c179d4a0584e6c4"
+      "old_sha256": "09d66499bc21c8c6d6d3cd00f521eed722b910f48f8ec2288c179d4a0584e6c4",
+      "new_sha256": "e5890c294fa17c09d8baf8109fee3ebd3fe122a02f949e6c9885f4abcaf7586e"
     },
     "claim-adjudication.csv": {
-      "old_sha256": "1b4f4826879381419d0264f6c21a56df743b6d37850b6b87fa46e569860a036a",
-      "new_sha256": "ce3b1881c36bd752a11664e03bf7c893184e848f95c426044ab614e25073e90e"
+      "old_sha256": "ce3b1881c36bd752a11664e03bf7c893184e848f95c426044ab614e25073e90e",
+      "new_sha256": "5d02b2f807d7ec5fdea8d147e872ddc21982af83dee182e98e5691430cdf9aee"
     },
     "scientific-review-register.csv": {
-      "old_sha256": "af0d19852bdb4d0af43d88f56900786e312193b9dee108c1a6ac3b80f4b95713",
-      "new_sha256": "2866ae3ecb520bed306548b4bf1264befd11221e507ee9fd1a34dd6f34ba15f9"
+      "old_sha256": "2866ae3ecb520bed306548b4bf1264befd11221e507ee9fd1a34dd6f34ba15f9",
+      "new_sha256": "4600c38f0c120bd89df989ac6ce985ca054f5c30f43cda423d50ce95c9f2dc9d"
     },
     "overview/systems.csv": {
-      "old_sha256": "c1fa3b97c3f75a161140d6eaf187bf8a8a5b335a298d5396fb87e026d53cc26d",
-      "new_sha256": "35189ef0a22066f339aee572c298939209a56a5d9f728c3b248a6cfb267af7dc"
+      "old_sha256": "35189ef0a22066f339aee572c298939209a56a5d9f728c3b248a6cfb267af7dc",
+      "new_sha256": "40abf8563a5e5c39c00904dcf232d5cbb6ecdbbd08db0b5530122a898cef4242"
     }
   },
   "checks": [
     {
-      "check": "Only the fifteen rows changed in the four registers",
+      "check": "Only the 24 rows changed in the four registers",
       "status": "PASS"
     },
     {
@@ -62,15 +71,15 @@
       "status": "PASS"
     },
     {
-      "check": "New periods and depths are in the table",
+      "check": "New periods are in the table",
       "status": "PASS"
     },
     {
-      "check": "Calendar rows are catalogue systems inside 2027 and match the calendar file",
+      "check": "Dates are of dated systems, inside 2027, with the tiers and periods of the master table",
       "status": "PASS"
     },
     {
-      "check": "Calendar periods agree with the master table",
+      "check": "Census rows are catalogue systems",
       "status": "PASS"
     },
     {
@@ -82,5 +91,5 @@
       "status": "PASS"
     }
   ],
-  "scope": "Appointment book for 2027: forecasts, fifteen tiers, twelve periods and 65 second eclipses."
+  "scope": "Second dates: 24 tiers and 35 periods; census of eclipses on the Harvard plates."
 }

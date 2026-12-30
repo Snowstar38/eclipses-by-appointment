@@ -14,7 +14,7 @@ Every eclipse we can forecast for 2027 among the catalogue's slowest pairs, and 
 
 **We tested the forecasts blind.** For 623 stars we hid the latest eclipse and forecast it from the earlier ones. Half came within 6 minutes and 96% inside the range, once the hidden eclipse's own timing error is allowed for ([blind-test.csv](blind-test.csv)). For periods over 100 days alone, 93% were inside, so treat the range as slightly optimistic there.
 
-[second-date-wanted.csv](second-date-wanted.csv) lists 50 more stars whose next eclipses we can only place to a day or worse, or whose repeat nobody has seen. One more observed eclipse would fix each of them.
+[second-date-wanted.csv](second-date-wanted.csv) lists 50 more stars whose next eclipses we can only place to a day or worse, or whose repeat nobody has seen. One more observed eclipse would fix each of them. Ground surveys have since [dated 33 of them](../2026-12-30-second-dates/README.md).
 
 ## Checked against Gaia's clock
 
