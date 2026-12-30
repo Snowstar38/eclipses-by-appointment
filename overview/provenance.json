@@ -2,13 +2,13 @@
   "description": "Current 10855-system accepted sky map with measured sky positions.",
   "inputs": {
     "scientific-review-register.csv": {
-      "sha256": "af0d19852bdb4d0af43d88f56900786e312193b9dee108c1a6ac3b80f4b95713"
+      "sha256": "2866ae3ecb520bed306548b4bf1264befd11221e507ee9fd1a34dd6f34ba15f9"
     },
     "overview/systems.csv": {
-      "sha256": "c1fa3b97c3f75a161140d6eaf187bf8a8a5b335a298d5396fb87e026d53cc26d"
+      "sha256": "35189ef0a22066f339aee572c298939209a56a5d9f728c3b248a6cfb267af7dc"
     },
     "current-accounting.json": {
-      "sha256": "7282acf743d379a3a844479be074145c3457eebc42ce7203f665034be3c34f69"
+      "sha256": "eda19d087fbdd69a7ceb178c4fe140bd5f22598150b7786d24e0d789c7fe3a3d"
     },
     "overview/nov22-additions.csv": {
       "sha256": "00fb9dfe9671421aebe88ee6d79f2d7328c03b332e7f5ef55e68ccd06f91b074",
@@ -103,8 +103,8 @@
     "transformation": "Pixel-cell Mollweide reprojection; RGB 0.57 source + 0.43 navy; no sky geometry approximation"
   },
   "tiers": {
-    "confirmed": 8275,
-    "probable": 2580
+    "confirmed": 8290,
+    "probable": 2565
   },
   "final_additions": {
     "included": 232,
@@ -325,9 +325,9 @@
     "review_ids": "R839-R945 in frozen paper-additions.csv order"
   },
   "render": {
-    "paper_sha256": "6b66809ce034f2ca32741b0b65c32f847b38e0f9397a2117058611e6755e08e5",
-    "overview_png_sha256": "8eaa528fcfdde6fa58114a88912445bcbcb617d52068066151f2f0adee5d6bee",
-    "systems_csv_sha256": "c1fa3b97c3f75a161140d6eaf187bf8a8a5b335a298d5396fb87e026d53cc26d",
+    "paper_sha256": "e61aacaeaace6fb20375f9d74c93be71f96ccd6d71f2cd8ba1ad8bcef9f055e3",
+    "overview_png_sha256": "68c280b9ea1ae5851f30f55e0f993b54d855826b6101656ecc1e0b3e60ef89f4",
+    "systems_csv_sha256": "35189ef0a22066f339aee572c298939209a56a5d9f728c3b248a6cfb267af7dc",
     "description": "The paper headline and sky map agree on the system count. The TESS curve shows TIC 319477428 (R1961) in 1,200 phase bins.",
     "generator_sha256": "e08974086213790b28ef2a0738c86bd1201f7715fe28c32b2b313e12b0323615",
     "inset_sha256": "0dca2404030dba57ab16b854fd369186199ed70346eec5082ee00a399bce46c4"
@@ -522,5 +522,10 @@
     "confirmed": 2148,
     "probable": 891,
     "coordinate_source": "reviews/2026-12-29-fainter-pairs/host-stars.csv"
+  },
+  "december_30_appointment_book": {
+    "added": 0,
+    "probable_to_confirmed": 15,
+    "register": "reviews/2026-12-30-appointment-book/weighed.csv"
   }
 }

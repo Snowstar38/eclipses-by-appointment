@@ -12,6 +12,9 @@ durations a later re-analysis replaced; those rows show the new value and a note
 naming the old one. A correction names the value it replaces, and the build stops
 if a row no longer resolves to it.
 
+reviews/2026-12-30-appointment-book/second-eclipses.csv and periods.csv fill the
+second-eclipse depth where the review sheets left it empty.
+
 Run from the repository root:
 
     python3 catalogue/make_systems_table.py
@@ -393,6 +396,10 @@ def base_measurements(a):
 # value stays recoverable beside it.
 CORRECTIONS = {r['review_id']: r for r in rows('reviews/duet-findings/host-table/period-corrections.csv')}
 CORRECTED = set()
+# Depths of the other eclipse, scaled to the photometry of the listed one.
+SECOND_FILES = ['reviews/2026-12-30-appointment-book/second-eclipses.csv',
+                'reviews/2026-12-30-appointment-book/periods.csv']
+SECONDS = {r['review_id']: (r['table_second_depth_ppt'], f) for f in SECOND_FILES for r in rows(f)}
 
 
 def measurements(a):
@@ -403,6 +410,11 @@ def measurements(a):
     turn -- and applying it silently would hide the disagreement, so it raises.
     """
     out = base_measurements(a)
+    if a['review_id'] in SECONDS:
+        d2, f = SECONDS[a['review_id']]
+        if out['D2'] and f == SECOND_FILES[0]:
+            raise SystemExit(f"{a['review_id']}: {f} fills a second depth that the row now has.")
+        out['D2'] = d2
     c = CORRECTIONS.get(a['review_id'])
     if not c:
         return out
@@ -532,6 +544,8 @@ def build():
         cn = correction_note(rid)
         if cn:
             notes.append(cn)
+        if m['D2'] and rid in SECONDS:
+            notes.append(f'Second-eclipse depth from {SECONDS[rid][1]}')
         if rid in HOST_TABLES and HOST_TABLES[rid][0].get('reference_eclipse') == 'shallower':
             notes.append('Depth and duration in the primary columns describe the shallower eclipse, which sets the epoch')
         if rid in WRONG_HOST:

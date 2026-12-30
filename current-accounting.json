@@ -1,11 +1,11 @@
 {
-  "ledger_sha256": "714122a21653935a038fe81e3eea82587e8c6ac5af27f70acb76fa01a114fe0b",
+  "ledger_sha256": "09d66499bc21c8c6d6d3cd00f521eed722b910f48f8ec2288c179d4a0584e6c4",
   "delta_sha256": "5f0c4559d5aec7d24a763508e3e850134836b65eacaf0953ba646083f73b498b",
   "identity_accounting_sha256": "dbea96b2106e044147de62b07e2c51ddfc77a83a5e10b83402f148ea0e903d28",
   "accepted": {
     "all": 10855,
-    "confirmed": 8275,
-    "probable": 2580
+    "confirmed": 8290,
+    "probable": 2565
   },
   "operation": {
     "prior_known_removals": 17,
@@ -18,8 +18,8 @@
   "post_R675": {
     "rows": 10022,
     "physical": {
-      "confirmed": 7500,
-      "probable": 2498,
+      "confirmed": 7515,
+      "probable": 2483,
       "plausible": 8,
       "known_planet": 8,
       "neighbour_signal": 8
@@ -56,10 +56,10 @@
     "Blind eclipse search of Gaia DR4 orbits, pairs inside wide systems": 5433
   },
   "counted_scientific_tier": {
-    "CONFIRMED": 8091,
-    "PROBABLE": 2569
+    "CONFIRMED": 8106,
+    "PROBABLE": 2554
   },
-  "map_sha256": "c1fa3b97c3f75a161140d6eaf187bf8a8a5b335a298d5396fb87e026d53cc26d",
+  "map_sha256": "35189ef0a22066f339aee572c298939209a56a5d9f728c3b248a6cfb267af7dc",
   "period_free_reviews": {
     "reviewed": 380,
     "confirmed": 29,
@@ -98,7 +98,7 @@
     "Gaia_DR4_conjunction_astrometric": 1112,
     "Gaia_DR4_blind_hidden_pairs": 5433
   },
-  "claim_decision_sha256": "1b4f4826879381419d0264f6c21a56df743b6d37850b6b87fa46e569860a036a",
+  "claim_decision_sha256": "ce3b1881c36bd752a11664e03bf7c893184e848f95c426044ab614e25073e90e",
   "prior_publication_before_reconciliation": {
     "all": 917,
     "confirmed": 812,
@@ -424,7 +424,7 @@
   "ledger_file": "accepted-systems.csv",
   "ledger_scope": "One row per counted host. Historical rows retain their published identifiers and tiers. Gaia DR3 is blank where the previous accepted ledger supplied no identifier.",
   "historical_digest_scope": "The delta_sha256 and identity_accounting_sha256 fields describe the earlier baseline reconciliation.",
-  "scientific_register_sha256": "af0d19852bdb4d0af43d88f56900786e312193b9dee108c1a6ac3b80f4b95713",
+  "scientific_register_sha256": "2866ae3ecb520bed306548b4bf1264befd11221e507ee9fd1a34dd6f34ba15f9",
   "claim_decision_scope": "The adjudication register covers selected review campaigns. The accepted-systems ledger supplies the complete counted roster.",
   "historical_2026_11_22": {
     "accepted": {
@@ -475,12 +475,12 @@
       "probable": 161
     },
     "no_earlier_eclipse_candidate_in_scoped_checks": {
-      "confirmed": 877,
-      "probable": 339
+      "confirmed": 880,
+      "probable": 336
     },
     "previously_unvetted_machine_candidate": {
-      "confirmed": 6532,
-      "probable": 2080
+      "confirmed": 6544,
+      "probable": 2068
     },
     "prior_transit_classification_at_different_period": {
       "confirmed": 0,
@@ -1049,5 +1049,44 @@
     "host_register": "reviews/2026-12-28-more-hidden-pairs/host-stars.csv",
     "ledger_sha256": "68192d878151c3c83df4957bf62ba68b36e8f4b7ef9be8842d8089aa4b5266b3",
     "scope": "Eclipses of any period up to 13 days found in TESS light curves of stars with a wide companion in Gaia DR4, most of them close pairs inside a wider system, vetted one by one. Confirmation rests on repeats and on the source position."
+  },
+  "appointment_book_2026_12_30": {
+    "date": "2026-12-30",
+    "probable_to_confirmed": [
+      "R10699",
+      "R10679",
+      "R10624",
+      "R10668",
+      "R10666",
+      "R10678",
+      "R10651",
+      "R10660",
+      "R10677",
+      "R10658",
+      "R10650",
+      "R10696",
+      "R10662",
+      "R10676",
+      "R10644"
+    ],
+    "periods_corrected": [
+      "R1022",
+      "R1044",
+      "R1283",
+      "R1333",
+      "R1720",
+      "R5331",
+      "R5889",
+      "R5935",
+      "R907",
+      "R934",
+      "R941",
+      "R960"
+    ],
+    "second_eclipses_added": 65,
+    "count_change_from_prior_publication": 0,
+    "receipt": "reviews/2026-12-30-appointment-book/README.md",
+    "register": "reviews/2026-12-30-appointment-book/weighed.csv",
+    "ledger_sha256": "09d66499bc21c8c6d6d3cd00f521eed722b910f48f8ec2288c179d4a0584e6c4"
   }
 }
