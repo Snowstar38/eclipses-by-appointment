@@ -8,8 +8,8 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from scipy.optimize import least_squares
 D = os.path.dirname(os.path.abspath(__file__)) + '/'; sys.path[:0] = [D, D + '../compact', D + '../../edge-on/unseen']
 import sweep as W
-ROWS = 'R5441 R5463 R5510 R5537 R5569 R5579 R5595 R5628 R5653 R5658 R7566 R8549 R8942 R8964 R9054 R9371 R9416 R9578 R9607 R9675 R9684 R9690 R10467 R10663'.split()
-SHARED = dict(R5595=(36, 62, 90), R9371=(39, 66, 93), R9054=(64,), R9607=(5, 32), R8549=(37, 64), R5537=(39, 66, 93), R9690=(39, 66, 93), R9684=(35,), R9578=(53,), R8942=(37,), R10663=(37,), R10467=(27,), R9675=(45,))
+ROWS = 'R5441 R5463 R5510 R5537 R5569 R5579 R5595 R5628 R5653 R5658 R7566 R8549 R8942 R8964 R9054 R9371 R9416 R9578 R9607 R9675 R9684 R9690 R10467 R10663 R5807'.split()
+SHARED = dict(R5807=(39, 65), R5595=(36, 62, 90), R9371=(39, 66, 93), R9054=(64,), R9607=(5, 32), R8549=(37, 64), R5537=(39, 66, 93), R9690=(39, 66, 93), R9684=(35,), R9578=(53,), R8942=(37,), R10663=(37,), R10467=(27,), R9675=(45,))
 SKIP = {'R9578': lambda s: s > 55 and s not in (59, 79, 86)}      # of its many sectors late in the mission, three
 
 
@@ -94,4 +94,5 @@ if __name__ == '__main__':
     H = hosts(); Q = sys.argv[1:] or ROWS; h = H.loc[Q].reset_index(); J = W.looks(h); T = D + 'light.npz'; O = dict(np.load(T)) if os.path.exists(T) else {}; E = json.load(open(D + 'events.json')) if os.path.exists(D + 'events.json') else {}; K = json.load(open(D + 'factors.json')) if os.path.exists(D + 'factors.json') else {}
     with ProcessPoolExecutor(3) as p:
         for r, x, j, f in p.map(row, [(r, H.loc[r], J[int(H.tic[r])]) for r in Q]): O[r + '_tess'] = x; E[r] = j; K[r] = round(f, 3); print(r, x.shape[1], 'points', len(j['events']), 'eclipses used; cube over archive %.2f' % f, flush=True)
+    if 'R5807' in Q: x = O['R5807_tess']; O['R5807_tess'] = x[:, (abs(x[0] - 2340.021) > .003) & (abs(x[0] - 2368.313) > .003)]      # two spoilt frames, 14 and 18% low on their own
     np.savez_compressed(T, **O); json.dump(E, open(D + 'events.json', 'w')); json.dump(K, open(D + 'factors.json', 'w'))

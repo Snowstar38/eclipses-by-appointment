@@ -95,6 +95,7 @@ In full: [`triples/README.md`](triples/README.md).
 - Stars that hide an eclipsing pair ride wide orbits seen edge-on, 10° off where others are 31°: about half of these triples are flat to a few degrees, and the closer the third star, the more of them. *(solid)*
 - The leans pass a test of their own: they foretell that 25 of 389 hidden pairs should have changed their eclipses by over a third since TESS first looked, and 24 have. *(solid)*
 - Third stars turn their pairs' stretched orbits at the rate gravity asks: forwards when the triple is flat, not at all or backwards when it leans. *(solid)*
+- R5807's eclipses are a visit of some nineteen years, about 2014 to 2033, and a leaning third star is stretching and slackening its pair's orbit every 250 years. *(solid)*
 - Stretched pairs ride leaning orbits. *(solid)*
 - R5343 has one eclipse a turn, and its "second eclipse" is a starspot wave. *(solid)*
 - The tilt of Gaia's orbit, which no review looked at, vouches for the confirmed hidden pairs: some nine in ten of them sit on their star, and about half of the probable ones do. *(solid)*

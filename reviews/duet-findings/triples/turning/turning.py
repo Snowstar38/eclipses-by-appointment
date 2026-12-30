@@ -29,7 +29,7 @@ def make(row):
     else:
         P3 = o.period; e2 = max(o.eccentricity, .02); se = max(o.eccentricity_error, .03); a0 = o.semi_major_axis / o.parallax; sa = a0 * max(o.semi_major_axis_error / o.semi_major_axis, .04)
         ca, cb = o.conj_a_btjd, o.conj_b_btjd; ci = abs(np.cos(np.radians(o.inclination))); si = np.hypot(np.radians(o.inclination_error), .01); sT = np.hypot(.5 / o.significance * P3, 2.); sP = max(o.period_error, .3); big = o.parallax < .6
-    t = L[row + '_tess'][0]; TE_ = float(np.round(np.median([x[0] for x in e['events']]))); ks = np.arange(int(np.ceil((-130 - (ca or 0)) / P3)), int(np.floor((1870 - (ca or 0)) / P3)) + 1); early_ = max(-130., ca + P3 * ks[0] - 60) if ca is not None else 1e9
+    t = L[row + '_tess'][0]; TE_ = float(np.round(np.median([x[0] for x in e['events']]))); ks = np.arange(int(np.ceil((-130 - (ca or 0)) / P3)), int(np.floor((1870 - (ca or 0)) / P3)) + 1); ks = ks if len(ks) > 1 else np.r_[ks, ks[-1] + 1]; early_ = max(-130., ca + P3 * ks[0] - 60) if ca is not None else 1e9
 
     class T:
         early = early_; TE = TE_; h = min(.09, P1 / 180); sf = .06; sf_new = .15; near = .3
@@ -156,7 +156,7 @@ if __name__ == '__main__':
             k, fam = a; c, q = J[k][fam]; q = np.array(q); X = S.Star(k); X.res(q); t0, t1 = X.T.min(), X.T.max(); E = [x for x in S.eclipses(X, q, -5000., 16000.)]; P = q[14]; b = (E[0][0] if E else 0); near = np.median([x[2] for x in E]); E = [x for x in E if x[2] < 2.5 * near]; big = [x for x in E if x[1] * q[8] > .01]
             t = np.array([x[0] for x in big]); g = np.split(np.arange(len(t)), np.flatnonzero(np.diff(t) > 12 * P) + 1); inside = [i for i in g if len(i) and t[i[-1]] > t0 and t[i[0]] < t1]; last = inside[-1]; nxt = [i for i in g if len(i) > 2 and t[i[0]] > max(t[last[-1]], 4400.)]
             now = [x[1] * q[8] for x in E if 4384 < x[0] < 4384 + 2.2 * P]; m = max(big[i][1] for i in last) * q[8]; o = S.lean(q)
-            W_ = S.path(q, X.TE, 1300., 4300., X.h); cj = {}
+            W_ = S.path(q, X.TE, 1300. - .8 * max(0, q[9] - 800.), 4300. + .8 * max(0, q[9] - 800.), X.h); cj = {}
             for fr in (True, False):      # when the pair lines up in front of the lone star and behind it, near 2021
                 z = [S.M.conj(q, *W_, X.h, q[10] + n * q[9] + (0 if fr else .5 * q[9]), fr) for n in range(-9, 10) if 1500 < q[10] + n * q[9] < 3900]; z = [x for x in z if 1330 < x < 4270]; cj[fr] = round(min(z, key=lambda x: abs(x - 2700)), 0) if z else np.nan
             wob = round(abs(q[0] / q[:3].sum() - (1 - q[6] * (1 + q[7]))) * 4.2083 * (q[:3].sum() * q[9] ** 2) ** (1 / 3) / 215.03, 2)
