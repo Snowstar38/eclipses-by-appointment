@@ -1,5 +1,5 @@
 """Who pulsates: pulsators.csv by orbital period and companion, hosts of 6,900-9,000 K; and whether each pulsation is the target's own: its amplitude in QLP's
-small and large apertures (a neighbour's grows with the aperture; under 0.6 is not counted). A108 is a known lobe-filling pair (its own entry). A logistic model takes out temperature, Gaia M_G, TESS magnitude and
+small and large apertures (a neighbour's grows with the aperture; under 0.6 is not counted), and its place on the pixels (pixels.py; over half a pixel off is not counted). A108 is a known lobe-filling pair (its own entry). A logistic model takes out temperature, Gaia M_G, TESS magnitude and
 the number of sectors, and a second one, on the detached pairs alone, asks for a slope with log P. Writes apertures.csv.
 Run from the repository root:  python3 reviews/duet-findings/masses/pulsators/rates.py > reviews/duet-findings/masses/pulsators/rates-output.txt"""
 import sys,numpy as np,pandas as pd,search as S,os
@@ -16,8 +16,8 @@ for r in z[z.pul].itertuples():
         if k.sum()<300: continue
         n=int(.4/np.median(np.diff(t)))|1;y_=y_/S.median_filter(y_,n,mode='nearest')-1;X=np.column_stack([np.sin(2*np.pi*o['freq']*t),np.cos(2*np.pi*o['freq']*t),np.ones(len(t))]);g=np.abs(y_)<5*1.4826*np.median(np.abs(y_));co=np.linalg.lstsq(X[g],y_[g],rcond=None)[0];o[c]=1e3*np.hypot(*co[:2])
     O.append(o)
-O=pd.DataFrame(O).round(3);O.to_csv(os.path.join(S.H,'apertures.csv'),index=False,lineterminator='\n');O['ratio']=(O.get('DET_FLUX_SML')/O.get('DET_FLUX_LAG')).fillna(O.KSPSAP_FLUX_SML/O.KSPSAP_FLUX_LAG);O.to_csv(os.path.join(S.H,'apertures.csv'),index=False,lineterminator='\n');off=set(O[O.ratio<.6].row_id)
-z.loc[z.row_id=='A108','donor']='lobe-filling';z['pul']&=~z.row_id.isin(off);print(f'{len(off)} of {len(O)} pulsations fade by 40% or more from the large aperture to the small one and are not counted as the target\'s: '+', '.join(sorted(off)))
+O=pd.DataFrame(O).round(3);O.to_csv(os.path.join(S.H,'apertures.csv'),index=False,lineterminator='\n');O['ratio']=(O.get('DET_FLUX_SML')/O.get('DET_FLUX_LAG')).fillna(O.KSPSAP_FLUX_SML/O.KSPSAP_FLUX_LAG);O.to_csv(os.path.join(S.H,'apertures.csv'),index=False,lineterminator='\n');ap=set(O[O.ratio<.6].row_id);px_=pd.read_csv(os.path.join(S.H,'pixels.csv')).set_index('row_id').off_px;off=ap|set(px_[px_>.5].index)
+z.loc[z.row_id=='A108','donor']='lobe-filling';z['pul']&=~z.row_id.isin(off);print(f'{len(off)} of {len(O)} pulsations are not counted as the target\'s: {len(ap)} fade by 40% or more from the large aperture to the small one, {(px_>.5).sum()} come from more than half a pixel off (pixels.csv): '+', '.join(sorted(off)))
 q=z[z.Teff.between(6900,9000)&(z.donor.isin(['','lobe-filling','detached']))].copy();q['lobe']=q.donor=='lobe-filling'
 ga=pd.concat([pd.read_csv(os.path.join(S.H,'gaia-hosts.csv')),pd.read_csv(os.path.join(S.H,'..','..','triples','k1-gaia-dr3.csv'))]).drop_duplicates('source_id').set_index('source_id');sid=pd.to_numeric(q.row_id.map(S.T.gaia_dr3_source_id)).astype('int64');gm=sid.map(ga.phot_g_mean_mag);px=sid.map(ga.parallax);q['MG']=np.where(px>0,gm+5*np.log10(px.clip(1e-3)/100)-sid.map(ga.ag_gspphot).fillna(.2),np.nan);q['Tm']=q.Tmag.fillna(gm)
 def rate(k,n): return f'{k} of {n} ({100*k/n:.0f}%, 68% range {100*beta.ppf(.16,k+.5,n-k+.5):.0f}-{100*beta.ppf(.84,k+.5,n-k+.5):.0f})'

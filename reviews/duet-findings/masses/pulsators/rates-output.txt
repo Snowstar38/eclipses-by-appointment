@@ -1,12 +1,12 @@
-20 of 101 pulsations fade by 40% or more from the large aperture to the small one and are not counted as the target's: A42, C22, R2448, R253, R2593, R2713, R2764, R2779, R2782, R294, R3044, R3112, R3153, R3188, R3202, R344, R3458, R3610, R432, R459
+30 of 101 pulsations are not counted as the target's: 20 fade by 40% or more from the large aperture to the small one, 24 come from more than half a pixel off (pixels.csv): A144, A37, A42, C22, P004, P006, R1346, R1370, R2041, R2316, R2448, R253, R2593, R2713, R2764, R2779, R2782, R294, R3044, R3112, R3153, R3188, R3202, R344, R3458, R3610, R3811, R432, R459, R766
 beside a lobe-filling companion: 8 of 11 (73%, 68% range 58-84); median Teff 7859, M_G 1.35, T 11.1, noise 0.062 ppt, sectors 2
 detached, under 6 d: 11 of 95 (12%, 68% range 9-15); median Teff 7500, M_G 1.77, T 11.5, noise 0.067 ppt, sectors 2
-detached, 6-12 d: 11 of 58 (19%, 68% range 14-25); median Teff 7500, M_G 1.62, T 11.6, noise 0.064 ppt, sectors 2
-detached, 12-40 d: 21 of 52 (40%, 68% range 34-47); median Teff 7500, M_G 1.78, T 11.4, noise 0.060 ppt, sectors 2
-Fisher p: lobe-filling against detached under 6 d 0.0000; detached under 6 d against 6-40 d 0.0031; lobe-filling against detached 6-40 d 0.01
-logistic, against detached 6-40 d: lobe-filling companion: log odds +2.83, 2 dlnL 12.1
-logistic, against detached 6-40 d: detached under 6 d: log odds -1.29, 2 dlnL 10.7
-detached pairs alone, 199: log odds per tenfold period +2.47, 2 dlnL 15.9; per sigma of M_G -0.27; faint half (M_G over 1.7) and bright half, under and over 6 d: 6 of 49, 13 of 50, 5 of 45, 18 of 55
+detached, 6-12 d: 9 of 58 (16%, 68% range 11-21); median Teff 7500, M_G 1.62, T 11.6, noise 0.064 ppt, sectors 2
+detached, 12-40 d: 18 of 52 (35%, 68% range 28-41); median Teff 7500, M_G 1.78, T 11.4, noise 0.060 ppt, sectors 2
+Fisher p: lobe-filling against detached under 6 d 0.0000; detached under 6 d against 6-40 d 0.0194; lobe-filling against detached 6-40 d 0.00
+logistic, against detached 6-40 d: lobe-filling companion: log odds +3.06, 2 dlnL 14.5
+logistic, against detached 6-40 d: detached under 6 d: log odds -1.01, 2 dlnL 6.1
+detached pairs alone, 199: log odds per tenfold period +1.91, 2 dlnL 9.2; per sigma of M_G -0.25; faint half (M_G over 1.7) and bright half, under and over 6 d: 6 of 49, 11 of 50, 5 of 45, 15 of 55
 amplitude (ppt) of the strongest peak by aperture
 row_id  sector   freq  SAP_FLUX  ratio
    A37      91  6.219     0.579  0.643
@@ -123,4 +123,4 @@ pulsation constant Q = P sqrt(M/R^3) (d; the fundamental radial mode is near 0.0
   R3462: P 1.47 h, 0.0306 of the orbit; hot star Q 0.0342; companion Q 0.0121
   R003: P 0.55 h, 0.0091 of the orbit; hot star Q 0.0136; companion Q 0.0034
   R3050: P 1.72 h, 0.0248 of the orbit; hot star Q 0.0251; companion Q 0.0094
-Gaia DR3 line broadening of the detached hosts: pulsating 37 km/s (25), quiet 33 (59), Mann-Whitney p 0.29; pulsating share by vbroad: 0-15 km/s 5 of 17, 15-30 km/s 3 of 15, 30-60 km/s 7 of 29, 60-400 km/s 10 of 23
+Gaia DR3 line broadening of the detached hosts: pulsating 36 km/s (22), quiet 33 (62), Mann-Whitney p 0.43; pulsating share by vbroad: 0-15 km/s 4 of 17, 15-30 km/s 3 of 15, 30-60 km/s 7 of 29, 60-400 km/s 8 of 23
