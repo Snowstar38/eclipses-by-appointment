@@ -1,4 +1,5 @@
-"""Stars whose hidden pair eclipsed for a season and stopped: TIC 387238782, TIC 153592466, R5722 (TIC 142413020), R9427 (TIC 384628841) and R9547 (TIC 375356349).  Three stars under gravity (gravity and
+"""Stars whose hidden pair eclipsed for a season and stopped: TIC 387238782, TIC 153592466, R5722 (TIC 142413020), R9427 (TIC 384628841), R9547 (TIC 375356349) and
+R7310 (TIC 366256144); and R5754 (TIC 339166307), whose eclipses still grow.  Three stars under gravity (gravity and
 discs from ../t259232393.py) fitted to all the light at once: TESS, ASAS-SN by visit, ZTF by night; the size Gaia measured for the star's
 own path (a0), and Gaia's velocities, 33 of 153592466 and 35 of R5722.  A is the lone star, B and C the pair.  light.npz comes from prepare.py.
 
@@ -8,7 +9,7 @@ own path (a0), and Gaia's velocities, 33 of 153592466 and 35 of R5722.  A is the
     NOZTF=1 python3 seasons.py shares SEC    R5722 fitted without ZTF's light, at three shares of the measured light (r5722-shares.json)
     python3 seasons.py r5722                 those fits against ZTF, which they have not seen (r5722-output.txt)
     python3 seasons.py yearly 9427           R9427's fits, or R9547's, against ASAS-SN's yearly depths, which they have not seen (r9427-output.txt, r9547-output.txt)
-    python3 seasons.py say                   writes output.txt (1 min)
+    python3 seasons.py say [KEY ...]         writes output.txt (2 min), or prints the stars named
     python3 seasons.py figure                seasons.png
 """
 import os, sys, json, time
@@ -20,7 +21,7 @@ from scipy.optimize import least_squares
 from weigh import r1, day, RC
 
 NAMES = 'mA mB mC RA RB RC fB fC/fB D P2 T0 e2cosw e2sinw cosi2 P1 phase1 e1cosw e1sinw cosi1 node'.split()
-KMS = 6.957e5 / 86400.
+KMS = 6.957e5 / 86400.; NP = 28; E2MAX = .7; WHERE = H; LOOSE = '5722', '9427', '9547', '5754', '7310'
 
 
 @nb.njit(fastmath=True)
@@ -120,19 +121,42 @@ class T9547:
         return r if geo else np.r_[r, min(0, lA) / .01, (q[4] - r1(q[1]) - .1) / .15, (q[5] - r1(q[2])) / .06, (q[8] - .9) / .1, (q[3] - r1(q[0])) / .1, (max(lA, 1e-4) - .5 * q[0] ** 4.5) / .1]
 
 
-SPOTTED = {'9427': (1671.38774, 1676.9117, 10.6639595), '9547': (2289.39931, 2296.9163, 13.3825383)}      # main and second eclipse, period
+class T5754:
+    """R5754 (TIC 339166307): three stars of type B or A behind two magnitudes of dust, no velocities; Gaia's photocentre goes round on 0.557 au.  Crowded sky: each sector's depths may be off by a factor (sf)"""
+    early = 350.; TE = 2800.; h = .09; sf = .10; sc = np.array([.1, .06, .06, .1, .05, .05, .01, .03, .02, .3, 3., .03, .03, .01, .002, .001, .01, .01, .002, .03])
+    LO = np.array([.3, .8, .8, .3, .8, .8, .05, .2, .5, 393, 2600, -.6, -.6, -.25, 18.75, -.8, -.6, -.6, -.2, -7.]); HI = np.array([9., 7., 7., 7., 5., 5., .7, 1.6, 1.05, 405, 3005, .6, .6, .25, 18.83, .8, .6, .6, .2, 7.])
+    def prior(s, q, W, geo=False):
+        lA = 1 - q[6] * (1 + q[7]); D = [gaia(q, W, s.h, a, b, 398.964, np.arange(-1, 3)) for a, b in ((765.345, 965.519), (965.519, 1164.31))]
+        o = min((np.array([d[0] / 20, d[1] / 2.2, d[2] / 20, d[3] / 2.2]) for d in D), key=lambda x: (x * x).sum()); r = np.r_[o, (np.hypot(q[11], q[12]) - .256) / .09, max(0, abs(q[13]) - .0054) / .052, np.log(q[1:3].sum() / 6.) / .4, (abs(q[0] / q[:3].sum() - lA) * 4.2083 * (q[:3].sum() * q[9] ** 2) ** (1 / 3) / 215.03 - .557) / .035]
+        return r if geo else np.r_[r, min(0, lA) / .01, np.log(q[4] / r1(q[1]) / 1.15) / .2, np.log(q[5] / r1(q[2]) / 1.15) / .2, np.log(q[3] / r1(q[0]) / 1.15) / .3, np.log(q[7] / (q[2] / q[1]) ** 3) / .3, (q[8] - .9) / .1, np.log(max(lA, 1e-3) / q[6] / (q[0] / q[1]) ** 3) / .5]
+
+
+class T7310:
+    """R7310 (TIC 366256144): no velocities; Gaia's photocentre goes round on 0.624 au, most of what the wide orbit allows"""
+    early = 400.; TE = 2350.; h = .08; sf = .06; sc = np.array([.05, .03, .02, .03, .02, .02, .01, .02, .02, .1, 1., .03, .03, .01, .002, .001, .01, .01, .002, .03])
+    LO = np.array([.1, .4, .3, .05, .4, .3, .005, .02, .5, 376, 2155, -.7, -.7, -.45, 16.6, -.8, -.6, -.6, -.15, -7.]); HI = np.array([2.5, 1.5, 1.5, 2.5, 2.2, 1.7, .999, 1.3, 1.05, 387, 2545, .7, .7, .45, 16.7, .8, .6, .6, .15, 7.])
+    def prior(s, q, W, geo=False):
+        lA = 1 - q[6] * (1 + q[7]); D = [gaia(q, W, s.h, a, b, 381.349, np.arange(-1, 3)) for a, b in ((805.151, 933.251), (933.251, 1186.5))]
+        o = min((np.array([d[0] / 10, d[1] / 1.2, d[2] / 10, d[3] / 1.2]) for d in D), key=lambda x: (x * x).sum()); r = np.r_[o, (np.hypot(q[11], q[12]) - .372) / .05, max(0, abs(q[13]) - .087) / .1, (max(q[0], q[1]) - 1.05) / .12, (abs(q[0] / q[:3].sum() - lA) * 4.2083 * (q[:3].sum() * q[9] ** 2) ** (1 / 3) / 215.03 - .624) / .025]
+        return r if geo else np.r_[r, min(0, lA) / .01, (q[4] - r1(q[1]) - .03) / .1, (q[5] - r1(q[2])) / .06, (q[8] - .95) / .06, (q[3] - r1(q[0])) / .15, np.log(q[7] / (q[2] / q[1]) ** 4.5) / .4, (0 if lA < .5 else np.log(q[6] / lA / (q[1] / q[0]) ** 4.5) / .4)]
+
+
+SPOTTED = {'9427': (1671.38774, 1676.9117, 10.6639595), '9547': (2289.39931, 2296.9163, 13.3825383), '5754': (2357.953, 2348.3704, 18.7886), '7310': (2355.0661, 2347.1, 16.649)}      # main and second eclipse, period
+
+
+CLASSES = {'387': T387, '153': T153, '5722': T5722, '9427': T9427, '9547': T9547, '5754': T5754, '7310': T7310}      # ../turning/turning.py adds its own
 
 
 class Star:
     who = 0
     def __init__(s, k, only=None):
-        s.k = k; c = {'387': T387, '153': T153, '5722': T5722, '9427': T9427, '9547': T9547}[k](); s.who = getattr(c, 'who', 0); s.TE, s.h, s.sc, s.LO, s.HI, s.prior, s.c = c.TE, c.h, c.sc, c.LO, c.HI, c.prior, c
+        s.k = k; c = CLASSES[k](); s.who = getattr(c, 'who', 0); s.sf = getattr(c, 'sf', 0); NEAR = .45 if k == '5754' else .3; s.TE, s.h, s.sc, s.LO, s.HI, s.prior, s.c = c.TE, c.h, c.sc, c.LO, c.HI, c.prior, c
         a, b = Z[k + '_tess'], Z[k + '_ground'] if k != '5722' or os.environ.get('NOZTF') else np.array(ztf5722()); s.T, s.F, s.E = np.concatenate([a, b], 1); s.n = a.shape[1]; s.rv = Z[k + '_rv'] if k + '_rv' in Z else None
         if k in SPOTTED:      # each sector's errors widened to its own scatter away from the eclipses, and 6% of the depth allowed for spots within them
             c0, c1, P = SPOTTED[k]; u = abs(((s.T[:, None] - np.array([c0, c1])) / P + .5) % 1 - .5).min(1) * P; g = np.cumsum(np.r_[0, np.diff(s.T) > 20])
-            for i in np.unique(g): j = g == i; s.E[j] *= max(1, 1.48 * np.median(abs((s.F[j & (u > .3)] - 1) / s.E[j & (u > .3)])))
-            s.E = np.hypot(s.E, np.where(u < .15, .06 * (1 - s.F).clip(0), 0))
-        s.span = min(s.T.min(), s.TE, 1e9 if s.rv is None else s.rv[0].min()) - 5, s.T.max() + 5; s.span = min(s.span[0], getattr(c, 'early', 1e9)), s.span[1]
+            for i in np.unique(g): j = g == i; s.E[j] *= max(1, 1.48 * np.median(abs((s.F[j & (u > NEAR)] - 1) / s.E[j & (u > NEAR)])))
+            s.E = np.hypot(s.E, np.where(u < NEAR / 2, .06 * (1 - s.F).clip(0), 0))
+        s.sec = np.cumsum(np.r_[0, np.diff(s.T) > 5]) if s.sf else None; s.sfg = np.array([s.sf if s.T[s.sec == i].mean() < 4030 else getattr(c, 'sf_new', s.sf) for i in range(s.sec[-1] + 1)]) if s.sf else None; s.span = min(s.T.min(), s.TE, 1e9 if s.rv is None else s.rv[0].min()) - 5, s.T.max() + 5; s.span = min(s.span[0], getattr(c, 'early', 1e9)), s.span[1]
     def light(s, q):
         R, U, g0 = path(q, s.TE, *s.span, s.h); o = np.empty(len(s.T)); n = s.n
         o[:n] = lose(q, s.T[:n], RC, np.empty(n), R, U, g0, s.h, q[8], .4, .4); o[n:] = lose(q, s.T[n:], RC, np.empty(len(s.T) - n), R, U, g0, s.h, min(1., q[8] + .05), .65, .65); return o, (R, U, g0)
@@ -141,13 +165,19 @@ class Star:
         if s.who: v = v - v.mean(); y = s.rv[1]; g = np.linalg.solve([[w.sum(), (w * v).sum()], [(w * v).sum(), (w * v * v).sum() + 11.]], [(w * y).sum(), (w * v * y).sum() + 11.]); s.kappa = np.clip(g[1], .5, 1.); v = v * s.kappa      # the third star's lines, unresolved, pull a pair star's swing in by one factor
         g = ((s.rv[1] - v) * w).sum() / w.sum(); return v + g, np.sqrt(w)
     def res(s, q, f=1., parts=False):
-        if np.hypot(q[16], q[17]) > .85 or np.hypot(q[11], q[12]) > .7: return np.full(len(s.T) + (0 if s.rv is None else s.rv.shape[1]) + 16, 20.)
-        m, W = s.light(q); r = [(s.F - m) / s.E / f]
+        if np.hypot(q[16], q[17]) > .85 or np.hypot(q[11], q[12]) > E2MAX: return np.full(len(s.T) + (0 if s.rv is None else s.rv.shape[1]) + NP, 20.)
+        m, W = s.light(q); G = np.zeros(0)
+        if s.sf:      # each sector's depths times its own factor near one: neighbours' light in the pixels
+            g = np.ones(s.sec[-1] + 1); d = (1 - m) / s.E; y = (1 - s.F) / s.E; g = (np.bincount(s.sec, d * y) + s.sfg ** -2.) / (np.bincount(s.sec, d * d) + s.sfg ** -2.); m = 1 - g[s.sec] * (1 - m); G = (g - 1) / s.sfg; s.scale = g
+        r = [(s.F - m) / s.E / f]
         if s.rv is not None: v, w = s.velocity(q, W); r.append((s.rv[1] - v) * w)
-        r.append(np.r_[s.prior(q, W), np.zeros(16)][:16])
+        r.append(np.r_[s.prior(q, W), G, np.zeros(NP)][:NP])
         if parts: return r, m
         r = np.concatenate(r); return np.where(np.isfinite(r), r, 20.).clip(-200, 200)
-    def cost(s, q, cap=5.): r, m = s.res(q, parts=True); return sum((x.clip(-cap, cap) ** 2).sum() for x in r[:-1]) + (r[-1] ** 2).sum()
+    def cost(s, q, cap=5.):
+        r = s.res(q, parts=True)
+        if isinstance(r, np.ndarray): return 1e9      # an orbit past the allowed stretch
+        r, m = r; return sum((x.clip(-cap, cap) ** 2).sum() for x in r[:-1]) + (r[-1] ** 2).sum()
     def flat(s):
         """the same sum with no eclipse at all"""
         return (((s.F - 1) / s.E).clip(-5, 5) ** 2).sum()
@@ -160,6 +190,8 @@ EV = {'387': [(970.749, .10, .9, 0), (1074.542, .09, .6, 0), (1352.845, .09, .6,
       '153': [(2968.743, .004, 1.0, 0), (2978.150, .004, 1.0, 0), (2544.80, .10, 1.0, 0)],
       '5722': [(t, .006, 2.0, 0) for t in (1714.56, 1730.934, 1878.159, 1894.482, 1910.875, 2434.144, 2614.044, 2630.389, 2646.732, 2663.087, 1722.543, 1886.11, 1902.545, 1918.958, 2426.02, 2442.442, 2638.75, 2655.098)],
       '9547': [(t, .009, 1.35, 0) for t in (1553.364, 1566.746, 1547.573, 1560.955, 2289.399, 2302.782, 2283.533, 2296.916, 3025.504, 3038.880)],
+      '5754': [(t, .005, 5., 0) for t in (1606.4137, 1615.6144, 2310.8090, 2320.3818, 2329.5855, 2339.1744, 2348.3704, 2357.9488, 3043.5578, 3053.1386, 3062.3385, 3071.9228, 3081.1277, 3090.7048, 4048.8061, 4067.5883, 4076.8223, 4086.3658, 4095.6004, 4105.1506, 4114.3878, 4123.9341)],
+      '7310': [(t, .004, 1.9, 0) for t in (1605.8812, 1614.4046, 1622.5191, 2338.4285, 2355.0661, 3071.0124, 3079.8037, 3087.6503)],
       '9427': [(t, .004, 1.3, 0) for t in (1628.728, 1650.059, 1660.716, 1671.389, 1682.055, 2364.551, 2385.869, 3100.353, 3111.014, 3121.674, 1634.26, 1644.922, 1655.586, 1666.25, 1676.91, 2370.071, 2380.729, 3105.867, 3116.537)]}
 
 ORB = ((2383.3, .17, .30), (2395.5, -.24, .235))      # R5722's wide orbit by its velocities alone: time of the pair in front near 2400, e cos w, e sin w
@@ -189,22 +221,27 @@ def hide(R, U, g0, h, t):
 
 class Times:
     def __init__(s, k):
-        s.S = Star(k); s.k = k; t = np.sort(s.S.T[:s.S.n]); g = np.split(t, np.flatnonzero(np.diff(t) > .45) + 1); s.span = [(x[0] + .1, x[-1] - .1) for x in g if x[-1] - x[0] > 1.2]; s.ex = np.array([e[0] for e in EV[k] if e[1] < .01]); s.free = [0, 1, 2] + list(range(9, 20))
+        s.S = Star(k); s.k = k; s.ht = min(.1, SPOTTED[k][2] / 150) if k in SPOTTED else .1; t = np.sort(s.S.T[:s.S.n]); g = np.split(t, np.flatnonzero(np.diff(t) > .45) + 1); s.span = [(x[0] + .1, x[-1] - .1) for x in g if x[-1] - x[0] > 1.2]; s.ex = np.array([e[0] for e in EV[k] if e[1] < .01]); s.free = [0, 1, 2] + list(range(9, 20))
     def res(s, v, b, f, n):
         S = s.S; p = b.copy(); p[s.free] = v
-        if np.hypot(p[16], p[17]) > .85 or np.hypot(p[11], p[12]) > .7: return np.full(n, 60.)
-        W = path(p, S.TE, *S.span, .1); o = []
+        if np.hypot(p[16], p[17]) > .85 or np.hypot(p[11], p[12]) > E2MAX: return np.full(n, 60.)
+        chord = EV[s.k][0][3] == 2
+        if chord: p[3], p[4], p[5] = r1(p[0]), r1(p[1]), r1(p[2])
+        W = path(p, S.TE, *S.span, s.ht); o = []
         for t, e, d, exact in EV[s.k]:
-            x, q = sep(*W, .1, t, 3., 60); o += [(x - t) / max(e, f), (q - d) / .15 if exact else max(0, q - d) / .25]
-        for a, c in s.span: o.append(max(0, p[4] + p[5] - low(*W, .1, a, c, s.ex, .05)) / .2)
+            x, q = sep(*W, s.ht, t, min(3., .3 * p[14]), 60)
+            if chord:      # d: half the eclipse's length, which with the pair's speed gives how far off centre it passes
+                Rs = p[4] + p[5]; v = 2 * np.pi * 4.2083 * ((p[1] + p[2]) / p[14]) ** (1 / 3); b_ = np.sqrt(max(0., Rs * Rs - (.95 * v * d) ** 2)); o += [(x - t) / max(e, f), (q - b_) / (.2 * Rs) if b_ > 0 or q > .5 * Rs else 0.]; continue
+            o += [(x - t) / max(e, f), (q - d) / .15 if exact else max(0, q - d) / .25]
+        for a, c in s.span: o.append(max(0, p[4] + p[5] - low(*W, s.ht, a, c, s.ex, .05)) / .2)
         if s.k == '153':
-            for t in (1174.534, 1658.194): o.append(max(0, hide(*W, .1, t) - 1.2) / max(.4, 20 * f))
-        if S.rv is not None: h = S.h; S.h = .1; u, w = S.velocity(p, W); S.h = h; o += list((S.rv[1] - u) * w)
-        h = S.c.h; S.c.h = .1; o += list(S.prior(p, W, True)); S.c.h = h; o = np.array(o); return np.where(np.isfinite(o), o, 60).clip(-300, 300)
+            for t in (1174.534, 1658.194): o.append(max(0, hide(*W, s.ht, t) - 1.2) / max(.4, 20 * f))
+        if S.rv is not None: h = S.h; S.h = s.ht; u, w = S.velocity(p, W); S.h = h; o += list((S.rv[1] - u) * w)
+        h = S.c.h; S.c.h = s.ht; o += list(S.prior(p, W, True)); S.c.h = h; o = np.array(o); return np.where(np.isfinite(o), o, 60).clip(-300, 300)
 
 
 def starts(a):
-    k, TL, sd, P0, P1 = a; g = np.random.default_rng(sd); X = Times(k); S = X.S; t0 = time.time(); O = [tuple(x) for x in json.load(open(H + f'starts-{k}.json'))[sd % 4:24:4]] if os.path.exists(H + f'starts-{k}.json') else []; F = X.free; old = len(O)
+    k, TL, sd, P0, P1 = a; g = np.random.default_rng(sd); X = Times(k); S = X.S; t0 = time.time(); O = [tuple(x) for x in json.load(open(WHERE + f'starts-{k}.json'))[sd % 4:24:4]] if os.path.exists(WHERE + f'starts-{k}.json') else []; F = X.free; old = len(O)
     while time.time() - t0 < TL:
         P = g.uniform(P0, P1); b = np.zeros(20); e = g.random() * .6; w = g.random() * 2 * np.pi
         if k == '387':
@@ -215,6 +252,11 @@ def starts(a):
             b[:9] = [.5, 1., .75, .5, 1.05, .74, .75, .3, .95] if g.random() < .4 else [.85, 1., .75, .82, 1.05, .74, .5, .3, .95]; w2 = g.random() * 6.3; b[9:13] = 221.2 + g.normal(), g.uniform(2280, 2490), .39 * np.cos(w2), .39 * np.sin(w2); b[15] = (2380.729 - S.TE) / P; b[16:18] = -.03, g.normal() * .1; b[18] = g.choice([1, -1]) * .03
         elif k == '9547':
             b[:9] = [.5, 1., .85, .5, 1.05, .82, .65, .45, .9] if g.random() < .4 else [1.1, 1., .8, 1.15, 1.05, .78, .28, .4, .9]; w2 = g.random() * 6.3; b[9:13] = 224.66 + g.normal(), g.uniform(2188, 2412), .343 * np.cos(w2), .343 * np.sin(w2); b[15] = (2296.916 - S.TE) / P; b[16:18] = -.097, g.normal() * .1; b[18] = g.choice([1, -1]) * .02
+        elif hasattr(S.c, 'first'): b = S.c.first(g, P)
+        elif k == '5754':
+            m = np.exp(g.normal() * .25); b[:9] = [g.uniform(1.5, 5) * m, 3 * m, 3 * m, 2.6, 2.6, 2.6, g.uniform(.15, .45), 1, .9]; w2 = g.random() * 6.3; b[9:13] = 398.96 + g.normal() * 1.5, g.uniform(2601, 3000), .256 * np.cos(w2), .256 * np.sin(w2); u = g.random() < .5; b[15] = ((2809.5 if u else 2800.2) - S.TE) / P; b[16:18] = -.016 if u else .016, g.normal() * .1; b[18] = g.choice([1, -1]) * .05
+        elif k == '7310':
+            b[:9] = [1.05, .75, .75, 1.05, .74, .74, .08, 1, .95] if g.random() < .5 else [1.4, 1.05, .9, .6, 1.05, .88, .6, .5, .95]; w2 = g.random() * 6.3; b[9:13] = 381.35 + g.normal(), g.uniform(2160, 2540), .372 * np.cos(w2), .372 * np.sin(w2); u = g.random() < .5; b[15] = ((2355.066 if u else 2347.1) - S.TE) / P; b[16:18] = .033 if u else -.033, g.normal() * .1; b[18] = g.choice([1, -1]) * .035
         elif k == '5722':
             b[:9] = [.8, 1.15, .82, .75, 2.0, .8, .75, .1, .95]; w2 = g.integers(2)      # the two readings of Gaia's velocities, 14 km/s in 134.6 d over 33 in 16.351 d
             b[9:13] = 134.63 + g.normal() * .7, ORB[w2][0] + g.normal() * 9, ORB[w2][1] + g.normal() * .05, ORB[w2][2] + g.normal() * .05; b[15] = (2393.16 - S.TE) / P; b[16:18] = .011, g.normal() * .1; b[18] = g.choice([1, -1]) * .012
@@ -222,14 +264,15 @@ def starts(a):
             b[:9] = [1.5, .89, .89, 1.8, .87, .87, .1, 1, .97]; b[9:13] = 243.161 + g.normal() * 1.5, 3002.98, -.0325, .278; first = g.random() < .5; fr = 9.407 / P if first else 1 - 9.407 / P; ec = np.pi / 2 * (fr - .5)
             if abs(ec) > .75: continue
             b[15] = ((2968.743 if first else 2978.150) - S.TE) / P; b[16:18] = ec, np.clip(g.normal() * .3, -.3, .3); b[18] = g.normal() * .02
-        b[13] = g.normal() * (.1 if k in ('5722', '9427', '9547') else .015); b[14] = P; b[19] = g.normal() * .35 + (np.pi if g.random() < .4 else 0) if k not in ('5722', '9427', '9547') else g.uniform(-np.pi, np.pi); hop = len(O) > 4 and g.random() < .6
+        b[13] = g.normal() * (.1 if k in LOOSE else .015); b[14] = P; b[19] = g.normal() * .35 + (np.pi if g.random() < .4 else 0) if k not in LOOSE else g.uniform(-np.pi, np.pi); hop = len(O) > 4 and g.random() < .6
         if hop: O.sort(key=lambda x: x[0]); b = np.array(O[min(int(g.exponential(1.5)), len(O) - 1)][1]) + S.sc * g.normal(size=20) * g.choice([2, 6, 15])       # a step from one of the best so far
         b = np.clip(b, S.LO + 1e-9, S.HI - 1e-9); v = b[F]
+        if np.hypot(b[11], b[12]) > E2MAX - .01 or np.hypot(b[16], b[17]) > .84: continue
         n = 2 * len(EV[k]) + len(X.span) + {'153': 2}.get(k, 0) + (0 if S.rv is None else S.rv.shape[1]) + len(S.prior(b, path(b, S.TE, *S.span, S.h), True))
         try:
-            for f, l, m in ((.05, 'soft_l1', 12), (.01, 'linear', 14)) if hop else ((.4, 'soft_l1', 10), (.1, 'soft_l1', 12), (.02, 'soft_l1' if k in ('5722', '9427', '9547') else 'linear', 12)): v = least_squares(X.res, v, args=(b, f, n), bounds=(S.LO[F], S.HI[F]), x_scale=S.sc[F], loss=l, max_nfev=m).x
+            for f, l, m in ((.05, 'soft_l1', 12), (.01, 'linear', 14)) if hop else ((.4, 'soft_l1', 10), (.1, 'soft_l1', 12), (.02, 'soft_l1' if k in LOOSE else 'linear', 12)): v = least_squares(X.res, v, args=(b, f, n), bounds=(S.LO[F], S.HI[F]), x_scale=S.sc[F], loss=l, max_nfev=m).x
         except (ValueError, np.linalg.LinAlgError): continue
-        p = b.copy(); p[F] = v; O.append((float((X.res(v, b, .004, n) ** 2).sum()), p.tolist()))
+        p = b.copy(); p[F] = v; p[3:6] = [r1(z) for z in p[:3]] if EV[k][0][3] == 2 else p[3:6]; O.append((float((X.res(v, b, .004, n) ** 2).sum()), p.tolist()))
     return O[old:] if old == 0 else O
 
 
@@ -303,7 +346,7 @@ if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
     do = sys.argv[1]
     if do == 'starts':
-        k, TL, sd = sys.argv[2], float(sys.argv[3]), int(sys.argv[4]); R = {'387': [(34.5, 35.), (69., 70.)] * 2, '153': [(13, 20), (20, 25), (25, 31), (31, 42)], '5722': [(16.32, 16.38)] * 4, '9427': [(10.655, 10.675)] * 4, '9547': [(13.36, 13.41)] * 4}[k]
+        k, TL, sd = sys.argv[2], float(sys.argv[3]), int(sys.argv[4]); R = {'387': [(34.5, 35.), (69., 70.)] * 2, '153': [(13, 20), (20, 25), (25, 31), (31, 42)], '5722': [(16.32, 16.38)] * 4, '9427': [(10.655, 10.675)] * 4, '9547': [(13.36, 13.41)] * 4, '5754': [(18.765, 18.815)] * 4, '7310': [(16.63, 16.67)] * 4}[k]
         if len(sys.argv) > 5: R = [(float(sys.argv[5]), float(sys.argv[6]))] * 4
         F = H + f'starts-{k}.json'
         with ProcessPoolExecutor(4) as e: O = [x for r in e.map(starts, [(k, TL, sd + i, *R[i]) for i in range(4)]) for x in r]
@@ -343,8 +386,8 @@ if __name__ == '__main__':
     if do == 'say':
         J = json.load(open(H + 'solutions.json')); out = []
         def say(x): out.append(x); print(x)
-        for k in J:
-            S = Star(k); say('\n==== TIC %s: %d TESS points, %d nights from the ground; with no eclipse at all chi2 %.0f' % ({'387': 387238782, '153': 153592466, '5722': 142413020, '9427': 384628841, '9547': 375356349}[k], S.n, len(S.T) - S.n, S.flat()))
+        for k in sys.argv[2:] or J:
+            S = Star(k); say('\n==== TIC %s: %d TESS points, %d nights from the ground; with no eclipse at all chi2 %.0f' % ({'387': 387238782, '153': 153592466, '5722': 142413020, '9427': 384628841, '9547': 375356349, '5754': 339166307, '7310': 366256144}[k], S.n, len(S.T) - S.n, S.flat()))
             for f in list(J[k])[:6]:
                 c, q = J[k][f]; q = np.array(q); r, m = S.res(q, parts=True); e = errors(S, q); n = S.n; T, y = S.T, (S.F - 1) / S.E
                 say('\n%s: chi2 %.0f (TESS %.0f, ground %.0f%s, priors %.1f); the two orbits lean %.1f deg' % (f, c, (r[0][:n].clip(-5, 5) ** 2).sum(), (r[0][n:].clip(-5, 5) ** 2).sum(), ', velocities %.1f for %d' % ((r[1] ** 2).sum(), len(r[1])) if len(r) > 2 else '', (r[-1] ** 2).sum(), lean(q)))
@@ -352,7 +395,7 @@ if __name__ == '__main__':
                 G = [x for x in zip(T[n:], y[n:], m[n:]) if x[2] < .985 or x[1] < -3.5]; say('  ground nights in a foretold eclipse, or 3.5 sigma faint: ' + ', '.join('%.2f seen %.0f%% foretold %.0f%%' % (t, -100 * a * S.E[n:][abs(T[n:] - t) < 1e-9][0], 100 - 100 * b) for t, a, b in G))
                 E = eclipses(S, q, -1000., 14000.); say('  seasons (dips over 1%): ' + '; '.join('%s to %s, %d dips, to %.0f%%' % (day(g[0][0])[:7], day(g[-1][0])[:7], len(g), 100 * max(x[1] for x in g)) for g in groups([x for x in E if x[1] > .01], 400)))
                 say('  next: ' + ', '.join('%s %.0f%%' % (day(x[0]), 100 * x[1]) for x in E if x[0] > 4381 and x[1] > .01)[:400])
-        open(H + 'output.txt', 'w').write('\n'.join(out) + '\n')
+        if len(sys.argv) < 3: open(H + 'output.txt', 'w').write('\n'.join(out) + '\n')
     if do == 'yearly':
         # the median main eclipse of each year on the house's clock and box (0.012 of a turn each side), against ASAS-SN's (reviews/2026-12-29-fable51-run78-asks/yearly_t0.txt), which no fit has seen
         import re; k_ = sys.argv[2]; c0, _, P0 = SPOTTED[k_]; b = ''; Y = []; on = False; out = []

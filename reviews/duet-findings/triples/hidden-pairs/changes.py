@@ -1,5 +1,6 @@
 """Do as many hidden pairs change their eclipses as the leans of tilts.py foretell?  A third star turns a leaning pair about the common axis once in about (4/3)(P3^2/P1)(M_all/m3)(1-e3^2)^1.5/cos j, and the eclipses grow or fade with it; a flat pair keeps them.
   measure   depth of the main eclipse, sector by sector, of every confirmed row with P3 > 5 P1, from crossings.py's light: the median of its cycles, best of nine shifts within 0.4 T14, against light on both sides; time and depth go to changes.csv
+  more      the same test on rows R6100 on, which tilts.py's law has not seen: changes-more.csv, from ../turning/sweep.py -> changes-more-rows.csv
   (none)    the share whose depth changed by over a third between two visits a year or more apart, against Monte Carlo pairs with the same P1, P3, e3, dates and noise, for leans from the law of tilts.py, for its flat group, its wide group, and tilts at random
 Run from the repository root:  python3 reviews/duet-findings/triples/hidden-pairs/changes.py [measure]"""
 import os;os.environ['OMP_NUM_THREADS']='1'
@@ -30,9 +31,12 @@ def depth(ci,r1,r2,k):      # share of star 1's disc (even light) under star 2 a
     d=np.abs(ci);R,r=r1,r2;out=np.zeros(np.broadcast(d,R,r).shape);d,R,r=np.broadcast_arrays(d,R,r);f=d<=np.abs(R-r);out[f]=np.minimum(1,(r[f]/R[f])**2);p=(d<R+r)&~f;D,a,b=d[p],R[p],r[p]
     out[p]=(b*b*np.arccos(np.clip((D*D+b*b-a*a)/2/D/b,-1,1))+a*a*np.arccos(np.clip((D*D+a*a-b*b)/2/D/a,-1,1))-.5*np.sqrt(np.maximum((-D+b+a)*(D+b-a)*(D-b+a)*(D+b+a),0)))/np.pi/a/a;return out
 if __name__=='__main__':
-    if len(sys.argv)>1: measure();sys.exit()
+    MORE=sys.argv[1:]==['more']
+    if len(sys.argv)>1 and not MORE: measure();sys.exit()
     from tilts import W,fit,PB,ray,iso
-    h=pd.read_csv(RV+'host-stars.csv').set_index('review_id');d=pd.read_csv(H+'changes.csv');rng=np.random.default_rng(0);C=[]
+    h=pd.read_csv(RV+'host-stars.csv').set_index('review_id');d=pd.read_csv(H+'changes.csv')
+    if MORE: h=pd.concat([pd.read_csv(H+'../../../'+x+'/host-stars.csv',low_memory=False) for x in('2026-12-28-more-hidden-pairs','2026-12-29-fainter-pairs')]).set_index('review_id');d=pd.read_csv(H+'changes-more.csv');d=d[(d.eclipse=='main')&(d.row_id.map(h.tier)=='confirmed')]
+    rng=np.random.default_rng(0);C=[]
     for r,g in d.groupby('row_id'):
         g=g[(g.err_ppt<.05*g.depth_ppt.max())&(g.cycles>1)]
         if len(g)<2 or g.btjd.max()-g.btjd.min()<350 or g.depth_ppt.max()<5: continue
@@ -55,4 +59,4 @@ if __name__=='__main__':
     for nm,THR in(('a third',1/3),('a fifth',.2),('a half',.5)):
         X={k:np.array([sim(c,f(c)) for c in C]) for k,f in S.items()};print(f'changed by over {nm}, beyond 2 sigma.  P3^2/P1 (yr): rows, changed, foretold by '+', '.join(S))
         for lo,hi in B+[(0,1e12)]: m=(P13>=lo)&(P13<hi);print(f'   {lo:.0f}-{hi:.0f}: {m.sum():4d} {(obs[m]>THR).sum():4d}   '+'  '.join(f'{np.nansum(X[k][m]):6.1f}' for k in S))
-    o=pd.DataFrame(dict(row_id=[c[0] for c in C],P=[c[1] for c in C],gaia_P=[c[2] for c in C],P3sq_over_P1_yr=P13,change=obs)).sort_values('change',ascending=False).round(3);o.to_csv(H+'changes-rows.csv',index=False);print(o.head(40).to_string(index=False))
+    o=pd.DataFrame(dict(row_id=[c[0] for c in C],P=[c[1] for c in C],gaia_P=[c[2] for c in C],P3sq_over_P1_yr=P13,change=obs)).sort_values('change',ascending=False).round(3);o.to_csv(H+('changes-more-rows.csv' if MORE else 'changes-rows.csv'),index=False);print(o.head(40).to_string(index=False))
