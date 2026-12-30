@@ -38,6 +38,8 @@
 
 **Worth watching: a possible planet around two suns.** R3024 (TIC 155030493) shows two shallow dips, two years apart, that fit one Jupiter-sized body circling both stars. It is a candidate, not a confirmed planet. Six orbital periods are still possible, and four of them bring it back across its star on 2027 October 11–13 (UT). [Evidence, limits and dates](reviews/duet-findings/circumbinary/README.md)
 
+[**Between eclipses**](reviews/2026-12-29-blind-photometry/) brings together 91 blind ZTF eclipse candidates with no prior host flag found in the surveys checked, plus a separate 67-minute pulsation candidate. These are under review and excluded from the accepted totals. An offline viewer covers the 71 second-round systems.
+
 **Every system in one table:** [PDF](catalogue/systems-table.pdf) · [CSV](catalogue/systems-table.csv), with identifiers, ephemerides, how each was found, confidence and earlier machine-learning or Chopard-Vilhem flags ([notes](catalogue/README.md)).
 
 On December 29 we withdrew sixteen systems from the two December 28 searches: eight are known planets, and eight showed the eclipses of a close neighbour that is also in the catalogue. [Which ones, and why](reviews/2026-12-29-withdrawals/README.md)

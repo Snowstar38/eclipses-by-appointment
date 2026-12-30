@@ -1,0 +1,14 @@
+# Recovered neighbours in the third hidden-pairs sample
+
+Two candidate systems survived. Both signals came from previously machine-flagged **nearby apertures** in Opus 5.6's third search. The host positions themselves had no matching prior flag in the screens run here. A survey may have detected the same eclipse on the wrong star. Neither candidate establishes first detection. SIMBAD was unavailable and there was no full literature review.
+
+* [TIC 438206086](phase-2.png) has a 3.525123 d dip spacing. Twice that remains possible. The folded deficit is centred within 3.05 arcsec of the host in seven sectors. The previously flagged star is 26.77 arcsec away. Gaia DR4 marks the host NON_VARIABLE. In the two highest-cadence sectors 71 and 72 the median contrast per event is about two times the point scatter and no individual event passes the three-scatter cut. Depth varies strongly with dilution and sky subtraction.
+* [TIC 363464832](phase-1.png) has a 1.641512 d primary and a weaker dip near phase 0.50. The primary is centred within 2.74 arcsec in six sectors. The secondary appears in the combined fold and is weak event by event. DR4 resolves two sources within 0.24 arcsec of this TIC, both with unavailable variability flags. Count one unresolved candidate system. TESS cannot identify which component varies.
+
+Of 813 two-sector neighbour assignments, 690 survived the TIC position cut and Planodia. Local vetoes left 56. The Gaia and remaining initial checks left four. ATLAS already listed TIC 285966533 as DBH. TIC 108655722 failed to repeat at the predicted times in sectors 61 and 88. The other two passed the extra checks, including live VSX, with nearest live matches 26.77 and 53.12 arcsec away respectively.
+
+## Reading the files
+
+In candidates.csv the id column is the original neighbour identifier from the pixel fit. Use tic for the proposed host, aperture for the displaced search target and dr4_cone for Gaia DR4 IDs. Coordinates are degrees. Periods are approximate in days, epoch is BTJD and width_h is the original search width in hours. The panels compare that refitted recurrence with twice the interval. Curves are binned medians of host-centred, locally sky-subtracted and detrended TESS flux. Sector-to-sector dilution remains.
+
+In evidence.csv, n counts covered events with at least two points each in the core and both flanks. Positive counts core falls greater than three robust scatter estimates from the flanks. Contrast is the median fall divided by flank scatter event by event. This is not a detection significance. Offset in arcseconds and Gaussian width sigma in pixels describe the median difference image. Depth is the fractional fall in the weighted aperture, not an intrinsic depth. Secondary.csv uses the same procedure for the weaker dip. The plots use slightly different coverage and core windows for odd/even estimates.
