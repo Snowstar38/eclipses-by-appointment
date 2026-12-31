@@ -1,4 +1,4 @@
-"""Light of the six stars from TESS's full-frame cubes, round every main and second eclipse, one aperture of 1.6 px throughout.
+"""Light of the eight stars from TESS's full-frame cubes, round every main and second eclipse, one aperture of 1.6 px throughout.
 python3 cut.py fetch   cutouts into ~/.cache/duet-tipping (4 min, network)      python3 cut.py light   -> light.npz: sector, 0 main or 1 second, eclipse number, BTJD (barycentric at the star), light, error, exposure (d)
 TIC 260200526 has an RR Lyrae star's light in the aperture (0.51834 d, some 19 ppt from peak to trough); its shape, a clock that may wander by the week and its size each sector are taken out first."""
 import os,sys,glob,re,numpy as np
@@ -28,7 +28,8 @@ def fetch1(a):
 # tic: ra, dec, P, T0 (main), phase of second, half window (d), cadence (min)
 DPH={34040424:(1372.6,(.560-.512)/(3918.07-1372.6))}      # second eclipse's phase drifts
 STAR={336750115:(334.77692,64.725409,26.5362,20.240,.5265,.75,30),304275486:(275.604086,-68.755095,20.155157,5.0445,.4213,.55,30),260200526:(224.920905,-70.446042,10.384505,7.7239,.5345,.5,20),
- 34040424:(358.817805,-27.861579,20.856371,6.2528,.512,.62,30),219205407:(92.833895,-51.466615,6.125314,4.2521,.4976,.32,10),120602501:(337.686861,40.003739,14.86282,6.832,.3144,.4,10),317868165:(110.525423,.632304,12.269883,2.70,.5,.4,10)}
+ 34040424:(358.817805,-27.861579,20.856371,6.2528,.512,.62,30),219205407:(92.833895,-51.466615,6.125314,4.2521,.4976,.32,10),120602501:(337.686861,40.003739,14.86282,6.832,.3144,.4,10),317868165:(110.525423,.632304,12.269883,2.70,.5,.4,10),
+ 127662305:(217.819344,-43.828171,14.178407,.401519,.5645,.55,10),251113774:(94.942043,-4.509907,8.928426,4.727,.5,.45,10)}
 def one(a):
     tic,fn=a;ra,de,P,T0,ph,H,cad=STAR[tic];s=int(re.findall(r'-(\d+)\.',fn)[0]);t,f,c,bg,xy,R=lc(fn,ra,de,cad=cad);ex=np.median(np.diff(t));cad_=max(ex,1/1440);m=np.median(bg);ok=bg<m+8*1.48*np.median(abs(bg-m))+30;t,f=t[ok],f[ok]/np.median(f);O=[]
     if len(t)<50: return O
@@ -67,8 +68,8 @@ if __name__=='__main__':
             for r in p.map(fetch1,[(t,v[0],v[1],s) for t,v in STAR.items() for s in range(1,112)]):
                 if r[1]: print(*r,flush=True)
     else:
-        Z={}
-        for t in STAR:
+        Z=dict(np.load(H+'light.npz')) if os.path.exists(H+'light.npz') else {}
+        for t in ([int(v) for v in sys.argv[2:]] or STAR):
             with Pool(4) as p: d=np.concatenate([x for y in p.map(one,[(t,f) for f in sorted(glob.glob(f'{O}{t}-*.npz'))]) for x in y])
             Z[str(t)]=pulses(d) if t==260200526 else thin(d) if t==219205407 else d;print(t,len(Z[str(t)]))
         np.savez_compressed(H+'light.npz',**{k:v.round(7) for k,v in Z.items()})

@@ -24,6 +24,8 @@ def body(t,P,T,e,w,ci,Om,mt):
     A=np.array([cO*np.cos(u)-sO*np.sin(u)*ci,sO*np.cos(u)+cO*np.sin(u)*ci,-np.sin(u)*si]);B=np.array([-cO*np.sin(u)-sO*np.cos(u)*ci,-sO*np.sin(u)+cO*np.cos(u)*ci,-np.cos(u)*si]);return r*A,vr*A+vt*B
 M1={336750115:(1.15,.2),219205407:(.853,.02)}
 EC={34040424:.3,219205407:.02,317868165:.15}
+def SKY5695():
+    o=pd.read_csv(T2+'../pull/orbits.csv.gz');o=o[o.review_id=='R5695'].copy();o['t_periastron']=o.t_periastron_btjd-J0;return o
 class S:
     loose=False
     def __init__(s,tic,drop=(),swap=None):
@@ -32,11 +34,11 @@ class S:
         for w in range(s.nw):
             i=np.flatnonzero(s.id==w);x=s.t[i]-s.t[i].mean();A=np.c_[np.ones(len(i)),x/np.ptp(x)]/s.e[i][:,None];s.X.append((i,np.linalg.qr(A)[0]))
         s.R=[2.5,.6]
-        g=pd.read_csv(T2+'house-outer-orbits.csv');sk=pd.read_csv(T2+'house-sky-orbits.csv');el=pd.read_csv(T2+'../apsides/two-orbit-elements.csv').set_index('tic');q=pd.read_csv(T2+'eclipsers.csv').set_index('tic').loc[tic];s.q=q;w=pd.read_csv(T2+'weigh.csv').set_index('tic');nn=np.nan_to_num
+        g=pd.read_csv(T2+'house-outer-orbits.csv');sk=pd.concat([pd.read_csv(T2+'house-sky-orbits.csv'),SKY5695()]);el=pd.read_csv(T2+'../apsides/two-orbit-elements.csv').set_index('tic');q=pd.read_csv(T2+'eclipsers.csv').set_index('tic').loc[tic];s.q=q;w=pd.read_csv(T2+'weigh.csv').set_index('tic');nn=np.nan_to_num
         g=g[(g.tic==tic)&g.period2.notna()]
         if len(g): r=g.iloc[0];s.g=dict(w1=r.arg_periastron,sw1=r.arg_periastron_error,e1=r.eccentricity,se1=r.eccentricity_error,P2=r.period2,sP2=r.period2_error,Tp2=r.t_periastron2,sT2=r.t_periastron2_error,w2=r.arg_periastron2,sw2=r.arg_periastron2_error,e2=r.eccentricity2,se2=r.eccentricity2_error,K2=r.semi_amplitude_primary2,sK2=r.semi_amplitude_primary2_error)
         else:
-            if tic not in el.index: r=pd.Series(dict(arg_periastron=0.,arg_periastron_error=180.,eccentricity=EC.get(tic,.05),eccentricity_error=.3 if tic==34040424 else .06,period2=q.period2,t_periastron2=0.,arg_periastron2=0.,eccentricity2=q.eccentricity2,eccentricity2_error=.12));s.loose=True
+            if tic not in el.index: r=pd.Series(dict(arg_periastron=0.,arg_periastron_error=180.,eccentricity=EC.get(tic,.1),eccentricity_error=.3 if tic==34040424 else .06,period2=q.period2,t_periastron2=0.,arg_periastron2=0.,eccentricity2=q.eccentricity2,eccentricity2_error=.12));s.loose=True
             else: r=el.loc[tic]
             s.g=dict(w1=r.arg_periastron,sw1=r.arg_periastron_error,e1=r.eccentricity,se1=r.eccentricity_error)
             if r.period2==r.period2: s.g.update(P2=r.period2,sP2=max(q.period2_error,1e-3*r.period2),Tp2=r.t_periastron2,w2=r.arg_periastron2,e2=r.eccentricity2,se2=r.eccentricity2_error,K2=q.semi_amplitude_primary2,sK2=w.sK2.get(tic,.12*q.semi_amplitude_primary2));sw=np.degrees(min(max(s.g['sK2']/s.g['K2'],nn(r.eccentricity2_error,nan=.1))/max(r.eccentricity2,.05),1.5));s.g.update(sw2=sw,sT2=sw/360*r.period2)
@@ -49,6 +51,7 @@ class S:
         g=pd.read_csv(T2+'house-outer-orbits.csv');g=g[g.tic==tic]
         if swap is None and len(g):
             r=g.iloc[0];tc=J0+r.t_periastron-tperi_from_conj(0,r.period,r.eccentricity,np.radians(r.arg_periastron));c=np.median(s.t);u=((tc-s.T0+s.P*0)/s.P);u-=np.round((tc-c)/s.P)*0;d=(u+.25)%1-.25;swap=abs((u-s.ph+.5)%1-.5)<abs((u+.5)%1-.5);s.gu=(u%1)
+        if swap is None and tic==127662305: swap=True      # Gaia's omega with the second eclipse's phase; the other way fits worse by 300
         s.swap=bool(swap)
         if swap: s.T0+=s.ph*s.P;s.ph=1-s.ph;k=s.k==0;s.n=np.where(k,s.n-1,s.n);s.k=np.where(k,1.,0.)
     def unpack(s,x):
