@@ -415,6 +415,7 @@ In full: [`yield/README.md`](yield/README.md).
 In full: [`edge-on/README.md`](edge-on/README.md).
 
 - Eighty-nine more stars eclipse on the dates of Gaia's orbits, among them one of magnitude 6.7, and fifteen have orbits of over a year, up to 1,263 days: QLP's curves, which smooth long eclipses away and stop at sector 98, had shown nothing. *(solid)*
+- Eight of the new eclipsers known by a single eclipse eclipse again within Gaia's error, which fixes their periods, 15.6 to 279.5 days, a median 80 times more closely. *(solid)*
 - Two stars that seemed to hold a close pair inside Gaia's orbit are plain slow eclipsers with an eclipsing neighbour a few arcseconds off, and their slow clocks are now exact: 65.9533 and 27.33205 days. *(solid)*
 - The raw light bears out the periods in `eclipsers.csv` and mends three. *(solid)*
 - 1,116 stars outside the catalogue eclipse twice or more on the period Gaia DR4 gives them, 86 of them more than 100 days apart and one every 913.6 days. *(solid)*
