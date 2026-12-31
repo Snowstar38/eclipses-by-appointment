@@ -60,7 +60,8 @@ In full: [`triples/README.md`](triples/README.md).
 - Gaia's wide orbits foretell when hidden pairs eclipse years later: set on TESS's eclipses to the autumn of 2025, the clocks of 30 triples put those of 2026 a middle 1.3 minutes from where they fell, where a steady clock is 6.3 minutes off. *(part solid)*
 - Eclipse clocks and Gaia's velocities together weigh the stars of 22 hidden-pair triples with no model of any star: the lone star's path comes from its velocities, the pair's from light's travel time, and Kepler's law does the rest. *(part solid)*
 - Hidden pairs' triples rarely have a fourth star close by: once Gaia's wide orbit is taken out, the clocks of 94 pairs keep time to their errors, and two at most still bend. *(solid)*
-- Twenty-one hidden pairs whose clocks had stopped in 2021 for want of light follow Gaia's wide orbits through 2026, and their paths are the size that ordinary stars ask for. *(part solid)*
+- Twenty-one hidden pairs whose clocks had stopped in 2021 for want of light follow Gaia's wide orbits through 2026, and their paths are the size that ordinary stars ask for. *(solid)*
+- Infrared eclipses tell a bright third star from a dark one: of 53 hidden pairs whose light and wobble allow a dark companion of about a Sun, 33 eclipse too deeply at 3.4 microns for it. *(part solid)*
 - Four hidden pairs take twice their listed periods: two like stars eclipse each other in turn, and only the small difference between one eclipse and the next gives them away. *(solid)*
 - TIC 387238782 eclipsed for two and a half years, by up to half its light, and stopped in December 2019; it should not begin again before about 2040. *(solid)*
 - TIC 153592466's hidden pair eclipses for some nine months in ten years, and TESS happened to look in one of them. *(solid)*
