@@ -517,6 +517,7 @@ In full: [`timing/README.md`](timing/README.md).
 
 In full: [`heartbeats/README.md`](heartbeats/README.md).
 
+- R1058, a hot blue star, ripples 2, 3, 4, 5 and 6 times in every turn of its 3.578-day orbit, and the small companion that crosses it once a turn hides more of it every year, 0.9% in 2019 and 1.9% in 2024, without ever being early or late. *(solid)*
 - 172 red giants swell and dim once an orbit as their partners pass closest, on orbits of 72 to 1,153 d, when and in the shape that Gaia DR4's velocities say: sixty of the orbits are longer than 500 d, and some giants change by a quarter. *(solid)*
 - The catalogue's eccentric pairs brighten and dim through periastron as Gaia's orbits say they should: over 130 of them the tide is 0.84 ± 0.05 of the equilibrium size, the same as in near-circular pairs (0.78 ± 0.03). *(solid)*
 - Five more giants beat once an orbit on long eccentric orbits. *(solid)*
