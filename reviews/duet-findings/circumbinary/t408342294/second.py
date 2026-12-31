@@ -1,4 +1,4 @@
-"""The larger body, seen once (BTJD 2928.253): which periods its length, its single dip and the empty hours allow -> second.csv, second-output.txt.   python3 second.py"""
+"""The larger body from its dip of BTJD 2928.253 alone (J. A. Orosz's talk of January 2025 has two crossings and prefers 448.9 d; outer.py shows the other): which periods its length, its single dip and the empty hours allow -> second.csv, second-output.txt.   python3 second.py"""
 from photo import *
 FL2=np.load(fn)
 def tab():

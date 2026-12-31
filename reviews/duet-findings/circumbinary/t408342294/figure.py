@@ -17,4 +17,5 @@ for j,(s,c,d,note,k) in enumerate(D_):
     for h in(-6,0,6): tx(X(c+h/24),500,f'{h:+d} h' if h else '0','#888','middle')
 for v in(0,-1,-2,-3,-4): tx(990,Y(v)+4,f'{v}'.replace('-','−'),'#888','end')
 tx(20,535,'Black: one planet of 6.5 Earth radii on a 64.5-day orbit round both stars, under gravity (first three); a dark disc of 7.6 Earth radii (last).','#666')
+tx(20,552,'HD 29037. Both planets were shown first, as candidates, by J. A. Orosz in a talk of January 2025; this is an independent recovery.','#666')
 S_.append('</svg>');open(H+'t408342294.svg','w').write('\n'.join(S_))
