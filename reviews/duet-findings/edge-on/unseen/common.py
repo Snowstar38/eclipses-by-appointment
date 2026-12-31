@@ -9,7 +9,7 @@ def looks(tic,ra,dec):
     from tess_stars2px import tess_stars2px_function_entry as tp
     r=tp(np.array(tic),np.array(ra),np.array(dec));return np.array(r[0]),np.array(r[3])
 def qlp(q,name):
-    """{tic: {sector: (time, light)}} of QLP's half hours, kept in the cache"""
+    """{tic: {sector: (time, light)}} of QLP's half hours, kept in the cache; the times are QLP's own, minutes wrong in sectors 14, 15, 80 and 85: ../../triples/pull/clock_faults.py mends times read from them"""
     import fetch as Q
     if not os.path.exists(W+name):
         with ProcessPoolExecutor(4) as p:

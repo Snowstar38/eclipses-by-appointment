@@ -39,7 +39,7 @@ def times():
     with ProcessPoolExecutor(3) as p: D={t:v for t,w,v in p.map(W.star,[(int(r.tic),int(r.gaia_dr3),J.get(int(r.tic),[])) for r in d.itertuples()],chunksize=6)}
     d=d.set_index('tic');Q=[(int(t),{s:v[s] for s in sorted(v)[::max(1,-(-len(v)//12))]},d.loc[t]) for t,v in D.items() if len(v)>=2];print('light of',len(Q),flush=True)
     with ProcessPoolExecutor(3) as p: L=[x for x in p.map(U.timed,Q,chunksize=2) if x is not None]
-    x=pd.DataFrame(np.concatenate(L),columns='tic second sector cycle btjd err_d depth chi2'.split()).astype(dict(tic=int,second=int,sector=int));x.sort_values(['tic','second','btjd']).round(dict(cycle=4,btjd=5,err_d=6,depth=5,chi2=2)).to_csv(H+'times-fainter.csv.gz',index=False,compression=dict(method='gzip',mtime=0));print(len(x),x.tic.nunique())
+    x=pd.DataFrame(np.concatenate(L),columns='tic second sector cycle btjd err_d depth chi2'.split()).astype(dict(tic=int,second=int,sector=int));import clock_faults as CF;x=CF.mend(x);x.sort_values(['tic','second','btjd']).round(dict(cycle=4,btjd=5,err_d=6,depth=5,chi2=2)).to_csv(H+'times-fainter.csv.gz',index=False,compression=dict(method='gzip',mtime=0));print(len(x),x.tic.nunique())
 if __name__=='__main__':
     if sys.argv[1:]==['times']: times();sys.exit()
     T=pd.concat([pd.read_csv(f) for f in(H+'../pull/times.csv.gz',H+'times-fainter.csv.gz',H+'times-new.csv.gz') if os.path.exists(f)]);C='sector cycle btjd err_d depth chi2'.split();Z={t:U.prep(*(g[g.second==i][C].values for i in(0,1))) for t,g in T.groupby('tic')};d=F.hosts();d=d[d.solution_type!='SB1'].sort_values('significance',ascending=False);d=d[~d.index.duplicated()]

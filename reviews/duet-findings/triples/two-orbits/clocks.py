@@ -22,7 +22,7 @@ def _t(a):
 def step_times():
     import search as S;D=S.load();x=pairs();J=[(r,D[r['tic']]) for r in x.to_dict('records')];J.sort(key=lambda j:j[0]['P'])
     with Pool(4) as p: L=[y for y in p.imap_unordered(_t,J) if y is not None and len(y)]
-    d=pd.DataFrame(np.concatenate(L),columns='tic second sector cycle btjd err_d depth chi2'.split()).astype(dict(tic=int,second=int,sector=int));d.sort_values(['tic','second','btjd']).round(dict(cycle=4,btjd=5,err_d=6,depth=5,chi2=2)).to_csv(H+'times.csv.gz',index=False);print(len(x),d.tic.nunique(),len(d))
+    d=pd.DataFrame(np.concatenate(L),columns='tic second sector cycle btjd err_d depth chi2'.split()).astype(dict(tic=int,second=int,sector=int));import clock_faults as CF;d=CF.mend(d);d.sort_values(['tic','second','btjd']).round(dict(cycle=4,btjd=5,err_d=6,depth=5,chi2=2)).to_csv(H+'times.csv.gz',index=False);print(len(x),d.tic.nunique(),len(d))
 def orbit(t,P,Tp,e,w,K):
     M,E,v=Q.kep(t,P,Tp,e);return K*P*np.sqrt(1-e*e)/2/np.pi/299792.458*(1-e*np.cos(E))*np.sin(v+w)       # days, + late
 def data(g):

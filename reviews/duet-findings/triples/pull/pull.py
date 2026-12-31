@@ -54,7 +54,7 @@ def step_times():
     with Pool(4) as p: L=[x for x in p.imap_unordered(timed,J,chunksize=2) if x is not None]
     save(np.concatenate(L))
 def save(x):
-    d=pd.DataFrame(x,columns='tic second sector cycle btjd err_d depth chi2'.split()).astype(dict(tic=int,second=int,sector=int));d.sort_values(['tic','second','btjd']).round(dict(cycle=4,btjd=5,err_d=6,depth=5,chi2=2)).to_csv(H+'times.csv.gz',index=False)
+    d=pd.DataFrame(x,columns='tic second sector cycle btjd err_d depth chi2'.split()).astype(dict(tic=int,second=int,sector=int));import clock_faults as CF;d=CF.mend(d);d.sort_values(['tic','second','btjd']).round(dict(cycle=4,btjd=5,err_d=6,depth=5,chi2=2)).to_csv(H+'times.csv.gz',index=False)
 def clocks():
     d=pd.read_csv(H+'times.csv.gz');return {t:prep(*(g[g.second==i][['sector','cycle','btjd','err_d','depth','chi2']].values for i in(0,1))) for t,g in d.groupby('tic')}
 def kep(t,P,Tp,e):

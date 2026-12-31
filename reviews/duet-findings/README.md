@@ -58,7 +58,8 @@ In full: [`triples/README.md`](triples/README.md).
 - R9353's eclipses keep no steady clock because a brighter star pulls its pair about every 141 days, and one three-star model puts 30 of them, over eight years, within three minutes. *(part solid)*
 - A body of 1.2 Suns that gives almost no light circles the eclipsing pair R5558, and one of 0.7 Suns circles R9004: their eclipse clocks and Gaia's wobble weigh both. *(part solid)*
 - Gaia's wide orbits foretell when hidden pairs eclipse years later: set on TESS's eclipses to the autumn of 2025, the clocks of 30 triples put those of 2026 a middle 1.3 minutes from where they fell, where a steady clock is 6.3 minutes off. *(part solid)*
-- Eclipse clocks and Gaia's velocities together weigh the stars of 21 hidden-pair triples with no model of any star: the lone star's path comes from its velocities, the pair's from light's travel time, and Kepler's law does the rest. *(part solid)*
+- Eclipse clocks and Gaia's velocities together weigh the stars of 22 hidden-pair triples with no model of any star: the lone star's path comes from its velocities, the pair's from light's travel time, and Kepler's law does the rest. *(part solid)*
+- Hidden pairs' triples rarely have a fourth star close by: once Gaia's wide orbit is taken out, the clocks of 94 pairs keep time to their errors, and three at most still bend. *(solid)*
 - Four hidden pairs take twice their listed periods: two like stars eclipse each other in turn, and only the small difference between one eclipse and the next gives them away. *(solid)*
 - TIC 387238782 eclipsed for two and a half years, by up to half its light, and stopped in December 2019; it should not begin again before about 2040. *(solid)*
 - TIC 153592466's hidden pair eclipses for some nine months in ten years, and TESS happened to look in one of them. *(solid)*
@@ -448,6 +449,7 @@ In full: [`timing/README.md`](timing/README.md).
 - Among the December 19 additions, TIC 234527336 (R2347) moves its secondary against its primary fastest; the eccentric pairs as a group drift a little, and the circular ones keep their separation. *(solid)*
 - The long-orbit additions (R3504–R3858, P 20–545 d) keep time: with the QLP clocks corrected, one star in 72 with a timed second eclipse carries a visible third body, R3559. *(solid)*
 - The house's QLP eclipse times carry five clock faults: sectors 14–15, 80, the second half of 85 on cameras 2 and 4, 100–101, and 102 on; every other sector to 98 keeps the full-frame images' own frame times to a few seconds. *(solid)*
+- The clocks of the hidden pairs need QLP's faults taken out star by star: left in, they pass for fourth stars, and for stars a quarter or twice too heavy. *(solid)*
 - QLP's detrended light is out of order in the second half of sector 26, and in no other half sector to 98. *(solid)*
 - 82 of the 590 published ephemerides are built on the faulty s101+ times *(solid)*
 - R1820's tabled period is 22σ off its own eclipses, and two expanded-search ephemerides use faulty clock sectors. *(solid)*
@@ -714,7 +716,7 @@ In full: [`orientations/README.md`](orientations/README.md).
 In full: [`gaia-errors/README.md`](gaia-errors/README.md).
 
 - When the companion shines, Gaia's one-line velocities swing too little: by about 13% where it gives a third of the light, 7% at a quarter, and nothing measurable under a tenth. *(solid)*
-- Hidden pairs' eclipse clocks check Gaia DR4's wide orbits from outside, and the dates hold: of 148 clocks that swing, picked without asking Gaia, three in four put the orbit on Gaia's date, to a middle 2% of a turn. *(solid)*
+- Hidden pairs' eclipse clocks check Gaia DR4's wide orbits from outside, and the dates hold: of 142 clocks that swing, picked without asking Gaia, four in five put the orbit on Gaia's date, to a middle 2% of a turn. *(solid)*
 - About one Gaia DR3 period in twenty misses by 3σ. *(solid)*
 - Gaia's SB2 errors leave out their own poor fit; scaled by it, they are right. *(solid)*
 - Gaia's correlated conjunction errors run small. *(solid)*
