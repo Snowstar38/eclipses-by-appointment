@@ -265,7 +265,7 @@ In full: [`triples/README.md`](triples/README.md).
 - Timing the fourteen other Gaia-acceleration systems: R1081 curves gently and R1253 jumps between seasons.
 - R1286's eclipses are in a faint pair of red dwarfs swinging round an ordinary star a little lighter than the Sun on Gaia DR4's eccentric 3.3-year orbit; nothing in it needs to be dark.
 - R069 and R167 are hierarchical triples on outer orbits of years to decades: Gaia DR4 sees their pairs accelerate on the sky, the eclipse times give the line-of-sight part, and DR4's epoch velocities rule out the short light-travel orbits.
-- Eclipse durations confirm that most Gaia DR4 tertiaries orbit close to their pairs' plane, and show that R1602's eclipses are being tilted away far faster than its DR4 tertiary can do. *(part solid)*
+- Eclipse durations confirm that most Gaia DR4 tertiaries orbit close to their pairs' plane, and that R1602's shrink far faster than its DR4 tertiary could tilt them: its own orbit is turning. *(part solid)*
 - The tertiaries that line up best are those of pairs longer than 3 d and of compact triples; pairs under 3 d more often have tilted tertiaries. *(tentative)*
 - Measured the way Tokovinin (2026) measures eclipsing triples, the catalogue's DR4 tertiaries of pairs longer than a day are aligned with them 2.5 times as often as his. *(solid)*
 - No tertiary has been caught crossing its eclipsing pair in TESS, which fits the edge-on tertiaries sharing their pair's plane.
@@ -517,6 +517,9 @@ In full: [`timing/README.md`](timing/README.md).
 
 In full: [`heartbeats/README.md`](heartbeats/README.md).
 
+- Thirty eclipsing stars swell and dim once a turn as their companions swing close, and the shape of their light alone gives the stretch of the orbit: where Gaia has measured it too, the two agree to 0.03 in five of seven. *(solid)*
+- R1602's orbit is turning, once round in about 95 years, and that alone is why its eclipses shrink: its long side has swung from 118° to 138° between 2019 and 2024, and no hidden body need tilt it. *(solid)*
+- R1138's ring died: a wave of exactly 11 to its 5.457-day orbit, 1.4 ppt strong in 2019 and 1.1 in 2021, was down to 0.26 by 2023 and under 0.1 in 2026, while the tide that should drive it did not weaken. *(solid)*
 - R1058, a hot blue star, ripples 2, 3, 4, 5 and 6 times in every turn of its 3.578-day orbit, and the small companion that crosses it once a turn hides more of it every year, 0.9% in 2019 and 1.9% in 2024, without ever being early or late. *(solid)*
 - 172 red giants swell and dim once an orbit as their partners pass closest, on orbits of 72 to 1,153 d, when and in the shape that Gaia DR4's velocities say: sixty of the orbits are longer than 500 d, and some giants change by a quarter. *(solid)*
 - The catalogue's eccentric pairs brighten and dim through periastron as Gaia's orbits say they should: over 130 of them the tide is 0.84 ± 0.05 of the equilibrium size, the same as in near-circular pairs (0.78 ± 0.03). *(solid)*
