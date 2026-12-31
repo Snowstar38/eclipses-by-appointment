@@ -9,7 +9,10 @@ Z=ctypes.CDLL(ctypes.util.find_library('zstd') or 'libzstd.so.1');Z.ZSTD_decompr
 def unz(x,k):
     o=ctypes.create_string_buffer(k);b=x.tobytes();n=Z.ZSTD_decompress(o,ctypes.c_size_t(k),b,ctypes.c_size_t(len(b)));assert n==k,(n,k);return np.frombuffer(o.raw,np.uint8)
 A=[float(x) if '.' in x else int(x) for x in sys.argv[1:4]] if len(sys.argv)>3 else [68.8977,32.57979,171833639990891392];RA,DE,SID=A;OUT=sys.argv[4] if len(sys.argv)>4 else 'neighbours.csv';l12=SID>>35
-f=SP.File('https://stpubdata.s3.amazonaws.com/gaia/gaia_dr3/public/hats/gaia/dataset/Norder=3/Dir=0/Npix=%d.parquet'%(l12>>18));N=f.names();h=next(x for x in N if 'healpix' in x);lo,hi=l12<<34,(l12+1)<<34;O=[]
+for o_ in(3,4,5,6):      # crowded parts of the sky are cut finer
+    try: k_=l12>>(24-2*o_);f=SP.File('https://stpubdata.s3.amazonaws.com/gaia/gaia_dr3/public/hats/gaia/dataset/Norder=%d/Dir=%d/Npix=%d.parquet'%(o_,k_//10000*10000,k_));break
+    except FileNotFoundError: continue
+N=f.names();h=next(x for x in N if 'healpix' in x);lo,hi=l12<<34,(l12+1)<<34;O=[]
 def stat(g,name):
     c=next(c[3] for c in f.rg[g][1] if c[3][3][-1].decode()==name);s=c.get(12,{});a,b=s.get(6,s.get(2)),s.get(5,s.get(1));return c[4],struct.unpack('<q',a)[0],struct.unpack('<q',b)[0]
 u=lambda a,d:np.array([np.cos(np.radians(d))*np.cos(np.radians(a)),np.cos(np.radians(d))*np.sin(np.radians(a)),np.sin(np.radians(d))])

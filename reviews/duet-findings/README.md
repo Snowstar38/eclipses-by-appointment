@@ -40,8 +40,7 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 
 In full: [`triples/README.md`](triples/README.md).
 
-- TIC 178010808 is most likely a triply eclipsing triple: a pair that turns in 0.826 days, and on the date of Gaia's 68.9-day orbit a dip of 17 hours in two steps that is none of its eclipses. *(solid)*
-- TIC 452860649 shows a 4% dip of 12 hours on the date of Gaia's 65.9-day orbit, over the small eclipses of a 3.96-day pair, but not on three other laps that TESS watched. *(tentative)*
+- TIC 178010808 is a triply eclipsing triple, weighed: a nearly touching pair of 1.6 and 1.2 M☉ crosses the face of a swollen star of 1.5 M☉ and 3.1 R☉ every 68.98 days, and the pair's own eclipses run early and late as it goes round. *(part solid)*
 - R5081 is triply eclipsing: a pair of like dwarfs goes behind a brighter star every 191.08 days, and both stars can be seen to vanish and come back one after the other. *(solid)*
 - R7296 is two eclipsing pairs in one point of light, of 14.07 and 46.383 days. *(solid)*
 - R2958 is three Sun-like stars, and the third, with a third of the light, explains four things at once: eclipses too shallow, a clock that swings by 15 minutes, a sky orbit in Gaia far too small, and velocities a quarter too low. *(solid)*
@@ -293,6 +292,7 @@ In full: [`masses/README.md`](masses/README.md).
 
 - 34 accepted systems get dynamical masses. *(solid)*
 - Twenty-two eclipsing pairs get both masses to 1–5% and their summed radii to 0.5–3.5% from Gaia's velocities and TESS's eclipses, one age fits both stars in every pair that the tracks cover, and the distances they give agree with Gaia's parallaxes to 1%; R143 is a pair of near-twins of the Sun, 0.95 and 0.97 M☉, each measured to 1% in radius.
+- TIC 317690273, an eighth-magnitude pair 165 parsecs away, catches a star just after it has begun to swell: its two stars weigh 1.24 and 1.19 M☉, and the heavier is already 1.6 times as wide and a thousand degrees cooler. *(solid)*
 - The locked Sun-like stars of the catalogue have brighter edges than a quiet star should, and the faster they turn the brighter: what magnetic fields are predicted to do, and what planet hosts of the same temperature do not show. *(solid)*
 - The catalogue's eclipses are mirror images: beyond their errors the two halves differ by less than 0.3% of the depth. R1314's primary is the one steady exception, tilted by 6% in every sector for five years, as an eclipse of a fast-spinning star that leans across its orbit would be. *(part solid)*
 - A192 is a giant and a vibrating star, and it is the hidden one that vibrates: its beats swing opposite to the giant, and they fade by almost half when the giant covers it for 30 hours. *(solid)*
@@ -415,6 +415,7 @@ In full: [`yield/README.md`](yield/README.md).
 In full: [`edge-on/README.md`](edge-on/README.md).
 
 - Eighty-nine more stars eclipse on the dates of Gaia's orbits, among them one of magnitude 6.7, and fifteen have orbits of over a year, up to 1,263 days: QLP's curves, which smooth long eclipses away and stop at sector 98, had shown nothing. *(solid)*
+- Two stars that seemed to hold a close pair inside Gaia's orbit are plain slow eclipsers with an eclipsing neighbour a few arcseconds off, and their slow clocks are now exact: 65.9533 and 27.33205 days. *(solid)*
 - The raw light bears out the periods in `eclipsers.csv` and mends three. *(solid)*
 - 1,116 stars outside the catalogue eclipse twice or more on the period Gaia DR4 gives them, 86 of them more than 100 days apart and one every 913.6 days. *(solid)*
 - Seventy-five of the stars known by a single eclipse, or one of each kind, eclipse again on the dates Gaia gives, which fixes their periods: 17 to 319 days, 24 of them over 100. *(solid)*
@@ -739,6 +740,7 @@ In full: [`orientations/README.md`](orientations/README.md).
 In full: [`gaia-errors/README.md`](gaia-errors/README.md).
 
 - When the companion shines, Gaia's one-line velocities swing too little: by about 13% where it gives a third of the light, 7% at a quarter, and nothing measurable under a tenth. *(solid)*
+- The velocities that Gaia DR4 leaves out of its orbits mostly belong to them: 34 of 36 lie within 3σ of the orbit drawn from the rest, and in R5081 the one that does not is the true close pass. *(solid)*
 - Hidden pairs' eclipse clocks check Gaia DR4's wide orbits from outside, and the dates hold: of 142 clocks that swing, picked without asking Gaia, four in five put the orbit on Gaia's date, to a middle 2% of a turn. *(solid)*
 - About one Gaia DR3 period in twenty misses by 3σ. *(solid)*
 - Gaia's SB2 errors leave out their own poor fit; scaled by it, they are right. *(solid)*
