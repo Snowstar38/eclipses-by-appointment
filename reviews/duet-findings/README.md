@@ -73,6 +73,7 @@ In full: [`triples/README.md`](triples/README.md).
 - Vibrating stars tell their own orbits: in R8617, R5705, R10047 and R5543 the star's beats come up to 20 minutes late and early in step with Gaia's wide orbit, and weigh the hidden eclipsing pair it circles. *(part solid)*
 - R5792's eclipses go down a staircase, one step each time its third star swings close: the last step was in spring 2022, the next, between late 2027 and mid 2028, puts out its second eclipse, and the same orbit leaves the Harvard plates of 1885–1954 empty, as they are. *(solid)*
 - R5731's eclipses began in the 1970s, were total or nearly so around 2010 and are gone by about 2040: a half-solar-mass third star turns the pair, on the orbit Gaia measured.
+- Five bright pairs with two Gaia orbits are tipping into, out of or along eclipse, and three stars under gravity give all their light: TIC 336750115 began to eclipse in 2021, TIC 34040424 stops at the end of 2028, TOI-946 fades out about 2037. *(solid)*
 - Seventeen hidden pairs are caught tipping into or out of eclipse, each explained by three stars under gravity: R5628 and R5441 are at their last eclipses now, R9684 loses its own within two years, and R5653, R9416 and R5510 are still growing.
 - The lone dips of the 2,752 hidden pairs R7661 on: four triply eclipsing triples, the rest scattered light, spots, neighbours and pairs' own second eclipses. *(solid)*
 - R10160 holds a second eclipsing pair, and its first one's stretched orbit swings right round in 33 years. *(solid)*
