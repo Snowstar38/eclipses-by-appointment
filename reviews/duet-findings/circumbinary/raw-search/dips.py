@@ -5,11 +5,11 @@ import os;os.environ['OMP_NUM_THREADS']='1'
 import sys,glob,warnings,numpy as np,pandas as pd
 from multiprocessing import Pool
 warnings.filterwarnings('ignore')
-H=os.path.dirname(os.path.abspath(__file__))+'/';R=H+'../../';C=os.path.expanduser('~/.cache/duet-newlight/')
+H=os.path.dirname(os.path.abspath(__file__))+'/';R=H+'../../';C=os.path.expanduser(os.environ.get('LIGHT','~/.cache/duet-newlight/'))
 sys.path[:0]=[R+'triples/tipping',R+'ffi-pixels',R+'novelty'];import cut as lk
-q=pd.read_csv(os.path.expanduser('~/.cache/duet-changers/rows.csv'),low_memory=False).drop_duplicates('row_id').set_index('row_id')
+q=pd.read_csv(os.path.expanduser(os.environ.get('ROWS','~/.cache/duet-changers/rows.csv')),low_memory=False).drop_duplicates('row_id').set_index('row_id')
 LC,OUT=os.environ.get('LC','lc'),os.environ.get('OUT','dips.csv')
-W=(3,5,8,12,20)
+W=tuple(int(x) for x in os.environ.get('BOXES','3,5,8,12,20').split(','))
 yy,xx=np.mgrid[:7,:7]
 def light(f,xy):
     r=np.hypot(xx-xy[0],yy-xy[1]);m=np.median(f,2);far=(r>2.7)&(m<=np.percentile(m[r>2.7],35));bg=np.median(f[far],0);g=f-bg;return g[r<=1.6].sum(0),g[r<=2.6].sum(0),bg,g

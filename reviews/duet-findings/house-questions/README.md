@@ -2,6 +2,9 @@
 
 Entries in full; the list of all findings is in [`../README.md`](../README.md). File paths are from `reviews/duet-findings/`.
 
+- TIC 408342294 (Gaia DR4 171833639990891392, G 8.33, 68.8977 +32.5798; Circumbinary, `circumbinary/t408342294/`), with a planet round both stars: DR4's epoch velocities (the pair's K₁, so the true scale), any second orbit or acceleration, and the per-transit photometry; SIMBAD, ExoFOP and the planet archives for any earlier claim; TESS's schedule for it from sector 112 on; any precise light of 2027 January 23, 02–12 h UTC.
+- The new eclipsers (Edge-on, `circumbinary/edge-on-stars/new-eclipsers.csv`, 107 stars): the screen that `edge-on/screen.csv` holds (VSX, ASAS-SN, Gaia's variables, Kostov et al.); ZTF or ASAS-SN light on the dates of the twenty deepest; and for TIC 317690273 (G 8.3, 161.106 or 80.553 d) DR4's epoch velocities.
+- TIC 178010808 and 452860649 (Triples): every DR4 row, and ASAS-SN or ZTF light on the laps of 68.930 and 65.878 d.
 - R611 (TIC 176048490, Gaia DR3 5713288814241556864, G 12.5; Circumbinary, `circumbinary/r611/`), whose one dip of 2026 December 14 a Jupiter-sized planet round both stars would make: DR4's epoch velocities and any second orbit or acceleration; SIMBAD and VSX; the TESS sectors to come that hold it; any survey's light with 1% dips of about five hours away from the pair's own eclipses, times in `circumbinary/r611/passage-output.txt`.
 - R5081 (TIC 616596998, G 11.6; Triples, `triples/r5081/`): DR4's epoch velocities, to be fitted together with the passages at BTJD 1389.72 and 4255.92, because the crossing's speed and Gaia's e and K₁ do not agree; ASAS-SN's light on the dates of the 191.080-d clock; SIMBAD and VSX, whether it is known to be triply eclipsing.
 - R7296 (TIC 65008848, G 10.6; Triples, `triples/two-pairs/r7296.py`): every DR4 row, to say whether the 14.07-d and 46.38-d pairs circle each other; SIMBAD and VSX.

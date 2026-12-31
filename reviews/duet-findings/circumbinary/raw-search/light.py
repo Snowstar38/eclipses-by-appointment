@@ -1,11 +1,12 @@
 """Light of every catalogue star in TESS's sectors 1-111, from the full-frame cubes, kept as 7x7 pixels in 30-min steps.
 Run ../../triples/changers/rows.py first (the clocks).
 python3 light.py plan new|old      which star, sector and cube: new = sectors 99-111 (lc, 8,384 star-sectors), old = 1-98 (lc1, 62,240)
-python3 light.py run new|old       fetches them into ~/.cache/duet-newlight (network; 4 min and 25 min; 17 GB of disk; cubes already done are skipped)"""
+python3 light.py run new|old       fetches them into ~/.cache/duet-newlight (network; 4 min and 25 min; 17 GB of disk; cubes already done are skipped)
+$ROWS and $LIGHT name another list of stars (same columns) and another cache; see ../edge-on-stars/."""
 import os;os.environ['OMP_NUM_THREADS']='1'
 import sys,json,time,numpy as np,pandas as pd,collections
 H=os.path.dirname(os.path.abspath(__file__))+'/';R=H+'../../'
-C=os.path.expanduser('~/.cache/duet-newlight/');os.makedirs(C+'lc',exist_ok=True)
+C=os.path.expanduser(os.environ.get('LIGHT','~/.cache/duet-newlight/'));os.makedirs(C+'lc',exist_ok=True)
 os.makedirs(C+'lc1',exist_ok=True)
 sys.path[:0]=[R+'ffi-pixels',R+'novelty']
 import ffi_wcs as FW,tess_cube as TC
@@ -40,7 +41,7 @@ def cube(a):
 if __name__=='__main__':
     PL='plan.json' if sys.argv[2]=='new' else 'plan1.json'
     if sys.argv[1]=='plan':
-        q=pd.read_csv(os.path.expanduser('~/.cache/duet-changers/rows.csv'),low_memory=False);q=q[q.T0.notna()&q.Puse.notna()&(q.tess_mag.fillna(q.gaia_g_mag-.5)<14.6)]
+        q=pd.read_csv(os.path.expanduser(os.environ.get('ROWS','~/.cache/duet-changers/rows.csv')),low_memory=False);q=q[q.T0.notna()&q.Puse.notna()&(q.tess_mag.fillna(q.gaia_g_mag-.5)<14.6)]
         with ProcessPoolExecutor(4,initializer=init) as p: J=[x for v in p.map(place,q[['row_id','ra_deg','dec_deg']].itertuples(index=False,name=None),chunksize=100) for x in v]
         json.dump(J,open(C+PL,'w'));print(len(q),len(J),len({j[0] for j in J}));print(collections.Counter(j[3] for j in J));sys.exit()
     G=collections.defaultdict(list)
