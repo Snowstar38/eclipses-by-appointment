@@ -1,0 +1,5 @@
+"""The wide orbits' true tilt, from Gaia's sky orbits (house-sky-orbits.csv), in pairs that eclipse and in like pairs that do not.   python3 sky_planes.py -> sky-planes-output.txt"""
+import os,numpy as np,pandas as pd
+H=os.path.dirname(os.path.abspath(__file__))+'/';s=pd.read_csv(H+'house-sky-orbits.csv').sort_values('period_error').drop_duplicates('tic').set_index('tic');e=pd.read_csv(H+'eclipsers.csv').set_index('tic');c=abs(np.cos(np.radians(s.inclination)));k=s.index.isin(e.index);a,b=c[k].values,c[~k].values;g=np.random.default_rng(0)
+L=[f'{n}: {len(v)} pairs, degrees from edge-on '+' '.join(f'{x:.0f}' for x in np.sort(np.degrees(np.arcsin(v))))+f'; mean |cos i| {v.mean():.2f} +- {.2887/len(v)**.5:.2f} (0.50 at random)' for n,v in(('eclipse',a),('do not',b))]
+p=np.mean([(lambda q:q[:len(a)].mean()-q[len(a):].mean())(g.permutation(np.r_[a,b]))<=a.mean()-b.mean() for _ in range(20000)]);L+=[f'eclipsing against random: chance {np.mean(g.random((200000,len(a))).mean(1)<=a.mean()):.4f}; eclipsing against the others: chance {p:.4f}'];print('\n'.join(L));open(H+'sky-planes-output.txt','w').write('\n'.join(L)+'\n')
