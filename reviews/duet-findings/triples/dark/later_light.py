@@ -1,5 +1,5 @@
-"""The hidden pairs far from the ecliptic whose clocks stop in 2021 or before for want of light, timed again on every full-frame cube to sector 111 and set against Gaia's wide orbits.
-later_light.py read    cut the cubes (25 min, 8 readers, network) into ~/.cache/duet-later/
+"""The hidden pairs whose clocks stop in 2021 or before for want of light, timed again on every full-frame cube to sector 111 and set against Gaia's wide orbits.
+later_light.py read    cut the cubes (30 min, 8 readers, network) into ~/.cache/duet-later/
 later_light.py times   each half sector timed on the star's own folded light: later-times.csv (minutes late on btjd0 + period n; one clock throughout, no QLP and no TGLC in it)
 later_light.py fit     straight clock, a round orbit of any period, Gaia's orbit within its errors, and the same on wrong dates: later-fits.csv, later-output.txt
 later_light.py weigh   the path each clock shows against the path that the star's light and Gaia's wobble ask of an ordinary triple, and of one with a dark third body: later-paths.csv, later-paths-output.txt"""
@@ -13,7 +13,7 @@ def light_times():
 def stars():
     t=light_times();h=pd.concat([pd.read_csv(H+'../pull/orbits.csv.gz'),pd.read_csv(H+'../pull/orbits-fainter.csv.gz')]);o=pd.read_csv(H+'odds.csv')[['review_id','ra_deg','dec_deg']].merge(pd.read_csv(H+'clock.csv')[['review_id','depth_ppt']],on='review_id',how='left')
     g=t.groupby('tic');h['last']=h.tic.map(g.sector.max());h['err']=h.tic.map(g.err_d.median()*1440);h=h.merge(o,on='review_id');a,d=np.radians(h.ra_deg),np.radians(h.dec_deg);h['beta']=np.degrees(np.arcsin(np.sin(d)*np.cos(.4091)-np.cos(d)*np.sin(.4091)*np.sin(a)))
-    h['reach']=h.semi_major_axis/h.parallax*16.6/h.err*np.sqrt(26/h.period_days);return h[(h['last']<=60)&h.period.between(200,2600)&(abs(h.beta)>45)&(h.depth_ppt>20)].sort_values('reach',ascending=False).drop_duplicates('tic')
+    h['reach']=h.semi_major_axis/h.parallax*16.6/h.err*np.sqrt(26/h.period_days);return h[(h['last']<=60)&h.period.between(200,2600)&(h.depth_ppt>20)].sort_values('reach',ascending=False).drop_duplicates('tic')
 def _cut(j):
     tic,ra,de,s=j;fn=f'{C}{tic}-{s}.npz'
     if os.path.exists(fn): return 0
@@ -26,7 +26,7 @@ def _cut(j):
     return r
 def read():
     global CL
-    f=H+'../../timing/cube_retime.py';sys.argv=['x'];g={'__file__':f};exec(open(f).read().split('rows = []')[0],g);CL,FW=g['cube_lc'],g['FW'];os.makedirs(C,exist_ok=True);q=stars();J=[(int(r.tic),r.ra_deg,r.dec_deg,s) for r in q.itertuples() for s in (SOUTH if r.beta<0 else NORTH) if FW.locate(s,r.ra_deg,r.dec_deg)];print(len(q),'stars',len(J),'cutouts',flush=True)
+    f=H+'../../timing/cube_retime.py';sys.argv=['x'];g={'__file__':f};exec(open(f).read().split('rows = []')[0],g);CL,FW=g['cube_lc'],g['FW'];os.makedirs(C,exist_ok=True);q=stars();J=[(int(r.tic),r.ra_deg,r.dec_deg,s) for r in q.itertuples() for s in (SOUTH if r.beta<-45 else NORTH if r.beta>45 else range(1,112)) if FW.locate(s,r.ra_deg,r.dec_deg)];print(len(q),'stars',len(J),'cutouts',flush=True)
     with ProcessPoolExecutor(8) as p: print(pd.Series([str(x) for x in p.map(_cut,J)]).value_counts().to_dict())
 def ephem(t):
     """period and a main eclipse from the times at hand"""
