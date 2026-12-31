@@ -1,6 +1,6 @@
 """Folded eclipses by sector for fit3.py -> light-ROW.json in the cache; light.json.gz holds them all.   python3 prep.py ROW[:phase of the second eclipse][:length, h] ...   (needs history.py fetch)"""
 import sys,os,json,numpy as np,history as ev,depth as D
-from depth import H,C
+from depth import H,C as CACHE
 def one(a):
     p=a.split(':');row=p[0];ph2=float(p[1]) if len(p)>1 and p[1] else None;P,T0=D.q.Puse[row],D.q['T0'][row];T=float(p[2]) if len(p)>2 else D.q['T14'][row];T=T if T==T else 2.4*P**.33;h=T/48;L=ev.sect(row);F=np.median([np.median(f) for _,t,f,_ in L]);W=[]
     # refine P,T0 from the main eclipses' folded middles
@@ -32,6 +32,6 @@ def one(a):
                 W.append(dict(s=int(s),k=k,t=(mid+bx).tolist(),y=by.tolist(),e=be.tolist(),tc=mid+u0,etc=float(min(max(et,.002),1.)),dep=float(max(dep,0)),edep=float(ed),n=len(Z)))
                 if k==0 and dep>5*ed: X.append((round((mid-T0)/P),mid+u0,et))
         if it<2 and len(X)>1 and np.ptp([v[0] for v in X])>20: X=np.array(X);c=np.polyfit(X[:,0],X[:,1],1,w=1/np.hypot(X[:,2],.003));P,T0=c[0],c[1]
-    Z_=dict(P=P,T0=T0,ph=ph2 if ph2 is not None else .5,ex=float(10/1440),win=W);json.dump(Z_,open(f'{C}light-{row}.json','w'));print(row,f'P {P:.6f} T0 {T0:.4f}',len(W),'windows',sum(len(w["t"]) for w in W),'points')
+    Z_=dict(P=P,T0=T0,ph=ph2 if ph2 is not None else .5,ex=float(10/1440),win=W);json.dump(Z_,open(f'{CACHE}light-{row}.json','w'));print(row,f'P {P:.6f} T0 {T0:.4f}',len(W),'windows',sum(len(w["t"]) for w in W),'points')
     for w in W: print('   s%d k%d n%d %6.1f +- %.1f ppt  o-c %+6.1f +- %.1f min'%(w['s'],w['k'],w['n'],1e3*w['dep'],1e3*w['edep'],1440*((w['tc']-T0-(0 if w['k']==0 else ph2)*P+P/2)%P-P/2),1440*w['etc']))
 for a in sys.argv[1:]: one(a)
