@@ -71,13 +71,13 @@ In full: [`triples/README.md`](triples/README.md).
 - R7310's eclipses ran from 2014 to 2024 and come back in about 2044: the same three-star model, now with Gaia's own wide orbit in it. *(solid)*
 - R5754's big star vibrates, and with the vibrations taken out its three stars make sense: a season of eclipses from about 2018 to 2042, now nearly at its deepest. *(solid)*
 - Vibrating stars tell their own orbits: in R8617, R5705, R10047 and R5543 the star's beats come up to 20 minutes late and early in step with Gaia's wide orbit, and weigh the hidden eclipsing pair it circles. *(part solid)*
-- R5792's eclipses go down a staircase, one step each time its third star swings close: the last step was in spring 2022, the next, between late 2027 and mid 2028, puts out its second eclipse, and the same orbit leaves the Harvard plates of 1885–1954 empty, as they are. *(solid)*
-- R5731's eclipses began in the 1970s, were total or nearly so around 2010 and are gone by about 2040: a half-solar-mass third star turns the pair, on the orbit Gaia measured.
+- R5792's eclipses go down a staircase, one step each time its third star swings close: the last step was in spring 2022, the next, around the first months of 2028, puts out its second eclipse, and the same orbit gives the dips of 2001–2026 in two other surveys their depths and leaves the Harvard plates of 1885–1954 empty, as they are. *(solid)*
+- R5731's eclipses began in the 1970s, were total or nearly so around 2010 and are gone by about 2040: a half-solar-mass third star turns the pair, on the orbit Gaia measured. *(solid)*
 - One look at every eclipse in the catalogue finds 112 stars whose eclipses have grown or faded by a quarter or more since 2018, 70 of them with no such note before, and the rate follows the clock of a third star's pull: one pair in ten where P₃²/P₁ is under 300 years, one in 42 from there to 1,000 years, one in 200 beyond, one in 370 where Gaia sees the pair's own orbit and no other. *(solid)*
 - Forty-six of the changing pairs are solved as three stars, with the dates their eclipses begin and end: R9465, R9644 and R9251 have stopped, R9669 has lost one of its two, R5569, R5581, R10639, R5537, R9615 and R5420 lose theirs by about 2028, and R6022, R6027, R9148 and fourteen others are still growing. *(solid)*
 - Six pairs change fast though Gaia sees only a curved path and no orbit: R9512 went from 4% to nothing between 2019 and 2021, R9318 from 2% to nothing by 2022, R9494 from 3% and R10531 from 1.5% to about 0.3%, while R8728 and R9129 grow. *(solid)*
 - R1565 (TIC 417701432, G 15.5, 9.366 d) has a third star that comes round in about 445 days, found from its eclipses alone: Gaia gives it no orbit. *(solid)*
-- Six bright pairs with two Gaia orbits are tipping into, out of or along eclipse, and three stars under gravity give all their light: TIC 336750115 began to eclipse in 2021, TIC 34040424 stops at the end of 2028, R5695 by about 2032 and TOI-946 about 2037. *(solid)*
+- Eight bright pairs with two Gaia orbits are tipping into, out of or along eclipse, and three stars under gravity give all their light: TOI-1366 began to eclipse about 2012 and TIC 336750115 in 2021, TIC 317868165 is stopping now, TIC 34040424 stops at the end of 2028, R5695 by about 2032 and TOI-946 about 2037. *(solid)*
 - Seventeen hidden pairs are caught tipping into or out of eclipse, each explained by three stars under gravity: R5628 and R5441 are at their last eclipses now, R9684 loses its own within two years, and R5653, R9416 and R5510 are still growing.
 - The lone dips of the 2,752 hidden pairs R7661 on: four triply eclipsing triples, the rest scattered light, spots, neighbours and pairs' own second eclipses. *(solid)*
 - R10160 holds a second eclipsing pair, and its first one's stretched orbit swings right round in 33 years. *(solid)*
@@ -111,6 +111,7 @@ In full: [`triples/README.md`](triples/README.md).
 - Gaia's wide orbits, with the third star's weight, explain three more orbits that turn backwards eclipse by eclipse, and 2026 tells how two of them lean. *(part solid)*
 - Eclipse times seldom tell which way round a third star goes: five of 29 tight triples decide. *(solid)*
 - R5807's eclipses are a visit of some nineteen years, about 2014 to 2033, and a leaning third star is stretching and slackening its pair's orbit every 250 years. *(solid)*
+- Gaia's velocities of 37 hidden pairs put the pairs' eclipses where TESS sees them, so the velocities, the eclipses and the wide orbit belong to one system; four pairs of 1.6 to 7.7 days are not as stretched as Gaia says. *(solid)*
 - Stretched pairs ride leaning orbits. *(solid)*
 - R5343 has one eclipse a turn, and its "second eclipse" is a starspot wave. *(solid)*
 - The tilt of Gaia's orbit, which no review looked at, vouches for the confirmed hidden pairs: some nine in ten of them sit on their star, and about half of the probable ones do. *(solid)*

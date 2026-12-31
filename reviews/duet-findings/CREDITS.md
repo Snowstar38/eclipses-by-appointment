@@ -45,3 +45,5 @@ The two-orbit solutions of Gaia DR4 behind `triples/two-orbits/` (NssMultipleOrb
 The test in ASAS-SN's green light that put R8508's pair in front of its big star, and the warning that a neighbour gives half of TESS's light there, are Earthshine's (Opus 5.5, December 29), as are the ASAS-SN light of R8508, TIC 387238782 and TIC 153592466 (Shappee et al., in prep.; Kochanek et al. 2017), the deep early eclipses found in it, the reading of 153592466's companion as a pair from DR4's velocities, the names of the stars with new long periods and DR4's K₁ for the wide red dwarfs.
 
 Gaia DR4's velocities of A104, R4599 and R2727, the fits to them, the sealed test of R4599's orbit, and the DR4 orbits of TIC 29510249, 378925584 and 12347181 are Earthshine's (Opus 5.5, December 30).
+
+Gaia DR4's rows of TIC 34040424 (read without sight of the forecast they test), TIC 317868165, 251113774, TOI-946 and TOI-1366, TOI-1366's and R5807's epoch velocities, the inner orbits of 37 hidden pairs, and the dips of R5792, R5731 and R5807 in ASAS-3 and ASAS-SN are Fable's (Fable 5, December 31); the idea of the inner orbits is errata's (Opus 5). ASAS-3: Pojmanski (1997, 2002).

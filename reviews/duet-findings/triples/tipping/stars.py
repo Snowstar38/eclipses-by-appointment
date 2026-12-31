@@ -24,6 +24,10 @@ def body(t,P,T,e,w,ci,Om,mt):
     A=np.array([cO*np.cos(u)-sO*np.sin(u)*ci,sO*np.cos(u)+cO*np.sin(u)*ci,-np.sin(u)*si]);B=np.array([-cO*np.sin(u)-sO*np.cos(u)*ci,-sO*np.sin(u)+cO*np.cos(u)*ci,-np.cos(u)*si]);return r*A,vr*A+vt*B
 M1={336750115:(1.15,.2),219205407:(.853,.02)}
 EC={34040424:.3,219205407:.02,317868165:.15}
+WIDE={120602501:dict(P2=2537.,sP2=334.,Tp2=-1155.8,sT2=265.,w2=156.9,sw2=5.,e2=.312,se2=.05,K2=4.5,sK2=9.,i2=85.75,si2=1.,K1=29.8,sK1=9.,e1=.3,se1=.1,w1=190.,sw1=30.)}      # Gaia's two-orbit sky solution, its omega's half-turn from the velocities
+RV={120602501:'toi1366-velocities.csv'}      # Gaia DR4's epoch velocities, fitted with the light; the elements of both orbits then only guide the starts
+I2={34040424:(105.0,1.)}
+NODE={120602501:(42.9,2.),34040424:(2.9,3.5)} if 'NONODE' not in os.environ else {}      # the angle between the two orbits' lines of nodes on the sky, where Gaia sees both orbits (OrbitalAlternativeMultiple)
 def SKY5695():
     o=pd.read_csv(T2+'../pull/orbits.csv.gz');o=o[o.review_id=='R5695'].copy();o['t_periastron']=o.t_periastron_btjd-J0;return o
 class S:
@@ -42,8 +46,14 @@ class S:
             else: r=el.loc[tic]
             s.g=dict(w1=r.arg_periastron,sw1=r.arg_periastron_error,e1=r.eccentricity,se1=r.eccentricity_error)
             if r.period2==r.period2: s.g.update(P2=r.period2,sP2=max(q.period2_error,1e-3*r.period2),Tp2=r.t_periastron2,w2=r.arg_periastron2,e2=r.eccentricity2,se2=r.eccentricity2_error,K2=q.semi_amplitude_primary2,sK2=w.sK2.get(tic,.12*q.semi_amplitude_primary2));sw=np.degrees(min(max(s.g['sK2']/s.g['K2'],nn(r.eccentricity2_error,nan=.1))/max(r.eccentricity2,.05),1.5));s.g.update(sw2=sw,sT2=sw/360*r.period2)
-        s.g.update(K1=q.semi_amplitude_primary);s.g['sK1']=max(.03*s.g['K1'],.6);z=sk[sk.tic==tic].sort_values('period_error')
-        if len(z): z=z.iloc[0];s.g.update(i2=z.inclination,si2=max(z.inclination_error,1.),P2=z.period,sP2=max(z.period_error,.5),e2=z.eccentricity,se2=max(z.eccentricity_error,.03),Tp2=z.t_periastron,sT2=max(z.t_periastron_error,1),w2=min((z.arg_periastron,z.arg_periastron+180),key=lambda x:abs((x-s.g['w2']+180)%360-180)),sw2=z.arg_periastron_error)
+        s.g.update(K1=q.semi_amplitude_primary);s.g['sK1']=max(.03*s.g['K1'],.6)
+        if tic in WIDE: s.g.update(WIDE[tic])
+        if tic in RV: v=np.genfromtxt(HERE+RV[tic],delimiter=',',names=True);v=v[v['flagged']==0];s.rv=(np.ascontiguousarray(v['btjd']),v['rv_kms'],np.hypot(v['err_kms'],.3))
+        z=sk[sk.tic==tic].sort_values('period_error')
+        if len(z):
+            z=z.iloc[0];s.g.update(i2=z.inclination,si2=max(z.inclination_error,1.))
+            if tic in I2: s.g.update(i2=I2[tic][0],si2=I2[tic][1])          # the sky orbit fitted with the pair's own, where Gaia has both; the velocities keep the rest
+            else: L=lambda w,T,P:w-360*T/P;G_=s.g;l0=L(G_['w2'],G_['Tp2'],G_['P2']);w=min((z.arg_periastron,z.arg_periastron+180),key=lambda x:abs((L(x,z.t_periastron,z.period)-l0+180)%360-180));s.g.update(P2=z.period,sP2=max(z.period_error,.5,abs(z.period-s.g.get('P2',z.period))),e2=z.eccentricity,se2=max(z.eccentricity_error,.03),Tp2=z.t_periastron,sT2=max(z.t_periastron_error,1),w2=w,sw2=z.arg_periastron_error)
         s.h=P/150;s.ld=np.array([.35,.35,.4])
         if 'P2' in s.g: G_=s.g;s.Tc2=J0+G_['Tp2']-tperi_from_conj(0,G_['P2'],G_['e2'],np.radians(G_['w2']));s.Tc2+=G_['P2']*np.round((s.E0-s.Tc2)/G_['P2']);s.kc=round((s.Tc2-J0)/G_['P2'])
         s.sig=np.array([.1,.08,.15,.08,.08,.1,.05,2e-3*P/10,.01,.01,.02,.004,.5,3.,.03,.03,.05,.1])
@@ -68,17 +78,20 @@ class S:
     def prior(s,x):
         m,R,L=s.unpack(x);g=s.g;ec,es,ci=x[9:12];e=np.hypot(ec,es);w=np.arctan2(es,ec);P1=s.P;K1=212.9107*P1**(-1/3)*m[1]/(m[0]+m[1])**(2/3)*np.sqrt(1-ci*ci)/np.sqrt(1-e*e)
         a=lambda d:(d+np.pi)%(2*np.pi)-np.pi;MR=lambda M:M**.85 if M<1 else M**.65
+        q,Z=states(s,x,[J0]);_,eJ,wJ,*_=elem(Z[0][0][0]-Z[0][0][1],Z[0][1][0]-Z[0][1][1],m[0]+m[1]);e,w=eJ,np.radians(wJ)      # the pair's orbit as it stood at Gaia's mean date
         z=[(K1-g['K1'])/g['sK1'],(e-g['e1'])/max(g['se1'],.01),a(w-np.radians(g['w1']))*max(e,.01)/max(np.radians(g['sw1'])*g['e1'],.012),(x[5]-3*(m[1]/m[0]-1))/.8,(x[3]-np.log(1.05*MR(m[0])))/(.6 if x[3]>np.log(1.05*MR(m[0])) else .2),(x[4]-np.log(1.0*MR(m[1])))/.12,(x[0]-np.log(M1.get(s.tic,(s.q.m1,.2))[0]))/M1.get(s.tic,(0,.2))[1]]
         lg=np.log(max(x[6],1e-4)/max(.02,(m[2]**4/(m[0]**4+m[1]**4))));z.append(lg/1.);z.append(min(x[6],0)/.003)
         if 'P2' in g:
             P2,d2,ec2,es2,ci2,node=x[12:18];e2=np.hypot(ec2,es2);w2=np.arctan2(es2,ec2);K2=212.9107*P2**(-1/3)*m[2]/m.sum()**(2/3)*np.sqrt(1-ci2**2)/np.sqrt(1-e2*e2);r2=e2*0+g['e2'];mean=lambda t:t
-            z+=[(K2-g['K2'])/g['sK2'],(P2-g['P2'])/np.hypot(1.2*g['sP2'],.7*g['P2']*(s.P/g['P2'])**(4/3)*.75),(ec2-g['e2']*np.cos(np.radians(g['w2'])))/np.hypot(g['se2'],.3*g['e2']*np.radians(min(g['sw2'],90))),(es2-g['e2']*np.sin(np.radians(g['w2'])))/np.hypot(g['se2'],.3*g['e2']*np.radians(min(g['sw2'],90))),(d2-s.kc*(P2-g['P2']))/max(.02*g['P2'],2.,.05*g['P2'] if g['sw2']>30 else 0)]
+            z+=[(K2-g['K2'])/g['sK2'],(P2-g['P2'])/np.hypot(1.2*g['sP2'],.7*g['P2']*(s.P/g['P2'])**(4/3)*.75),(ec2-g['e2']*np.cos(np.radians(g['w2'])))/np.hypot(g['se2'],.3*g['e2']*np.radians(min(g['sw2'],90))),(es2-g['e2']*np.sin(np.radians(g['w2'])))/np.hypot(g['se2'],.3*g['e2']*np.radians(min(g['sw2'],90))),(d2-s.kc*(P2-g['P2']))/(max(.02*g['P2'],2.,.05*g['P2'] if g['sw2']>30 else 0)+(1e3 if hasattr(s,'rv') else 0))]
             if s.loose: z[-3:]=[(e2-g['e2'])/g['se2'],0.,0.];z[2]=0.
             if 'i2' in g: z.append((abs(ci2)-abs(np.cos(np.radians(g['i2']))))/np.radians(g['si2']))
+        if s.tic in NODE: z.append((np.degrees(np.arccos(np.cos(x[17])))-NODE[s.tic][0])/NODE[s.tic][1])
+        if hasattr(s,'rv'): T,v,e=s.rv;r=(s.model(x,T,np.zeros(len(T)))[1][:,0]-v)/e;w=1/e/np.linalg.norm(1/e);z+=list(r-w*(w@r))
         return np.array(z)
     def res(s,x):
         try: r=np.r_[s.light(x),s.prior(x)]
-        except Exception: r=np.full(len(s.t)+9+(5+('i2' in s.g) if 'P2' in s.g else 0),50.)
+        except Exception: r=np.full(len(s.t)+9+(5+('i2' in s.g) if 'P2' in s.g else 0)+(len(s.rv[0]) if hasattr(s,'rv') else 0)+(s.tic in NODE),50.)
         r=np.nan_to_num(np.clip(r,-1e3,1e3),nan=50.);return np.sign(r)*np.where(abs(r)<4,abs(r),np.sqrt(np.maximum(8*abs(r)-16,0)))
     def jac(s,x):
         h=.02*s.sig;return np.stack([(s.res(x+np.eye(18)[i]*h[i])-s.res(x-np.eye(18)[i]*h[i]))/2/h[i] for i in range(18)],1)
@@ -86,7 +99,7 @@ class S:
         q=s.q;G_=s.g;m1=M1.get(s.tic,(q.m1,0))[0]*np.exp(g.normal()*.1);e=G_['e1'];w=np.radians(G_['w1']);m2=brent(lambda y:212.9107*s.P**(-1/3)*y/(m1+y)**(2/3)/np.sqrt(1-e*e)-G_['K1']);x=np.zeros(18);MR=lambda M:M**.85 if M<1 else M**.65
         x[0],x[1],x[3],x[4]=np.log(m1),np.log(m2),np.log(1.05*MR(m1)),np.log(MR(m2));x[5]=2*(m2/m1-1);x[7]=s.P;ph=s.ph;x[9]=np.pi/2*(ph-.5);e=abs(g.normal()*e*1.3) if s.loose else e;w=(np.arctan2(g.choice([1,-1])*np.sqrt(max(e*e-x[9]**2,1e-6)),x[9]) if s.loose else w);x[10]=np.sign(np.sin(w))*np.sqrt(max(e*e-x[9]**2,0));a=4.2083*((m1+m2)*s.P**2)**(1/3);x[11]=g.uniform(0,1.1)*(np.exp(x[3])+np.exp(x[4]))/a
         m3=brent(lambda y:212.9107*G_['P2']**(-1/3)*y/(m1+m2+y)**(2/3)/np.sqrt(1-G_['e2']**2)-G_['K2']);x[2]=np.log(m3);x[6]=max(.02,m3**4/(m1**4+m2**4))*.7;x[12]=G_['P2'];w2=g.uniform(-np.pi,np.pi) if s.loose else np.radians(G_['w2']);x[13]=g.uniform(-.5,.5)*G_['P2'] if s.loose else 0;x[14],x[15]=G_['e2']*np.cos(w2),G_['e2']*np.sin(w2);i2=G_.get('i2',90+g.normal()*20);x[16]=np.cos(np.radians(i2))*g.choice([1,-1]);x[17]=g.uniform(-np.pi,np.pi) if g.random()<.5 else g.normal()*.5;return x
-    def bounds(s): lo=np.array([-2.5,-2.5,-3.5,-1.5,-1.5,-6,0,s.P*.97,-.4,-.8,-.8,-.25,s.g['P2']*.9,-(.6 if s.loose else .2)*s.g['P2'],-.9,-.9,-1,-7]);hi=np.array([1.5,1.5,1.7,1.5,1.5,1.5,5,s.P*1.03,.4,.8,.8,.25,s.g['P2']*1.1,(.6 if s.loose else .2)*s.g['P2'],.9,.9,1,7]);return lo,hi
+    def bounds(s): lo=np.array([-2.5,-2.5,-3.5,-1.5,-1.5,-6,0,s.P*.97,-.4,-.8,-.8,-.25,s.g['P2']*(.8 if hasattr(s,'rv') else .9),-(.6 if s.loose else .2)*s.g['P2'],-.9,-.9,-1,-7]);hi=np.array([1.5,1.5,1.7,1.5,1.5,1.5,5,s.P*1.03,.4,.8,.8,.25,s.g['P2']*(1.6 if hasattr(s,'rv') else 1.1),(.6 if s.loose else .2)*s.g['P2'],.9,.9,1,7]);return lo,hi
 def brent(f):
     lo,hi=.02,20.
     for _ in range(60):
