@@ -652,7 +652,7 @@ def make_pdf():
         f'<b>{len(table):,} accepted systems: {tier["confirmed"]:,} confirmed and {tier["probable"]:,} probable.</b> '
         'Confirmed means a repeating eclipse localised to the target with a second measurement, sometimes from the same exposures; probable means a '
         'real repeating eclipse with one named limitation (see each row\'s evidence file). Plausible signals and refuted '
-        'candidates are not in this table. At least 365 systems had been published as eclipsing binaries by others first; reviews/2027-01-01-earlier-listings names them.', B))
+        'candidates are not in this table. At least 366 systems had been published as eclipsing binaries by others first; reviews/2027-01-01-earlier-listings names them.', B))
     story.append(Paragraph('How each system was found', H2))
     rowsm = [[Paragraph('<b>Method</b>', S), Paragraph('<b>What it means</b>', S), Paragraph('<b>Confirmed</b>', S),
               Paragraph('<b>Probable</b>', S), Paragraph('<b>Total</b>', S)]]

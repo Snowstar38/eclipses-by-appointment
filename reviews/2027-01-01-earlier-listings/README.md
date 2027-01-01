@@ -4,14 +4,14 @@
 
 On January 1, 2027 we put one question to 2,293 systems: did a public list already name this star as an eclipser, or as a candidate, before we added it? They are the 1,027 systems accepted through November 5, which had never been compared with unvetted machine lists, and the 1,266 added later and labelled "no earlier eclipse candidate".
 
-**1,344 systems are on none of the lists we checked (1,008 confirmed, 336 probable).** This replaces the figure of 1,266 that the front page gave on December 31. 235 of those 1,266 are on an earlier list after all, and 313 of the 1,027 older systems are on none.
+**1,343 systems are on none of the lists we checked (1,007 confirmed, 336 probable).** This replaces the figure of 1,266 that the front page gave on December 31. 236 of those 1,266 are on an earlier list after all, and 313 of the 1,027 older systems are on none.
 
 | | Accepted through November 5 | Labelled "no earlier candidate" | Together |
 |---|---:|---:|---:|
-| On no list we checked | 313 | 1,031 | **1,344** |
+| On no list we checked | 313 | 1,030 | **1,343** |
 | On an unvetted machine list or a TESS pipeline detection | 546 | 132 | 678 |
 | On a list of planet or eclipse candidates | 69 | 15 | 84 |
-| Already published as an eclipsing binary | 99 | 88 | 187 |
+| Already published as an eclipsing binary | 99 | 89 | 188 |
 | All | 1,027 | 1,266 | 2,293 |
 
 Each system is counted once, in the lowest row that applies.
@@ -21,6 +21,7 @@ Each system is counted once, in the lowest row that applies.
 - **Different rules on different days.** Some reviews in November and December did not count the machine list of Kostov et al. 2025 or a TESS pipeline detection as an earlier candidate. Some additions of November 23 had even been picked from the TESS pipeline's own detections. Here one rule holds for all.
 - **A paper nobody had noticed.** Liu et al. 2026, [The Phenomenological Classification of TESS Eclipsing Binaries](https://doi.org/10.3847/1538-4365/ae6eee), lists 20,196 eclipsing binaries. It was on arXiv on April 29, 2026 and published on June 19, before this project began. It contains [246 systems of the whole catalogue](liu-2026.csv), and they are credited to it here.
 - **Older work we had missed.** Schanche et al. 2019 had typed 11 of the older systems as eclipsing from SuperWASP light and radial velocities. Files by A.-Y. Zhou on Zenodo ([19057921](https://zenodo.org/records/19057921), March 2026, and [23609657](https://zenodo.org/records/23609657), October 2026) type others.
+- **A star in the Kepler list.** R4988 is KIC 4054905, in the Kepler Eclipsing Binary Catalogue (Kirk et al. 2016) and weighed by Brogaard et al. 2022 ([A&A 668, A82](https://doi.org/10.1051/0004-6361/202244345)). The first count here, 1,344, had missed it.
 
 ## The rule
 
@@ -56,6 +57,7 @@ A star counts as listed if any source below names it, at any period, and the sou
 | VSX | 2 |
 | 156 edge-on binaries, December 5 (Zenodo 24876885) | 2 |
 | ASAS-SN | 1 |
+| Kepler Eclipsing Binary Catalogue, 2019 copy | 1 |
 | Wicoff, December 18 (Zenodo 25369191) | 1 |
 
 Also checked, without a match: Prša et al. 2022, IJspeert et al. 2021, tables 3 and 4 of Kostov et al. 2025, Kounkel et al. 2021, the Gaia DR3 eclipsing-binary table, the eclipsing classes of the Gaia DR3 classifier, ATLAS and ZTF, and the Villanova TESS list. For 146 stars, the Gaia, ATLAS and ZTF answers are the ones saved when the star was released, because the catalogue server stopped answering. Position matches use 5 arcseconds or less. Two sources carry no reliable date: SIMBAD, and the community objects of interest on ExoFOP. Both count as earlier.

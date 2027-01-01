@@ -882,7 +882,7 @@ In full: [`ffi-pixels/README.md`](ffi-pixels/README.md).
 
 In full: [`novelty/README.md`](novelty/README.md).
 
-- Three catalogue rows are in the Kepler eclipsing-binary catalogue, and one of them counts among the 1,344 on no earlier list; that one, R4988, is KIC 4054905, a published pair of 0.95-M☉ twins, and its period is 274.729 d. *(solid)*
+- Three catalogue rows are in the Kepler eclipsing-binary catalogue, and one of them had counted as being on no earlier list; that one, R4988, is KIC 4054905, a published pair of 0.95-M☉ twins, and its period is 274.729 d. *(solid)*
 - Three of the December 25 additions are triply eclipsing triples already published in journals: R4436, R4713 and R4144. *(solid)*
 - 170 rows (141 confirmed, 29 probable), all added since December 13, had their eclipses claimed in public before they entered the catalogue, 60 of them listed here as having no earlier candidate. *(solid)*
 - ASAS-SN and ZTF show the eclipses of 169 rows the catalogue had first, 13 of them probable, at the catalogue's period. *(solid)*

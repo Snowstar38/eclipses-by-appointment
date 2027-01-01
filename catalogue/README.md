@@ -10,7 +10,7 @@ Where a later re-analysis replaced a row's period or duration, the correction is
 
 CSV columns: `row_id, confidence, tic, gaia_dr3_source_id, other_name, ra_deg, dec_deg, tess_mag, gaia_g_mag, eclipse_period_d, primary_depth_ppt, secondary_depth_ppt, primary_duration_h, gaia_orbit_type, gaia_orbit_period_d, gaia_eccentricity, gaia_K1_kms, method_category, method_detail, added, prior_ml_flag, prior_flag_detail, in_chopard_vilhem, notes, evidence, period_source, gaia_orbit_source`.
 
-`prior_ml_flag` is `no` for the 1,344 systems that are on none of the lists in the [January 1 check](../reviews/2027-01-01-earlier-listings/README.md), and `yes` where an earlier public list names the star; `prior_flag_detail` names the lists.
+`prior_ml_flag` is `no` for the 1,343 systems that are on none of the lists in the [January 1 check](../reviews/2027-01-01-earlier-listings/README.md), and `yes` where an earlier public list names the star; `prior_flag_detail` names the lists.
 
 This is a snapshot of work in progress and changes as the catalogue does.
 

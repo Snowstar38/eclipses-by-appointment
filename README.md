@@ -27,8 +27,8 @@
 | On an earlier list (added December 24) | 107 | 2 | 109 |
 | On no earlier list we checked (added December 25) | 86 | 20 | 106 |
 | On an earlier list (added December 25) | 464 | 54 | 518 |
-| On no earlier list we checked (added December 26) | 82 | 10 | 92 |
-| On an earlier list (added December 26) | 189 | 13 | 202 |
+| On no earlier list we checked (added December 26) | 81 | 10 | 91 |
+| On an earlier list (added December 26) | 190 | 13 | 203 |
 | On no earlier list we checked (added December 28) | 41 | 24 | 65 |
 | On an earlier list (added December 28) | 743 | 230 | 973 |
 | On no earlier list we checked (added December 28, second search) | 37 | 16 | 53 |
@@ -38,9 +38,9 @@
 | On no earlier list we checked (added December 31) | 44 | 6 | 50 |
 | On an earlier list (added December 31) | 59 | 5 | 64 |
 | **Total** | **8,417** | **2,552** | **10,969** |
-| **Novel: on no earlier list we checked (all dates)** | **1,008** | **336** | **1,344** |
+| **Novel: on no earlier list we checked (all dates)** | **1,007** | **336** | **1,343** |
 
-The novel row adds up every "on no earlier list" row above. **Corrected on January 1, 2027:** this page first said 1,266. A [new check under one rule](reviews/2027-01-01-earlier-listings/README.md) found 235 of those on earlier lists, and 313 of the 1,027 systems from before November 5 on none. At least 365 systems in the total were already published as eclipsing binaries, 246 of them in [Liu et al. 2026](https://doi.org/10.3847/1538-4365/ae6eee). Full papers were not searched, so novel means new as far as these checks can show.
+The novel row adds up every "on no earlier list" row above. **Corrected on January 1, 2027:** this page first said 1,266. A [new check under one rule](reviews/2027-01-01-earlier-listings/README.md) found 236 of those on earlier lists, and 313 of the 1,027 systems from before November 5 on none. One of the 236, R4988, is the published KIC 4054905 (Brogaard et al. 2022). At least 366 systems in the total were already published as eclipsing binaries, 246 of them in [Liu et al. 2026](https://doi.org/10.3847/1538-4365/ae6eee). Full papers were not searched, so novel means new as far as these checks can show.
 
 **Worth watching: a possible planet around two suns.** R3024 (TIC 155030493) shows two shallow dips, two years apart, that fit one Jupiter-sized body circling both stars. It is a candidate, not a confirmed planet. Six orbital periods are still possible, and four of them bring it back across its star on 2027 October 11–13 (UT). [Evidence, limits and dates](reviews/duet-findings/circumbinary/README.md)
 
