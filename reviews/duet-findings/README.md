@@ -40,6 +40,8 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 
 In full: [`triples/README.md`](triples/README.md).
 
+- A hundred bright red giants are circled by a close pair of stars, and the pair's own clock weighs the giant: its eclipses come early and late, by up to half an hour, exactly as Gaia's orbit of the giant says. *(solid)*
+- R5160 is triply eclipsing: every 221.5 days its pair goes behind a red giant, one star after the other, and the pair's own eclipses stop until it comes out. *(solid)*
 - Two more red giants are circled by an eclipsing pair that passes in front of them: one of magnitude 9.2 every 107 days, one of 11.7 every 715 days, and both pairs' eclipses run early and late as Gaia's orbits say they must. *(part solid)*
 - TIC 178010808 is a triply eclipsing triple, weighed, and seen to cross on eight laps since 2016: a nearly touching pair of two 1.5-M☉ stars crosses the face of a swollen star of 1.6 M☉ and 2.9 R☉ every 69.023 days, and the pair's own eclipses run early and late as it goes round. *(part solid)*
 - TIC 366475505's eclipses last about ten years in all, and TESS has seen nearly the whole of it: 17% deep in 2019, 43% in 2022, 19% in early 2025, and gone by the end of 2027. *(solid)*
@@ -301,6 +303,7 @@ In full: [`masses/README.md`](masses/README.md).
 - The catalogue's eclipses are mirror images: beyond their errors the two halves differ by less than 0.3% of the depth. R1314's primary is the one steady exception, tilted by 6% in every sector for five years, as an eclipse of a fast-spinning star that leans across its orbit would be. *(part solid)*
 - A192 is a giant and a vibrating star, and it is the hidden one that vibrates: its beats swing opposite to the giant, and they fade by almost half when the giant covers it for 30 hours. *(solid)*
 - A27's beats alone give the orbit that Gaia measured from its velocities: 1.16 ± 0.10 times its size, on its dates. *(solid)*
+- TW Cancri, of eighth magnitude, is a red giant that hides a vibrating star every 70.76 days, and the vibrations weigh both: a giant of 2.1 ± 0.5 M☉ and a vibrating star of 1.8 ± 0.2. *(solid)*
 - TIC 29510249 is a red giant that hides a vibrating star every 59.7 days, and the vibrations and Gaia's sky orbit weigh both: a giant of 1.73 ± 0.20 M☉ and 7.5 ± 0.2 R☉, a vibrating star of 1.61 ± 0.10 M☉ and 2.34 ± 0.07 R☉. *(solid)*
 - R4599's vibrations draw its whole orbit without a spectrum: 109 light seconds, e 0.48 ± 0.05, on a period and a date that agree with the eclipses. *(solid)*
 - Five more slow pairs hide their vibrating star behind a giant or a bigger partner. *(solid)*

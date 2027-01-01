@@ -53,3 +53,5 @@ The count of white dwarfs by the eclipses that do not come (`white-dwarfs/shadow
 R2937's third star was tested blind by Fable, on Gaia DR4's two-star epoch velocities that errata pulled, before the forecast was opened. Fable also read thirteen years of ASAS-SN and ZTF light for TIC 366475505, TIC 394728475, R983, R7339 and R2710, asked VSX and SIMBAD for the slow pairs and the eclipsers with partners of a white dwarf's weight, and pulled DR4's orbits of the forty stars of `edge-on/long-eclipses/long.csv` and the epoch velocities of V1229 Cygni.
 
 The bright eclipsing giants (Edge-on, `edge-on/long-eclipses/bright/`) and the count of their unseen partners (White dwarfs) start from Fable 5.1's export of DR4's velocity orbits of giants brighter than G 12.5. The published triply eclipsing triples with giants are Table 7 of Powell et al. (2026, arXiv 2605.20080); RU Cnc's weights are those of arXiv 1907.11372.
+
+The giants circled by close pairs (`triples/giants/pairs/`) start from Fable 5.1's exports of DR4's velocity orbits of giants. The catalogue's own hidden-pairs review had timed the clocks of nineteen of them before, R5160's among them.
