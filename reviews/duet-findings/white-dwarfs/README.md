@@ -2,6 +2,19 @@
 
 Entries in full; the list of all findings is in [`../README.md`](../README.md). File paths are from `reviews/duet-findings/`. The orbits are Gaia DR4's: every one measured on the sky for a star brighter than G 15 at 5,200–6,700 K, 1,395,514 in all, exported by the house. A partner's weight here is what it would be if it gave no light: it follows from the size of the light's orbit, the parallax and DR4's weight for the visible star. `white-dwarfs/tables.py` cuts the tables that the scripts use.
 
+- **Light partners of red giants on wide orbits eclipse less than half as often as they should, while heavy ones eclipse exactly as often: about half of the light ones must be too small to hide anything, as white dwarfs are.** The count uses the 20,225 bright giants (G under 12.5) that TESS watched on a date when Gaia's orbit could bring an eclipse.
+  - **Due and seen, for orbits that are beyond doubt** (seen on the sky too, or K₁ over 20 errors):
+
+    | partner | 10–40 d | 40–80 d | 80–200 d | 200–1,500 d |
+    |---|---|---|---|---|
+    | 0.7–3 M☉ | 126 due, 106 seen | 105, 113 | 90, 100 | 34, 37 |
+    | 0.2–0.7 M☉ | 43, 28 | 29, 25 | 25, 16 | 12, 2 |
+
+  - Past 80 days that is 137 seen for 124.5 due among the heavy, and 18 for 44.7 among the light. On rounder orbits (e under 0.3) the light ones give 5 for 19.1, on stretched ones 13 for 23.8.
+  - **How the due ones are counted.** Every giant gets an eclipse put into its own light as an ordinary star of the partner's weight would make it, on Gaia's date with Gaia's errors, and is searched like the real light. Gaia's K₁ gives only weight times tilt; the true spread of weights is undone from all 89,000 orbits with tilts at random, and each star counts by the chance that its orbit is the edge-on one. Nothing is fitted to the eclipses.
+  - **How firm.** The heavy partners are the check, and they hold to within 13% past 80 days for dips over 7, 9, 13 or 20 times the noise. The light ones past 80 days stay at 0.36–0.55 of what is due under those cuts and for giants of 1.1 to 2.1 M☉. Inside 80 days the light ones already stand at 0.74, so a quarter of the shortfall may be the method's (red dwarfs' shallow shadows, false orbits), which leaves about half. Among weak velocity-only orbits the light partners fall short at every period, a sign of false orbits, and they are left out of the table.
+  - It is the result that Sun-like stars give (entry below), met again in giants by another road.
+  - Solid for the shortfall, tentative for the share of white dwarfs. `edge-on/long-eclipses/shadow_giants.py`, `edge-on/long-eclipses/bright/partners.py` (`partners-output.txt`).
 - **The unseen partners of Sun-like stars on round orbits are white dwarfs of two kinds, and the lighter kind weighs what theory says at every period: 0.41 M☉ at 440 days, rising to 0.46 at 900, and none past 1,200 days, where the giant that made it would have lit its helium.** Stretched orbits show neither kind (`white-dwarfs/ridges.png`).
   - **The two kinds.** 33,678 orbits with e under 0.1, sizes good to 4% and visible stars of 0.8–1.3 M☉. From 400 to 1,000 d their partners pile up at two weights with a gap at 0.50 M☉. The lighter pile is 15–31% of the round orbits, the heavier 40–66%, and the rest follow the smooth spread that orbits of e 0.3–0.7 have at every weight.
   - **The lighter kind keeps to a line.** 0.410 ± 0.002, 0.422 ± 0.003, 0.432 ± 0.003, 0.440 ± 0.003, 0.450 ± 0.002, 0.455 ± 0.002 M☉ at 438, 506, 582, 661, 741 and 826 d. Rappaport et al. (1995) give 0.413, 0.424, 0.435, 0.445, 0.454 and 0.464 for a giant that has lost its envelope while filling its Roche lobe: its size, and so the orbit, is set by its helium core alone. Nothing was tuned.
