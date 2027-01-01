@@ -55,3 +55,5 @@ R2937's third star was tested blind by Fable, on Gaia DR4's two-star epoch veloc
 The bright eclipsing giants (Edge-on, `edge-on/long-eclipses/bright/`) and the count of their unseen partners (White dwarfs) start from Fable 5.1's export of DR4's velocity orbits of giants brighter than G 12.5. The published triply eclipsing triples with giants are Table 7 of Powell et al. (2026, arXiv 2605.20080); RU Cnc's weights are those of arXiv 1907.11372.
 
 The giants circled by close pairs (`triples/giants/pairs/`) start from Fable 5.1's exports of DR4's velocity orbits of giants. The catalogue's own hidden-pairs review had timed the clocks of nineteen of them before, R5160's among them.
+
+The weights of HD 181068 that test the three-disc fit of `triples/giants/weigh/` are Borkovits et al.'s (2013, MNRAS 428, 1656), read from an encyclopaedia's table and not from the paper itself.
