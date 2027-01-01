@@ -9,7 +9,7 @@ Z=ctypes.CDLL(ctypes.util.find_library('zstd') or 'libzstd.so.1');Z.ZSTD_decompr
 def unz(x,k):
     o=ctypes.create_string_buffer(k);b=x.tobytes();n=Z.ZSTD_decompress(o,ctypes.c_size_t(k),b,ctypes.c_size_t(len(b)));assert n==k,(n,k);return np.frombuffer(o.raw,np.uint8)
 A=[float(x) if '.' in x else int(x) for x in sys.argv[1:4]] if len(sys.argv)>3 else [68.8977,32.57979,171833639990891392];RA,DE,SID=A;OUT=sys.argv[4] if len(sys.argv)>4 else 'neighbours.csv';l12=SID>>35
-for o_ in(3,4,5,6):      # crowded parts of the sky are cut finer
+for o_ in(3,2,4,5,6,7,1):      # crowded parts of the sky are cut finer, empty ones coarser
     try: k_=l12>>(24-2*o_);f=SP.File('https://stpubdata.s3.amazonaws.com/gaia/gaia_dr3/public/hats/gaia/dataset/Norder=%d/Dir=%d/Npix=%d.parquet'%(o_,k_//10000*10000,k_));break
     except FileNotFoundError: continue
 N=f.names();h=next(x for x in N if 'healpix' in x);lo,hi=l12<<34,(l12+1)<<34;O=[]
