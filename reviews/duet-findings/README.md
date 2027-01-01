@@ -426,7 +426,7 @@ In full: [`yield/README.md`](yield/README.md).
 
 In full: [`edge-on/README.md`](edge-on/README.md).
 
-- 540 red giants brighter than magnitude 12.5 eclipse beyond doubt and stand outside the catalogue, 447 of them in no list here; 22 are brighter than magnitude 9, 298 stay in eclipse for over a day, and 180 go round in over 100 days. *(solid)*
+- 540 red giants brighter than magnitude 12.5 eclipse beyond doubt and stand outside the catalogue, 434 of them in no list here; 22 are brighter than magnitude 9, 298 stay in eclipse for over a day, and 180 go round in over 100 days. *(solid)*
 - Twin red giants: Gaia DR4 436791306355197056 (G 11.9, Perseus) is two giants of 2.21 and 2.19 M☉ that hide a third of each other's light in turn every 48.30 days; thirty-one more of the bright eclipsers show both stars in Gaia's spectra, which weighs them with no model. *(solid)*
 - Two red giants eclipse each other every 922.26 days: Gaia DR3 2075716810381985152 (G 12.72, RA 300.6310, Dec +43.0298, Cygnus). *(solid)*
 - Gaia's velocities and both eclipses weigh 72 of these bright giants, 45 of them outside the catalogue: 0.5 to 4.9 M☉ and 1.5 to 15.9 R☉, half of them good to 7% or better. *(solid)*
@@ -882,6 +882,7 @@ In full: [`ffi-pixels/README.md`](ffi-pixels/README.md).
 
 In full: [`novelty/README.md`](novelty/README.md).
 
+- Three catalogue rows are in the Kepler eclipsing-binary catalogue, and one of them counts among the 1,344 on no earlier list; that one, R4988, is KIC 4054905, a published pair of 0.95-M☉ twins, and its period is 274.729 d. *(solid)*
 - Three of the December 25 additions are triply eclipsing triples already published in journals: R4436, R4713 and R4144. *(solid)*
 - 170 rows (141 confirmed, 29 probable), all added since December 13, had their eclipses claimed in public before they entered the catalogue, 60 of them listed here as having no earlier candidate. *(solid)*
 - ASAS-SN and ZTF show the eclipses of 169 rows the catalogue had first, 13 of them probable, at the catalogue's period. *(solid)*

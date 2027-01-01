@@ -7,7 +7,7 @@ import urllib.request,re,collections,numpy as np,sys
 from concurrent.futures import ThreadPoolExecutor
 B='https://stpubdata.s3.amazonaws.com/kepler/public/'
 D=collections.defaultdict(list)
-for l in open('llc.txt'): l=l.strip();D[int(l.split('/')[2])].append(l)
+for l in (open('llc.txt') if __import__('os').path.exists('llc.txt') else []): l=l.strip();D[int(l.split('/')[2])].append(l)
 ids=np.array(sorted(D))
 def pos(k):
     for _ in range(3):
