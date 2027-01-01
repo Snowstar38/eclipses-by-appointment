@@ -2,6 +2,31 @@
 
 Entries in full; the list of all findings is in [`../README.md`](../README.md). File paths are from `reviews/duet-findings/`.
 
+- **Unseen third stars tip and turn the orbits of slow pairs, one of them 322 days long: among 2,956 pairs of 13 to 1,400 days whose every eclipse in TESS's raw light is now measured, seventy leave a steady clock, and eight of them had no third star on record here.** 26,498 eclipse windows of either kind, sectors 1–111, each fitted with a trapezoid of free depth, length and date (`timing/slow-pairs/slow-pairs.svg`).
+  - **Who strays.** Of the 131 timed pairs around which Gaia sees a wider orbit, 38 leave their clock by more than any one bad eclipse could explain. Of the 1,945 others 32 do, most of them known here. Where both kinds of eclipse are seen for a year or more (984 pairs), one kind slides against the other past 5σ in 38, as happens when a stretched orbit turns; the middle error is 4 minutes a year.
+
+  | Row | G | Period (d) | What the eclipses do |
+  |---|---|---|---|
+  | R4994 | 13.2 | 322.0 | both kinds early and late by up to 9 h, second against main by 22 h in six years; lengths fall from 12.0 to 10.0 h and 15.0 to 12.7 h, flat floors turn to V's |
+  | R4992 | 13.7 | 310.05 | main steady to 6 min, second 10 h earlier in five laps |
+  | R983 | 12.3 | 29.151 | second 4.8 h later in five years, main deepens from 136 to 200 ppt |
+  | R974 | 11.8 | 21.814 | second 5.6 h earlier in eight years, 36σ |
+  | R2937 | 10.7 | 14.946 | early and late by up to 1.3 h within a few laps, depth 21 to 28 ppt |
+  | R4621 | 13.4 | 130.60 | early and late by up to 40 min from one lap to the next |
+  | R10765 | 10.2 | 89.755 | early and late by up to 50 min, four eclipses |
+  | R10763 | 13.3 | 85.37 | the two kinds 0.9 d closer in six years (found in `reviews/2026-12-31-loose-appointments/`) |
+  | R10760 | 13.1 | 83.12 | early and late by some 5 h; shallow eclipses on a spotted giant |
+  | R10737 | 12.5 | 49.509 | main eclipse 6.7 h long in 2018, 11.5 h in 2026 (the lengthening is noted there too) |
+
+  - Einstein's and the tides' turning is a hundredth of what these show, or less.
+  - **Three stars under gravity fit the light itself** (`tilt.py`: the eclipse light of both kinds, the third star's orbit searched from short to long periods). The outer orbits stay loose; the third star itself is needed in all.
+    - **R4994** (TIC 350820912): χ² 782 for 561 points. The third star weighs 0.10–0.15 of the pair, a red dwarf, on 4,600–22,000 d, leaning 17–24° to the pair's orbit. In the two best fits the main eclipses run from about 1977–1991 to 2041–2049.
+    - **R4992** (TIC 300380116): χ² 389 for 299; an outer period over about 4,000 d, third star 0.04–0.8 of the pair.
+    - **R983** (TIC 454188227): χ² 342 for 279 at 975 d and 345 at 2,459 d. The main eclipse of November 2018 was kept out of the fits: seen at 136.0 ppt and BTJD 1450.054, the 2,459-d solution puts it at 137.9 ppt and 1450.069, the 975-d one at 119.6 ppt and 1450.126, so the longer orbit (third star 0.27 of the pair, lean 36°) is favoured. In both the main eclipse begins about 2003–2005 and ends about 2057–2063.
+    - **R2937** (TIC 26018761): χ² 579 for 336 at 352 d, 683 at 232 d and 717 at 176 d, and none fits to the noise. The pair as a whole should swing by 10.8, 11.8 or 4.4 km/s either way; `r2937-forecast.csv` has all three curves, written before any velocity was seen here.
+    - **R974** (TIC 48100441): χ² 616 for 404 points with a third star of 0.11–0.14 of the pair on 353 d, in the pair's own plane to 3–5°; a second search lands on the same period (χ² 659), and the next best elsewhere is 1,013 at 532 d. Tentative for the period.
+  - **Next eclipses (UTC).** R4994 second 2027-03-10 23:08, main 09-30 21:14 (±1 h); R983 second 2027-01-04 03:48, main 01-18 01:20, second 02-02 07:30, main 02-16 04:58 (±0.2 h between the two fits); R4992 second 05-16 00:28 (±2 h), main 07-31 21:06 (±0.2 h); R2937, on its best fit, second 01-10 03:08, main 01-16 09:23, second 01-25 01:46; R974, on the 353-d fit, second 01-11 16:00, main 01-22 20:29 (a steady drift says 7 min earlier).
+  - **Status.** Solid that the clocks and shapes change; that an unseen star does it is solid for R4994, R983, R974, R2937 and R4992, and likely for the rest; the outer orbits are open; R10760 is tentative (three good main eclipses). `timing/slow-pairs/` (`rows.py`, `second.py`, `eclipses.py`, `clocks.py`, `gaps.py`, `tilt.py` with `tilt.c`, `pull.py` with `pull.c`, `heldout.py`, `predict.py`, `sealed.py`, `figure.py`; `eclipses.csv`, `clocks.csv`, `gaps.csv`, `tilt-*.json`, `predict-output.txt`, `heldout-output.txt`).
 - **The catalogue's eccentric orbits turn forwards, as general relativity says they must: 51 of the 53 whose drift is seen at 2σ, and together at 1.27 ± 0.13 of Einstein's rate before tides are counted.** An orbit that turns moves its second eclipse against its first, by tenths of a minute a year at most. Both eclipses of 508 eccentric rows (any phase, P 2.5–45 d) and of the 1,246 near-circular ones below are timed sector by sector; 1,538 rows span a year or more. The orbit's shape comes from the interval itself (e cos ω) and from Gaia's velocities or the two eclipse lengths (e sin ω), so the predicted drift owes nothing to the drift.
   - **Direction:** relativity, tides and a flat third body all turn an orbit forwards. For e over 0.1 the interval moves the forward way in 105 of 127 rows, 83 of 90 over 1σ, 51 of 53 over 2σ (chance 3 × 10⁻¹³).
   - **Rate:** over the 126 rows with Gaia's e sin ω (DR3's, or DR4's where DR3 has none) and tides expected under half of relativity, 2 ln L rises by 71 when relativity's drift is put in at 1.27 ± 0.13 of its size; with tides fitted beside it (194 rows) relativity takes 1.21 ± 0.13 and tides 0.14 ± 0.16 of what k₂ = 0.01 gives. The 27 rows that DR4 adds give 1.40 ± 0.21 by themselves, 1.25 ± 0.36 without R2368. In 200 trials with the predictions' signs drawn at random the scale never passes 1.19. Rows whose e sin ω comes from the eclipse lengths give 1.54, because the lengths understate it (0.56 of Gaia's over 433 rows), and are left out of the rate.

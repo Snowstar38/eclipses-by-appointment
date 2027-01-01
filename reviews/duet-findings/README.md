@@ -40,7 +40,7 @@ Run any script from the repository root, for example `python3 reviews/duet-findi
 
 In full: [`triples/README.md`](triples/README.md).
 
-- TIC 178010808 is a triply eclipsing triple, weighed: a nearly touching pair of 1.6 and 1.2 M☉ crosses the face of a swollen star of 1.5 M☉ and 3.1 R☉ every 68.98 days, and the pair's own eclipses run early and late as it goes round. *(part solid)*
+- TIC 178010808 is a triply eclipsing triple, weighed, and seen to cross on eight laps since 2016: a nearly touching pair of two 1.5-M☉ stars crosses the face of a swollen star of 1.6 M☉ and 2.9 R☉ every 69.023 days, and the pair's own eclipses run early and late as it goes round. *(part solid)*
 - R5081 is triply eclipsing: a pair of like dwarfs goes behind a brighter star every 191.08 days, and both stars can be seen to vanish and come back one after the other. *(solid)*
 - R7296 is two eclipsing pairs in one point of light, of 14.07 and 46.383 days. *(solid)*
 - R2958 is three Sun-like stars, and the third, with a third of the light, explains four things at once: eclipses too shallow, a clock that swings by 15 minutes, a sky orbit in Gaia far too small, and velocities a quarter too low. *(solid)*
@@ -415,9 +415,9 @@ In full: [`yield/README.md`](yield/README.md).
 
 In full: [`edge-on/README.md`](edge-on/README.md).
 
-- 155 stars outside the catalogue, 115 of them red giants, go through slow eclipses, 92 of them of a day to six days, that the searches here had missed; 126 stand in no list at hand, 99 of those beyond doubt and on the dates that Gaia's orbits give.
+- 155 stars outside the catalogue, 115 of them red giants, go through slow eclipses, 92 of them of a day to six days, that the searches here had missed; 116 stand in no list asked, 89 of those beyond doubt and on the dates that Gaia's orbits give.
 - Five of them are measured from both eclipses, two at eighth magnitude: giants of 5 to 15 solar radii, for a pair of one solar mass, each hiding a small hot star completely. *(solid)*
-- Gaia DR3 1868957875022150528 (G 12.5, RA 317.4084, Dec +38.2127) is the end of a great transfer of mass: a cool star worn down to a ninth of its partner's weight, drawn out by it, hides that hot partner completely every 35.9689 days, and half of the light goes out for two days. *(solid)*
+- V1229 Cygni (Gaia DR3 1868957875022150528, G 12.5, RA 317.4084, Dec +38.2127) is the end of a great transfer of mass: a cool star worn down to a ninth of its partner's weight, drawn out by it, hides that hot partner completely every 35.9689 days, and half of the light goes out for two days. *(solid)*
 - Gaia's velocities and the two eclipses weigh nine of these giants, 1.0 to 2.8 M☉ and 2.6 to 11 R☉; fourteen more have partners that have left the main sequence too. *(solid)*
 - Eighty-nine more stars eclipse on the dates of Gaia's orbits, among them one of magnitude 6.7, and fifteen have orbits of over a year, up to 1,263 days: QLP's curves, which smooth long eclipses away and stop at sector 98, had shown nothing. *(solid)*
 - Eight of the new eclipsers known by a single eclipse eclipse again within Gaia's error, which fixes their periods, 15.6 to 279.5 days, a median 80 times more closely. *(solid)*
@@ -464,6 +464,7 @@ In full: [`faint-giants/README.md`](faint-giants/README.md).
 
 In full: [`timing/README.md`](timing/README.md).
 
+- Unseen third stars tip and turn the orbits of slow pairs, one of them 322 days long: among 2,956 pairs of 13 to 1,400 days whose every eclipse in TESS's raw light is now measured, seventy leave a steady clock, and eight of them had no third star on record here. *(part solid)*
 - The catalogue's eccentric orbits turn forwards, as general relativity says they must: 51 of the 53 whose drift is seen at 2σ, and together at 1.27 ± 0.13 of Einstein's rate before tides are counted. *(solid)*
 - R2368's orbit turns once in about 13,000 years, half of it relativity's doing and half the tides': the fast drift of its second eclipse needs no third body. *(solid)*
 - Eight more rows have third bodies that no entry here had: both their eclipses leave the clock together, and Gaia sees the pull itself in five of them. *(part solid)*
@@ -784,6 +785,9 @@ In full: [`gaia-errors/README.md`](gaia-errors/README.md).
 
 In full: [`host-table/README.md`](host-table/README.md).
 
+- R10809 (TIC 318211644) eclipses on its clock: its main eclipse returns in sector 93, and a second eclipse of at least 26% is seen twice. *(solid)*
+- Nineteen more rows of 13 days and longer show a second eclipse that the table lacks, and so do fifteen of the 114 rows added on December 31; in seven of the 34 it takes more light than the tabled main one. *(solid)*
+- R7339's period is 28.2057 d or twice that, and R2710's is 31.5597 d: each star's tabled period names dates in watched light when nothing happens. *(solid)*
 - Seventy-four slow pairs (13 to 291 d, half of them over 46 d) show a second eclipse that the table lacks, and in 23 of them it is the deeper of the two. *(solid)*
 - Eleven of the 50 edge-on additions whose period was still Gaia's have shown a second eclipse all along, and now have their own periods, good to between five seconds and ten minutes. *(solid)*
 - Fifty-three more rows carry a clock that runs off their own eclipses, or a wrong period; one line through every eclipse in TESS's raw light, 2018 to 2026, mends each. *(part solid)*
