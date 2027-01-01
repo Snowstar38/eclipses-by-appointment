@@ -434,6 +434,7 @@ In full: [`edge-on/README.md`](edge-on/README.md).
 - 542 red giants brighter than magnitude 12.5 eclipse beyond doubt and stand outside the catalogue, 435 of them in no list here; 24 are brighter than magnitude 9, 300 stay in eclipse for over a day, and 182 go round in over 100 days. *(solid)*
 - A star at the edge of naked-eye sight, magnitude 6.3 in Orion, goes 9% fainter for four and a half days flat every 146.27 days, and both of its stars are red giants. *(solid)*
 - Twin red giants: Gaia DR4 436791306355197056 (G 11.9, Perseus) is two giants of 2.21 and 2.19 M☉ that hide a third of each other's light in turn every 48.30 days; thirty-one more of the bright eclipsers show both stars in Gaia's spectra, which weighs them with no model. *(solid)*
+- Another pair of red giants, of magnitude 11.7 in Monoceros, take turns hiding each other for nearly nine days every 84.238 days: 28 and 12.5 times the Sun's width at the least, and 1.8 to 2.4 times its weight each. *(solid)*
 - Two red giants eclipse each other every 922.26 days: Gaia DR3 2075716810381985152 (G 12.72, RA 300.6310, Dec +43.0298, Cygnus). *(solid)*
 - Gaia's velocities and both eclipses weigh 72 of these bright giants, 45 of them outside the catalogue: 0.5 to 4.9 M☉ and 1.5 to 15.9 R☉, half of them good to 7% or better. *(solid)*
 - 147 more red giants eclipse, 99 of them beyond doubt and 88 of those on the dates Gaia's orbits give; 66 of the 147 are in eclipse for over a day at a time, and 49 go round in over 100 days.
