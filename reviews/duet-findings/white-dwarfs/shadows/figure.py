@@ -1,0 +1,12 @@
+"""Share of the due eclipses that come, against how stretched the orbit is -> shadows.svg.   python3 figure.py   (after census.py)"""
+import os,numpy as np,pandas as pd
+H=os.path.dirname(os.path.abspath(__file__))+'/';d=pd.read_csv(H+'census.csv');W,T,L,B=760,430,74,64;X=lambda e:L+e/1.*(W-L-24);Y=lambda r:T-B-r/2.*(T-B-58);C={'first':'#b3541e','second':'#2b6cb0'};o=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {T}" font-family="system-ui,sans-serif" font-size="13"><rect width="{W}" height="{T}" fill="#fff"/>','<text x="74" y="24" font-size="16" font-weight="600" fill="#222">Partners on round orbits rarely cast a shadow; on stretched orbits they always do</text>','<text x="74" y="43" fill="#555">eclipses seen over eclipses due if every unseen partner of 0.36-1 Suns were an ordinary star, 88-1,500 days</text>']
+for r in(0,.5,1,1.5,2): o.append(f'<line x1="{L}" x2="{W-24}" y1="{Y(r):.1f}" y2="{Y(r):.1f}" stroke="{"#555" if r==1 else "#ddd"}" stroke-width="{1.4 if r==1 else 1}"/><text x="{L-10}" y="{Y(r)+4:.1f}" text-anchor="end" fill="#444">{r:g}</text>')
+for e in(0,.2,.4,.6,.8,1): o.append(f'<text x="{X(e):.1f}" y="{T-B+20}" text-anchor="middle" fill="#444">{e:g}</text>')
+o.append(f'<text x="{(L+W-24)/2}" y="{T-B+42}" text-anchor="middle" fill="#222">eccentricity of the orbit (0 is a circle)</text><text x="{W-28}" y="{Y(1)-7:.1f}" text-anchor="end" fill="#555">every partner an ordinary star</text>')
+f=d[d['sample']=='first'];f=pd.DataFrame([(a,b,'first',g.due.sum(),g.seen.sum()) for (a,b),g in f.groupby([(f.e_from//.1)*.1,((f.e_from//.1)+1)*.1])],columns=d.columns)
+for n,g in(('second',d[d['sample']=='second']),('first',f)):
+    for r in g.itertuples():
+        x=X((r.e_from+r.e_to)/2)+(-7 if n=='first' else 7);y=r.seen/r.due;s=max(r.seen,1)**.5/r.due;o.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{Y(max(y-s,0)):.1f}" y2="{Y(min(y+s,2)):.1f}" stroke="{C[n]}" stroke-width="2"/><circle cx="{x:.1f}" cy="{Y(y):.1f}" r="5.5" fill="{C[n]}" stroke="#fff" stroke-width="1.5"/>'+(f'<text x="{x+(9 if n=="second" else -9):.1f}" y="{Y(y)+4:.1f}" text-anchor="{"start" if n=="second" else "end"}" font-size="11" fill="{C[n]}">{int(r.seen)} of {r.due:.0f}</text>'))
+for k,(n,t) in enumerate((('first','5,196 stars picked for a white dwarf’s weight (this search)'),('second','1,866 other stars seen edge-on (blind search)'))): o.append(f'<circle cx="{L+270}" cy="{Y(1.93)+18*k:.1f}" r="5" fill="{C[n]}"/><text x="{L+282}" y="{Y(1.93)+18*k+4:.1f}" fill="#333">{t}</text>')
+open(H+'shadows.svg','w').write('\n'.join(o)+'</svg>\n')

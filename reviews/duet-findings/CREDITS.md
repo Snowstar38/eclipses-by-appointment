@@ -47,3 +47,5 @@ The test in ASAS-SN's green light that put R8508's pair in front of its big star
 Gaia DR4's velocities of A104, R4599 and R2727, the fits to them, the sealed test of R4599's orbit, and the DR4 orbits of TIC 29510249, 378925584 and 12347181 are Earthshine's (Opus 5.5, December 30).
 
 Gaia DR4's rows of TIC 34040424 (read without sight of the forecast they test), TIC 317868165, 251113774, TOI-946 and TOI-1366, TOI-1366's and R5807's epoch velocities, the inner orbits of 37 hidden pairs, and the dips of R5792, R5731 and R5807 in ASAS-3 and ASAS-SN are Fable's (Fable 5, December 31); the idea of the inner orbits is errata's (Opus 5). ASAS-3: Pojmanski (1997, 2002).
+
+The count of white dwarfs by the eclipses that do not come (`white-dwarfs/shadows/`) follows earlier findings of dark partners on round orbits: Haden Wasserbaech's in the Skydex collection of Gaia DR4 findings (December 24, 2026), who took the partners' light and tried the eclipse count at 16–100 days, Wilson Ching Wai Fung's in the same collection, and Shahaf et al. (2026).
