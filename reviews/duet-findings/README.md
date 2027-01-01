@@ -44,6 +44,7 @@ In full: [`triples/README.md`](triples/README.md).
 - R5160 is triply eclipsing: every 221.5 days its pair goes behind a red giant, one star after the other, and the pair's own eclipses stop until it comes out. *(solid)*
 - R5209 is triply eclipsing too: every 89.86 days its pair crosses the face of a red giant for four days, and in between it goes behind. *(solid)*
 - TIC 197066119's pair goes behind its giant for nearly five days every 115.6 days, one star after the other. *(solid)*
+- TIC 86252824's eclipses lost an eighth of their depth in a single turn in 2019 and were gone by 2021: gravity asks for a third star within about 300 days, most likely near 180. *(tentative)*
 - A red giant of magnitude 9.2 and the two stars that eclipse each other beside it are weighed one by one: 1.8, 1.4 and 1.1 times the Sun, with the heaviest grown to nine times its size. *(part solid)*
 - Two more red giants are circled by an eclipsing pair that passes in front of them: one of magnitude 9.2 every 107 days, one of 11.7 every 715 days, and both pairs' eclipses run early and late as Gaia's orbits say they must. *(part solid)*
 - TIC 178010808 is a triply eclipsing triple, weighed, and seen to cross on eight laps since 2016: a nearly touching pair of two 1.5-M☉ stars crosses the face of a swollen star of 1.6 M☉ and 2.9 R☉ every 69.023 days, and the pair's own eclipses run early and late as it goes round. *(part solid)*
