@@ -22,7 +22,7 @@ for r,g in f.groupby('row'):
     a=q.loc[r];k=c.loc[r];m=g.loc[(g.t-k.t).abs().idxmin()];off=g.off_star.median();T0=k.t if k.P!=k.P else k.T0;P,Pe=(k.P,k.Pe) if k.P==k.P else (a.period,a.period_error)
     d=[((m.t-x)/a.period+.5)%1-.5 for x in conj(a)];i=int(abs(d[1])<abs(d[0]));turn=d[i];seen=int(k.n_used) if k.P==k.P else 1;half=min(m.left,m.right)<=6
     on=abs(turn)<min(.05,.02+4*a.period_error*abs(m.t-a.t_periastron-936.9)/a.period**2)
-    bad=off>1 or (off>.6 and m.ppt>25 and a.g>8)
+    bad=(off>1 or (off>.6 and m.ppt>25 and a.g>8)) and a.g>6.5   # the two stars brighter than that spill along their column, and wide apertures put the loss on them (bright/orion/, ../../masses/beats/giants/hidden/)
     st='neighbour' if bad else 'tentative' if (m.eye!='eclipse' or off>.5 or half or not np.isfinite(off)) and not (seen>2 and off<=.6) else 'solid' if on else 'solid, not on Gaia date'
     n=int(np.ceil((NOW-T0)/P));err=np.hypot(n*Pe,max(min(np.nan_to_num(k.te,nan=.05),1),.003));x=s2.loc[r] if r in s2.index else None;two=x is not None and x.z2>6 and x.z2>1.15*x.zneg and .06<x.ph2<.94;dep,ot,op=k.ppt,(x.ph2 if two else np.nan),(x.ppt2 if two else np.nan)
     if two and op>dep: T0+=ot*P;ot=1-ot;dep,op=op,dep;i=1-i;k=k.copy();k['te']=np.hypot(np.nan_to_num(k.te),.06*k.w_h/24);n=int(np.ceil((NOW-T0)/P))      # the deeper kind is called the main one
