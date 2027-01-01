@@ -37,6 +37,9 @@
 | No earlier eclipse candidate in the sources checked (December 31) | 44 | 6 | 50 |
 | Earlier candidate or pipeline detection (December 31) | 59 | 5 | 64 |
 | **Total** | **8,417** | **2,552** | **10,969** |
+| **Novel: no earlier eclipse candidate found (all dates)** | **936** | **330** | **1,266** |
+
+The novel row adds up every "no earlier" row above. It leaves out the 1,027 systems accepted through November 5: those passed a catalogue screen but were not tabulated against unvetted machine lists. Full papers were not searched, so novel means new as far as these checks can show.
 
 **Worth watching: a possible planet around two suns.** R3024 (TIC 155030493) shows two shallow dips, two years apart, that fit one Jupiter-sized body circling both stars. It is a candidate, not a confirmed planet. Six orbital periods are still possible, and four of them bring it back across its star on 2027 October 11–13 (UT). [Evidence, limits and dates](reviews/duet-findings/circumbinary/README.md)
 
