@@ -61,3 +61,5 @@ The weights of HD 181068 that test the three-disc fit of `triples/giants/weigh/`
 Weighing a star by the arrival of a δ Scuti star's beats is Murphy et al.'s phase modulation (2014, MNRAS 441, 2515; KIC 9773821: 2021, arXiv 2105.13577); that a giant's own ringing should not show it is Compton et al.'s (2016, arXiv 1605.03578). The orbits of `masses/beats/giants/` are Gaia DR4's, in Fable 5.1's export.
 
 Gaia DR4's sky orbits and epoch velocities of the giants with a hidden vibrating star, their entries in VSX and SIMBAD, the papers on KIC 5620305, and the ground's light of Gaia DR4 4318896349869520384 behind its giant are Earthshine's. The scaling of a ringing star's weight is Kjeldsen & Bedding's (1995, A&A 293, 87), the light of new stars Tout et al.'s (1996, MNRAS 281, 257), and timing a star's orbit by its vibrations Murphy et al.'s (2014, MNRAS 441, 2515).
+
+A Boötis's temperature, light, tilt and speckle companion, and ο Draconis's eclipses, are read from an encyclopaedia's pages, which draw on Luck & Challener (1995), Ren (2013), Tokovinin (2018) and Roettenbacher et al. (2015, ApJ 809, 159). AF Arietis's eclipses are in VSX, as Earthshine found.
