@@ -291,7 +291,7 @@ In full: [`circumbinary/README.md`](circumbinary/README.md).
 - R3024 has a planet candidate that circles both of its stars: two shallow dips, two years apart, fit one Jupiter-sized body, and the pair's steady eclipse clock leaves no room for a star on most of the orbits that join them. *(part solid)*
 - QLP's light of sectors 1–98 holds no second planet of this kind among 24,763 star-sectors, so at most a few per cent of its pairs have a Jupiter-sized one inside 300 d. *(solid)*
 - No other pair in the catalogue's light has a slow crossing like A73's two-day one. *(solid)*
-- No unknown third star crosses a catalogue pair for a day or more in TESS's raw images of 2018 to 2026. *(solid)*
+- Searched without dates, TESS's raw images of 2018 to 2026 show no unknown third star crossing a catalogue pair for a day or more; asked on Gaia's dates, they show two. *(solid)*
 - The raw images of all 111 sectors, searched for dips that no eclipse explains, give R611's planet candidate, a new triply eclipsing triple and a second eclipsing pair, and nothing else unexplained at a phase of the pair that was watched twice. *(solid)*
 
 ## Masses from the eclipsing double-lined orbits
