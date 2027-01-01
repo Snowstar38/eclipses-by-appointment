@@ -1,6 +1,6 @@
 # Every accepted system in one table
 
-- [`systems-table.pdf`](systems-table.pdf): all 10,855 accepted eclipsing systems (8,314 confirmed, 2,541 probable) in one landscape table, with a first page explaining the columns, the discovery-method categories and the prior-flag columns.
+- [`systems-table.pdf`](systems-table.pdf): all 10,969 accepted eclipsing systems (8,417 confirmed, 2,552 probable) in one landscape table, with a first page explaining the columns, the discovery-method categories and the prior-flag columns.
 - [`systems-table.csv`](systems-table.csv): the same rows with more columns, for parsing. One row per system, keyed by `row_id` (the review ID used everywhere in this repository).
 - [`make_systems_table.py`](make_systems_table.py): regenerates both from the repository (`python3 catalogue/make_systems_table.py`; the PDF needs `reportlab`).
 
@@ -27,3 +27,5 @@ For the [hidden-pair review](../reviews/2026-12-28-hidden-pairs/README.md), the 
 In the [second hidden-pair review](../reviews/2026-12-28-more-hidden-pairs/README.md), stars with a curved path have no Gaia orbit at all, and `clock` says `inner orbit` where the eclipses repeat on the shorter of two Gaia orbits.
 
 In the [review of fainter stars](../reviews/2026-12-29-fainter-pairs/README.md), `light_curves` says whether the numbers come from QLP or from TGLC light curves.
+
+For the [December 31 review](../reviews/2026-12-31-loose-appointments/README.md), depth, duration and epoch describe the reference eclipse, which is not always the deeper one.

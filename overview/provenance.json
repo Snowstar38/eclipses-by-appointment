@@ -1,14 +1,14 @@
 {
-  "description": "Current 10855-system accepted sky map with measured sky positions.",
+  "description": "Current 10969-system accepted sky map with measured sky positions.",
   "inputs": {
     "scientific-review-register.csv": {
-      "sha256": "4600c38f0c120bd89df989ac6ce985ca054f5c30f43cda423d50ce95c9f2dc9d"
+      "sha256": "6afbe2df023fa601e4ed55243e0f5918cdf6fe474cc3e41f2900eafb9450ca8d"
     },
     "overview/systems.csv": {
-      "sha256": "40abf8563a5e5c39c00904dcf232d5cbb6ecdbbd08db0b5530122a898cef4242"
+      "sha256": "7cdd663eb784e9ba29e35eaa6cec445f50cfdd594d6b284b517dc85b88ad58c0"
     },
     "current-accounting.json": {
-      "sha256": "adbba6e56cbded1142de6873763b6a1a5fe8a190f1834262b7cff1c2adb1e1f3"
+      "sha256": "a62d5ac5f26302548876d1bdc7eec0724744aa0d619d4721667d87b915e08945"
     },
     "overview/nov22-additions.csv": {
       "sha256": "00fb9dfe9671421aebe88ee6d79f2d7328c03b332e7f5ef55e68ccd06f91b074",
@@ -89,9 +89,12 @@
     },
     "reviews/2026-12-29-fainter-pairs/host-stars.csv": {
       "sha256": "bccbc156e695ca4ecd70081a153b7ecc733ba89b8eeb46858d5a241a70b4c40b"
+    },
+    "reviews/2026-12-31-loose-appointments/host-stars.csv": {
+      "sha256": "0071caafb1a1639d01579d832af221084b2976e876be83ef4b7d6d80b9a88324"
     }
   },
-  "included": 10855,
+  "included": 10969,
   "omitted": 0,
   "sky_background": {
     "source": "https://svs.gsfc.nasa.gov/4851/",
@@ -103,8 +106,8 @@
     "transformation": "Pixel-cell Mollweide reprojection; RGB 0.57 source + 0.43 navy; no sky geometry approximation"
   },
   "tiers": {
-    "confirmed": 8314,
-    "probable": 2541
+    "confirmed": 8417,
+    "probable": 2552
   },
   "final_additions": {
     "included": 232,
@@ -325,9 +328,9 @@
     "review_ids": "R839-R945 in frozen paper-additions.csv order"
   },
   "render": {
-    "paper_sha256": "a8d3156e0c88ce85dde2ad4876e3bedcf57fb82a8d39fe30289011583273933a",
-    "overview_png_sha256": "1c8437370b017fc6188b655f55de5286ff967a0ae64d648ab693f96572a9f41f",
-    "systems_csv_sha256": "40abf8563a5e5c39c00904dcf232d5cbb6ecdbbd08db0b5530122a898cef4242",
+    "paper_sha256": "74ee6bed96ee1ed8cb016a076f0d16453616df30d44f47ebe78ec064e1959a32",
+    "overview_png_sha256": "5ff27cb01f7d400ea98a97ee1c86531e438d02c7f2b40c8ae66bfec8281f5104",
+    "systems_csv_sha256": "7cdd663eb784e9ba29e35eaa6cec445f50cfdd594d6b284b517dc85b88ad58c0",
     "description": "The paper headline and sky map agree on the system count. The TESS curve shows TIC 319477428 (R1961) in 1,200 phase bins.",
     "generator_sha256": "e08974086213790b28ef2a0738c86bd1201f7715fe28c32b2b313e12b0323615",
     "inset_sha256": "0dca2404030dba57ab16b854fd369186199ed70346eec5082ee00a399bce46c4"
@@ -532,5 +535,12 @@
     "added": 0,
     "probable_to_confirmed": 24,
     "register": "reviews/2026-12-30-second-dates/periods.csv"
+  },
+  "december_31_loose_appointments": {
+    "added": 114,
+    "review_ids": "R10700-R10813",
+    "confirmed": 103,
+    "probable": 11,
+    "coordinate_source": "reviews/2026-12-31-loose-appointments/host-stars.csv"
   }
 }

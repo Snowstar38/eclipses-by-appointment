@@ -28,7 +28,7 @@ assert np.all(np.isfinite(ra)) and np.all((0 <= ra) & (ra < 360))
 assert np.all(np.isfinite(dec)) and np.all(abs(dec) <= 90)
 with pymupdf.open(args.paper) as pdf:
     page0 = pdf[0]
-    headline = re.search(r"Eclipses by Appointment:\s*([\d,]+)\s+Eclipsing Systems", page0.get_text())
+    headline = re.search(r"Eclipses by Appointment:\s*([\d,]+)\s+Eclipsing\s+Systems", page0.get_text())
     assert headline, "Paper first-page system-count headline not found"
     assert int(headline.group(1).replace(",", "")) == len(rows), "Paper headline and map sample count disagree"
     # Original image was rendered to a width of 1785 pixels before cropping.
