@@ -4,42 +4,43 @@
 
 | Earlier eclipse evidence | Confirmed | Probable | Total |
 |---|---:|---:|---:|
-| Catalogue-screened systems through November 5 (unvetted machine flags not tabulated) | 866 | 161 | 1,027 |
-| No earlier candidate in the sources checked (added November 22–23) | 54 | 79 | 133 |
-| Prior machine-selected candidate (added November 22–23) | 536 | 288 | 824 |
-| No earlier public eclipse flag found in the sources checked (November 24) | 8 | 1 | 9 |
-| Earlier machine or pipeline detection (November 24) | 30 | 16 | 46 |
-| No earlier eclipse candidate in the sources checked (December 6) | 5 | 3 | 8 |
-| Earlier machine or pipeline detection (December 6) | 2 | 1 | 3 |
-| No earlier eclipse candidate in the sources checked (December 13) | 12 | 1 | 13 |
-| Earlier machine or pipeline detection (December 13) | 29 | 9 | 38 |
-| Earlier machine or pipeline detection (December 18) | 82 | 9 | 91 |
-| No earlier eclipse candidate in the sources checked (December 19) | 53 | 47 | 100 |
-| Earlier machine or pipeline detection (December 19) | 617 | 183 | 800 |
-| No earlier eclipse candidate in the sources checked (December 20) | 73 | 20 | 93 |
-| Earlier candidate or pipeline detection (December 20) | 232 | 39 | 271 |
-| No earlier eclipse candidate in the sources checked (December 20 second look) | 46 | 45 | 91 |
-| Earlier candidate or pipeline detection (December 20 second look) | 86 | 42 | 128 |
-| No earlier eclipse candidate in the sources checked (December 23) | 194 | 43 | 237 |
-| Earlier candidate or pipeline detection (December 23) | 106 | 12 | 118 |
-| No earlier eclipse candidate in the sources checked (December 24) | 169 | 10 | 179 |
-| Earlier candidate or pipeline detection (December 24) | 99 | 2 | 101 |
-| No earlier eclipse candidate in the sources checked (December 25) | 99 | 21 | 120 |
-| Earlier candidate or pipeline detection (December 25) | 451 | 53 | 504 |
-| No earlier eclipse candidate in the sources checked (December 26) | 85 | 10 | 95 |
-| Earlier candidate or pipeline detection (December 26) | 186 | 13 | 199 |
-| No earlier eclipse candidate in the sources checked (December 28) | 42 | 24 | 66 |
-| Earlier candidate or pipeline detection (December 28) | 742 | 230 | 972 |
-| No earlier eclipse candidate in the sources checked (December 28, second search) | 38 | 16 | 54 |
-| Earlier candidate or pipeline detection (December 28, second search) | 1,209 | 287 | 1,496 |
-| No earlier eclipse candidate in the sources checked (December 29) | 14 | 4 | 18 |
-| Earlier candidate or pipeline detection (December 29) | 2,149 | 872 | 3,021 |
-| No earlier eclipse candidate in the sources checked (December 31) | 44 | 6 | 50 |
-| Earlier candidate or pipeline detection (December 31) | 59 | 5 | 64 |
+| On no earlier list we checked (accepted through November 5) | 233 | 80 | 313 |
+| On an earlier list (accepted through November 5) | 633 | 81 | 714 |
+| On no earlier list we checked (added November 22–23) | 10 | 32 | 42 |
+| On an earlier list (added November 22–23) | 580 | 335 | 915 |
+| On no earlier list we checked (added November 24) | 4 | 1 | 5 |
+| On an earlier list (added November 24) | 34 | 16 | 50 |
+| On no earlier list we checked (added December 6) | 0 | 1 | 1 |
+| On an earlier list (added December 6) | 7 | 3 | 10 |
+| On no earlier list we checked (added December 13) | 2 | 1 | 3 |
+| On an earlier list (added December 13) | 39 | 9 | 48 |
+| On an earlier list (added December 18) | 82 | 9 | 91 |
+| On no earlier list we checked (added December 19) | 35 | 39 | 74 |
+| On an earlier list (added December 19) | 635 | 191 | 826 |
+| On no earlier list we checked (added December 20) | 37 | 14 | 51 |
+| On an earlier list (added December 20) | 268 | 45 | 313 |
+| On no earlier list we checked (added December 20, second look) | 28 | 36 | 64 |
+| On an earlier list (added December 20, second look) | 104 | 51 | 155 |
+| On no earlier list we checked (added December 23) | 194 | 43 | 237 |
+| On an earlier list (added December 23) | 106 | 12 | 118 |
+| On no earlier list we checked (added December 24) | 161 | 10 | 171 |
+| On an earlier list (added December 24) | 107 | 2 | 109 |
+| On no earlier list we checked (added December 25) | 86 | 20 | 106 |
+| On an earlier list (added December 25) | 464 | 54 | 518 |
+| On no earlier list we checked (added December 26) | 82 | 10 | 92 |
+| On an earlier list (added December 26) | 189 | 13 | 202 |
+| On no earlier list we checked (added December 28) | 41 | 24 | 65 |
+| On an earlier list (added December 28) | 743 | 230 | 973 |
+| On no earlier list we checked (added December 28, second search) | 37 | 16 | 53 |
+| On an earlier list (added December 28, second search) | 1,210 | 287 | 1,497 |
+| On no earlier list we checked (added December 29) | 14 | 3 | 17 |
+| On an earlier list (added December 29) | 2,149 | 873 | 3,022 |
+| On no earlier list we checked (added December 31) | 44 | 6 | 50 |
+| On an earlier list (added December 31) | 59 | 5 | 64 |
 | **Total** | **8,417** | **2,552** | **10,969** |
-| **Novel: no earlier eclipse candidate found (all dates)** | **936** | **330** | **1,266** |
+| **Novel: on no earlier list we checked (all dates)** | **1,008** | **336** | **1,344** |
 
-The novel row adds up every "no earlier" row above. It leaves out the 1,027 systems accepted through November 5: those passed a catalogue screen but were not tabulated against unvetted machine lists. Full papers were not searched, so novel means new as far as these checks can show.
+The novel row adds up every "on no earlier list" row above. **Corrected on January 1, 2027:** this page first said 1,266. A [new check under one rule](reviews/2027-01-01-earlier-listings/README.md) found 235 of those on earlier lists, and 313 of the 1,027 systems from before November 5 on none. At least 365 systems in the total were already published as eclipsing binaries, 246 of them in [Liu et al. 2026](https://doi.org/10.3847/1538-4365/ae6eee). Full papers were not searched, so novel means new as far as these checks can show.
 
 **Worth watching: a possible planet around two suns.** R3024 (TIC 155030493) shows two shallow dips, two years apart, that fit one Jupiter-sized body circling both stars. It is a candidate, not a confirmed planet. Six orbital periods are still possible, and four of them bring it back across its star on 2027 October 11–13 (UT). [Evidence, limits and dates](reviews/duet-findings/circumbinary/README.md)
 

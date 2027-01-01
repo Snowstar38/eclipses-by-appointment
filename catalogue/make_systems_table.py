@@ -491,6 +491,8 @@ for f in ['reviews/2026-11-24-expanded-search/host-stars.csv', 'reviews/2026-11-
         if x.get('prior_evidence'):
             NOV24_PRIOR[x['review_id']] = x['prior_evidence']
 
+RECHECK = {x['review_id']: x for x in rows('reviews/2027-01-01-earlier-listings/listings.csv')}
+
 WRONG_HOST = {'R1574', 'R1539', 'R1132', 'R1327', 'R1136', 'R1246', 'R1154', 'R1394'}
 WRONG_HOST_NOTE = ('Listed host is an evolved star too large for this orbit; the eclipses are most likely on a '
                    'blended companion pair (reviews/duet-findings/README.md). Stays counted.')
@@ -537,6 +539,12 @@ def build():
                 detail_prior = 'Paper Table A1 gives no K note (Kostov et al. 2025 table 2); Gaia DR3 classifier membership not recorded'
             if 'TCE' in codes:
                 detail_prior += '; also an unvetted SPOC/TESS-SPOC threshold-crossing event (note TCE)'
+        if rid in RECHECK:
+            x = RECHECK[rid]
+            flag = 'no' if x['result'] == 'no earlier listing' else 'yes'
+            detail_prior = 'On no earlier list in the January 1, 2027 check' if flag == 'no' else '; '.join(
+                f'{k}: {x[c]}' for k, c in (('Published as eclipsing', 'published_as_eclipsing_binary'), ('Candidate list', 'candidate_lists'),
+                                            ('Machine list or pipeline', 'machine_lists')) if x[c])
         theo = ''
         if rid in overlap:
             theo = THEO_TEXT.get(overlap[rid]['credit_basis'], overlap[rid]['credit_basis'])
@@ -643,8 +651,8 @@ def make_pdf():
     story.append(Paragraph(
         f'<b>{len(table):,} accepted systems: {tier["confirmed"]:,} confirmed and {tier["probable"]:,} probable.</b> '
         'Confirmed means a repeating eclipse localised to the target with a second measurement, sometimes from the same exposures; probable means a '
-        'real repeating eclipse with one named limitation (see each row\'s evidence file). Plausible signals, refuted '
-        'candidates and known recoveries are not in this table.', B))
+        'real repeating eclipse with one named limitation (see each row\'s evidence file). Plausible signals and refuted '
+        'candidates are not in this table. At least 365 systems had been published as eclipsing binaries by others first; reviews/2027-01-01-earlier-listings names them.', B))
     story.append(Paragraph('How each system was found', H2))
     rowsm = [[Paragraph('<b>Method</b>', S), Paragraph('<b>What it means</b>', S), Paragraph('<b>Confirmed</b>', S),
               Paragraph('<b>Probable</b>', S), Paragraph('<b>Total</b>', S)]]
@@ -659,18 +667,13 @@ def make_pdf():
     story.append(Paragraph('Was it already flagged by someone else?', H2))
     fl = flags
     story.append(Paragraph(
-        f'<b>ML flag</b> (column "ML"): <b>yes</b> ({fl["yes"]:,}) means the star was already an unvetted machine candidate, in the '
-        f'machine-learning table 2 of Kostov et al. (2025) and/or classed as eclipsing by the Gaia DR3 variability classifier '
-        f'(for the November 22-23 additions the repository records the two together, not which one), or for later '
-        f'additions an earlier candidate or pipeline flag on the host, including transit lists, as detailed in the CSV. <b>pipeline only</b> ({fl["pipeline only"]}) '
-        f'means an earlier TESS threshold-crossing event and nothing else. <b>no</b> ({fl["no"]:,}) means no earlier eclipse candidate '
-        f'was found in the sources checked. <b>no K note</b> ({fl["no K note"]}) applies to the original A-labelled systems, whose paper '
-        f'table marks Kostov table 2 membership with note K: these carry no K note. <b>not tabulated</b> ({fl["not tabulated"]:,}) means '
-        f'the system was accepted by November 5 after passing the seven-source catalogue screen (so it is not in VSX, SIMBAD as an EB, '
-        f'Gaia DR3 vari_eclipsing_binary, Prsa et al. 2022, IJspeert et al. 2024, the vetted Kostov et al. 2025 tables or ASAS-SN), '
-        f'but whether it appears in an unvetted machine list was not recorded. No new cross-match was made for this table. '
+        f'<b>ML flag</b> (column "ML"): <b>yes</b> ({fl["yes"]:,}) means the star was on a public list before it was added here: published as an '
+        f'eclipsing binary, listed as a candidate, named in an unvetted machine list such as table 2 of Kostov et al. (2025), or detected by the '
+        f'TESS pipeline. The CSV gives the lists. <b>pipeline only</b> ({fl["pipeline only"]}) means an earlier TESS threshold-crossing event and '
+        f'nothing else. <b>no</b> ({fl["no"]:,}) means the star is on none of the lists checked. Every "no", and every system accepted by November 5, '
+        f'was checked again on January 1, 2027 (<font face="Courier">reviews/2027-01-01-earlier-listings</font>). Full papers were not searched. '
         f'Every system in the "Unpromoted TESS pipeline detections" category began as an unpromoted SPOC or TESS-SPOC '
-        f'threshold-crossing event by construction; the ML column records machine-learning or classifier flags beyond that. '
+        f'threshold-crossing event by construction; the CSV names any further list. '
         f'The catalogue checks counted a match in the vetted tables 3 and 4 of Kostov et al. (2025) as an earlier identification, '
         f'so those systems are not counted here.', B))
     story.append(Spacer(1, 3))
