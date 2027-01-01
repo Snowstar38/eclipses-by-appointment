@@ -2,6 +2,7 @@
 
 Entries in full; the list of all findings is in [`../README.md`](../README.md). File paths are from `reviews/duet-findings/`.
 
+- A Boötis (HD 125351; Edge-on, `edge-on/long-eclipses/bright/naked-eye/`): VSX, SIMBAD and the literature for any eclipse; TESS's 2-minute light of sector 23 about BTJD 1954.1; Hipparcos's points folded on 212.142 d about BTJD 1955.65 (1% low for some three days); the tilt of its orbit in DR4.
 - Gaia DR4 3216723629017271424 (G 6.28, Orion; Edge-on, `edge-on/long-eclipses/bright/orion/`), two red giants: its names, VSX, SIMBAD and any published orbit; DR4's tilt and light-curve; Hipparcos's and ASAS-3's points folded on 146.2708 d about BTJD 2181.59 (9% low for four and a half days) and half a turn later (the smaller giant in front); whether DR4's spectra show a second set of lines.
 - Gaia DR4 3152548429541899264 (G 11.72, 84.2378 d; Edge-on, `edge-on/long-eclipses/bright/both-giants/`), two red giants: VSX, SIMBAD, ASAS-SN and ZTF on 84.2378 d about BTJD 2207.728 (26%, the other kind half a turn later, 16%), DR4's tilt and a second star's velocity if DR4 holds one.
 - AF Ari (Gaia DR4 100132734395672832; Masses, `masses/beats/giants/hidden/`): any paper on its vibrations or its weights, its TIC number and TESS light in 2-minute or 20-second steps, and any light 110.25 d after an eclipse, when its star should cross the giant.
