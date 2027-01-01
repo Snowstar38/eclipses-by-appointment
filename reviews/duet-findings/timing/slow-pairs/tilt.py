@@ -27,8 +27,8 @@ class S:
         z=pd.read_csv(H+'gaia.csv').set_index('row').loc[row];L=light(row);L=L[~L.sector.isin(drop)].sort_values('btjd').reset_index(drop=True);s.row=row;s.L=L;s.t,s.y=L.btjd.values.copy(),L.light.values.copy();s.ex=np.full(len(L),1/48.);w=L.window.values;s.w0=np.r_[np.flatnonzero(np.r_[True,np.diff(w)!=0]),len(w)].astype(np.int32)
         s.e=np.hypot(L.err.values,.004*np.maximum(0,1-s.y));s.P,s.T0=z.P,z.T0;s.Ec=s.T0+s.P*np.round((np.median(s.t)-s.T0)/s.P);s.off=s.P*(z.phase/2 if z.phase==z.phase else .25);s.ld=np.array([.4,.4,.4]);s.ecs=np.pi/2*(z.phase-.5) if z.phase==z.phase else 9.;s.z=z
         s.d=Lit(len(s.t),len(s.w0)-1,p_(s.t),p_(s.y),p_(s.e),p_(s.ex),s.w0.ctypes.data_as(I),s.P,s.Ec,s.off,s.P*(1-min(z.e,.7))/90,-150.-s.P,z.e,z.err_e,z.P_gaia if z.err_P>0 else 0.,z.err_P if z.err_P>0 else 0.,.02,p_(s.ld))
-    def chi(s,x): x=np.ascontiguousarray(x,float);m=np.empty(len(s.t));q=np.empty(len(s.w0));c=Lb.chil(ctypes.byref(s.d),p_(x),p_(m),p_(q));return c,q,m
-    def box(s,lo,hi): return np.array([.985,-.04*s.P,-.85,-.85,-5,np.log(lo),-np.pi,-.8,-.8,-.9,-1.5,-.03,-6.,-6.,-3,0,-.7]),np.array([1.015,.04*s.P,.85,.85,1.2,np.log(hi),np.pi,.8,.8,.9,1.5,.03,-3.,-3.,1.5,.8,.3])
+    def chi(s,x): x=np.ascontiguousarray(x,float);m=np.empty(len(s.t));q=np.zeros(len(s.w0)+1);c=Lb.chil(ctypes.byref(s.d),p_(x),p_(m),p_(q));return c,q,m
+    def box(s,lo,hi): return np.array([.985,-.04*s.P,-.85,-.85,-5,np.log(lo),-np.pi,-.8,-.8,-.9,-1.5,-.15,-6.,-6.,-3,0,-.7]),np.array([1.015,.04*s.P,.85,.85,1.2,np.log(hi),np.pi,.8,.8,.9,1.5,.15,-2.5,-2.5,1.5,.8,.3])
 def job(a):
     row,lo,hi,seed,N,W,X0=a;s=S(row);L,U_=s.box(lo,hi);x=np.zeros(len(NM));x0=np.ascontiguousarray(X0 if X0 is not None else np.zeros((1,17)),float);c=Lb.del_(ctypes.byref(s.d),p_(L),p_(U_),p_(x0),0 if X0 is None else len(x0),cd(s.ecs),seed,W,N,p_(x));return lo,c,x.tolist()
 def scan(row,lo,hi,steps=8,N=1500,starts=2,W=90):
@@ -45,7 +45,7 @@ def scan(row,lo,hi,steps=8,N=1500,starts=2,W=90):
 def say(s,c,x):
     c,q,m=s.chi(x);e3=np.hypot(x[7],x[8]);a,b=np.array([np.sin(x[10])*np.sqrt(1-x[11]**2),0,0]),0
     i1,i3=np.arccos(x[11]),np.arccos(x[9]);lean=np.degrees(np.arccos(np.clip(np.cos(i1)*np.cos(i3)+np.sin(i1)*np.sin(i3)*np.cos(x[10]),-1,1)))
-    return 'P3 %6.0f d chi2 %8.1f (light %.1f of %d) m3/pair %.3f e %.3f w %.0f e3 %.2f w3 %.0f lean %.0f | R1/a %.4f R2/a %.4f J %.2f L3 %.2f | windows %s'%(np.exp(x[5]),c,q[:-1].sum(),len(s.t),np.exp(x[4]),np.hypot(x[2],x[3]),np.degrees(np.arctan2(x[3],x[2])),e3,np.degrees(np.arctan2(x[8],x[7])),lean,np.exp(x[12]),np.exp(x[13]),np.exp(x[14]),x[15],np.round(q[:-1]).astype(int).tolist())
+    return 'P3 %6.0f d chi2 %8.1f (light %.1f of %d) m3/pair %.3f e %.3f w %.0f e3 %.2f w3 %.0f lean %.0f | R1/a %.4f R2/a %.4f J %.2f L3 %.2f | windows %s'%(np.exp(x[5]),c,q[:-2].sum(),len(s.t),np.exp(x[4]),np.hypot(x[2],x[3]),np.degrees(np.arctan2(x[3],x[2])),e3,np.degrees(np.arctan2(x[8],x[7])),lean,np.exp(x[12]),np.exp(x[13]),np.exp(x[14]),x[15],np.round(q[:-2]).astype(int).tolist())
 if __name__=='__main__':
     row,lo,hi=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]);A=[int(v) for v in sys.argv[4:]];R=scan(row,lo,hi,*A);s=S(row);print(row,len(s.t),'points in',len(s.w0)-1,'windows')
     for l,c,x in R: print(say(s,c,np.array(x)),flush=True)

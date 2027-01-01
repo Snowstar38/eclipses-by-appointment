@@ -5,7 +5,7 @@ import sys,glob,numpy as np,pandas as pd,warnings
 from multiprocessing import Pool
 warnings.filterwarnings('ignore')
 C=os.path.expanduser(os.environ.get('MINE','~/.cache/duet-longlight/'));B=os.path.expanduser(os.environ.get('ALSO','~/.cache/duet-giantlight/'))
-yy,xx=np.mgrid[:7,:7];W=(16,24,36,54,80,120)
+yy,xx=np.mgrid[:7,:7];W=tuple(int(v) for v in os.environ.get('WIN','16,24,36,54,80,120').split(','))
 def light(f,xy):
     r=np.hypot(xx-xy[0],yy-xy[1]);m=np.median(f,2);far=(r>2.7)&(m<=np.percentile(m[r>2.7],35));bg=np.median(f[far],0);g=f-bg;return g[r<=1.6].sum(0),g[r<=2.6].sum(0),bg,g
 def sets(fn):
