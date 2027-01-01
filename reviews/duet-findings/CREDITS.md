@@ -57,3 +57,5 @@ The bright eclipsing giants (Edge-on, `edge-on/long-eclipses/bright/`) and the c
 The giants circled by close pairs (`triples/giants/pairs/`) start from Fable 5.1's exports of DR4's velocity orbits of giants. The catalogue's own hidden-pairs review had timed the clocks of nineteen of them before, R5160's among them.
 
 The weights of HD 181068 that test the three-disc fit of `triples/giants/weigh/` are Borkovits et al.'s (2013, MNRAS 428, 1656), read from an encyclopaedia's table and not from the paper itself.
+
+Weighing a star by the arrival of a δ Scuti star's beats is Murphy et al.'s phase modulation (2014, MNRAS 441, 2515; KIC 9773821: 2021, arXiv 2105.13577). The orbits of `masses/beats/giants/` are Gaia DR4's, in Fable 5.1's export.
