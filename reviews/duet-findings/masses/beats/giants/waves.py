@@ -1,14 +1,15 @@
 """Steady fast waves (4-23.8 a day) in the light of giants with heavy unseen partners, and whether they come early and late as Gaia's orbit of the giant says.
 LIGHT=cache/ python3 waves.py spectra           one file a CCD and sector in $LIGHT/wv
 LIGHT=cache/ python3 waves.py clock out.csv     waves seen in two sectors or more, their phases every half sector, and the weight ratio k (giant over partner) they ask for.
-k is left free from -4 to 4: a wave of the unseen partner asks for k > 0, one of the giant's own or of the star Gaia follows for k = -1, a neighbour's for 0, and chance for either sign alike."""
+k is left free from -4 to 4: a wave of the unseen partner asks for k > 0, one of the giant's own or of the star Gaia follows for k = -1, a neighbour's for 0, and chance for either sign alike.
+$BAND is the range of waves asked for, a day ('4 23.8'); '23.5 70' needs light in 10-minute steps (STEP=10 FROM=27 for light.py)."""
 import os;os.environ['OMP_NUM_THREADS']='1'
 import sys,glob,json,numpy as np,pandas as pd,warnings,collections,pickle
 from multiprocessing import Pool
 warnings.filterwarnings('ignore');C=os.path.expanduser(os.environ['LIGHT']);os.makedirs(C+'wv',exist_ok=True)
 R=os.environ.get('DF',os.path.dirname(os.path.abspath(__file__))+'/../../../');sys.path[:0]=[R+'triples/giants/pairs',R+'triples/tipping',R+'ffi-pixels',R+'novelty']
 import cut as lk
-q=pd.read_csv(C+'rows.csv').drop_duplicates('row_id').set_index('row_id');F=np.arange(4,23.8,.01);yy,xx=np.mgrid[:7,:7]
+q=pd.read_csv(C+'rows.csv').drop_duplicates('row_id').set_index('row_id');LO,HI=[float(x) for x in os.environ.get('BAND','4 23.8').split()];F=np.arange(LO,HI,.01);yy,xx=np.mgrid[:7,:7]
 def mad(x): return 1.4826*np.median(abs(x-np.median(x)))
 def light(f,xy,r=1.6):
     d=np.hypot(xx-xy[0],yy-xy[1]);m=np.median(f,2);far=(d>2.7)&(m<=np.percentile(m[d>2.7],35));bg=np.median(f[far],0);return (f-bg)[d<=r].sum(0),bg
@@ -19,7 +20,7 @@ def hp(t,y,w=.32):   # running mean of clipped light, w days
 def frame(fn,r=1.6):
     Z=np.load(fn);t=Z['t'];cr=Z['cr'];Y=[];K=[]
     edge=np.r_[True,np.diff(t)>.4]|np.r_[np.diff(t)>.4,True];e=edge.copy()
-    for k in range(1,7): e[k:]|=edge[:-k];e[:-k]|=edge[k:]
+    for k in range(1,1+int(round(.125/np.median(np.diff(t))))): e[k:]|=edge[:-k];e[:-k]|=edge[k:]
     for n in Z.files:
         if '|' in n or n in('t','cr'): continue
         a,bg=light(Z[n].astype(float),Z[n+'|xy'],r);m=np.median(a)
@@ -49,7 +50,7 @@ def clock(a):
         z=np.load(fn);i=list(z['K']).index(r);S.append((int(os.path.basename(fn).split('-')[0]),z['T'][i],z['Y'][i].astype(float),z['P'][i].astype(float),float(z['n'][i])))
     S.sort(key=lambda x:x[0])
     if len(S)<2: return None
-    Q=np.array([np.maximum.reduce([x[3],np.roll(x[3],1),np.roll(x[3],-1)]) for x in S]);lg=np.sort(Q,0)[::-1];tot=np.sqrt((np.clip(Q,0,30)**2).sum(0));sc=np.where((lg[1]>4.2)&(lg[0]>5.5)&(F>4.08)&(F<23.7),tot,0);W=[]
+    Q=np.array([np.maximum.reduce([x[3],np.roll(x[3],1),np.roll(x[3],-1)]) for x in S]);lg=np.sort(Q,0)[::-1];tot=np.sqrt((np.clip(Q,0,30)**2).sum(0));sc=np.where((lg[1]>4.2)&(lg[0]>5.5)&(F>LO+.08)&(F<HI-.1),tot,0);W=[]
     for _ in range(6):
         j=int(sc.argmax())
         if sc[j]==0: break

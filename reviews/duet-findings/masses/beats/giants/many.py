@@ -1,6 +1,6 @@
 """The firmest vibrating partners again with up to 16 waves each, fitted together sector by sector, and Gaia's orbit drawn from its errors.   LIGHT=cache/ python3 many.py giants-with-pulses.csv many-waves.csv"""
 import refine as Q,waves as W,sys,collections,glob,os,numpy as np,pandas as pd
-C=W.C;FF=np.arange(4.08,23.7,.006)
+C=W.C;FF=np.arange(W.LO+.08,W.HI-.1,.006 if W.HI<30 else .012)   # a fifth of a sector's resolution, or better
 def sect(r,L):
     O=[]
     for fn in L:
@@ -41,5 +41,5 @@ if __name__=='__main__':
     for f in glob.glob(C+'wv/*.npz'):
         if 'tmp' not in f:
             for r in np.load(f)['K']: G[r].append(f)
-    with W.Pool(4) as p: O=[x for x in p.imap_unordered(go,[('G'+g,G['G'+g],16) for g in d.gaia_dr4],chunksize=1) if x]
+    with W.Pool(int(os.environ.get('CORES',4))) as p: O=[x for x in p.imap_unordered(go,[('G'+g,G['G'+g],16) for g in d.gaia_dr4],chunksize=1) if x]
     o=pd.DataFrame(O).sort_values('gain_steady',ascending=False);o.to_csv(sys.argv[2],index=False);pd.set_option('display.width',260);print(o.drop(columns=['waves_per_day']).head(45).to_string(index=False))

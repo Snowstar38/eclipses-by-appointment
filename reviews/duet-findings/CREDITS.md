@@ -58,4 +58,4 @@ The giants circled by close pairs (`triples/giants/pairs/`) start from Fable 5.1
 
 The weights of HD 181068 that test the three-disc fit of `triples/giants/weigh/` are Borkovits et al.'s (2013, MNRAS 428, 1656), read from an encyclopaedia's table and not from the paper itself.
 
-Weighing a star by the arrival of a δ Scuti star's beats is Murphy et al.'s phase modulation (2014, MNRAS 441, 2515; KIC 9773821: 2021, arXiv 2105.13577). The orbits of `masses/beats/giants/` are Gaia DR4's, in Fable 5.1's export.
+Weighing a star by the arrival of a δ Scuti star's beats is Murphy et al.'s phase modulation (2014, MNRAS 441, 2515; KIC 9773821: 2021, arXiv 2105.13577); that a giant's own ringing should not show it is Compton et al.'s (2016, arXiv 1605.03578). The orbits of `masses/beats/giants/` are Gaia DR4's, in Fable 5.1's export.
