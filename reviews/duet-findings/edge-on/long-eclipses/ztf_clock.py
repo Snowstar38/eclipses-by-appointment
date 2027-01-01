@@ -31,4 +31,4 @@ if __name__=='__main__':
                 if i.sum()>1: W=1/D[i,2]**2;v=(W*D[i,1]).sum()/W.sum();z.append((v*np.sqrt(W.sum())/max(1,np.sqrt(((D[i,1]-v)**2*W).mean())),ph,v*1e3,i.sum()))
             if z: z.sort();o.update(second_phase=z[-1][1],second_ppt=z[-1][2],second_z=z[-1][0],rise_z=-z[0][0],err=.1*w/max(1,abs(D[:,0]-m.t).max()/P))
         O.append(o)
-    d=pd.DataFrame(O);d['seen']=(d.nights>2)&(d.score>30)&((d.score>1.5*d.chance_best)|(d.score>60))      # a shift can land on the other eclipse;d.round(5).to_csv(sys.argv[4],index=False);print(d.seen.sum(),'of',len(d));print(d.drop(columns=['gaia_err']).round(3).to_string(index=False))
+    d=pd.DataFrame(O);d['seen']=(d.nights>2)&(d.score>30)&((d.score>1.5*d.chance_best)|(d.score>60));d.round(5).to_csv(sys.argv[4],index=False);print(d.seen.sum(),'of',len(d));print(d.drop(columns=['gaia_err']).round(3).to_string(index=False))      # score over 60 passes: a shift can land on the other eclipse
