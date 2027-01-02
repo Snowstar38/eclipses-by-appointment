@@ -1,5 +1,7 @@
 # TIC 396859601: CONFIRMED
 
+**Published first as an eclipsing binary by Chopard-Vilhem 2026, September; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Full bounded review COMPLETE under current paper section2.7. Historical screened status was not an admission. Catalogue novelty is separate; central seven-group coverage applies, see ../../catalogues/coverage-matrix.csv. No exhaustive priority claim.
 
 1. **Raw repeated eclipses: pass.** 3 directly measured raw QLP SAP events in sectors[5, 32]. Representative raw-event plots and numeric windows inspected. A local linear baseline plus free trapezoid was fitted to quality-zero cadences. Predicted centers only guide windows. Flagged/uncovered windows are not clean non-detections. At most three spread QLP sectors used; no mandatory all-event/all-sector fitting.

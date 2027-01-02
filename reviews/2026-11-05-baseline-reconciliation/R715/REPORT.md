@@ -1,5 +1,7 @@
 # TIC 122557124: CONFIRMED
 
+**Published first as an eclipsing binary by Chopard-Vilhem 2026, September; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../2027-01-01-published-first/README.md)
+
 Review R715, sealed exact-ten queue position 3. **Bounded physical review COMPLETE; physical verdict CONFIRMED.** Completion is separate from verdict. Root acceptance remains pending. Gaia DR3 source 5063790085781507456.
 
 Three full raw eclipses across 110 cycles establish a consistent clock; the other integer counts tested fail actual timing or coverage. Deep, flat-bottomed stellar eclipses survive the separate extraction, with a target-centered deficit and no capable Gaia neighbor in the bounded cone. Gaia conjunction is compatible.

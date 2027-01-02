@@ -1,5 +1,7 @@
 # TIC 337004236
 
+**Published first as an eclipsing binary by Zhou 2026, March; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Physical verdict: **probable**. Full bounded review: **complete**.
 
 Repeated narrow eclipses and measured timing are secure. The target-centered deficit overlaps capable G14.8/14.4 neighbors17.4/21.9 arcsec away. The bright G11.9 source36.9 arcsec away is more clearly displaced, but the closer capable blends remain unresolved; retain probable attribution.

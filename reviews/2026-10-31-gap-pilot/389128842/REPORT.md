@@ -1,5 +1,7 @@
 > Supervisor-accepted physical review: CONFIRMED. Included under the paper's stated physical tier and bounded catalogue scope. Earlier pending-admission wording below records the original handoff.
 
+**Published first as an eclipsing binary by Chopard-Vilhem 2026, September; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../2027-01-01-published-first/README.md)
+
 # TIC 389128842: CONFIRMED
 
 Scientific method/population: fresh Gaia-conjunction appointments G11.5-12 P20-60d. Physical review completion: complete bounded first pass, independently audited in [helper/AUDIT.md](../helper/AUDIT.md); supervisor admission pending. Catalogue novelty is separate: no prior EB identified in seven scoped groups; cachedChopardv1.2.0 exact IDs no overlap; laterreleases/embargo93 unknown.

@@ -1,5 +1,7 @@
 # TIC 277598042: CONFIRMED
 
+**Published first as an eclipsing binary by Gao et al. 2025; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 **Full bounded review: COMPLETE.** Physical outcome, catalogue novelty and historical screening label are separate.
 
 1. **Repeated raw morphology.** 14 timing-usable measured eclipses in quality-zero QLP SAP_FLUX across representative sectors [13, 92, 94]. The local fit has a free center, depth, width and baseline. Predicted centers select inspection windows; flagged and uncovered windows are not clean nulls. Raw points are preserved in `raw-windows.csv` and `raw-events.png`.

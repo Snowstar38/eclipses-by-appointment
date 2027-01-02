@@ -1,5 +1,7 @@
 # TIC 272328952: PROBABLE
 
+**Published first as an eclipsing binary by Zhou 2026, March; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Full bounded physical review: COMPLETE. Physical verdict is separate from catalogue novelty. The epoch is the selected recurring eclipse; no deeper-primary rank is assumed.
 
 **Deciding evidence and limitation:** Deep repeated raw events. Compact difference core lies on target. Capable G12.87 neighbor at24.5arcsec lies1.17pixels away and overlaps the broad core; bright G9.29 neighbor at41.8arcsec dominates baseline but not deficit. Attribution favors target but does not uniquely exclude the closest capable source. Broad off-eclipse variability changes across sectors; S24 custom1x1/3x3/5x5 depths64.9/12.5/4.65ppt differ greatly from QLP144ppt, a major aperture/sector dilution limitation rather than depth agreement.

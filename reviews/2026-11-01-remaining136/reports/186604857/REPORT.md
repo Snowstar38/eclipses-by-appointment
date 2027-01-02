@@ -1,5 +1,7 @@
 # TIC 186604857: CONFIRMED
 
+**Published first as an eclipsing binary by Zhou 2026, March; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Full bounded physical review: **COMPLETE**. Twelve repeated narrow flat-bottomed raw eclipses and a shallower secondary near0.49975. The capable26.13arcsec neighbor is displaced from the compact target-centered deficit.
 
 Raw morphology was inspected in [raw-events.png](../../campaign/batch09/186604857/raw-events.png) and [phase-review.png](../../campaign/batch09/186604857/phase-review.png), including P and2P parity views. 12 free-center trapezoid timings survive finite, identifiable center-covariance checks. Quality-zero raw QLP SAP_FLUX was used; predictions only guide fitting windows. This is representative available evidence, not an all-event/all-sector census.

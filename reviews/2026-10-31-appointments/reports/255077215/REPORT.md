@@ -1,5 +1,7 @@
 # TIC 255077215: bounded evidence reconciliation
 
+**Published first as an eclipsing binary by Zhou 2026, October; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Physical verdict: **confirmed**. Five-check review completion: **complete** (representative-event reuse audit, not an all-event rerun). Catalogue novelty is a separate central review.
 
 Period 26.26204 +/- 1.6e-05 d; detected deep-eclipse epoch 1637.34726 BTJD; representative pipeline depth 56.0 ppt. Original timing uncertainties retained. B-only systems use the observed B as the deep-eclipse epoch.

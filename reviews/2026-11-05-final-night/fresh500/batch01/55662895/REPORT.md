@@ -1,4 +1,6 @@
 # E004 — TIC 55662895
+
+**Published first as an eclipsing binary by Liu et al. 2026; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../../2027-01-01-published-first/README.md)
 
 Review complete. Physical tier: **CONFIRMED**. Gaia DR3 4665283533789578496; selection P=36.98093175784594d, G=11.887947.
 

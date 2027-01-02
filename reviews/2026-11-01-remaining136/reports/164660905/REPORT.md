@@ -1,5 +1,7 @@
 # TIC 164660905
 
+**Published first as an eclipsing binary by Chopard-Vilhem 2026, September; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Physical verdict: **confirmed**. Full bounded review: **complete**.
 
 Three well-shaped long eclipses in S27/92/94. The 101-cycle baseline and final three-cycle interval jointly reject adjacent integer counts (integer-aliases.json); no period inferred from Gaia alone. Broad sector-dependent variability and isolated dips away from phase zero do not establish a recurring secondary. Bright southern light shifts the out-of-eclipse centroid; the deficit remains on the target core, distinct from the capable G14.24 neighbor 32.9 arcsec away.

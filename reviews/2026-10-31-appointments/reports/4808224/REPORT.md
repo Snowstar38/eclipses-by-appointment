@@ -1,5 +1,7 @@
 # TIC 4808224: bounded current-criteria review, 2026-10-31
 
+**Published first as an eclipsing binary by Zhou 2026, October; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Physical verdict: **CONFIRMED**. Full review completion: **COMPLETE_BOUNDED_REUSE**. This decision reviews the five present criteria, not the historical verdict label. Catalogue novelty is supplied separately by the central review and is not inferred here.
 
 | Check | Assessment |

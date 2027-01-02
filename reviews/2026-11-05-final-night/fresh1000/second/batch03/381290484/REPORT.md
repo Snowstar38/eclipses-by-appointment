@@ -1,4 +1,6 @@
 # Z122: TIC 381290484 / Gaia DR3 5807968138466675968
+
+**Published first as an eclipsing binary by Chopard-Vilhem 2026, September; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../../../2027-01-01-published-first/README.md)
 
 Physical tier: **CONFIRMED**. Bounded review: **complete**. Addition eligibility: **True**, subject to root acceptance and sealed catalogue reconciliation.
 

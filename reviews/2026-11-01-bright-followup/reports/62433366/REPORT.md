@@ -1,5 +1,7 @@
 # TIC 62433366: CONFIRMED
 
+**Published first as an eclipsing binary by Zhou 2026, March; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Full bounded review: **COMPLETE**. Physical outcome and catalogue novelty are separate. This report reviews the frozen batch04 target; historical screening is not an admission verdict.
 
 1. **Raw events.** Quality-zero QLP SAP_FLUX shows 12 timing-selected measured eclipses in sectors [15, 76, 84]. Local trapezoid fits allow free centers and baseline. Predicted windows are search guides only; flagged or sparsely sampled windows are not null detections. Numeric windows and the raw plot retain the evidence.

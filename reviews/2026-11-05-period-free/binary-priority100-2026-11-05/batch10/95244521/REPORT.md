@@ -1,5 +1,7 @@
 # T100 - TIC 95244521
 
+**Published first as an eclipsing binary by Liu et al. 2026; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../../2027-01-01-published-first/README.md)
+
 Physical verdict: **PROBABLE**. Bounded review: **COMPLETE**. Catalogue novelty: **UNKNOWN**.
 
 Many narrow dips recur on the target-favored pixels across sectors 7, 34, 61 and 88. The raw SAP folded at 0.67918 d shows two near-equal dip trains separated by half a cycle, including sector-7 centers only 0.3336 d apart. Folding at 0.33959 d combines those trains. The supported photometric dip interval is about 0.3396 d; the orbital period could be that value or twice it (about 0.6792 d) because the two kinds are not securely distinguishable. Either clock is far from the selecting Gaia 58.8274-d SB1 orbit, so this is a separate short-period eclipsing signal or contaminant, not evidence that the Gaia spectroscopic orbit eclipses.

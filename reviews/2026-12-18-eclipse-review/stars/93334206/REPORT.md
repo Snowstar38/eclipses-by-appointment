@@ -1,5 +1,7 @@
 # TIC 93334206 (R1954)
 
+**Published first as an eclipsing binary by Triaud et al. 2017 (EBLM); measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 **Tier:** confirmed. **Claim basis:** earlier public machine or TESS pipeline detection.
 
 **Ephemeris:** P = 3.191916019 +- 7.38e-07 d, T0 = BTJD 2551.6329158; primary 21.54 ppt, 24 events; secondary 1.78 ppt at phase 0.50001; sectors 32|33|87.

@@ -1,5 +1,7 @@
 # TIC 335502443: CONFIRMED
 
+**Published first as an eclipsing binary by Liu et al. 2026; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Full bounded review: **COMPLETE**. Physical outcome and catalogue novelty are separate.
 
 1. **Raw evidence.** Quality-zero QLP SAP_FLUX contains 5 timing-usable measured centers in sectors [60, 74]. Local trapezoids fit free centers, depths, durations and baselines. Raw plots and windows retain the evidence. Predicted centers guided extraction only; flagged or uncovered windows are not null detections. Representative morphology shows repeated eclipses.

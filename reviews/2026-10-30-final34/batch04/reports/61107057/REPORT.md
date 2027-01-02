@@ -1,5 +1,7 @@
 # TIC 61107057: CONFIRMED
 
+**Published first as an eclipsing binary by Liu et al. 2026; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../../2027-01-01-published-first/README.md)
+
 The five bounded original checks support a real eclipsing binary on the target. Physical verdict and catalogue novelty are separate. Full review is completed under ../../../BRIEF.md, with the limitations below.
 
 1. Raw events: sector45 custom TESScut extraction yields 4 fitted repeated eclipses, depths 261.63-267.91ppt and median duration 3.20h. Separately downloaded raw QLP SAP_FLUX with QUALITY=0 gives 4 repeated events. Local quadratic baseline and trapezoid fits preserve the sharp eclipse structure. Measurements and individual times are in ../../raw-evidence/raw-events.json and qlp-results.json; raw scatter is in qlp-raw-event-panels.png.

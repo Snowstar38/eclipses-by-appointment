@@ -1,5 +1,7 @@
 # TIC 150465032 — appointment full review (lead draft)
 
+**Published first as an eclipsing binary by Chopard-Vilhem 2026, September; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../2027-01-01-published-first/README.md)
+
 **Physical verdict: confirmed.** Three A and three B events recur across sectors 34, 61 and 88. TESS-SPOC reproduces the eclipse. A crowded field contains two magnitude-feasible Gaia neighbors at 33 and 44 arcsec, but the independent pixel deficit is target-centered and displaced from both.
 
 The frozen queue identifies Gaia DR3 5587540216297835136 at (117.6216673770398, -35.26009419203414) deg, G=11.525344, SB1 period 27.657083 d. The measured **A eclipse** ephemeris is BTJD 2246.97527 + E × 27.6528044 d, with conditional statistical period error 0.0000503 d. The epoch names the observed A event; deeper primary designation is supported by the observed shallower opposite eclipse. The period assumes the listed integer-cycle assignment. Timing covariance includes half-cadence floors and residual-scatter inflation, but not common pipeline offsets, model systematics, or all alias uncertainty.

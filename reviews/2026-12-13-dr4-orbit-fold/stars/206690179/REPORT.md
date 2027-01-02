@@ -1,5 +1,7 @@
 # TIC 206690179 (R1917)
 
+**Published first as an eclipsing binary by Zhou 2026, October; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 **Tier:** confirmed. **Claim basis:** earlier public machine or TESS pipeline detection.
 
 **Ephemeris:** P = 7.2556222 +- 3e-06 d, T0 = BTJD 3675.68854; primary 136.5 ppt, 11 events; secondary 30.2 ppt at phase 0.794; sectors 2|29|69|96|106.

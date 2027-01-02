@@ -1,5 +1,7 @@
 # TIC 129280729: CONFIRMED
 
+**Published first as an eclipsing binary by Gao et al. 2025; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../../2027-01-01-published-first/README.md)
+
 All five bounded checks were attempted and adjudicated. Execution is complete; physical verdict and catalogue novelty are separate.
 
 1. Representative raw repeat: custom TESScut sector67 gives2 fitted eclipses; independently downloaded raw QLP SAP_FLUX QUALITY=0 gives2. The lead inspected two individual raw SAP eclipse panels. Sharp ingress/egress and repeat dips persist without relying on a folded curve. Local quadratic baseline plus trapezoid event times, depths and durations appear in ../../raw-evidence/raw-events.json and qlp-results.json.

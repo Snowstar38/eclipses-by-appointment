@@ -1,5 +1,7 @@
 # TIC 338069871
 
+**Published first as an eclipsing binary by Zhou 2026, March; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Physical verdict: **confirmed**. Full bounded review: **complete**.
 
 Nearby VSX EW ZTF J223118.37+625844.7 is not a target identity match. Helper coordinate matching identifies Gaia2205143893189353088 (G20.066), not the nearby G16.234 star Gaia2205143897488641664. The EW period0.3798394 d is not a simple half/double alias of3.962546 d; its G-band proxy requires more than total eclipse to explain the target dip. Actual target-period pixel deficit is on the target core; all six capable G-brighter sources are tabulated separately. See helper-ew-identity.json for coordinate/flux details; G-to-TESS colors remain approximate.

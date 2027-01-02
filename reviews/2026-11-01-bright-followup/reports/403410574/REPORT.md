@@ -1,5 +1,7 @@
 # TIC 403410574: PROBABLE
 
+**Published first as an eclipsing binary by Liu et al. 2026; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Full bounded review: **COMPLETE**. Physical outcome and catalogue novelty are separate from the historical screening label.
 
 1. **Raw morphology:** 16 timing-usable measured eclipses in quality-zero QLP SAP_FLUX across sectors 99, 102. Local trapezoids fit free centers, depths, widths and baselines. Predicted centers only selected windows; they were not timing points. The raw window CSV and plot preserve the observations. Flagged or uncovered windows are not clean nulls.

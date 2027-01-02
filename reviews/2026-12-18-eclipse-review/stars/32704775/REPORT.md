@@ -1,5 +1,7 @@
 # TIC 32704775 (R1953)
 
+**Published first as an eclipsing binary by Mukhanov 2026, December 7; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 **Tier:** confirmed. **Claim basis:** earlier public machine or TESS pipeline detection.
 
 **Ephemeris:** P = 7.077259053 +- 5.99e-07 d, T0 = BTJD 3465.5780384; primary 16.32 ppt, 29 events; secondary 4.58 ppt at phase 0.5001; sectors 6|32|33|87|98|108|109|110.

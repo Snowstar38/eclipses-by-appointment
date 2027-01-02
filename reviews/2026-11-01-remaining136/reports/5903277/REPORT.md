@@ -1,5 +1,7 @@
 # TIC 5903277: CONFIRMED
 
+**Published first as an eclipsing binary by Zhou 2026, March; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Full bounded physical review: **COMPLETE**. Physical classification is separate from catalogue recovery/novelty; historical screening was not an admission verdict.
 
 1. **Raw events.** 6 free-center trapezoid measurements from quality-zero QLP SAP_FLUX in sectors [8, 36, 99]; 6 enter the reported ephemeris. Representative raw light curves and numerical windows show repeated eclipse morphology. Predictions guided the windows and are not measurements. Flagged or uncovered windows are not clean nulls.

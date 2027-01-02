@@ -1,5 +1,7 @@
 # TIC 321533638: PROBABLE
 
+**Published first as an eclipsing binary by Zhou 2026, March; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Full bounded physical review: COMPLETE. Physical verdict is separate from catalogue novelty. The epoch is the selected recurring eclipse; no deeper-primary rank is assumed.
 
 **Deciding evidence and limitation:** Fresh availability query and actual additional S38/65/101 data increase timing sample to12 across all6 current QLP sectors. Consecutive within-sector recurrences establish7.40605d. Fourteen capable sources include one13.5arcsec away and near-equal source16.5arcsec away; crowded deficit does not uniquely establish target ownership.

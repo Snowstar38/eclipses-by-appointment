@@ -1,4 +1,6 @@
 # Y013 TIC 277772867
+
+**Published first as an eclipsing binary by Chopard-Vilhem 2026, September; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../../2027-01-01-published-first/README.md)
 
 Physical verdict: **CONFIRMED**. Review status: complete bounded physical review; independent helper audit in ../helper-audit.md.
 Gaia DR3 6390922060982433664; nested G=11.948586. Source association: on target; Gaia orbit consistent.

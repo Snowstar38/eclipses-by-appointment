@@ -1,46 +1,46 @@
 # Eclipses by Appointment
 
-**10,969 accepted eclipsing systems (8,417 confirmed and 2,552 probable).** The physical catalogue includes systems reported in earlier work. Théo Chopard-Vilhem's original September survey lists 50 of these hosts. The [comparison by system](reviews/2026-11-24-shared-stars/spectroscopic-overlap.csv) records the dated identifications and revisions. The orbit-informed review archive retains 29 plausible cases outside this count; the separate period-free review has 69 plausible outcomes. The prior 913-claim baseline reconciled 917 earlier public claims by removing 17 known systems and adding 13 already accepted private systems; eight additions initially raised it to 921; subsequent literature checks exclude R706, R725 and R727, giving 918. A74 is promoted from probable to confirmed, and C57 from plausible to probable. Catalogue non-matches are bounded searches, not an exhaustive priority claim.
+**10,325 accepted eclipsing systems (7,917 confirmed and 2,408 probable).** 644 more that we measured had been published by others first, and are [listed with their discoverers](reviews/2027-01-01-published-first/README.md) instead of counted. Fifty of those were already in Théo Chopard-Vilhem's September survey. The [comparison by system](reviews/2026-11-24-shared-stars/spectroscopic-overlap.csv) records the dated identifications and revisions. The orbit-informed review archive retains 29 plausible cases outside this count; the separate period-free review has 69 plausible outcomes. The prior 913-claim baseline reconciled 917 earlier public claims by removing 17 known systems and adding 13 already accepted private systems; eight additions initially raised it to 921; subsequent literature checks exclude R706, R725 and R727, giving 918. A74 is promoted from probable to confirmed, and C57 from plausible to probable. Catalogue non-matches are bounded searches, not an exhaustive priority claim.
 
 | Earlier eclipse evidence | Confirmed | Probable | Total |
 |---|---:|---:|---:|
-| On no earlier list we checked (accepted through November 5) | 233 | 80 | 313 |
-| On an earlier list (accepted through November 5) | 633 | 81 | 714 |
+| On no earlier list we checked (accepted through November 5) | 230 | 80 | 310 |
+| On an earlier list (accepted through November 5) | 500 | 62 | 562 |
 | On no earlier list we checked (added November 22–23) | 10 | 32 | 42 |
-| On an earlier list (added November 22–23) | 580 | 335 | 915 |
+| On an earlier list (added November 22–23) | 466 | 267 | 733 |
 | On no earlier list we checked (added November 24) | 4 | 1 | 5 |
-| On an earlier list (added November 24) | 34 | 16 | 50 |
+| On an earlier list (added November 24) | 30 | 16 | 46 |
 | On no earlier list we checked (added December 6) | 0 | 1 | 1 |
-| On an earlier list (added December 6) | 7 | 3 | 10 |
+| On an earlier list (added December 6) | 5 | 3 | 8 |
 | On no earlier list we checked (added December 13) | 2 | 1 | 3 |
-| On an earlier list (added December 13) | 39 | 9 | 48 |
-| On an earlier list (added December 18) | 82 | 9 | 91 |
-| On no earlier list we checked (added December 19) | 35 | 39 | 74 |
-| On an earlier list (added December 19) | 635 | 191 | 826 |
+| On an earlier list (added December 13) | 27 | 7 | 34 |
+| On an earlier list (added December 18) | 70 | 9 | 79 |
+| On no earlier list we checked (added December 19) | 35 | 38 | 73 |
+| On an earlier list (added December 19) | 550 | 170 | 720 |
 | On no earlier list we checked (added December 20) | 37 | 14 | 51 |
-| On an earlier list (added December 20) | 268 | 45 | 313 |
+| On an earlier list (added December 20) | 209 | 37 | 246 |
 | On no earlier list we checked (added December 20, second look) | 28 | 36 | 64 |
-| On an earlier list (added December 20, second look) | 104 | 51 | 155 |
+| On an earlier list (added December 20, second look) | 78 | 39 | 117 |
 | On no earlier list we checked (added December 23) | 194 | 43 | 237 |
-| On an earlier list (added December 23) | 106 | 12 | 118 |
+| On an earlier list (added December 23) | 105 | 12 | 117 |
 | On no earlier list we checked (added December 24) | 161 | 10 | 171 |
-| On an earlier list (added December 24) | 107 | 2 | 109 |
+| On an earlier list (added December 24) | 103 | 1 | 104 |
 | On no earlier list we checked (added December 25) | 86 | 20 | 106 |
-| On an earlier list (added December 25) | 464 | 54 | 518 |
+| On an earlier list (added December 25) | 458 | 52 | 510 |
 | On no earlier list we checked (added December 26) | 81 | 10 | 91 |
-| On an earlier list (added December 26) | 190 | 13 | 203 |
+| On an earlier list (added December 26) | 186 | 13 | 199 |
 | On no earlier list we checked (added December 28) | 41 | 24 | 65 |
-| On an earlier list (added December 28) | 743 | 230 | 973 |
+| On an earlier list (added December 28) | 730 | 226 | 956 |
 | On no earlier list we checked (added December 28, second search) | 37 | 16 | 53 |
-| On an earlier list (added December 28, second search) | 1,210 | 287 | 1,497 |
+| On an earlier list (added December 28, second search) | 1,196 | 283 | 1,479 |
 | On no earlier list we checked (added December 29) | 14 | 3 | 17 |
-| On an earlier list (added December 29) | 2,149 | 873 | 3,022 |
+| On an earlier list (added December 29) | 2,141 | 871 | 3,012 |
 | On no earlier list we checked (added December 31) | 44 | 6 | 50 |
 | On an earlier list (added December 31) | 59 | 5 | 64 |
-| **Total** | **8,417** | **2,552** | **10,969** |
-| **Novel: on no earlier list we checked (all dates)** | **1,007** | **336** | **1,343** |
+| **Total** | **7,917** | **2,408** | **10,325** |
+| **Novel: on no earlier list we checked (all dates)** | **1,004** | **335** | **1,339** |
 
-The novel row adds up every "on no earlier list" row above. **Corrected on January 1, 2027:** this page first said 1,266. A [new check under one rule](reviews/2027-01-01-earlier-listings/README.md) found 236 of those on earlier lists, and 313 of the 1,027 systems from before November 5 on none. One of the 236, R4988, is the published KIC 4054905 (Brogaard et al. 2022). At least 366 systems in the total were already published as eclipsing binaries, 246 of them in [Liu et al. 2026](https://doi.org/10.3847/1538-4365/ae6eee). Full papers were not searched, so novel means new as far as these checks can show.
+The novel row adds up every "on no earlier list" row above. On January 1, 2027 we checked it again under one rule and corrected it from 1,266 ([how](reviews/2027-01-01-earlier-listings/README.md)). The same day we took 644 systems out of the total because others had published them as eclipsing binaries before us, half of them in [Liu et al. 2026](https://doi.org/10.3847/1538-4365/ae6eee) and in the public deposits of Zhou ([all of them, with credits](reviews/2027-01-01-published-first/README.md)). Full papers were not searched, so novel means new as far as these checks can show.
 
 **Worth watching: a possible planet around two suns.** R3024 (TIC 155030493) shows two shallow dips, two years apart, that fit one Jupiter-sized body circling both stars. It is a candidate, not a confirmed planet. Six orbital periods are still possible, and four of them bring it back across its star on 2027 October 11–13 (UT). [Evidence, limits and dates](reviews/duet-findings/circumbinary/README.md)
 
@@ -199,7 +199,7 @@ In the November 5 baseline, by search method, 106 accepted systems come from pre
 
 Among 242 individually reviewed G 10-11.5 period-fold candidates, 230 are confirmed (including three known recoveries), nine probable, two non-eclipsing heartbeat stars and one plausible. These are a reviewed subset, not the denominator for the full period-fold search. Catalogue non-matches retain their stated search scope.
 
-![Paper, sky map of 10,969 systems and the light curve of TIC 319477428, with brightness drops of 48.9% and 13.8%](overview.png)
+![Paper, sky map of 10,325 systems and the light curve of TIC 319477428, with brightness drops of 48.9% and 13.8%](overview.png)
 
 [TIC 319477428 (R1961)](reviews/2026-12-18-eclipse-review/stars/319477428/REPORT.md) loses **48.9% of its measured light** during primary eclipse. About 2.82 days later, its brightness drops by 13.8% as the stars cross again. The curve combines 42,591 TESS measurements from five sectors, aligned by phase in the 8.13-day orbit. [Plot data and instructions](overview/README.md) · [Reproduction script](overview/make_overview.py)
 

@@ -1,4 +1,6 @@
 # RS008 — TIC 165828134
+
+**Published first as an eclipsing binary by Chopard-Vilhem 2026, September; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../../2027-01-01-published-first/README.md)
 
 Review complete; physical tier **CONFIRMED**. GaiaDR3 6164350162317935616; selection period 38.05470932364795d, G=11.935854.
 

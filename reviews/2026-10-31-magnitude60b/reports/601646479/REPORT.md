@@ -1,5 +1,7 @@
 # TIC 601646479
 
+**Published first as an eclipsing binary by Schanche et al. 2019 (SuperWASP); measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 PROBABLE; full_review_completion COMPLETE. The bounded five checks are complete; physical uncertainty is retained separately. Gaia DR3 G=12.4559765; inventory G=12.4571.
 
 Raw events and timing: 13 accepted measured centers in sectors [57, 84], cycles [0, 2, 4, 8, 10, 12, 14, 414, 416, 418, 422, 424, 426]. Selected period/separation 3.53584755057 +/- 3.26717e-06 days; epoch BTJD 2855.0542777326 (Deeper alternating eclipse). Median QLP raw depth 73.38ppt. Predicted centers only guide windows; timings are fitted centers. Singular or zero-covariance fits are excluded. Linear timing fit using conservative per-event max(formal trapezoid covariance error, half cadence); covariance inflated when reduced chi square exceeds one. Not calibrated coverage or total uncertainty; pipeline timing offsets, trapezoid shape and baseline model systematics are not calibrated.

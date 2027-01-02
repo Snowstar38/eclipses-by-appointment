@@ -1,5 +1,7 @@
 # TIC 1978575696: CONFIRMED
 
+**Published first as an eclipsing binary by Zhou 2026, March; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 **Full bounded review: COMPLETE.** Physical outcome and catalogue novelty are separate; historical screening was a queue label.
 
 1. **Raw repeated events.** 9 measured, timing-usable raw QLP SAP_FLUX events in representative sectors [15, 57, 84]. Each local trapezoid has a free center, depth, duration and baseline. Predicted windows guided inspection; unobserved or flagged windows are not negative detections. See `measurements.json`, `raw-windows.csv` and `raw-events.png`.

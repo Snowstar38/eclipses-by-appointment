@@ -1,5 +1,7 @@
 # TIC 260765760: CONFIRMED
 
+**Published first as an eclipsing binary by Zhou 2026, March; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Full bounded physical review: COMPLETE. Catalogue novelty is separate from this verdict.
 
 Raw QLP SAP_FLUX contains 5 complete free-center fitted eclipses in representative sectors[15, 56, 83]. Predicted historical centers guided extraction, not timing points. Fits use local linear baselines and trapezoid shapes; quality-zero cadences only. Flagged, partial and uncovered windows are not clean nulls. [raw-events.png](../../campaign/batch02/260765760/raw-events.png), [raw-sector-fold.png](../../campaign/batch02/260765760/raw-sector-fold.png) and [raw-windows.csv](../../campaign/batch02/260765760/raw-windows.csv) show the actual observations.

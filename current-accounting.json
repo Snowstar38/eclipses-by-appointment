@@ -1,11 +1,11 @@
 {
-  "ledger_sha256": "51e2343059493441cfaf99cef865e022b373e3fe7eb2013e7cff06a816995939",
+  "ledger_sha256": "06ec8ca2755b3179f7d53d7efe3a966732e91515cb4ea66b303a8f849496db21",
   "delta_sha256": "5f0c4559d5aec7d24a763508e3e850134836b65eacaf0953ba646083f73b498b",
   "identity_accounting_sha256": "dbea96b2106e044147de62b07e2c51ddfc77a83a5e10b83402f148ea0e903d28",
   "accepted": {
-    "all": 10969,
-    "confirmed": 8417,
-    "probable": 2552
+    "all": 10325,
+    "confirmed": 7917,
+    "probable": 2408
   },
   "operation": {
     "prior_known_removals": 17,
@@ -25,41 +25,42 @@
       "neighbour_signal": 8
     },
     "novelty": {
-      "new_claim": 1395,
+      "new_claim": 1291,
       "not_claim_eligible": 7,
-      "known_prior_recovery": 41,
+      "known_prior_recovery": 540,
       "pending_novelty": 1,
-      "prior_machine_candidate_validation": 8676,
+      "prior_machine_candidate_validation": 8281,
       "prior_transit_classification_at_different_period": 0,
       "withdrawn_known_planet": 8,
       "withdrawn_duplicate": 8
-    }
+    },
+    "physical_note": "Physical tiers of reviewed rows, including known prior recoveries."
   },
   "counted_scientific_method": {
-    "Gaia spectroscopic-orbit period fold": 698,
-    "conjunction_windows": 22,
-    "Gaia spectroscopic conjunction windows": 20,
-    "Period-free dip screening": 45,
-    "Faint-band conjunction and raw-event screening": 66,
-    "Photometric screening of Gaia radial-velocity scatter targets": 84,
+    "Gaia spectroscopic-orbit period fold": 590,
+    "conjunction_windows": 19,
+    "Gaia spectroscopic conjunction windows": 17,
+    "Period-free dip screening": 42,
+    "Faint-band conjunction and raw-event screening": 61,
+    "Photometric screening of Gaia radial-velocity scatter targets": 71,
     "Archival photometric screening of short Gaia spectroscopic orbits": 3,
     "Difference-image attribution of field variability": 4,
-    "Re-measurement of unpromoted SPOC two-minute threshold-crossing events": 214,
-    "Re-measurement of unpromoted TESS-SPOC full-frame threshold-crossing events": 325,
-    "Eclipse search of ground-survey spectroscopic binaries": 422,
-    "Gaia epoch photometry at spectroscopic conjunctions": 9,
-    "Gaia epoch photometry with wider eclipse windows": 4,
-    "Gaia DR4 spectroscopic-orbit period fold": 1564,
-    "Gaia DR4 spectroscopic conjunction windows": 469,
-    "Gaia DR4 conjunction windows, stacked": 280,
-    "Gaia DR4 conjunction windows, astrometric orbits": 1112,
-    "Blind eclipse search of Gaia DR4 orbits, pairs inside wide systems": 5433
+    "Re-measurement of unpromoted SPOC two-minute threshold-crossing events": 72,
+    "Re-measurement of unpromoted TESS-SPOC full-frame threshold-crossing events": 316,
+    "Eclipse search of ground-survey spectroscopic binaries": 401,
+    "Gaia epoch photometry at spectroscopic conjunctions": 8,
+    "Gaia epoch photometry with wider eclipse windows": 3,
+    "Gaia DR4 spectroscopic-orbit period fold": 1326,
+    "Gaia DR4 spectroscopic conjunction windows": 468,
+    "Gaia DR4 conjunction windows, stacked": 275,
+    "Gaia DR4 conjunction windows, astrometric orbits": 1099,
+    "Blind eclipse search of Gaia DR4 orbits, pairs inside wide systems": 5389
   },
   "counted_scientific_tier": {
-    "CONFIRMED": 8233,
-    "PROBABLE": 2541
+    "CONFIRMED": 7764,
+    "PROBABLE": 2400
   },
-  "map_sha256": "7cdd663eb784e9ba29e35eaa6cec445f50cfdd594d6b284b517dc85b88ad58c0",
+  "map_sha256": "79f9582a6b48eb31c852c79dd79026932284bf59be2c7cc83caf978cfd7dc6f9",
   "period_free_reviews": {
     "reviewed": 380,
     "confirmed": 29,
@@ -78,27 +79,27 @@
   },
   "scope": "Current accounting; historical reports and supplements preserve their original labels. Physical classification is separate from catalogue novelty and unique inclusion.",
   "accepted_all_method_totals": {
-    "spectroscopic_conjunction": 124,
-    "Gaia_period_fold": 803,
+    "spectroscopic_conjunction": 109,
+    "Gaia_period_fold": 670,
     "nearby_M_dwarf_selected": 4,
     "near_edge_on_astrometric_orbit": 4,
-    "period_free_dip_screening": 45,
-    "faint_band_conjunction_and_raw_event": 66,
-    "RV_scatter_selected_photometric_screening": 84,
+    "period_free_dip_screening": 42,
+    "faint_band_conjunction_and_raw_event": 61,
+    "RV_scatter_selected_photometric_screening": 71,
     "archival_short_orbit_photometric_screening": 3,
     "localized_periodic_field_source": 4,
-    "SPOC_2min_TCE_remeasurement": 214,
-    "TESS_SPOC_FFI_TCE_remeasurement": 325,
-    "ground_survey_spectroscopic_binary_eclipse_search": 422,
-    "Gaia_epoch_photometry": 9,
-    "Gaia_epoch_photometry_wider_windows": 4,
-    "Gaia_DR4_period_fold": 1564,
-    "Gaia_DR4_spectroscopic_conjunction": 469,
-    "Gaia_DR4_conjunction_stack": 280,
-    "Gaia_DR4_conjunction_astrometric": 1112,
-    "Gaia_DR4_blind_hidden_pairs": 5433
+    "SPOC_2min_TCE_remeasurement": 72,
+    "TESS_SPOC_FFI_TCE_remeasurement": 316,
+    "ground_survey_spectroscopic_binary_eclipse_search": 401,
+    "Gaia_epoch_photometry": 8,
+    "Gaia_epoch_photometry_wider_windows": 3,
+    "Gaia_DR4_period_fold": 1326,
+    "Gaia_DR4_spectroscopic_conjunction": 468,
+    "Gaia_DR4_conjunction_stack": 275,
+    "Gaia_DR4_conjunction_astrometric": 1099,
+    "Gaia_DR4_blind_hidden_pairs": 5389
   },
-  "claim_decision_sha256": "d818c7b3360f8444612cd33be3e84ae4dc9f28e18737a85b1fb96876976d807d",
+  "claim_decision_sha256": "2f5c56f9f9009f83cdd0a6735f55e4695c5980e4d602ba476c4fc3ae27cae9ac",
   "prior_publication_before_reconciliation": {
     "all": 917,
     "confirmed": 812,
@@ -423,7 +424,7 @@
   "ledger_file": "accepted-systems.csv",
   "ledger_scope": "One row per counted host. Historical rows retain their published identifiers and tiers. Gaia DR3 is blank where the previous accepted ledger supplied no identifier.",
   "historical_digest_scope": "The delta_sha256 and identity_accounting_sha256 fields describe the earlier baseline reconciliation.",
-  "scientific_register_sha256": "6afbe2df023fa601e4ed55243e0f5918cdf6fe474cc3e41f2900eafb9450ca8d",
+  "scientific_register_sha256": "17cdcb2b34c0e5ea36a995cadc9cdaee69315c676283256514c24837b9505698",
   "claim_decision_scope": "The adjudication register covers selected review campaigns. The accepted-systems ledger supplies the complete counted roster.",
   "historical_2026_11_22": {
     "accepted": {
@@ -467,19 +468,19 @@
     }
   },
   "accepted_by_prior_evidence": {
-    "scope": "Composition of the accepted sample by earlier eclipse evidence. The systems accepted through 2026-11-05 passed the seven-source catalogue screen of the paper's Methods; their status in unvetted machine lists was not tabulated as a separate column. The November 24 machine-candidate subtotal includes earlier TESS pipeline detections. The earlier transit classification at a different period is tabulated separately. The December 6 and December 13 Gaia DR4 orbit-fold additions are included, with earlier TESS pipeline detections under the machine-candidate subtotal. December 18 includes unvetted table 2 matches in the earlier machine subtotal. December 19 non-matches are bounded by recorded coverage. Earlier flags include candidate and transit records on the host, even at other periods. December 20 uses the same inclusive prior-flag convention with the coverage recorded per host. The December 20 second look retains candidate and pipeline detections separately from known eclipse signals. The December 23 long-orbit review keeps candidate and pipeline detections separate from known eclipse signals. The December 24 stacked review keeps candidate and pipeline detections separate from known eclipse signals. The December 25 edge-on orbit review keeps candidate and pipeline detections separate from known eclipse signals. The December 26 review of loosely dated edge-on orbits keeps candidate and pipeline detections separate from known eclipse signals. The December 28 review of hidden pairs keeps candidate and pipeline detections separate from known eclipse signals. The second December 28 review, of more hidden pairs, keeps candidate and pipeline detections separate from known eclipse signals. The December 29 review, of fainter pairs, keeps candidate and pipeline detections separate from known eclipse signals. The December 31 review, of orbits that earlier searches had skipped, keeps candidate and pipeline detections separate from known eclipse signals. On January 1, 2027 the systems accepted through 2026-11-05 and all systems without an earlier flag were compared again under one rule; the subtotals are the corrected ones, and the earlier subtotal now includes candidate lists and published eclipsing binaries.",
+    "scope": "Composition of the accepted sample by earlier eclipse evidence. The systems accepted through 2026-11-05 passed the seven-source catalogue screen of the paper's Methods; their status in unvetted machine lists was not tabulated as a separate column. The November 24 machine-candidate subtotal includes earlier TESS pipeline detections. The earlier transit classification at a different period is tabulated separately. The December 6 and December 13 Gaia DR4 orbit-fold additions are included, with earlier TESS pipeline detections under the machine-candidate subtotal. December 18 includes unvetted table 2 matches in the earlier machine subtotal. December 19 non-matches are bounded by recorded coverage. Earlier flags include candidate and transit records on the host, even at other periods. December 20 uses the same inclusive prior-flag convention with the coverage recorded per host. The December 20 second look retains candidate and pipeline detections separately from known eclipse signals. The December 23 long-orbit review keeps candidate and pipeline detections separate from known eclipse signals. The December 24 stacked review keeps candidate and pipeline detections separate from known eclipse signals. The December 25 edge-on orbit review keeps candidate and pipeline detections separate from known eclipse signals. The December 26 review of loosely dated edge-on orbits keeps candidate and pipeline detections separate from known eclipse signals. The December 28 review of hidden pairs keeps candidate and pipeline detections separate from known eclipse signals. The second December 28 review, of more hidden pairs, keeps candidate and pipeline detections separate from known eclipse signals. The December 29 review, of fainter pairs, keeps candidate and pipeline detections separate from known eclipse signals. The December 31 review, of orbits that earlier searches had skipped, keeps candidate and pipeline detections separate from known eclipse signals. On January 1, 2027 the systems accepted through 2026-11-05 and all systems without an earlier flag were compared again under one rule; the subtotals are the corrected ones, and the earlier subtotal now includes candidate lists and published eclipsing binaries. The same day 644 systems that others had published as eclipsing binaries first left the count.",
     "through_2026_11_05_catalogue_screened": {
       "all": 0,
       "confirmed": 0,
       "probable": 0
     },
     "no_earlier_eclipse_candidate_in_scoped_checks": {
-      "confirmed": 1007,
-      "probable": 336
+      "confirmed": 1004,
+      "probable": 335
     },
     "previously_unvetted_machine_candidate": {
-      "confirmed": 7410,
-      "probable": 2216
+      "confirmed": 6913,
+      "probable": 2073
     },
     "prior_transit_classification_at_different_period": {
       "confirmed": 0,
@@ -1202,5 +1203,39 @@
     "count_change_from_prior_publication": 0,
     "receipt": "reviews/2027-01-01-earlier-listings/README.md",
     "register": "reviews/2027-01-01-earlier-listings/listings.csv"
+  },
+  "published_first_2027_01_01": {
+    "date": "2027-01-01",
+    "removed": {
+      "all": 644,
+      "probable": 144,
+      "confirmed": 500
+    },
+    "removed_by_method": {
+      "Gaia_period_fold": 133,
+      "spectroscopic_conjunction": 15,
+      "period_free_dip_screening": 3,
+      "faint_band_conjunction_and_raw_event": 5,
+      "RV_scatter_selected_photometric_screening": 13,
+      "SPOC_2min_TCE_remeasurement": 142,
+      "ground_survey_spectroscopic_binary_eclipse_search": 21,
+      "TESS_SPOC_FFI_TCE_remeasurement": 9,
+      "Gaia_epoch_photometry": 1,
+      "Gaia_epoch_photometry_wider_windows": 1,
+      "Gaia_DR4_period_fold": 238,
+      "Gaia_DR4_spectroscopic_conjunction": 1,
+      "Gaia_DR4_conjunction_stack": 5,
+      "Gaia_DR4_conjunction_astrometric": 13,
+      "Gaia_DR4_blind_hidden_pairs": 44
+    },
+    "count_change_from_prior_publication": -644,
+    "no_earlier_listing": {
+      "all": 1339,
+      "confirmed": 1004,
+      "probable": 335
+    },
+    "receipt": "reviews/2027-01-01-published-first/README.md",
+    "register": "reviews/2027-01-01-published-first/systems.csv",
+    "ledger_sha256": "06ec8ca2755b3179f7d53d7efe3a966732e91515cb4ea66b303a8f849496db21"
   }
 }

@@ -1,5 +1,7 @@
 # TIC 24472557 (R2006)
 
+**Published first as an eclipsing binary by Kadlec 2026; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 **Tier:** confirmed. **Claim basis:** earlier public machine or TESS pipeline detection.
 
 **Ephemeris:** P = 9.130060685 +- 5.78e-06 d, T0 = BTJD 3051.593841; primary 295.1 ppt, 9 events; secondary 222.6 ppt at phase 0.4306; sectors 16|17|57|77|84.

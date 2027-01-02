@@ -1,5 +1,7 @@
 # TIC 257773097: CONFIRMED
 
+**Published first as an eclipsing binary by Ratzloff et al. 2019 (Evryscope); measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Full bounded physical review: **COMPLETE**. Fourteen measured deep repeated eclipses and shallower secondary near0.49823. Sector94 aperture depths are shallower than12/66; differences remain visible. No capable Gaia neighbor within60arcsec; compact deficit favors target.
 
 Raw morphology was inspected in [raw-events.png](../../campaign/batch11/257773097/raw-events.png) and [phase-review.png](../../campaign/batch11/257773097/phase-review.png), including P and2P parity views. 14 free-center trapezoid timings survive finite, identifiable center-covariance checks. Quality-zero raw QLP SAP_FLUX was used; predictions only guide fitting windows. This is representative available evidence, not an all-event/all-sector census.

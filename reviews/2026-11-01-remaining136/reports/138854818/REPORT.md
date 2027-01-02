@@ -1,5 +1,7 @@
 # TIC 138854818: CONFIRMED
 
+**Published first as an eclipsing binary by Zhou 2026, March; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Full bounded physical review: **COMPLETE**. Eleven consistent shallow raw eclipse timings across three sectors; representative windows show narrow repeatable11ppt dips despite substantial sector98 baseline noise. Compact sector98 deficit favors target over capable33.33/53.79arcsec neighbors. No secure secondary; opposite-phase coverage lacks a comparable primary, without excluding shallow dips.
 
 Raw morphology was inspected in [raw-events.png](../../campaign/batch09/138854818/raw-events.png) and [phase-review.png](../../campaign/batch09/138854818/phase-review.png), including P and2P parity views. 11 free-center trapezoid timings survive finite, identifiable center-covariance checks. Quality-zero raw QLP SAP_FLUX was used; predictions only guide fitting windows. This is representative available evidence, not an all-event/all-sector census.

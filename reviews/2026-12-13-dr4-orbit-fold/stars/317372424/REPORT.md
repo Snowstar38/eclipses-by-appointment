@@ -1,5 +1,7 @@
 # TIC 317372424 (R1914)
 
+**Published first as an eclipsing binary by IJspeert et al. 2021; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 **Tier:** confirmed. **Claim basis:** earlier public machine or TESS pipeline detection.
 
 **Ephemeris:** P = 7.4303201 +- 1.89e-05 d, T0 = BTJD 3044.67885; primary 14.2 ppt, 13 events; no secondary measured; sectors 26|40|53|54|74|80.

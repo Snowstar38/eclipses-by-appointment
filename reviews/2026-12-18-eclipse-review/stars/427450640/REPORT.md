@@ -1,5 +1,7 @@
 # TIC 427450640 (R1950)
 
+**Published first as an eclipsing binary by Battley et al. 2022 (YOUNGSTER); measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 **Tier:** confirmed. **Claim basis:** earlier public machine or TESS pipeline detection.
 
 **Ephemeris:** P = 1.912717285 +- 1.87e-07 d, T0 = BTJD 2803.443843; primary 50.11 ppt, 45 events; secondary 7.18 ppt at phase 0.49995; sectors 6|32|98.

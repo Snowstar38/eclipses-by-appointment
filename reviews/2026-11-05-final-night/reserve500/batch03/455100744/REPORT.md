@@ -1,4 +1,6 @@
 # RS019 — TIC 455100744
+
+**Published first as an eclipsing binary by Zhou 2026, March; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../../2027-01-01-published-first/README.md)
 
 Gaia DR3 3090791820643385728; G=11.771068; selection orbit P=44.53754049387081 d. Exact queued identity retained.
 

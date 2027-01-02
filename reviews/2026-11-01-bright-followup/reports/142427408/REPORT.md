@@ -1,5 +1,7 @@
 # TIC 142427408: batch 02 review
 
+**Published first as an eclipsing binary by Zhou 2026, March; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 **Physical verdict:** confirmed. **Full bounded review:** complete. **Catalogue scope:** no identified prior EB; seven-group coverage complete. Catalogue status is separate from physical classification.
 
 Frozen queue position 12; Gaia DR3 source 5711508945433894656; actual DR3 G=12.021337. No replacement was made.

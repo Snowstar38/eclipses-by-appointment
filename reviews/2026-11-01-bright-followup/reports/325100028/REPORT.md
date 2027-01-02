@@ -1,5 +1,7 @@
 # TIC 325100028: PROBABLE
 
+**Published first as an eclipsing binary by Zhou 2026, October; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Full bounded review: **COMPLETE**. Physical outcome and catalogue novelty are separate.
 
 1. **Raw repeated events: pass.** Quality-zero QLP SAP_FLUX contains 5 fitted representative eclipses in sectors [11, 38, 100]; 5 enter the reported timing fit. Local trapezoids have free centers, depths, durations and baselines. Predicted times guided windows only; flagged or uncovered intervals are not clean nulls. See raw-events.png, raw-windows.csv and measurements.json.

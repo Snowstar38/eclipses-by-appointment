@@ -1,5 +1,7 @@
 # Which of our systems were on a list before us?
 
+Later the same day, 644 systems that others had already published as eclipsing binaries left the total ([list and credits](../2027-01-01-published-first/README.md)). Four of them had been labelled novel here, so that count is now 1,339.
+
 [Every star and the lists that name it](listings.csv) · [Our systems in Liu et al. 2026](liu-2026.csv)
 
 On January 1, 2027 we put one question to 2,293 systems: did a public list already name this star as an eclipser, or as a candidate, before we added it? They are the 1,027 systems accepted through November 5, which had never been compared with unvetted machine lists, and the 1,266 added later and labelled "no earlier eclipse candidate".

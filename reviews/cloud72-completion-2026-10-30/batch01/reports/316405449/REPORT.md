@@ -1,5 +1,7 @@
 # TIC 316405449: CONFIRMED
 
+**Published first as an eclipsing binary by Zhou 2026, March; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../../2027-01-01-published-first/README.md)
+
 Repeated distinct eclipses, an eclipse-derived period, target-centered two-sector deficits, independent extraction and Gaia consistency support a target eclipsing binary.
 
 1. Repeated raw events: QLP SAP_FLUX with QUALITY=0; 5 accepted representative events in sectors[15, 76, 84], depths19.82-22.99ppt and durations2.77-3.75h. Lead personally inspected the first/last raw event panels; localized dips repeat across time-separated sectors.

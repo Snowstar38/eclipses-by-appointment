@@ -1,5 +1,7 @@
 # TIC 395396499
 
+**Published first as an eclipsing binary by Zhou 2026, March; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Physical verdict: **confirmed**. Full bounded review: **complete**.
 
 Crowded field: the large light-centroid displacement is caused by bright off-target flux and is not an attribution veto. The positive deficit core lies at the target, distinct from the brighter northeastern star and southwest capable cluster; target-centered alternative apertures retain the dip. Capable sources29-59.5 arcsec away and PSF overlap remain explicit limitations.

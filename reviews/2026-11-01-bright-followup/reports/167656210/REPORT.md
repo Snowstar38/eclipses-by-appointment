@@ -1,5 +1,7 @@
 # TIC 167656210: PROBABLE
 
+**Published first as an eclipsing binary by Zhou 2026, March; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 Full bounded review: **COMPLETE**. Actual Gaia DR3 G = 12.166932. The screening period and depth are historical selection values. Physical outcome and central catalogue novelty are separate.
 
 1. **Raw repeated morphology.** Quality-zero QLP SAP_FLUX in representative downloaded sectors [36, 98] contains 22 selected timing events. Local trapezoids fit free midpoint, depth, duration and baseline; historical predictions only select windows. Numeric windows and a raw event plot accompany this report. Flagged intervals are never clean nulls.

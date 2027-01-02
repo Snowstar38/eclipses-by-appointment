@@ -1,5 +1,7 @@
 # TIC 382423586: CONFIRMED
 
+**Published first as an eclipsing binary by Chopard-Vilhem 2026, September; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../../2027-01-01-published-first/README.md)
+
 Repeated deep eclipses localized to the target, a period measured from raw flux and independent photometric extraction support a target eclipsing binary. Review completed under `../../../BRIEF.md`; characterization limitations below do not erase this evidence.
 
 Raw QLP SAP_FLUX, QUALITY=0, representative local quadratic-plus-trapezoid fits: 3 accepted events in sectors [2, 30, 97]; depths 65.42 to 77.23 ppt, durations 6.12 to 6.16 h. Eclipse-derived period 13.25691311 d, epoch 1367.594964 BTJD; timing residual RMS 0.33 min. No precision period error inferred. Lead inspected the first/last raw event panels; repeat eclipse structure survives local baselines. Underlying individual times, depths, fit edges and method: `../../raw-evidence/raw-events.json`; full20-event panel: plot ../../raw-evidence/raw-event-panels.png (excluded from this export).

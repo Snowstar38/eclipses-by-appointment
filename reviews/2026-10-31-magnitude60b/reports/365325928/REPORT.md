@@ -1,5 +1,7 @@
 # TIC 365325928
 
+**Published first as an eclipsing binary by Chopard-Vilhem 2026, September; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 CONFIRMED; full_review_completion COMPLETE. The bounded five checks are complete; physical uncertainty is retained separately. Gaia DR3 G=12.087224; inventory G=12.0981.
 
 Raw events and timing: 6 accepted measured centers in sectors [13, 100, 103], cycles [0, 1, 175, 176, 181, 182]. Selected period/separation 13.7834802504 +/- 4.05533e-05 days; epoch BTJD 1665.4741263337 (Selected phase-zero eclipse; deepest primary not assumed). Median QLP raw depth 134.5ppt. Predicted centers only guide windows; timings are fitted centers. Singular or zero-covariance fits are excluded. Linear timing fit using conservative per-event max(formal trapezoid covariance error, half cadence); covariance inflated when reduced chi square exceeds one. Not calibrated coverage or total uncertainty; pipeline timing offsets, trapezoid shape and baseline model systematics are not calibrated.

@@ -1,5 +1,7 @@
 # TIC 301232372 (R2007)
 
+**Published first as an eclipsing binary by Gao et al. 2025; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 **Tier:** confirmed. **Claim basis:** earlier public machine or TESS pipeline detection.
 
 **Ephemeris:** P = 9.68796601 +- 4.4e-06 d, T0 = BTJD 3317.526882; primary 433.71 ppt, 6 events; secondary 199.7 ppt at phase 0.48511; sectors 42|70|92.

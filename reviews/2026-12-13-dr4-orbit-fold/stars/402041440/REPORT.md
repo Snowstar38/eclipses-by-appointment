@@ -1,5 +1,7 @@
 # TIC 402041440 (R1881)
 
+**Published first as an eclipsing binary by Zhou 2026, October; measured here independently and no longer counted (since January 1, 2027).** The measurements below are kept as first published. [List and credits](../../../2027-01-01-published-first/README.md)
+
 **Tier:** confirmed. **Claim basis:** no earlier eclipse candidate in the sources checked.
 
 **Ephemeris:** P = 1.506443 +- 1e-06 d, T0 = BTJD 4006.384938; primary 16.2 ppt, 107 events; secondary 1.2 ppt at phase 0.4977; sectors 2|29|96|103|104|105|106.
