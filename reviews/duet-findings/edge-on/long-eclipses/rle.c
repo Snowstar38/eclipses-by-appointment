@@ -1,0 +1,2 @@
+#include <stdint.h>
+void rle(const uint8_t*b,long nb,int w,long n,int32_t*o){long p=0,q=0;int B=(w+7)/8;while(q<n&&p<nb){int64_t h=0;int k=0;for(;;){int c=b[p++];h|=(int64_t)(c&127)<<k;k+=7;if(c<128)break;}if(h&1){long m=(h>>1)*8,bit=p*8;for(long i=0;i<m&&q<n;i++){int v=0;for(int j=0;j<w;j++){v|=((b[bit>>3]>>(bit&7))&1)<<j;bit++;}o[q++]=v;}p+=(h>>1)*w;}else{int v=0;for(int j=0;j<B;j++)v|=b[p+j]<<(8*j);p+=B;for(long i=0;i<(h>>1)&&q<n;i++)o[q++]=v;}}}
