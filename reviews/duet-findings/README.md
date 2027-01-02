@@ -701,7 +701,7 @@ In full: [`white-dwarfs/README.md`](white-dwarfs/README.md).
 
 - Light partners of red giants on wide orbits eclipse less than half as often as they should, while heavy ones eclipse exactly as often: about half of the light ones must be too small to hide anything, as white dwarfs are. *(solid)*
 - Three in four red giants on near-round orbits of 500–1,100 days have a white dwarf beside them, some 17,000 in Gaia DR4's giants in all, and hardly one comes near its giant: inside 1.4 times the distance from Earth to the Sun their share drops to a few in a hundred or none. *(solid)*
-- Giants beside white dwarfs move like older stars than their weight allows, so a dying star fed them; but only on orbits up to about 1,100 days, the widest that a giant can fill before its helium lights. Wider ones show no sign of it. *(solid)*
+- Giants beside white dwarfs move like older stars than their weight allows, so a dying star fed them; but only on orbits up to about 1,100 days, the widest that a giant can fill before its helium lights. Wider ones show no sign of it. *(part solid)*
 - White dwarfs weigh Gaia's red giants: DR4's giant weights from RVS spectra are about two-thirds real, those from the XP spectra only about a quarter. *(solid)*
 - The unseen partners of Sun-like stars on round orbits are white dwarfs of two kinds, and the lighter kind weighs what theory says at every period: 0.41 M☉ at 440 days, rising to 0.46 at 900, and none past 1,200 days, where the giant that made it would have lit its helium. *(solid)*
 - The stars beside the lighter white dwarfs are too old for their weight: the dying giant fed them, and they kept about half of what it lost. *(solid)*
