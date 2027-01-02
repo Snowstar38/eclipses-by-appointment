@@ -1,6 +1,6 @@
 # Every accepted system in one table
 
-- [`systems-table.pdf`](systems-table.pdf): all 10,325 accepted eclipsing systems (7,917 confirmed, 2,408 probable) in one landscape table, with a first page explaining the columns, the discovery-method categories and the prior-flag columns.
+- [`systems-table.pdf`](systems-table.pdf): all 10,458 accepted eclipsing systems (8,018 confirmed, 2,440 probable) in one landscape table, with a first page explaining the columns, the discovery-method categories and the prior-flag columns.
 - [`systems-table.csv`](systems-table.csv): the same rows with more columns, for parsing. One row per system, keyed by `row_id` (the review ID used everywhere in this repository).
 - [`make_systems_table.py`](make_systems_table.py): regenerates both from the repository (`python3 catalogue/make_systems_table.py`; the PDF needs `reportlab`).
 
@@ -10,7 +10,7 @@ Where a later re-analysis replaced a row's period or duration, the correction is
 
 CSV columns: `row_id, confidence, tic, gaia_dr3_source_id, other_name, ra_deg, dec_deg, tess_mag, gaia_g_mag, eclipse_period_d, primary_depth_ppt, secondary_depth_ppt, primary_duration_h, gaia_orbit_type, gaia_orbit_period_d, gaia_eccentricity, gaia_K1_kms, method_category, method_detail, added, prior_ml_flag, prior_flag_detail, in_chopard_vilhem, notes, evidence, period_source, gaia_orbit_source`.
 
-`prior_ml_flag` is `no` for the 1,339 systems that are on none of the lists in the [January 1 check](../reviews/2027-01-01-earlier-listings/README.md), and `yes` where an earlier public list names the star; `prior_flag_detail` names the lists. Systems that others had published as eclipsing binaries first are not in this table; their rows are in [`systems.csv`](../reviews/2027-01-01-published-first/systems.csv) of that review.
+`prior_ml_flag` is `no` for the 1,463 systems that are on none of the lists in the [January 1 check](../reviews/2027-01-01-earlier-listings/README.md), and `yes` where an earlier public list names the star; `prior_flag_detail` names the lists. Systems that others had published as eclipsing binaries first are not in this table; their rows are in [`systems.csv`](../reviews/2027-01-01-published-first/systems.csv) of that review.
 
 This is a snapshot of work in progress and changes as the catalogue does.
 
@@ -31,3 +31,5 @@ In the [second hidden-pair review](../reviews/2026-12-28-more-hidden-pairs/READM
 In the [review of fainter stars](../reviews/2026-12-29-fainter-pairs/README.md), `light_curves` says whether the numbers come from QLP or from TGLC light curves.
 
 For the [December 31 review](../reviews/2026-12-31-loose-appointments/README.md), depth, duration and epoch describe the reference eclipse, which is not always the deeper one.
+
+For the [January 1 review](../reviews/2027-01-01-waiting-room/README.md), depth, duration and epoch describe the reference eclipse, which is not always the deeper one.

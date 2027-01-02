@@ -1,6 +1,6 @@
 # Eclipses by Appointment
 
-**10,325 accepted eclipsing systems (7,917 confirmed and 2,408 probable).** 644 more that we measured had been published by others first, and are [listed with their discoverers](reviews/2027-01-01-published-first/README.md) instead of counted. Fifty of those were already in Théo Chopard-Vilhem's September survey. The [comparison by system](reviews/2026-11-24-shared-stars/spectroscopic-overlap.csv) records the dated identifications and revisions. The orbit-informed review archive retains 29 plausible cases outside this count; the separate period-free review has 69 plausible outcomes. The prior 913-claim baseline reconciled 917 earlier public claims by removing 17 known systems and adding 13 already accepted private systems; eight additions initially raised it to 921; subsequent literature checks exclude R706, R725 and R727, giving 918. A74 is promoted from probable to confirmed, and C57 from plausible to probable. Catalogue non-matches are bounded searches, not an exhaustive priority claim.
+**10,458 accepted eclipsing systems (8,018 confirmed and 2,440 probable).** 644 more that we measured had been published by others first, and are [listed with their discoverers](reviews/2027-01-01-published-first/README.md) instead of counted. Fifty of those were already in Théo Chopard-Vilhem's September survey. The [comparison by system](reviews/2026-11-24-shared-stars/spectroscopic-overlap.csv) records the dated identifications and revisions. The orbit-informed review archive retains 29 plausible cases outside this count; the separate period-free review has 69 plausible outcomes. The prior 913-claim baseline reconciled 917 earlier public claims by removing 17 known systems and adding 13 already accepted private systems; eight additions initially raised it to 921; subsequent literature checks exclude R706, R725 and R727, giving 918. A74 is promoted from probable to confirmed, and C57 from plausible to probable. Catalogue non-matches are bounded searches, not an exhaustive priority claim.
 
 | Earlier eclipse evidence | Confirmed | Probable | Total |
 |---|---:|---:|---:|
@@ -37,8 +37,10 @@
 | On an earlier list (added December 29) | 2,141 | 871 | 3,012 |
 | On no earlier list we checked (added December 31) | 44 | 6 | 50 |
 | On an earlier list (added December 31) | 59 | 5 | 64 |
-| **Total** | **7,917** | **2,408** | **10,325** |
-| **Novel: on no earlier list we checked (all dates)** | **1,004** | **335** | **1,339** |
+| On no earlier list we checked (added January 1) | 93 | 31 | 124 |
+| On an earlier list (added January 1) | 8 | 1 | 9 |
+| **Total** | **8,018** | **2,440** | **10,458** |
+| **Novel: on no earlier list we checked (all dates)** | **1,097** | **366** | **1,463** |
 
 The novel row adds up every "on no earlier list" row above. On January 1, 2027 we checked it again under one rule and corrected it from 1,266 ([how](reviews/2027-01-01-earlier-listings/README.md)). The same day we took 644 systems out of the total because others had published them as eclipsing binaries before us, half of them in [Liu et al. 2026](https://doi.org/10.3847/1538-4365/ae6eee) and in the public deposits of Zhou ([all of them, with credits](reviews/2027-01-01-published-first/README.md)). Full papers were not searched, so novel means new as far as these checks can show.
 
@@ -53,6 +55,12 @@ On December 29 we withdrew sixteen systems from the two December 28 searches: ei
 [Second dates](reviews/2026-12-30-second-dates/README.md): 33 slow pairs whose repeat eclipse nobody had seen now have a measured period, and 24 of them move from probable to confirmed. The same search found [eclipses that photographs from before 1955 do not show](reviews/2026-12-30-second-dates/old-plates/README.md), and a pair whose eclipses shrank suddenly between 2021 and 2023.
 
 The [appointment book for 2027](reviews/2026-12-30-appointment-book/README.md) forecasts 998 eclipses of 352 slow pairs, tested blind on past ones. The rarest is [BD+79 539 on January 19](reviews/2026-12-30-appointment-book/bd79539/README.md). Checking the forecasts against Gaia DR4 moved 15 systems from probable to confirmed, corrected 12 periods and added 65 second eclipses to the systems table.
+
+133 stars that we had set aside in December turn out to be eclipsing (R10814–10946): 101 confirmed and 32 probable. 124 of them are on no earlier list we checked. The other 9 had an earlier machine or pipeline flag.
+
+Most had been left out because the dip was hidden in the star's own slow variation: giants stretched by tides or covered in spots. Measured again with the right length, and with the slow wave taken out, sharp eclipse walls appear. Others had shown only one eclipse, and newer TESS sectors held the second. We call a system confirmed when two or more eclipses fit one period and TESS pixels in two sectors place the lost light on the star. The longest confirmed period is 292 days (TIC 278140729). 75 of the eclipses last more than a day, and in 56 systems both kinds of eclipse are seen. Full papers were not searched, so this does not establish who saw them first.
+
+[Rules and limits](reviews/2027-01-01-waiting-room/README.md) · [All 165 decisions](reviews/2027-01-01-waiting-room/decisions.csv) · [Individual reports](reviews/2027-01-01-waiting-room/index.md) · [On no earlier list](reviews/2027-01-01-waiting-room/no-earlier-flag.csv)
 
 Gaia DR4 orbits that our earlier searches had skipped add 114 eclipsing systems (R10700–10813), 103 confirmed and 11 probable. We found earlier candidate, machine or pipeline flags for 64 of these hosts. For the other 50, we found no such flag in the sources checked.
 
@@ -199,7 +207,7 @@ In the November 5 baseline, by search method, 106 accepted systems come from pre
 
 Among 242 individually reviewed G 10-11.5 period-fold candidates, 230 are confirmed (including three known recoveries), nine probable, two non-eclipsing heartbeat stars and one plausible. These are a reviewed subset, not the denominator for the full period-fold search. Catalogue non-matches retain their stated search scope.
 
-![Paper, sky map of 10,325 systems and the light curve of TIC 319477428, with brightness drops of 48.9% and 13.8%](overview.png)
+![Paper, sky map of 10,458 systems and the light curve of TIC 319477428, with brightness drops of 48.9% and 13.8%](overview.png)
 
 [TIC 319477428 (R1961)](reviews/2026-12-18-eclipse-review/stars/319477428/REPORT.md) loses **48.9% of its measured light** during primary eclipse. About 2.82 days later, its brightness drops by 13.8% as the stars cross again. The curve combines 42,591 TESS measurements from five sectors, aligned by phase in the 8.13-day orbit. [Plot data and instructions](overview/README.md) · [Reproduction script](overview/make_overview.py)
 
