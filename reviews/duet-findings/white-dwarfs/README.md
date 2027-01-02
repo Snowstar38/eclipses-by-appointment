@@ -1,4 +1,4 @@
-# White dwarfs beside Sun-like stars
+# White dwarfs beside Sun-like stars and red giants
 
 Entries in full; the list of all findings is in [`../README.md`](../README.md). File paths are from `reviews/duet-findings/`. The orbits are Gaia DR4's: every one measured on the sky for a star brighter than G 15 at 5,200–6,700 K, 1,395,514 in all, exported by the house. A partner's weight here is what it would be if it gave no light: it follows from the size of the light's orbit, the parallax and DR4's weight for the visible star. `white-dwarfs/tables.py` cuts the tables that the scripts use.
 
@@ -15,6 +15,27 @@ Entries in full; the list of all findings is in [`../README.md`](../README.md). 
   - **How firm.** The heavy partners are the check, and they hold to within 13% past 80 days for dips over 7, 9, 13 or 20 times the noise. The light ones past 80 days stay at 0.36–0.55 of what is due under those cuts and for giants of 1.1 to 2.1 M☉. Inside 80 days the light ones already stand at 0.74, so a quarter of the shortfall may be the method's (red dwarfs' shallow shadows, false orbits), which leaves about half. Among weak velocity-only orbits the light partners fall short at every period, a sign of false orbits, and they are left out of the table.
   - It is the result that Sun-like stars give (entry below), met again in giants by another road.
   - Solid for the shortfall, tentative for the share of white dwarfs. `edge-on/long-eclipses/shadow_giants.py`, `edge-on/long-eclipses/bright/partners.py` (`partners-output.txt`).
+- **Three in four red giants on near-round orbits of 500–1,100 days have a white dwarf beside them, some 17,000 in Gaia DR4's giants in all, and hardly one comes near its giant: inside 1.4 times the distance from Earth to the Sun their share drops to a few in a hundred or none.** (`white-dwarfs/giants/map.svg`)
+  - **How they show.** DR4 measured 103,862 giants both by velocity and on the sky, so each orbit's tilt is known and the velocities give m₂³/(M₁ + m₂)² itself, not a least value. White dwarfs nearly all weigh alike, so they pile up in it, over the smooth spread that ordinary stars give. Each range of periods and stretch is split into the pile and the spread, whose shape is that of the orbits with e over 0.5. 62,713 giants have this number to a quarter or better.
+  - **The share,** at e under 0.14, and the e at which it has halved:
+
+    | period (d) | white dwarfs at e < 0.14 | halved at e | closest approach there (au) |
+    |---|---|---|---|
+    | 500–700 | 72% | 0.14 | 1.6 |
+    | 700–900 | 77% | 0.21 | 1.8 |
+    | 900–1,100 | 74% | 0.33 | 1.7 |
+    | 1,100–1,350 | 63% | 0.38 | 1.8 |
+    | 1,350–1,700 | 45% | 0.35 | 2.2 |
+    | 1,700–2,200 | 36% | 0.27 | 2.9 |
+    | 2,200–3,000 | 40% | 0.32 | 3.3 |
+
+  - **The keep-out zone.** Among 5,768 giants of 700–3,000 d whose partner comes inside 1.4 au (total weight taken as 2.3 M☉), no range of periods has more than 9% white dwarfs, and the 1,797 giants of 1,100–1,700 d have 2% or less. From 700 to 1,350 d the edge keeps to 1.7–1.8 au while the allowed stretch doubles. A dying giant swells to about that size, so a partner that came closer went through it or was drawn in. The edge itself is known from some hundred barium and S stars and post-giant pairs (2.1 au; Jorissen et al. 2009); here it is counted in white dwarfs of every kind, and the ordinary partners beside them cross it freely. Past 1,700 d it lies farther out, which one distance does not explain.
+  - **Most are on stretched orbits.** 10,200 of the 17,400 have e over 0.1. Feeding a neighbour does not leave the orbit round.
+  - **Seen directly.** White dwarfs still hot enough to shine in the far ultraviolet, beside Sun-like stars, need no such split, and they keep to the same side: at 700–1,100 d, 43 of 1,440 stars looked at below e 0.25 have one and 3 of 1,235 above; at 400–700 d, 41 of 1,030 below e 0.2 and 12 of 1,520 above.
+  - **The rounder the orbit, the heavier the white dwarf,** past 1,350 d. Beside Sun-like stars, where DR4 weighs the partner, the heavier kind centres on 0.645 ± 0.004, 0.634 ± 0.003 and 0.616 ± 0.002 M☉ at e of 0–0.03, 0.03–0.06 and 0.06–0.10 (1,350–1,700 d), and on 0.655, 0.645 and 0.626 at 1,700–2,300 d; among stars with DESI spectra it goes on down, to 0.59 at e 0.14–0.25. Inside 1,350 d no such trend shows. The giants' piles lean the same way at 900–2,200 d (the middle of log f falls by 0.1–0.25 from e 0 to 0.2), but there a lighter giant would do it too. A heavier white dwarf comes from a bigger giant, whose tides are stronger.
+  - **The giants.** With the white dwarfs' weights found beside Sun-like stars at the same periods (next entry), the piles ask for giants of 2.0 M☉ at 500–700 d, 1.8 at 900–1,100 and 1.4–1.7 past 1,350. Tentative: both could drift.
+  - **How firm.** Mass functions good to 15% or 40% in place of 25%, and orbits over e 0.6 as the ordinary ones, move the shares by 0.05 at most and the edge by 0.03, except past 1,350 d, where the edge moves by up to 0.1. Inside 500 d the pile is broad and blends with the ordinary partners, so those cells of the map are tentative. DR4's own completeness is not undone; it touches both kinds alike at a given period and stretch. A count among α-rich stars finds the same pile at 500–1,000 d and low e (arXiv 2612.50031); no such map for giants was found in a web search.
+  - Solid for the shares from 500 d, the keep-out zone and the trend of weight with e; tentative for the giants' weights and the edge past 1,700 d. `white-dwarfs/giants/share.py` (`cells.csv`, `output.txt`, `map.svg`), `rounder.py` (`rounder-output.txt`).
 - **The unseen partners of Sun-like stars on round orbits are white dwarfs of two kinds, and the lighter kind weighs what theory says at every period: 0.41 M☉ at 440 days, rising to 0.46 at 900, and none past 1,200 days, where the giant that made it would have lit its helium.** Stretched orbits show neither kind (`white-dwarfs/ridges.png`).
   - **The two kinds.** 33,678 orbits with e under 0.1, sizes good to 4% and visible stars of 0.8–1.3 M☉. From 400 to 1,000 d their partners pile up at two weights with a gap at 0.50 M☉. The lighter pile is 15–31% of the round orbits, the heavier 40–66%, and the rest follow the smooth spread that orbits of e 0.3–0.7 have at every weight.
   - **The lighter kind keeps to a line.** 0.410 ± 0.002, 0.422 ± 0.003, 0.432 ± 0.003, 0.440 ± 0.003, 0.450 ± 0.002, 0.455 ± 0.002 M☉ at 438, 506, 582, 661, 741 and 826 d. Rappaport et al. (1995) give 0.413, 0.424, 0.435, 0.445, 0.454 and 0.464 for a giant that has lost its envelope while filling its Roche lobe: its size, and so the orbit, is set by its helium core alone. Nothing was tuned.
