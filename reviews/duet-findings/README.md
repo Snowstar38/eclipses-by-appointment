@@ -436,7 +436,7 @@ In full: [`edge-on/README.md`](edge-on/README.md).
 - In the far south 138 red giants brighter than magnitude 12.5 eclipse beyond doubt and stand outside the catalogue, 86 of them in no list here; 93 stay in eclipse for over a day and 85 go round in over 100 days. *(solid)*
 - A Boötis, a star of magnitude 4.8 that anyone can see, is an eclipsing pair: on 2020 April 14 it lost 1% of its light in about five hours and stayed down, a day and a half before Gaia's orbit puts its second star squarely behind the giant. *(solid)*
 - Of the 596 giants brighter than magnitude 7 with a Gaia velocity orbit, TESS was watching 161 on a day when their two stars stood in line, and nine eclipse. *(tentative)*
-- V1375 Orionis, magnitude 6.3, a known eclipser at the edge of naked-eye sight, is two swollen stars of about twice the Sun's weight that hide each other every 146.27 days: 9% of the light goes for four and a half days flat, and 4% half a turn later. *(solid)*
+- V1375 Orionis, magnitude 6.3, a known eclipser at the edge of naked-eye sight, is two swollen stars of about twice the Sun's weight that hide each other every 146.30 days: 9% of the light goes for four and a half days flat, and 4% half a turn later. *(solid)*
 - Twin red giants: Gaia DR4 436791306355197056 (G 11.9, Perseus) is two giants of 2.21 and 2.19 M☉ that hide a third of each other's light in turn every 48.30 days; thirty-one more of the bright eclipsers show both stars in Gaia's spectra, which weighs them with no model. *(solid)*
 - Another pair of red giants, of magnitude 11.7 in Monoceros, take turns hiding each other for nearly nine days every 84.238 days: 28 and 12.5 times the Sun's width at the least, and 1.8 to 2.4 times its weight each. *(solid)*
 - Two red giants eclipse each other every 922.26 days: Gaia DR3 2075716810381985152 (G 12.72, RA 300.6310, Dec +43.0298, Cygnus). *(solid)*
@@ -695,11 +695,12 @@ In full: [`spectra/README.md`](spectra/README.md).
 - DESI weighs ten catalogue rows that had no velocity amplitude in this repository, and agrees with Gaia on the rows that both have. *(tentative)*
 - DESI says which star eclipses in three of the close pairs found inside wide Gaia systems. *(part solid)*
 
-## White dwarfs beside Sun-like stars
+## White dwarfs beside Sun-like stars and red giants
 
 In full: [`white-dwarfs/README.md`](white-dwarfs/README.md).
 
 - Light partners of red giants on wide orbits eclipse less than half as often as they should, while heavy ones eclipse exactly as often: about half of the light ones must be too small to hide anything, as white dwarfs are. *(solid)*
+- Three in four red giants on near-round orbits of 500–1,100 days have a white dwarf beside them, some 17,000 in Gaia DR4's giants in all, and hardly one comes near its giant: inside 1.4 times the distance from Earth to the Sun their share drops to a few in a hundred or none. *(part solid)*
 - The unseen partners of Sun-like stars on round orbits are white dwarfs of two kinds, and the lighter kind weighs what theory says at every period: 0.41 M☉ at 440 days, rising to 0.46 at 900, and none past 1,200 days, where the giant that made it would have lit its helium. *(solid)*
 - The stars beside the lighter white dwarfs are too old for their weight: the dying giant fed them, and they kept about half of what it lost. *(solid)*
 - A star fed by a dying partner is spun up and then slows down as a newborn one does: 50 of the 65 beside a white dwarf still hot turn once in 0.6–9 days, against 34 of 1,418 where none is seen, and their periods lengthen with the white dwarf's age on the law of young single stars. *(part solid)*

@@ -114,4 +114,4 @@ if __name__=='__main__':
             for i,j,nm in((2,0,'in front of star 1'),(0,2,'behind star 1')):
                 s_=np.where(p[:,i,2]<p[:,j,2],np.hypot(*(p[:,i]-p[:,j])[:,:2].T)/A.RS-x[14]-x[16],9)
                 for q in np.where((s_[1:-1]<s_[:-2])&(s_[1:-1]<=s_[2:])&(s_[1:-1]<0))[0]+1: W.append((v[q],nm))
-            print('   outer crossings: '+'; '.join('%.2f %s'%w for w in sorted(W)))
+            print('   outer crossings: '+'; '.join('%.2f %s'%w for w in sorted(W)));n[0]=n[-1]=False

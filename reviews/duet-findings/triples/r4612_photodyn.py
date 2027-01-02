@@ -86,7 +86,7 @@ def lnp(x):
     r=res(x);n=len(T);return -.5*((np.clip(r[:n],-6,6)**2).sum()/SCALE+(r[n:]**2).sum())
 SCALE=1.25   # chi2 per point of the best fit
 def dips(x,a,b,step=.01):
-    t=np.arange(a,b,step);l=1-flux(x,t,max(2195,b-TR+5));n=l>.002;e=np.where(np.diff(n.astype(int))!=0)[0]+1;return [(t[p+l[p:q].argmax()],1e3*l[p:q].max(),(q-p)*step*24) for p,q in zip(e[::2],e[1::2])]
+    t=np.arange(a,b,step);l=1-flux(x,t,max(2195,b-TR+5));n=l>.002;n[0]=n[-1]=False;e=np.where(np.diff(n.astype(int))!=0)[0]+1;return [(t[p+l[p:q].argmax()],1e3*l[p:q].max(),(q-p)*step*24) for p,q in zip(e[::2],e[1::2])]
 def iso(t):
     import datetime;return (datetime.datetime(2000,1,1,12)+datetime.timedelta(days=t+2457000-2451545)).strftime('%Y-%m-%d %H:%M')
 def line(c,x): return '%.0f '%c+' '.join('%s %.5g'%z for z in zip(NM,x))+'  tilt %.2f'%tilt(x)
@@ -134,5 +134,5 @@ if __name__=='__main__':
         print(line(chi(x),x),'for',len(T),'points');o,B=model(x);r=(Y-1-o-B)/SG
         for j,_ in J: print('  sector %d, %.1f to %.1f: chi2 %.0f for %d points'%(S[j[0]],T[j[0]],T[j[-1]],(np.clip(r[j],-6,6)**2).sum(),len(j)))
         for a,b in((4394,4480),(4480,4960)):
-            for t,d,h in dips(x,a,b):
-                if d>8 and (b<4500 and d>8 or d>25): s=[dips(z,t-.8,t+.8) for z in Z[:12]];s=[min(q,key=lambda v:abs(v[1]-d))[0] for q in s if q];print('  dip at BTJD %.3f +- %.3f  %s UTC  %.0f ppt  %.1f h'%(t,np.std(s) if s else 0,iso(t),d,h))
+            for t,d,h in dips(x,a,b):   # one cut off by the end of the window is left out
+                if t<b-.3 and d>8 and (b<4500 and d>8 or d>25): s=[dips(z,t-.8,t+.8,.002) for z in Z[:12]];s=[min(q,key=lambda v:abs(v[1]-d))[0] for q in s if q];print('  dip at BTJD %.3f +- %.3f  %s UTC  %.0f ppt  %.1f h'%(t,np.std(s) if s else 0,iso(t),d,h))
